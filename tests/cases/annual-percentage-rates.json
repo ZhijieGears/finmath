@@ -1,0 +1,1902 @@
+{
+ "cases": [
+  {
+   "note": "中国人民银行公告〔2021〕第3号 annex, example 1: 100000 repaid with 110000 after 2 years: about 4.88%",
+   "params": {
+    "frequency": "annual",
+    "method": "irr_compound",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 4
+    }
+   },
+   "periodic_rate": "0.0488",
+   "rate": "0.0488",
+   "value": {
+    "flows": [
+     {
+      "amount": "-100000"
+     },
+     {
+      "amount": "0"
+     },
+     {
+      "amount": "110000"
+     }
+    ]
+   }
+  },
+  {
+   "note": "example 2: 1,000,000, 240 monthly 6599.6: IRR method about 5.12%",
+   "params": {
+    "frequency": "monthly",
+    "method": "irr_compound",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 4
+    }
+   },
+   "periodic_rate": "0.0042",
+   "rate": "0.0512",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000000"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     }
+    ]
+   }
+  },
+  {
+   "note": "example 2, simple: about 5%",
+   "params": {
+    "frequency": "monthly",
+    "method": "irr_simple",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 4
+    }
+   },
+   "periodic_rate": "0.0042",
+   "rate": "0.0500",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000000"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     },
+     {
+      "amount": "6599.6"
+     }
+    ]
+   }
+  },
+  {
+   "note": "example 3: 100000 less a 1000 service fee, 12 monthly 8833.3: IRR method about 13.58%",
+   "params": {
+    "frequency": "monthly",
+    "method": "irr_compound",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 4
+    }
+   },
+   "periodic_rate": "0.0107",
+   "rate": "0.1358",
+   "value": {
+    "flows": [
+     {
+      "amount": "-99000"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     }
+    ]
+   }
+  },
+  {
+   "note": "example 3, simple: about 12.80%",
+   "params": {
+    "frequency": "monthly",
+    "method": "irr_simple",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 4
+    }
+   },
+   "periodic_rate": "0.0107",
+   "rate": "0.1280",
+   "value": {
+    "flows": [
+     {
+      "amount": "-99000"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     },
+     {
+      "amount": "8833.3"
+     }
+    ]
+   }
+  },
+  {
+   "note": "Directive 2008/48/EC annex I: 1000 repaid in 12 monthly 90, equal months; one decimal of the percentage, 5 or more rounding up (remark (d))",
+   "params": {
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 3
+    },
+    "time_unit": "months"
+   },
+   "rate": "0.154",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000",
+      "date": "2026-01-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-02-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-03-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-04-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-05-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-06-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-07-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-08-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-09-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-10-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-11-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-12-15"
+     },
+     {
+      "amount": "90",
+      "date": "2027-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "note": "the same flows with times in days ÷ 365",
+   "params": {
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 3
+    },
+    "time_unit": "days_365"
+   },
+   "rate": "0.155",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000",
+      "date": "2026-01-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-02-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-03-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-04-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-05-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-06-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-07-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-08-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-09-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-10-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-11-15"
+     },
+     {
+      "amount": "90",
+      "date": "2026-12-15"
+     },
+     {
+      "amount": "90",
+      "date": "2027-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "note": "days in the leap year 2028 count 1/366",
+   "params": {
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 5
+    },
+    "time_unit": "days_leap"
+   },
+   "rate": "0.10307",
+   "value": {
+    "flows": [
+     {
+      "amount": "-2000",
+      "date": "2027-11-20"
+     },
+     {
+      "amount": "700",
+      "date": "2028-02-20"
+     },
+     {
+      "amount": "700",
+      "date": "2028-05-20"
+     },
+     {
+      "amount": "700",
+      "date": "2028-08-20"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a fee taken at the drawdown; a first instalment 1 month and 10 days later: 1/12 + 10/365",
+   "params": {
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 5
+    },
+    "time_unit": "months"
+   },
+   "rate": "0.65743",
+   "value": {
+    "flows": [
+     {
+      "amount": "-500",
+      "date": "2026-01-31"
+     },
+     {
+      "amount": "25",
+      "date": "2026-01-31"
+     },
+     {
+      "amount": "260",
+      "date": "2026-03-10"
+     },
+     {
+      "amount": "260",
+      "date": "2026-04-30"
+     }
+    ]
+   }
+  },
+  {
+   "note": "weekly repayments, weeks of 1/52 year",
+   "params": {
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 4
+    },
+    "time_unit": "weeks"
+   },
+   "rate": "0.3311",
+   "value": {
+    "flows": [
+     {
+      "amount": "-90",
+      "date": "2026-01-05"
+     },
+     {
+      "amount": "30",
+      "date": "2026-01-12"
+     },
+     {
+      "amount": "30",
+      "date": "2026-01-19"
+     },
+     {
+      "amount": "31",
+      "date": "2026-01-26"
+     }
+    ]
+   }
+  },
+  {
+   "field": "time_unit",
+   "note": "eu_ccd needs time_unit",
+   "params": {
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 3
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000",
+      "date": "2026-01-15"
+     },
+     {
+      "amount": "1100",
+      "date": "2027-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "field": "frequency",
+   "note": "irr methods need frequency",
+   "params": {
+    "method": "irr_compound",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 3
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000"
+     },
+     {
+      "amount": "1100"
+     }
+    ]
+   }
+  }
+ ],
+ "note": "Expected results from tests/make; 中国人民银行公告〔2021〕第3号's annex examples assert their figures.",
+ "operation": "annualPercentageRates"
+}

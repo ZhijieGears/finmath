@@ -1,0 +1,310 @@
+{
+ "cases": [
+  {
+   "note": "Microsoft Excel PMT example: PMT(8%/12, 10, 10000) = -1037.03",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "-1037.03",
+   "value": {
+    "periods": "10",
+    "present_value": "10000",
+    "rate": "0.006666666666666666666666666666666667",
+    "solve": "payment"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(6%/12, 10, -200, -500, 1) = 2581.40",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "2581.40",
+   "value": {
+    "due": "start",
+    "payment": "-200",
+    "periods": "10",
+    "present_value": "-500",
+    "rate": "0.005",
+    "solve": "future_value"
+   }
+  },
+  {
+   "note": "Excel PV example: PV(0.08/12, 12*20, 500, , 0) = -59777.15",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "-59777.15",
+   "value": {
+    "payment": "500",
+    "periods": "240",
+    "rate": "0.006666666666666666666666666666666667",
+    "solve": "present_value"
+   }
+  },
+  {
+   "note": "Excel NPER example: NPER(12%/12, -100, -1000, 10000, 1) = 59.6738657",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "59.673865674",
+   "value": {
+    "due": "start",
+    "future_value": "10000",
+    "payment": "-100",
+    "present_value": "-1000",
+    "rate": "0.01",
+    "solve": "periods"
+   }
+  },
+  {
+   "note": "Excel RATE example: RATE(4*12, -200, 8000) = 0.77% a month",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "0.007701472",
+   "value": {
+    "payment": "-200",
+    "periods": "48",
+    "present_value": "8000",
+    "solve": "rate"
+   }
+  },
+  {
+   "note": "复利: 10000 at 3% a year for 10 years",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "13439.16",
+   "value": {
+    "periods": "10",
+    "present_value": "-10000",
+    "rate": "0.03",
+    "solve": "future_value"
+   }
+  },
+  {
+   "note": "compound over a fractional number of periods",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "1103.02",
+   "value": {
+    "periods": "2.5",
+    "present_value": "-1000",
+    "rate": "0.04",
+    "solve": "future_value"
+   }
+  },
+  {
+   "note": "a zero rate: payments add up",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "-250.00",
+   "value": {
+    "periods": "4",
+    "present_value": "1000",
+    "rate": "0",
+    "solve": "payment"
+   }
+  },
+  {
+   "note": "periods at a zero rate",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "4.000000000",
+   "value": {
+    "payment": "-250",
+    "present_value": "1000",
+    "rate": "0",
+    "solve": "periods"
+   }
+  },
+  {
+   "note": "the rate that doubles money in 7 periods",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "0.104089514",
+   "value": {
+    "future_value": "200",
+    "periods": "7",
+    "present_value": "-100",
+    "solve": "rate"
+   }
+  },
+  {
+   "note": "a negative rate",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "-0.010050506",
+   "value": {
+    "future_value": "98",
+    "periods": "2",
+    "present_value": "-100",
+    "solve": "rate"
+   }
+  },
+  {
+   "note": "periods that cannot pay off the loan",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "no_solution",
+   "value": {
+    "payment": "-5",
+    "present_value": "1000",
+    "rate": "0.01",
+    "solve": "periods"
+   }
+  },
+  {
+   "note": "no rate when every amount has the same sign",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "no_solution",
+   "value": {
+    "payment": "10",
+    "periods": "5",
+    "present_value": "100",
+    "solve": "rate"
+   }
+  },
+  {
+   "field": "rate",
+   "note": "rate is needed unless solved",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "periods": "10",
+    "present_value": "100",
+    "solve": "payment"
+   }
+  },
+  {
+   "note": "rounding by the request: ceiling to cents",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "ceiling",
+     "scale": 2
+    }
+   },
+   "result": "-34.00",
+   "value": {
+    "periods": "3",
+    "present_value": "100",
+    "rate": "0.01",
+    "solve": "payment"
+   }
+  }
+ ],
+ "note": "Expected results from tests/make; the spreadsheet examples (Microsoft Excel function reference, the same in LibreOffice Calc 25.2) assert their figures.",
+ "operation": "solveTimeValues"
+}

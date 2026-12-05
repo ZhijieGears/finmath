@@ -1,0 +1,226 @@
+{
+ "cases": [
+  {
+   "note": "Microsoft Excel EFFECT example: EFFECT(5.25%, 4) = 0.053543",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 6
+    }
+   },
+   "rate": "0.053543",
+   "value": {
+    "from": {
+     "kind": "nominal",
+     "periods": 4
+    },
+    "rate": "0.0525",
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "Excel NOMINAL example: NOMINAL(5.3543%, 4) = 0.0525",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 6
+    }
+   },
+   "rate": "0.052500",
+   "value": {
+    "from": {
+     "kind": "effective"
+    },
+    "rate": "0.053543",
+    "to": {
+     "kind": "nominal",
+     "periods": 4
+    }
+   }
+  },
+  {
+   "note": "e^0.05 − 1",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 10
+    }
+   },
+   "rate": "0.0512710964",
+   "value": {
+    "from": {
+     "kind": "continuous"
+    },
+    "rate": "0.05",
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "ln 1.05",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 10
+    }
+   },
+   "rate": "0.0487901642",
+   "value": {
+    "from": {
+     "kind": "effective"
+    },
+    "rate": "0.05",
+    "to": {
+     "kind": "continuous"
+    }
+   }
+  },
+  {
+   "note": "the monthly rate equivalent to 6% effective",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 10
+    }
+   },
+   "rate": "0.0048675506",
+   "value": {
+    "from": {
+     "kind": "effective"
+    },
+    "rate": "0.06",
+    "to": {
+     "kind": "periodic",
+     "periods": 12
+    }
+   }
+  },
+  {
+   "note": "a periodic rate of 0.4% a month is 4.8% nominal monthly",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 10
+    }
+   },
+   "rate": "0.0480000000",
+   "value": {
+    "from": {
+     "kind": "periodic",
+     "periods": 12
+    },
+    "rate": "0.004",
+    "to": {
+     "kind": "nominal",
+     "periods": 12
+    }
+   }
+  },
+  {
+   "note": "2% over three months annualised by compounding",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "rate": "0.08243216",
+   "value": {
+    "from": {
+     "kind": "term",
+     "years": "0.25"
+    },
+    "rate": "0.02",
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "2% over three months as a simple annual rate: 8%",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "rate": "0.08000000",
+   "value": {
+    "from": {
+     "kind": "term",
+     "years": "0.25"
+    },
+    "rate": "0.02",
+    "to": {
+     "kind": "simple",
+     "years": "0.25"
+    }
+   }
+  },
+  {
+   "note": "8% simple over half a year: (1.04)² − 1",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "rate": "0.08160000",
+   "value": {
+    "from": {
+     "kind": "simple",
+     "years": "0.5"
+    },
+    "rate": "0.08",
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "field": "periods",
+   "note": "nominal needs periods",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "from": {
+     "kind": "nominal"
+    },
+    "rate": "0.05",
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "field": "years",
+   "note": "term needs years",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "from": {
+     "kind": "effective"
+    },
+    "rate": "0.05",
+    "to": {
+     "kind": "term"
+    }
+   }
+  }
+ ],
+ "note": "Expected results from tests/make; Excel's EFFECT and NOMINAL examples assert their figures.",
+ "operation": "convertRates"
+}

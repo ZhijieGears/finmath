@@ -2,9 +2,445 @@ openapi: 3.0.3
 info:
   title: finmath
   version: 0.1.0
+  description: |
+    Financial and accounting measurement: day counts, repayment schedules, interest accrual, time value of money,
+    internal rates and APRs, rate conversion, depreciation, inventory costing, effective interest and lease
+    measurement. Every operation takes a batch of values with one set of options and returns one result per value,
+    in the same order. A value that cannot be computed gets a problem in its result instead of an error; errors are
+    only for requests that cannot be processed at all.
+
+    Numbers are decimal strings, never binary floating point: an optional sign, digits with an optional decimal
+    point, and an optional exponent (-12.50, 0.049, 1.25E-3). Rates are fractions, not percentages: 0.049 is 4.9%
+    a year. Dates are ISO 8601 calendar dates.
+
+    Arithmetic: every intermediate value is carried with 34 significant digits, each addition, subtraction,
+    multiplication and division rounded half to even (the precision of IEEE 754 decimal128); powers with a
+    fractional exponent, exponentials and logarithms are accurate to the same precision. Only the steps an
+    operation names round to the request's scale: amounts with rounding (scale and mode), rates and periods with
+    rate_rounding. An amount that is the sum or difference of rounded amounts is exact. Wherever a schedule's
+    rounded parts must add up to a total (the last instalment, the last month of depreciation, the last period of
+    a lease), the last one takes what is left, so the total is exact. Results are written without an exponent, and
+    a zero never carries a minus sign.
+
+    Country rules and policies that a standard leaves to the parties (penalty uplifts, rounding of disclosed
+    rates, depreciation lives, which benchmark rate and margin apply) are request parameters; the Gear names the
+    standard each method follows.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /day-count/year-fractions:
+    post:
+      operationId: yearFractions
+      summary: Days and year fractions between two dates under a day count convention
+      description: |
+        Each value is a period from start (included) to end (excluded). days is the convention's day count (for
+        the actual conventions the days between the dates, for 30/360 conventions 360 × years + 30 × months +
+        days after the adjustment, for bus_252 the business days); year_fraction is the fraction of a year, with 34
+        significant digits, rounded half to even. Conventions and their sources are in DayCount.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/YearFractionRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/YearFractionResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /loans/schedules:
+    post:
+      operationId: buildSchedules
+      summary: Repayment schedules of loans, fixed or floating rate
+      description: |
+        Each value is a loan: principal, rates, due dates and a repayment method. Due dates are the dates given,
+        or periods dates from first_payment (one period after start by default), each a whole number of periods
+        after first_payment and on its day of the month, or the last day of a shorter month (weekly and
+        fortnightly: 7 and 14 days). Dates are not moved for holidays; give the dates when they are.
+
+        The interest of a period is the balance at its start times the period rate, rounded by rounding. The
+        period rate is, with interest periodic, the annual rate divided by the periods a year of frequency (年利率
+        ÷ 12 for monthly instalments, the usual Chinese and Spanish practice), and with interest actual_days the
+        annual rate times the year fraction of the period's dates under day_count. A first period that is not one
+        whole period long (from start to the first due date) is charged by day_count in both modes.
+
+        The annual rate of a period is the rate of rates in force on its first day. With rate_change
+        next_period a rate that takes effect inside a period applies from the next period; with split_days the
+        period's interest is the sum over the days at each rate, each part by day_count (the repricing within a
+        period of China's LPR loans as many banks do it).
+
+        Methods. annuity (等额本息, sistema francés): the instalment is principal × i / (1 − (1 + i)^−n) for the
+        periodic rate i (annual ÷ periods a year) and n periods, rounded by rounding (principal ÷ n when i is
+        0); the principal part is the instalment minus the interest. When the annual rate changes, the instalment
+        is computed again on the balance over the periods left (重新计算月供; Spanish revisión del tipo). The last
+        period repays the balance, so its instalment differs. equal_principal (等额本金): the principal part is
+        principal ÷ n rounded by rounding, the last period the balance; the instalment is principal part plus
+        interest. interest_only (先息后本): interest every period, the principal in the last. bullet (到期一次还本付息):
+        one row on the last due date with the principal and the interest of every period summed unrounded, not
+        compounded, and rounded once.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ScheduleRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ScheduleResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /interest/time-values:
+    post:
+      operationId: solveTimeValues
+      summary: Compound interest and annuities, solving for one of rate, periods, present value, payment and future value
+      description: |
+        Each value solves for the one of rate (per period), periods, present_value, payment and future_value named
+        in solve; rate and periods are required unless solved, an absent amount is 0. The equation is
+        present_value × (1 + rate)^periods + payment × (1 + rate × due) × ((1 + rate)^periods − 1) ÷ rate +
+        future_value = 0, with due 1 for payments at the start of each period and 0 at the end (with rate 0:
+        present_value + payment × periods + future_value = 0). This is the convention of the spreadsheet functions
+        FV, PV, PMT, NPER and RATE (OpenDocument OpenFormula 1.2 part 2, 6.12): money paid out is negative, money
+        received positive. Amounts are rounded by rounding; rate and periods by rate_rounding. A rate is searched
+        between −1 (excluded) and 1000; when the equation has more than one rate there, the result is the problem
+        several_rates with every rate found.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TimeValueRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TimeValueResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /interest/accruals:
+    post:
+      operationId: accrueInterest
+      summary: Simple interest on a changing balance at changing rates, with optional capitalisation (default and penalty interest)
+      description: |
+        Each value accrues interest from from (included) to to (excluded) on a balance that changes on given
+        dates at annual rates that change on given dates. The period is cut into segments at every change of
+        balance or rate and at every capitalisation date; a segment's interest is balance × rate × the year
+        fraction of its dates under day_count. On each capitalisation date the interest accrued since the last one
+        is rounded and added to the balance (compounding: 结息, and 复利 on unpaid interest), and from then on bears
+        interest too.
+
+        Default and penalty interest are accruals on the overdue amounts at the penalty rate: for a Chinese loan,
+        罚息 is the overdue principal over the days overdue at the contract rate raised by the uplift the contract
+        sets within the bounds of 银发〔2003〕251号 article 3, and 复利 is the unpaid interest at the same rate;
+        for a Spanish consumer mortgage, the interés de demora of Ley 5/2019 article 25 is the contract rate plus
+        three points on the overdue principal only, without capitalisation. The uplift, which amounts are
+        overdue since when and whether interest is capitalised are the caller's, from the contract.
+
+        round says which amounts are rounded by rounding: segment, each segment's interest (the total is their
+        sum); day, each day's interest, balance × rate ÷ the convention's days a year, times the days of the
+        segment (按日计息 with a daily interest in cents); total, only the total (the segments are shown rounded,
+        their sum may differ from the total).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AccrualRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/AccrualResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /rates/internal:
+    post:
+      operationId: internalRates
+      summary: Internal rate of return of periodic or dated cash flows (IRR, XIRR)
+      description: |
+        periodic: the flows are one per period, the first now; the rate is the periodic r with
+        Σ flow_k ÷ (1 + r)^k = 0 (the spreadsheet IRR). dated: each flow has a date; the rate is the annual
+        effective r with Σ flow_k ÷ (1 + r)^t_k = 0, t_k the year fraction from the earliest date to the flow's
+        date under day_count (act_365_fixed is the spreadsheet XIRR).
+
+        Every rate between −1 (excluded) and 1000 where the net present value changes sign is found: one gives
+        rate; none gives the problem no_rate (the flows do not change sign, or the value never crosses zero there);
+        more than one gives the problem several_rates and every rate in rates, lowest first. A rate is exact to the
+        places of rate_rounding: it is the root rounded by rate_rounding's mode.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/InternalRateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/RateResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /rates/apr:
+    post:
+      operationId: annualPercentageRates
+      summary: Annual percentage rates of credit as consumer credit rules define them
+      description: |
+        Flows are from the lender's side: money lent negative, everything the borrower pays (repayments,
+        interest, charges, fees taken at the start) positive. A fee kept from the amount lent is a positive flow
+        on the drawdown date, or the drawdown is the net amount.
+
+        eu_ccd: the annual percentage rate of charge of Directive 2008/48/EC annex I part I, the X with
+        Σ flow_k × (1 + X)^−t_k = 0, t_k the time from the first drawdown in years: with time_unit months, whole
+        calendar months from the first drawdown ÷ 12 plus the days left ÷ (365 ÷ 12) ÷ 12 (an equal month of
+        30.41666 days); weeks, the days ÷ 7 ÷ 52; days_365, the days ÷ 365; days_leap, the days in common years ÷
+        365 plus the days in leap years ÷ 366. The same equation is the TAE of Spain's Ley 16/2011 annex I and,
+        for mortgage credit, of Directive 2014/17/EU annex I and Ley 5/2019. Annex I remark (d) asks for at least
+        one decimal place of the percentage, a following figure of 5 or more rounding up: rate_rounding places 3,
+        mode half_up.
+
+        irr_compound and irr_simple: the annualised rate (年化利率) of 中国人民银行公告〔2021〕第3号 and its annex,
+        from flows one per period, frequency periods a year, the first at the drawdown: irr_compound is the
+        internal rate method, (1 + r)^n − 1 for the periodic internal rate r and n periods a year; irr_simple is
+        n × r, which the announcement allows if the rate is said to be simple.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AprRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/RateResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /rates/convert:
+    post:
+      operationId: convertRates
+      summary: Converts rates between nominal, effective, periodic, continuous, simple and whole-term forms
+      description: |
+        Two rates are equivalent when they grow money by the same factor over a year. The factor of each form:
+        effective, 1 + r; nominal compounded m times a year, (1 + r ÷ m)^m; periodic for m periods a year,
+        (1 + r)^m; continuous, e^r; simple over a term of t years, (1 + r × t)^(1 ÷ t); term, the rate for the
+        whole term of t years, (1 + r)^(1 ÷ t). The result is rounded by rate_rounding. These are the spreadsheet
+        EFFECT and NOMINAL for nominal and effective rates.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConvertRateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/RateResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /assets/depreciation:
+    post:
+      operationId: depreciate
+      summary: Depreciation and amortisation schedules, straight-line, by units and accelerated
+      description: |
+        Each value is an asset: cost, method and start. The schedule is by month; group year adds the months of
+        each fiscal year. Methods are in DepreciationMethod.
+
+        Accelerated methods give an amount for each year of use, the 12 months from the first month depreciated;
+        each calendar month gets twelfths of the years of use it falls in: with start_rule next_month (China:
+        企业所得税法实施条例 article 59 and 企业会计准则第4号, from the month after the asset is put to use) the
+        first month is the one after start; with this_month, the month of start; with day_pro_rata (Spain: by
+        days from the day the asset is put to use, Ley 27/2014 article 12.1) the first month counts for the days
+        from start to its end ÷ the days of the month, and the schedule ends one month later with the rest.
+        Each month's amount is the accumulated depreciation to its end, rounded by rounding, less that to the
+        month before, so every span of months (a year of use, a fiscal year) adds up to its rounded total; the last
+        month takes what is left to reach the salvage value.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DepreciationRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DepreciationResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /assets/depreciation-differences:
+    post:
+      operationId: compareDepreciation
+      summary: Book against tax depreciation by fiscal year, with the temporary difference and deferred tax
+      description: |
+        Each value is an asset depreciated twice, by the book method and the tax method (each as in depreciate).
+        For each fiscal year: both amounts, their difference (tax − book), the temporary difference at the year's
+        end (the carrying amount minus the tax base, IAS 12 paragraph 5, which is accumulated tax minus accumulated
+        book depreciation) and, with tax_rate, the deferred tax on it rounded by rounding (positive is a deferred
+        tax liability, negative an asset; IAS 12 paragraphs 15 and 24; 企业会计准则第18号). Whether the
+        deferred tax may be recognised is the caller's judgement.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DepreciationDifferenceRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DepreciationDifferenceResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /inventory/costs:
+    post:
+      operationId: costInventory
+      summary: Cost of inventory issued and on hand by first-in first-out or weighted average cost
+      description: |
+        Each value is one item's opening balance and its receipts and issues in order, for one period. Methods
+        (IAS 2 paragraphs 25 and 27; 企业会计准则第1号 article 14):
+        fifo: issues take the oldest layers first; part of a layer costs quantity × the layer's unit cost, rounded
+        by rounding, and the issue that empties a layer takes what is left of its cost.
+        moving_average (移动加权平均): after each receipt the unit cost is the balance's cost ÷ its quantity;
+        an issue costs quantity × unit cost, rounded, and an issue that empties the stock takes the whole cost.
+        periodic_average (月末一次加权平均): the unit cost is (opening cost + receipts' cost) ÷ (opening quantity +
+        receipts' quantity); each issue costs quantity × unit cost, rounded, and the closing cost is what is left
+        (倒挤), so an issue that empties the stock takes the rest.
+        With unit_cost_rounding the unit cost is rounded by it before it is used, otherwise it is kept with 34
+        significant digits. An issue of more than the quantity on hand at that point (for periodic_average, more
+        than opening plus receipts so far) is the problem insufficient_quantity.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/InventoryRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/InventoryResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /instruments/effective-interest:
+    post:
+      operationId: amortiseEffectiveInterest
+      summary: Effective interest rate and amortised cost schedule of a financial instrument
+      description: |
+        The first flow is the initial carrying amount from the holder's side (an asset bought for 1000 including
+        transaction costs is −1000; a liability received is positive), the others the contractual flows. The
+        effective interest rate (IFRS 9 appendix A and B5.4; 企业会计准则第22号) is the rate that discounts the
+        flows exactly to the initial amount, solved as internalRates does (periodic or dated by day_count), or
+        rate when given. Each row: interest = opening × (periodic: the rate; dated: (1 + rate)^t − 1 for the year
+        fraction t since the previous flow), rounded by rounding; closing = opening + interest − flow (signs from
+        the holder's side, so an asset's carrying amount is positive). The last row's interest is what brings the
+        closing amount to zero.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EffectiveInterestRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/EffectiveInterestResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /leases/measure:
+    post:
+      operationId: measureLeases
+      summary: Lessee lease liability, right-of-use asset and their schedules (IFRS 16, ASC 842)
+      description: |
+        Each value is a lease of periods payments, frequency periods a year, paid in advance (at the start of
+        each period) or in arrears. The periodic discount rate is the annual rate ÷ periods a year (rate_basis
+        nominal) or (1 + annual rate)^(1 ÷ periods a year) − 1 (effective). The lease liability at commencement is
+        the present value of the payments, rounded by rounding (IFRS 16 paragraph 26; ASC 842-20-30-1; 企业会计准则第21号).
+        The right-of-use asset is the liability plus payments made at or before commencement, initial direct costs
+        and restoration costs, minus incentives received (IFRS 16 paragraph 24).
+        Each period: interest = the liability after any payment in advance × the periodic rate, rounded, the last
+        period's interest what brings the liability to zero. ifrs16 and asc842_finance: the right-of-use asset is
+        depreciated straight-line over rou_periods, each period rounded, the last taking the rest. asc842_operating:
+        a single lease cost each period, (the payments + initial direct costs + payments at or before commencement −
+        incentives) ÷ periods, rounded, the last taking the rest (ASC 842-20-25-6), and the right-of-use asset is
+        reduced by the lease cost minus the interest (ASC 842-20-35-3).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LeaseRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/LeaseResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -26,3 +462,661 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    Decimal:
+      type: string
+      maxLength: 64
+      description: A decimal number, for example -12.50, 0.049 or 1.25E-3; exponents beyond ±100 are out of range
+    RoundingMode:
+      type: string
+      enum: [half_even, half_up, half_down, half_ceiling, half_floor, up, down, ceiling, floor]
+      description: |
+        How the discarded part is resolved. half_even: to the nearest, a tie to the even neighbour (ISO 80000-1
+        annex B rule A; GB/T 8170 四舍六入五成双; banker's rounding). half_up: to the nearest, a tie away from zero
+        (ISO 80000-1 rule B; 四舍五入; the euro rounding of Council Regulation (EC) No 1103/97 article 5). half_down: a
+        tie toward zero. half_ceiling: a tie toward positive infinity. half_floor: a tie toward negative infinity.
+        up: away from zero. down: toward zero (truncation). ceiling: toward positive infinity. floor: toward
+        negative infinity.
+    Rounding:
+      type: object
+      required: [scale, mode]
+      description: How amounts are rounded, at the steps each operation names
+      properties:
+        scale:
+          type: integer
+          minimum: 0
+          maximum: 18
+          description: Decimal places, for money the minor units of the currency (2 for CNY and EUR)
+        mode: {$ref: '#/components/schemas/RoundingMode'}
+    RateRounding:
+      type: object
+      required: [places, mode]
+      description: How rates (as fractions) and periods are rounded in results
+      properties:
+        places:
+          type: integer
+          minimum: 0
+          maximum: 30
+          description: Decimal places of the fraction (a percentage with one decimal is 3 places)
+        mode: {$ref: '#/components/schemas/RoundingMode'}
+    DayCount:
+      type: string
+      enum: [act_360, act_365_fixed, act_365_l, act_act_isda, act_act_icma, act_act_afb, nl_365, '30_360', '30e_360', '30e_360_isda', '30_360_us', bus_252, one_one]
+      description: |
+        D1/M1/Y1 is start, D2/M2/Y2 end; 30/360 conventions count 360 × (Y2 − Y1) + 30 × (M2 − M1) + (D2 − D1)
+        after adjusting D1 and D2.
+        act_360: actual days ÷ 360 (ISDA 2006 Definitions 4.16(e); China's loans, 年利率 ÷ 360 = 日利率 of 人民币利率管理规定
+        article 20). act_365_fixed: actual days ÷ 365 (4.16(d)). act_365_l: actual days ÷ 365, or ÷ 366 when, with
+        annual frequency, the period contains 29 February, and otherwise when end is in a leap year (ICMA Rule
+        Book rule 251.1(i)). act_act_isda: days in common years ÷ 365 + days in leap years ÷ 366 (4.16(b)).
+        act_act_icma: days ÷ (frequency × days of the reference period), start and end within the reference
+        period (ICMA rule 251.1(iii); 4.16(c)). act_act_afb: days ÷ 366 when a 29 February lies from start
+        (included) to end (excluded), else ÷ 365; a period over a year counts whole years back from end (from 28
+        February into a leap year to 29 February) plus that fraction for the rest (FBF Master Agreement,
+        Definitions 2004; as QuantLib 1.44 reads it). nl_365: actual days less each 29 February after start and up to
+        end, ÷ 365 (中国银行间市场固定利率债券 accrued interest; Actual/365 No Leap). 30_360: D1 = 31 → 30; D2 =
+        31 and D1 is 30 or 31 → 30 (4.16(f), Bond Basis). 30e_360: D1 = 31 → 30; D2 = 31 → 30 (4.16(g), Eurobond
+        Basis). 30e_360_isda: D1 the last day of a month → 30; D2 the last day of a month → 30, except when end is
+        maturity and in February (4.16(h)). 30_360_us: D1 and D2 both the last day of February → D2 = 30; D1 the
+        last day of February → D1 = 30; D2 = 31 and D1 is 30 or 31 → 30; D1 = 31 → 30 (Securities Industry
+        Association, Standard Securities Calculation Methods, 30/360 with end-of-month). bus_252: business days
+        (not Saturday, Sunday or in holidays) from start to the day before end ÷ 252 (Brazil, Resolução CMN
+        2.927, 2002). one_one: 1 (4.16(a)).
+    Frequency:
+      type: string
+      enum: [weekly, fortnightly, monthly, bimonthly, quarterly, semiannual, annual]
+      description: Periods a year 52, 26, 12, 6, 4, 2 and 1
+    RatePeriod:
+      type: object
+      required: [from, rate]
+      properties:
+        from: {type: string, format: date, description: The first day the rate applies}
+        rate: {$ref: '#/components/schemas/Decimal'}
+    ValueProblem:
+      type: string
+      x-extensible-enum: [not_a_number, out_of_range, end_before_start, missing_field, outside_reference_period, dates_out_of_order, rates_start_late, over_limit, payment_below_interest, no_solution, no_rate, several_rates, not_whole_years, per_day_undefined, insufficient_quantity, nonpositive]
+      description: |
+        Why a value has no result. More values are added as the operations grow; treat an unknown one as a value
+        that cannot be computed.
+        not_a_number: a number is not a decimal number. out_of_range: a number's exponent is beyond ±100, or a
+        result would be. end_before_start: an end date is before its start. missing_field: a field the method or
+        convention needs is not given (field names it). outside_reference_period: act_act_icma's period is not
+        within its reference period. dates_out_of_order: dates that must increase do not. rates_start_late: the
+        first rate starts after the first day it is needed. over_limit: more periods, flows or movements than the
+        configured limits. payment_below_interest: an annuity instalment does not cover a period's interest.
+        no_solution: the equation has no solution for what is solved. no_rate: no rate makes the net present
+        value zero. several_rates: more than one does (rates lists them). not_whole_years: the method needs a life
+        of whole years. per_day_undefined: round day with a convention whose days are not each the same fraction
+        of a year. insufficient_quantity: an issue takes more than is on hand. nonpositive: an amount, quantity,
+        life or count that must be above zero is not.
+    YearFractionRequest:
+      type: object
+      required: [convention, values]
+      properties:
+        convention: {$ref: '#/components/schemas/DayCount'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Period'}
+    Period:
+      type: object
+      required: [start, end]
+      properties:
+        start: {type: string, format: date}
+        end: {type: string, format: date}
+        maturity: {type: string, format: date, description: 30e_360_isda only, the termination date}
+        frequency: {$ref: '#/components/schemas/Frequency'}
+        reference_start: {type: string, format: date, description: act_act_icma only, start of the regular coupon period}
+        reference_end: {type: string, format: date, description: act_act_icma only, end of the regular coupon period}
+        holidays:
+          type: array
+          maxItems: 10000
+          description: bus_252 only, the days that are not business days besides weekends
+          items: {type: string, format: date}
+    YearFractionResult:
+      type: object
+      properties:
+        days: {type: integer}
+        year_fraction: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string, description: With missing_field, the field}
+    ScheduleRequest:
+      type: object
+      required: [rounding, values]
+      properties:
+        rounding: {$ref: '#/components/schemas/Rounding'}
+        day_count:
+          $ref: '#/components/schemas/DayCount'
+        values:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {$ref: '#/components/schemas/Loan'}
+    Loan:
+      type: object
+      required: [principal, start, method, rates]
+      properties:
+        principal: {$ref: '#/components/schemas/Decimal'}
+        start: {type: string, format: date, description: The day the loan is paid out}
+        method:
+          type: string
+          enum: [annuity, equal_principal, interest_only, bullet]
+        rates:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          description: Annual rates from their first day, in date order; the first from start or before. One for a fixed rate
+          items: {$ref: '#/components/schemas/RatePeriod'}
+        interest:
+          type: string
+          enum: [periodic, actual_days]
+          default: periodic
+        rate_change:
+          type: string
+          enum: [next_period, split_days]
+          default: next_period
+        frequency:
+          allOf: [{$ref: '#/components/schemas/Frequency'}]
+          default: monthly
+        periods: {type: integer, minimum: 1, maximum: 100000, description: Number of instalments when dates is not given}
+        first_payment: {type: string, format: date}
+        dates:
+          type: array
+          minItems: 1
+          maxItems: 100000
+          description: The due dates, increasing, instead of periods and first_payment
+          items: {type: string, format: date}
+    ScheduleResult:
+      type: object
+      properties:
+        instalment: {type: string, description: The first regular instalment (annuity and equal_principal)}
+        rows:
+          type: array
+          items: {$ref: '#/components/schemas/ScheduleRow'}
+        total_payment: {type: string}
+        total_interest: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}
+    ScheduleRow:
+      type: object
+      required: [period, date, rate, payment, principal, interest, balance]
+      properties:
+        period: {type: integer}
+        date: {type: string, format: date}
+        rate: {type: string, description: The annual rate in force on the period's first day}
+        payment: {type: string}
+        principal: {type: string}
+        interest: {type: string}
+        balance: {type: string, description: The balance after the payment}
+    TimeValueRequest:
+      type: object
+      required: [rounding, rate_rounding, values]
+      properties:
+        rounding: {$ref: '#/components/schemas/Rounding'}
+        rate_rounding: {$ref: '#/components/schemas/RateRounding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/TimeValue'}
+    TimeValue:
+      type: object
+      required: [solve]
+      properties:
+        solve:
+          type: string
+          enum: [rate, periods, present_value, payment, future_value]
+        rate: {$ref: '#/components/schemas/Decimal'}
+        periods: {$ref: '#/components/schemas/Decimal'}
+        present_value: {$ref: '#/components/schemas/Decimal'}
+        payment: {$ref: '#/components/schemas/Decimal'}
+        future_value: {$ref: '#/components/schemas/Decimal'}
+        due:
+          type: string
+          enum: [end, start]
+          default: end
+    TimeValueResult:
+      type: object
+      properties:
+        result: {type: string, description: The value solved for}
+        rates:
+          type: array
+          items: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}
+    AccrualRequest:
+      type: object
+      required: [rounding, day_count, round, values]
+      properties:
+        rounding: {$ref: '#/components/schemas/Rounding'}
+        day_count: {$ref: '#/components/schemas/DayCount'}
+        round:
+          type: string
+          enum: [segment, day, total]
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Accrual'}
+    Accrual:
+      type: object
+      required: [from, to, balances, rates]
+      properties:
+        from: {type: string, format: date}
+        to: {type: string, format: date}
+        balances:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          description: The balance from each date, in date order; the first from from or before
+          items:
+            type: object
+            required: [from, amount]
+            properties:
+              from: {type: string, format: date}
+              amount: {$ref: '#/components/schemas/Decimal'}
+        rates:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          description: Annual rates from each date, in date order; the first from from or before
+          items: {$ref: '#/components/schemas/RatePeriod'}
+        capitalise:
+          type: array
+          maxItems: 10000
+          description: Dates after from and up to to on which accrued interest is added to the balance, increasing
+          items: {type: string, format: date}
+    AccrualResult:
+      type: object
+      properties:
+        interest: {type: string}
+        segments:
+          type: array
+          items:
+            type: object
+            required: [from, to, days, balance, rate, interest]
+            properties:
+              from: {type: string, format: date}
+              to: {type: string, format: date}
+              days: {type: integer, description: Days of the segment under day_count}
+              balance: {type: string, description: Including interest capitalised before the segment}
+              rate: {type: string}
+              interest: {type: string}
+        capitalised:
+          type: array
+          items:
+            type: object
+            required: [date, amount]
+            properties:
+              date: {type: string, format: date}
+              amount: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}
+    Flow:
+      type: object
+      required: [amount]
+      properties:
+        date: {type: string, format: date, description: For dated flows}
+        amount: {$ref: '#/components/schemas/Decimal'}
+    InternalRateRequest:
+      type: object
+      required: [kind, rate_rounding, values]
+      properties:
+        kind:
+          type: string
+          enum: [periodic, dated]
+        day_count:
+          allOf: [{$ref: '#/components/schemas/DayCount'}]
+          default: act_365_fixed
+        rate_rounding: {$ref: '#/components/schemas/RateRounding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: object
+            required: [flows]
+            properties:
+              flows:
+                type: array
+                minItems: 2
+                maxItems: 100000
+                items: {$ref: '#/components/schemas/Flow'}
+    RateResult:
+      type: object
+      properties:
+        rate: {type: string}
+        periodic_rate: {type: string, description: irr_compound and irr_simple, the periodic internal rate}
+        rates:
+          type: array
+          items: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}
+    AprRequest:
+      type: object
+      required: [method, rate_rounding, values]
+      properties:
+        method:
+          type: string
+          enum: [eu_ccd, irr_compound, irr_simple]
+        time_unit:
+          type: string
+          enum: [months, weeks, days_365, days_leap]
+          description: eu_ccd only
+        frequency:
+          allOf: [{$ref: '#/components/schemas/Frequency'}]
+          description: irr_compound and irr_simple only
+        rate_rounding: {$ref: '#/components/schemas/RateRounding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: object
+            required: [flows]
+            properties:
+              flows:
+                type: array
+                minItems: 2
+                maxItems: 100000
+                description: eu_ccd dated flows; irr_compound and irr_simple one per period, without dates
+                items: {$ref: '#/components/schemas/Flow'}
+    RateForm:
+      type: object
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          enum: [effective, nominal, periodic, continuous, simple, term]
+        periods: {type: integer, minimum: 1, maximum: 1000000, description: nominal and periodic, periods a year}
+        years: {$ref: '#/components/schemas/Decimal'}
+    ConvertRateRequest:
+      type: object
+      required: [rate_rounding, values]
+      properties:
+        rate_rounding: {$ref: '#/components/schemas/RateRounding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: object
+            required: [rate, from, to]
+            properties:
+              rate: {$ref: '#/components/schemas/Decimal'}
+              from: {$ref: '#/components/schemas/RateForm'}
+              to: {$ref: '#/components/schemas/RateForm'}
+    DepreciationMethod:
+      type: object
+      required: [kind, life_months]
+      description: |
+        straight_line (直线法, amortización lineal): (cost − salvage) ÷ life_months a month; intangibles are
+        amortised this way with salvage 0. units_of_production (工作量法): each month's units ÷ total_units of
+        (cost − salvage), units one per month from the first month. declining_balance: each year of use, the book
+        value at its start × factor ÷ life in years, never below salvage; with switch_to_straight_line, from the
+        first year in which straight-line over the years left gives more, straight-line (the spreadsheet VDB);
+        without, the last year takes what is left. double_declining_cn (双倍余额递减法): 2 ÷ life in years of the
+        book value, and the last two years each half of the book value less salvage (企业会计准则第4号—固定资产
+        应用指南). declining_balance_es (porcentaje constante, Ley 27/2014 article 12.1.b): 1 ÷ life in years × 1.5
+        (life under 5 years), 2 (5 to under 8) or 2.5 (8 or more), at least 11%, of the book value, the last year
+        taking what is left. sum_of_years_digits (年数总和法; números dígitos, Ley 27/2014 article 12.1.c): year y
+        of n gets (n − y + 1) ÷ (n(n + 1) ÷ 2) of cost − salvage, or y ÷ (n(n + 1) ÷ 2) with ascending.
+        Accelerated methods need a life of whole years.
+      properties:
+        kind:
+          type: string
+          enum: [straight_line, units_of_production, declining_balance, double_declining_cn, declining_balance_es, sum_of_years_digits]
+        life_months: {type: integer, minimum: 1, maximum: 12000}
+        salvage: {$ref: '#/components/schemas/Decimal'}
+        factor: {$ref: '#/components/schemas/Decimal'}
+        switch_to_straight_line: {type: boolean, default: false}
+        ascending: {type: boolean, default: false}
+        total_units: {$ref: '#/components/schemas/Decimal'}
+        units:
+          type: array
+          maxItems: 12000
+          items: {$ref: '#/components/schemas/Decimal'}
+        start_rule:
+          type: string
+          enum: [next_month, this_month, day_pro_rata]
+          default: next_month
+    DepreciationRequest:
+      type: object
+      required: [rounding, values]
+      properties:
+        rounding: {$ref: '#/components/schemas/Rounding'}
+        group:
+          type: string
+          enum: [month, year]
+          default: month
+        fiscal_year_end_month: {type: integer, minimum: 1, maximum: 12, default: 12}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: object
+            required: [cost, start, method]
+            properties:
+              cost: {$ref: '#/components/schemas/Decimal'}
+              start: {type: string, format: date, description: The day the asset is put to use}
+              method: {$ref: '#/components/schemas/DepreciationMethod'}
+    DepreciationResult:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            type: object
+            required: [period, depreciation, accumulated, book_value]
+            properties:
+              period: {type: string, description: YYYY-MM, or with group year the calendar year in which the fiscal year ends}
+              depreciation: {type: string}
+              accumulated: {type: string}
+              book_value: {type: string}
+        total: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}
+    DepreciationDifferenceRequest:
+      type: object
+      required: [rounding, values]
+      properties:
+        rounding: {$ref: '#/components/schemas/Rounding'}
+        fiscal_year_end_month: {type: integer, minimum: 1, maximum: 12, default: 12}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: object
+            required: [cost, start, book, tax]
+            properties:
+              cost: {$ref: '#/components/schemas/Decimal'}
+              start: {type: string, format: date}
+              book: {$ref: '#/components/schemas/DepreciationMethod'}
+              tax: {$ref: '#/components/schemas/DepreciationMethod'}
+              tax_rate: {$ref: '#/components/schemas/Decimal'}
+    DepreciationDifferenceResult:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            type: object
+            required: [period, book, tax, difference, temporary_difference]
+            properties:
+              period: {type: string}
+              book: {type: string}
+              tax: {type: string}
+              difference: {type: string}
+              temporary_difference: {type: string}
+              deferred_tax: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}
+    InventoryRequest:
+      type: object
+      required: [method, rounding, values]
+      properties:
+        method:
+          type: string
+          enum: [fifo, moving_average, periodic_average]
+        rounding: {$ref: '#/components/schemas/Rounding'}
+        unit_cost_rounding: {$ref: '#/components/schemas/Rounding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: object
+            required: [movements]
+            properties:
+              opening:
+                type: object
+                required: [quantity, cost]
+                properties:
+                  quantity: {$ref: '#/components/schemas/Decimal'}
+                  cost: {$ref: '#/components/schemas/Decimal'}
+              movements:
+                type: array
+                minItems: 1
+                maxItems: 100000
+                items:
+                  type: object
+                  required: [kind, quantity]
+                  properties:
+                    kind:
+                      type: string
+                      enum: [receipt, issue]
+                    quantity: {$ref: '#/components/schemas/Decimal'}
+                    cost: {$ref: '#/components/schemas/Decimal'}
+    InventoryResult:
+      type: object
+      properties:
+        movements:
+          type: array
+          items:
+            type: object
+            required: [quantity, cost, balance_quantity, balance_cost]
+            properties:
+              quantity: {type: string}
+              cost: {type: string, description: A receipt's cost as given, an issue's cost as computed}
+              balance_quantity: {type: string}
+              balance_cost: {type: string, description: For periodic_average, at the unit cost of the period}
+        unit_cost: {type: string, description: periodic_average and moving_average, the unit cost at the end}
+        issued_quantity: {type: string}
+        issued_cost: {type: string}
+        closing_quantity: {type: string}
+        closing_cost: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}
+        movement: {type: integer, description: With insufficient_quantity, the index of the issue from 0}
+    EffectiveInterestRequest:
+      type: object
+      required: [kind, rounding, rate_rounding, values]
+      properties:
+        kind:
+          type: string
+          enum: [periodic, dated]
+        day_count:
+          allOf: [{$ref: '#/components/schemas/DayCount'}]
+          default: act_365_fixed
+        rounding: {$ref: '#/components/schemas/Rounding'}
+        rate_rounding: {$ref: '#/components/schemas/RateRounding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            type: object
+            required: [flows]
+            properties:
+              flows:
+                type: array
+                minItems: 2
+                maxItems: 100000
+                items: {$ref: '#/components/schemas/Flow'}
+              rate: {$ref: '#/components/schemas/Decimal'}
+    EffectiveInterestResult:
+      type: object
+      properties:
+        rate: {type: string}
+        rows:
+          type: array
+          items:
+            type: object
+            required: [period, opening, interest, flow, closing]
+            properties:
+              period: {type: integer}
+              date: {type: string, format: date}
+              opening: {type: string}
+              interest: {type: string}
+              flow: {type: string}
+              closing: {type: string}
+        rates:
+          type: array
+          items: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}
+    LeaseRequest:
+      type: object
+      required: [standard, rounding, values]
+      properties:
+        standard:
+          type: string
+          enum: [ifrs16, asc842_finance, asc842_operating]
+        rounding: {$ref: '#/components/schemas/Rounding'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {$ref: '#/components/schemas/Lease'}
+    Lease:
+      type: object
+      required: [commencement, payments, rate]
+      properties:
+        commencement: {type: string, format: date}
+        payments:
+          type: array
+          minItems: 1
+          maxItems: 100000
+          description: One payment per period, in order; a single one repeats for periods
+          items: {$ref: '#/components/schemas/Decimal'}
+        periods: {type: integer, minimum: 1, maximum: 100000, description: With a single payment, the number of periods}
+        frequency:
+          allOf: [{$ref: '#/components/schemas/Frequency'}]
+          default: monthly
+        timing:
+          type: string
+          enum: [advance, arrears]
+          default: arrears
+        rate: {$ref: '#/components/schemas/Decimal'}
+        rate_basis:
+          type: string
+          enum: [nominal, effective]
+          default: nominal
+        prepaid: {$ref: '#/components/schemas/Decimal'}
+        initial_direct_costs: {$ref: '#/components/schemas/Decimal'}
+        restoration_costs: {$ref: '#/components/schemas/Decimal'}
+        incentives: {$ref: '#/components/schemas/Decimal'}
+        rou_periods: {type: integer, minimum: 1, maximum: 100000, description: Periods the right-of-use asset is depreciated over; the lease's periods by default}
+    LeaseResult:
+      type: object
+      properties:
+        liability: {type: string, description: At commencement}
+        right_of_use: {type: string, description: At commencement}
+        rows:
+          type: array
+          items:
+            type: object
+            required: [period, date, payment, interest, liability, depreciation, right_of_use]
+            properties:
+              period: {type: integer}
+              date: {type: string, format: date, description: The period's first day}
+              payment: {type: string}
+              interest: {type: string}
+              liability: {type: string, description: At the period's end}
+              depreciation: {type: string, description: ASC 842 operating, the reduction of the right-of-use asset}
+              right_of_use: {type: string, description: At the period's end}
+              lease_cost: {type: string, description: asc842_operating only}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+        field: {type: string}

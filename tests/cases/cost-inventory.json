@@ -1,0 +1,419 @@
+{
+ "cases": [
+  {
+   "closing_cost": "910.00",
+   "closing_quantity": "70",
+   "issued_cost": "3790.00",
+   "issued_quantity": "330",
+   "movements": [
+    {
+     "balance_cost": "3400.00",
+     "balance_quantity": "300",
+     "cost": "2400",
+     "quantity": "200"
+    },
+    {
+     "balance_cost": "1800.00",
+     "balance_quantity": "150",
+     "cost": "1600.00",
+     "quantity": "150"
+    },
+    {
+     "balance_cost": "3100.00",
+     "balance_quantity": "250",
+     "cost": "1300",
+     "quantity": "100"
+    },
+    {
+     "balance_cost": "910.00",
+     "balance_quantity": "70",
+     "cost": "2190.00",
+     "quantity": "180"
+    }
+   ],
+   "note": "先进先出: the issue of 150 takes the opening 100 at 10 and 50 at 12",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "cost": "2400",
+      "kind": "receipt",
+      "quantity": "200"
+     },
+     {
+      "kind": "issue",
+      "quantity": "150"
+     },
+     {
+      "cost": "1300",
+      "kind": "receipt",
+      "quantity": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "180"
+     }
+    ],
+    "opening": {
+     "cost": "1000",
+     "quantity": "100"
+    }
+   }
+  },
+  {
+   "closing_cost": "840.00",
+   "closing_quantity": "70",
+   "issued_cost": "3860.00",
+   "issued_quantity": "330",
+   "movements": [
+    {
+     "balance_cost": "3400.00",
+     "balance_quantity": "300",
+     "cost": "2400",
+     "quantity": "200"
+    },
+    {
+     "balance_cost": "1700.00",
+     "balance_quantity": "150",
+     "cost": "1700.00",
+     "quantity": "150"
+    },
+    {
+     "balance_cost": "3000.00",
+     "balance_quantity": "250",
+     "cost": "1300",
+     "quantity": "100"
+    },
+    {
+     "balance_cost": "840.00",
+     "balance_quantity": "70",
+     "cost": "2160.00",
+     "quantity": "180"
+    }
+   ],
+   "note": "移动加权平均",
+   "params": {
+    "method": "moving_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "unit_cost": "12",
+   "value": {
+    "movements": [
+     {
+      "cost": "2400",
+      "kind": "receipt",
+      "quantity": "200"
+     },
+     {
+      "kind": "issue",
+      "quantity": "150"
+     },
+     {
+      "cost": "1300",
+      "kind": "receipt",
+      "quantity": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "180"
+     }
+    ],
+    "opening": {
+     "cost": "1000",
+     "quantity": "100"
+    }
+   }
+  },
+  {
+   "closing_cost": "822.50",
+   "closing_quantity": "70",
+   "issued_cost": "3877.50",
+   "issued_quantity": "330",
+   "movements": [
+    {
+     "balance_cost": "3400.00",
+     "balance_quantity": "300",
+     "cost": "2400",
+     "quantity": "200"
+    },
+    {
+     "balance_cost": "1637.50",
+     "balance_quantity": "150",
+     "cost": "1762.50",
+     "quantity": "150"
+    },
+    {
+     "balance_cost": "2937.50",
+     "balance_quantity": "250",
+     "cost": "1300",
+     "quantity": "100"
+    },
+    {
+     "balance_cost": "822.50",
+     "balance_quantity": "70",
+     "cost": "2115.00",
+     "quantity": "180"
+    }
+   ],
+   "note": "月末一次加权平均: (1000 + 2400 + 1300) ÷ (100 + 200 + 100)",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "unit_cost": "11.75",
+   "value": {
+    "movements": [
+     {
+      "cost": "2400",
+      "kind": "receipt",
+      "quantity": "200"
+     },
+     {
+      "kind": "issue",
+      "quantity": "150"
+     },
+     {
+      "cost": "1300",
+      "kind": "receipt",
+      "quantity": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "180"
+     }
+    ],
+    "opening": {
+     "cost": "1000",
+     "quantity": "100"
+    }
+   }
+  },
+  {
+   "closing_cost": "0.00",
+   "closing_quantity": "0",
+   "issued_cost": "35.00",
+   "issued_quantity": "10",
+   "movements": [
+    {
+     "balance_cost": "35.00",
+     "balance_quantity": "10",
+     "cost": "25",
+     "quantity": "7"
+    },
+    {
+     "balance_cost": "21.00",
+     "balance_quantity": "6",
+     "cost": "14.00",
+     "quantity": "4"
+    },
+    {
+     "balance_cost": "0.00",
+     "balance_quantity": "0",
+     "cost": "21.00",
+     "quantity": "6"
+    }
+   ],
+   "note": "移动加权平均 with the unit cost rounded to cents first (as 企业会计准则 textbooks present it)",
+   "params": {
+    "method": "moving_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "unit_cost_rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "unit_cost": "3.5",
+   "value": {
+    "movements": [
+     {
+      "cost": "25",
+      "kind": "receipt",
+      "quantity": "7"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     },
+     {
+      "kind": "issue",
+      "quantity": "6"
+     }
+    ],
+    "opening": {
+     "cost": "10",
+     "quantity": "3"
+    }
+   }
+  },
+  {
+   "closing_cost": "0.00",
+   "closing_quantity": "0",
+   "issued_cost": "35.00",
+   "issued_quantity": "10",
+   "movements": [
+    {
+     "balance_cost": "35.00",
+     "balance_quantity": "10",
+     "cost": "25",
+     "quantity": "7"
+    },
+    {
+     "balance_cost": "21.00",
+     "balance_quantity": "6",
+     "cost": "14.00",
+     "quantity": "4"
+    },
+    {
+     "balance_cost": "0.00",
+     "balance_quantity": "0",
+     "cost": "21.00",
+     "quantity": "6"
+    }
+   ],
+   "note": "月末一次加权平均 emptying the stock: the last issue takes the rest (倒挤)",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "unit_cost": "3.5",
+   "value": {
+    "movements": [
+     {
+      "cost": "25",
+      "kind": "receipt",
+      "quantity": "7"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     },
+     {
+      "kind": "issue",
+      "quantity": "6"
+     }
+    ],
+    "opening": {
+     "cost": "10",
+     "quantity": "3"
+    }
+   }
+  },
+  {
+   "closing_cost": "5.00",
+   "closing_quantity": "1.5",
+   "issued_cost": "15.00",
+   "issued_quantity": "4",
+   "movements": [
+    {
+     "balance_cost": "10.00",
+     "balance_quantity": "2.5",
+     "cost": "10",
+     "quantity": "2.5"
+    },
+    {
+     "balance_cost": "20.00",
+     "balance_quantity": "5.5",
+     "cost": "10",
+     "quantity": "3"
+    },
+    {
+     "balance_cost": "5.00",
+     "balance_quantity": "1.5",
+     "cost": "15.00",
+     "quantity": "4"
+    }
+   ],
+   "note": "先进先出 with a partial layer of a fractional quantity",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "cost": "10",
+      "kind": "receipt",
+      "quantity": "2.5"
+     },
+     {
+      "cost": "10",
+      "kind": "receipt",
+      "quantity": "3"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     }
+    ]
+   }
+  },
+  {
+   "movement": 1,
+   "note": "an issue of more than is on hand",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "insufficient_quantity",
+   "value": {
+    "movements": [
+     {
+      "cost": "5",
+      "kind": "receipt",
+      "quantity": "1"
+     },
+     {
+      "kind": "issue",
+      "quantity": "2"
+     }
+    ]
+   }
+  },
+  {
+   "field": "cost",
+   "note": "a receipt needs its cost",
+   "params": {
+    "method": "moving_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "1"
+     }
+    ]
+   }
+  }
+ ],
+ "note": "Expected results from tests/make.",
+ "operation": "costInventory"
+}

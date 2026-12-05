@@ -1,0 +1,377 @@
+{
+ "cases": [
+  {
+   "note": "IAS 39 implementation guidance B.26 (as IFRS 9 B5.4): bought for 1000, principal 1250, coupon 4.7% (59): the effective rate the example rounds to 10% is 9.9953%; its table rounds unrounded amounts to units (100, 104, 109, 113, 119), these are rounded to cents each year",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 6
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rate": "0.099953",
+   "rows": [
+    {
+     "closing": "1040.95",
+     "flow": "59.00",
+     "interest": "99.95",
+     "opening": "1000.00",
+     "period": 1
+    },
+    {
+     "closing": "1086.00",
+     "flow": "59.00",
+     "interest": "104.05",
+     "opening": "1040.95",
+     "period": 2
+    },
+    {
+     "closing": "1135.55",
+     "flow": "59.00",
+     "interest": "108.55",
+     "opening": "1086.00",
+     "period": 3
+    },
+    {
+     "closing": "1190.05",
+     "flow": "59.00",
+     "interest": "113.50",
+     "opening": "1135.55",
+     "period": 4
+    },
+    {
+     "closing": "0.00",
+     "flow": "1309.00",
+     "interest": "118.95",
+     "opening": "1190.05",
+     "period": 5
+    }
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "1309"
+     }
+    ]
+   }
+  },
+  {
+   "note": "the same bond at a given rate of 10%, rounded to units each year",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 6
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 0
+    }
+   },
+   "rate": "0.100000",
+   "rows": [
+    {
+     "closing": "1041",
+     "flow": "59",
+     "interest": "100",
+     "opening": "1000",
+     "period": 1
+    },
+    {
+     "closing": "1086",
+     "flow": "59",
+     "interest": "104",
+     "opening": "1041",
+     "period": 2
+    },
+    {
+     "closing": "1136",
+     "flow": "59",
+     "interest": "109",
+     "opening": "1086",
+     "period": 3
+    },
+    {
+     "closing": "1191",
+     "flow": "59",
+     "interest": "114",
+     "opening": "1136",
+     "period": 4
+    },
+    {
+     "closing": "0",
+     "flow": "1309",
+     "interest": "118",
+     "opening": "1191",
+     "period": 5
+    }
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "1309"
+     }
+    ],
+    "rate": "0.1"
+   }
+  },
+  {
+   "note": "a liability received net of 2000 of costs: carrying amounts negative",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rate": "0.03716827",
+   "rows": [
+    {
+     "closing": "-98642.49",
+     "flow": "-3000.00",
+     "interest": "-3642.49",
+     "opening": "-98000.00",
+     "period": 1
+    },
+    {
+     "closing": "-99308.86",
+     "flow": "-3000.00",
+     "interest": "-3666.37",
+     "opening": "-98642.49",
+     "period": 2
+    },
+    {
+     "closing": "0.00",
+     "flow": "-103000.00",
+     "interest": "-3691.14",
+     "opening": "-99308.86",
+     "period": 3
+    }
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "98000"
+     },
+     {
+      "amount": "-3000"
+     },
+     {
+      "amount": "-3000"
+     },
+     {
+      "amount": "-103000"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated flows, act_365_fixed: interest by (1 + r)^t − 1 for each interval",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rate": "0.06981295",
+   "rows": [
+    {
+     "closing": "9822.84",
+     "date": "2026-09-30",
+     "flow": "250.00",
+     "interest": "372.84",
+     "opening": "9700.00",
+     "period": 1
+    },
+    {
+     "closing": "9909.00",
+     "date": "2027-03-31",
+     "flow": "250.00",
+     "interest": "336.16",
+     "opening": "9822.84",
+     "period": 2
+    },
+    {
+     "closing": "0.00",
+     "date": "2027-09-30",
+     "flow": "10250.00",
+     "interest": "341.00",
+     "opening": "9909.00",
+     "period": 3
+    }
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "-9700",
+      "date": "2026-03-10"
+     },
+     {
+      "amount": "250",
+      "date": "2026-09-30"
+     },
+     {
+      "amount": "250",
+      "date": "2027-03-31"
+     },
+     {
+      "amount": "10250",
+      "date": "2027-09-30"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated flows, act_act_isda",
+   "params": {
+    "day_count": "act_act_isda",
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rate": "0.03999889",
+   "rows": [
+    {
+     "closing": "10000.55",
+     "date": "2028-06-30",
+     "flow": "400.00",
+     "interest": "400.55",
+     "opening": "10000.00",
+     "period": 1
+    },
+    {
+     "closing": "0.00",
+     "date": "2029-06-30",
+     "flow": "10400.00",
+     "interest": "399.45",
+     "opening": "10000.55",
+     "period": 2
+    }
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "-10000",
+      "date": "2027-06-30"
+     },
+     {
+      "amount": "400",
+      "date": "2028-06-30"
+     },
+     {
+      "amount": "10400",
+      "date": "2029-06-30"
+     }
+    ]
+   }
+  },
+  {
+   "note": "two rates",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "several_rates",
+   "rates": [
+    "0.10000000",
+    "0.20000000"
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "-100"
+     },
+     {
+      "amount": "230"
+     },
+     {
+      "amount": "-132"
+     }
+    ]
+   }
+  },
+  {
+   "note": "no rate",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "no_rate",
+   "value": {
+    "flows": [
+     {
+      "amount": "-100"
+     },
+     {
+      "amount": "-10"
+     }
+    ]
+   }
+  }
+ ],
+ "note": "Expected results from tests/make; IAS 39 IG B.26 asserts its table.",
+ "operation": "amortiseEffectiveInterest"
+}

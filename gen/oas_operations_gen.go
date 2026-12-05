@@ -5,4 +5,17 @@ package gen
 // OperationName is the ogen operation name
 type OperationName = string
 
-const ()
+const (
+	AccrueInterestOperation            OperationName = "AccrueInterest"
+	AmortiseEffectiveInterestOperation OperationName = "AmortiseEffectiveInterest"
+	AnnualPercentageRatesOperation     OperationName = "AnnualPercentageRates"
+	BuildSchedulesOperation            OperationName = "BuildSchedules"
+	CompareDepreciationOperation       OperationName = "CompareDepreciation"
+	ConvertRatesOperation              OperationName = "ConvertRates"
+	CostInventoryOperation             OperationName = "CostInventory"
+	DepreciateOperation                OperationName = "Depreciate"
+	InternalRatesOperation             OperationName = "InternalRates"
+	MeasureLeasesOperation             OperationName = "MeasureLeases"
+	SolveTimeValuesOperation           OperationName = "SolveTimeValues"
+	YearFractionsOperation             OperationName = "YearFractions"
+)

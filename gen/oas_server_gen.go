@@ -2,8 +2,223 @@
 
 package gen
 
+import (
+	"context"
+)
+
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// AccrueInterest implements accrueInterest operation.
+	//
+	// Each value accrues interest from from (included) to to (excluded) on a balance that changes on given
+	// dates at annual rates that change on given dates. The period is cut into segments at every change of
+	// balance or rate and at every capitalisation date; a segment's interest is balance × rate × the
+	// year fraction of its dates under day_count. On each capitalisation date the interest accrued since
+	// the last one is rounded and added to the balance (compounding: 结息, and 复利 on unpaid
+	// interest), and from then on bears interest too.
+	//
+	// Default and penalty interest are accruals on the overdue amounts at the penalty rate: for a Chinese
+	// loan, 罚息 is the overdue principal over the days overdue at the contract rate raised by the
+	// uplift the contract sets within the bounds of 银发〔2003〕251号 article 3, and 复利 is the
+	// unpaid interest at the same rate; for a Spanish consumer mortgage, the interés de demora of Ley
+	// 5/2019 article 25 is the contract rate plus three points on the overdue principal only, without
+	// capitalisation. The uplift, which amounts are overdue since when and whether interest is capitalised
+	// are the caller's, from the contract.
+	//
+	// round says which amounts are rounded by rounding: segment, each segment's interest (the total is
+	// their sum); day, each day's interest, balance × rate ÷ the convention's days a year, times the
+	// days of the segment (按日计息 with a daily interest in cents); total, only the total (the
+	// segments are shown rounded, their sum may differ from the total).
+	//
+	// POST /interest/accruals
+	AccrueInterest(ctx context.Context, req *AccrualRequest) (*AccrueInterestOK, error)
+	// AmortiseEffectiveInterest implements amortiseEffectiveInterest operation.
+	//
+	// The first flow is the initial carrying amount from the holder's side (an asset bought for 1000
+	// including transaction costs is −1000; a liability received is positive), the others the
+	// contractual flows. The effective interest rate (IFRS 9 appendix A and B5.4;
+	// 企业会计准则第22号) is the rate that discounts the flows exactly to the initial amount,
+	// solved as internalRates does (periodic or dated by day_count), or rate when given. Each row:
+	// interest = opening × (periodic: the rate; dated: (1 + rate)^t − 1 for the year fraction t since
+	// the previous flow), rounded by rounding; closing = opening + interest − flow (signs from the
+	// holder's side, so an asset's carrying amount is positive). The last row's interest is what brings
+	// the closing amount to zero.
+	//
+	// POST /instruments/effective-interest
+	AmortiseEffectiveInterest(ctx context.Context, req *EffectiveInterestRequest) (*AmortiseEffectiveInterestOK, error)
+	// AnnualPercentageRates implements annualPercentageRates operation.
+	//
+	// Flows are from the lender's side: money lent negative, everything the borrower pays (repayments,
+	// interest, charges, fees taken at the start) positive. A fee kept from the amount lent is a positive
+	// flow on the drawdown date, or the drawdown is the net amount.
+	//
+	// eu_ccd: the annual percentage rate of charge of Directive 2008/48/EC annex I part I, the X with Σ
+	// flow_k × (1 + X)^−t_k = 0, t_k the time from the first drawdown in years: with time_unit months,
+	// whole calendar months from the first drawdown ÷ 12 plus the days left ÷ (365 ÷ 12) ÷ 12 (an
+	// equal month of 30.41666 days); weeks, the days ÷ 7 ÷ 52; days_365, the days ÷ 365; days_leap, the
+	// days in common years ÷ 365 plus the days in leap years ÷ 366. The same equation is the TAE of
+	// Spain's Ley 16/2011 annex I and, for mortgage credit, of Directive 2014/17/EU annex I and Ley
+	// 5/2019. Annex I remark (d) asks for at least one decimal place of the percentage, a following figure
+	// of 5 or more rounding up: rate_rounding places 3, mode half_up.
+	//
+	// irr_compound and irr_simple: the annualised rate (年化利率) of
+	// 中国人民银行公告〔2021〕第3号 and its annex, from flows one per period, frequency
+	// periods a year, the first at the drawdown: irr_compound is the internal rate method, (1 + r)^n − 1
+	// for the periodic internal rate r and n periods a year; irr_simple is n × r, which the announcement
+	// allows if the rate is said to be simple.
+	//
+	// POST /rates/apr
+	AnnualPercentageRates(ctx context.Context, req *AprRequest) (*AnnualPercentageRatesOK, error)
+	// BuildSchedules implements buildSchedules operation.
+	//
+	// Each value is a loan: principal, rates, due dates and a repayment method. Due dates are the dates
+	// given, or periods dates from first_payment (one period after start by default), each a whole number
+	// of periods after first_payment and on its day of the month, or the last day of a shorter month
+	// (weekly and fortnightly: 7 and 14 days). Dates are not moved for holidays; give the dates when they
+	// are.
+	//
+	// The interest of a period is the balance at its start times the period rate, rounded by rounding. The
+	// period rate is, with interest periodic, the annual rate divided by the periods a year of frequency
+	// (年利率 ÷ 12 for monthly instalments, the usual Chinese and Spanish practice), and with interest
+	// actual_days the annual rate times the year fraction of the period's dates under day_count. A first
+	// period that is not one whole period long (from start to the first due date) is charged by day_count
+	// in both modes.
+	//
+	// The annual rate of a period is the rate of rates in force on its first day. With rate_change
+	// next_period a rate that takes effect inside a period applies from the next period; with split_days
+	// the period's interest is the sum over the days at each rate, each part by day_count (the repricing
+	// within a period of China's LPR loans as many banks do it).
+	//
+	// Methods. annuity (等额本息, sistema francés): the instalment is principal × i / (1 − (1 +
+	// i)^−n) for the periodic rate i (annual ÷ periods a year) and n periods, rounded by rounding
+	// (principal ÷ n when i is 0); the principal part is the instalment minus the interest. When the
+	// annual rate changes, the instalment is computed again on the balance over the periods left
+	// (重新计算月供; Spanish revisión del tipo). The last period repays the balance, so its
+	// instalment differs. equal_principal (等额本金): the principal part is principal ÷ n rounded by
+	// rounding, the last period the balance; the instalment is principal part plus interest. interest_only
+	// (先息后本): interest every period, the principal in the last. bullet (到期一次还本付息):
+	// one row on the last due date with the principal and the interest of every period summed unrounded,
+	// not compounded, and rounded once.
+	//
+	// POST /loans/schedules
+	BuildSchedules(ctx context.Context, req *ScheduleRequest) (*BuildSchedulesOK, error)
+	// CompareDepreciation implements compareDepreciation operation.
+	//
+	// Each value is an asset depreciated twice, by the book method and the tax method (each as in
+	// depreciate). For each fiscal year: both amounts, their difference (tax − book), the temporary
+	// difference at the year's end (the carrying amount minus the tax base, IAS 12 paragraph 5, which is
+	// accumulated tax minus accumulated book depreciation) and, with tax_rate, the deferred tax on it
+	// rounded by rounding (positive is a deferred tax liability, negative an asset; IAS 12 paragraphs 15
+	// and 24; 企业会计准则第18号). Whether the deferred tax may be recognised is the caller's
+	// judgement.
+	//
+	// POST /assets/depreciation-differences
+	CompareDepreciation(ctx context.Context, req *DepreciationDifferenceRequest) (*CompareDepreciationOK, error)
+	// ConvertRates implements convertRates operation.
+	//
+	// Two rates are equivalent when they grow money by the same factor over a year. The factor of each
+	// form: effective, 1 + r; nominal compounded m times a year, (1 + r ÷ m)^m; periodic for m periods a
+	// year, (1 + r)^m; continuous, e^r; simple over a term of t years, (1 + r × t)^(1 ÷ t); term, the
+	// rate for the whole term of t years, (1 + r)^(1 ÷ t). The result is rounded by rate_rounding. These
+	// are the spreadsheet EFFECT and NOMINAL for nominal and effective rates.
+	//
+	// POST /rates/convert
+	ConvertRates(ctx context.Context, req *ConvertRateRequest) (*ConvertRatesOK, error)
+	// CostInventory implements costInventory operation.
+	//
+	// Each value is one item's opening balance and its receipts and issues in order, for one period.
+	// Methods (IAS 2 paragraphs 25 and 27; 企业会计准则第1号 article 14): fifo: issues take the
+	// oldest layers first; part of a layer costs quantity × the layer's unit cost, rounded by rounding,
+	// and the issue that empties a layer takes what is left of its cost. moving_average
+	// (移动加权平均): after each receipt the unit cost is the balance's cost ÷ its quantity; an
+	// issue costs quantity × unit cost, rounded, and an issue that empties the stock takes the whole
+	// cost. periodic_average (月末一次加权平均): the unit cost is (opening cost + receipts' cost)
+	// ÷ (opening quantity + receipts' quantity); each issue costs quantity × unit cost, rounded, and the
+	// closing cost is what is left (倒挤), so an issue that empties the stock takes the rest. With
+	// unit_cost_rounding the unit cost is rounded by it before it is used, otherwise it is kept with 34
+	// significant digits. An issue of more than the quantity on hand at that point (for periodic_average,
+	// more than opening plus receipts so far) is the problem insufficient_quantity.
+	//
+	// POST /inventory/costs
+	CostInventory(ctx context.Context, req *InventoryRequest) (*CostInventoryOK, error)
+	// Depreciate implements depreciate operation.
+	//
+	// Each value is an asset: cost, method and start. The schedule is by month; group year adds the months
+	// of each fiscal year. Methods are in DepreciationMethod.
+	//
+	// Accelerated methods give an amount for each year of use, the 12 months from the first month
+	// depreciated; each calendar month gets twelfths of the years of use it falls in: with start_rule
+	// next_month (China: 企业所得税法实施条例 article 59 and 企业会计准则第4号, from the
+	// month after the asset is put to use) the first month is the one after start; with this_month, the
+	// month of start; with day_pro_rata (Spain: by days from the day the asset is put to use, Ley 27/2014
+	// article 12.1) the first month counts for the days from start to its end ÷ the days of the month,
+	// and the schedule ends one month later with the rest. Each month's amount is the accumulated
+	// depreciation to its end, rounded by rounding, less that to the month before, so every span of months
+	// (a year of use, a fiscal year) adds up to its rounded total; the last month takes what is left to
+	// reach the salvage value.
+	//
+	// POST /assets/depreciation
+	Depreciate(ctx context.Context, req *DepreciationRequest) (*DepreciateOK, error)
+	// InternalRates implements internalRates operation.
+	//
+	// Periodic: the flows are one per period, the first now; the rate is the periodic r with Σ flow_k ÷
+	// (1 + r)^k = 0 (the spreadsheet IRR). dated: each flow has a date; the rate is the annual effective r
+	// with Σ flow_k ÷ (1 + r)^t_k = 0, t_k the year fraction from the earliest date to the flow's date
+	// under day_count (act_365_fixed is the spreadsheet XIRR).
+	//
+	// Every rate between −1 (excluded) and 1000 where the net present value changes sign is found: one
+	// gives rate; none gives the problem no_rate (the flows do not change sign, or the value never crosses
+	// zero there); more than one gives the problem several_rates and every rate in rates, lowest first. A
+	// rate is exact to the places of rate_rounding: it is the root rounded by rate_rounding's mode.
+	//
+	// POST /rates/internal
+	InternalRates(ctx context.Context, req *InternalRateRequest) (*InternalRatesOK, error)
+	// MeasureLeases implements measureLeases operation.
+	//
+	// Each value is a lease of periods payments, frequency periods a year, paid in advance (at the start
+	// of each period) or in arrears. The periodic discount rate is the annual rate ÷ periods a year
+	// (rate_basis nominal) or (1 + annual rate)^(1 ÷ periods a year) − 1 (effective). The lease
+	// liability at commencement is the present value of the payments, rounded by rounding (IFRS 16
+	// paragraph 26; ASC 842-20-30-1; 企业会计准则第21号). The right-of-use asset is the liability
+	// plus payments made at or before commencement, initial direct costs and restoration costs, minus
+	// incentives received (IFRS 16 paragraph 24). Each period: interest = the liability after any payment
+	// in advance × the periodic rate, rounded, the last period's interest what brings the liability to
+	// zero. ifrs16 and asc842_finance: the right-of-use asset is depreciated straight-line over
+	// rou_periods, each period rounded, the last taking the rest. asc842_operating: a single lease cost
+	// each period, (the payments + initial direct costs + payments at or before commencement −
+	// incentives) ÷ periods, rounded, the last taking the rest (ASC 842-20-25-6), and the right-of-use
+	// asset is reduced by the lease cost minus the interest (ASC 842-20-35-3).
+	//
+	// POST /leases/measure
+	MeasureLeases(ctx context.Context, req *LeaseRequest) (*MeasureLeasesOK, error)
+	// SolveTimeValues implements solveTimeValues operation.
+	//
+	// Each value solves for the one of rate (per period), periods, present_value, payment and future_value
+	// named in solve; rate and periods are required unless solved, an absent amount is 0. The equation is
+	// present_value × (1 + rate)^periods + payment × (1 + rate × due) × ((1 + rate)^periods − 1) ÷
+	// rate + future_value = 0, with due 1 for payments at the start of each period and 0 at the end (with
+	// rate 0: present_value + payment × periods + future_value = 0). This is the convention of the
+	// spreadsheet functions FV, PV, PMT, NPER and RATE (OpenDocument OpenFormula 1.2 part 2, 6.12): money
+	// paid out is negative, money received positive. Amounts are rounded by rounding; rate and periods by
+	// rate_rounding. A rate is searched between −1 (excluded) and 1000; when the equation has more than
+	// one rate there, the result is the problem several_rates with every rate found.
+	//
+	// POST /interest/time-values
+	SolveTimeValues(ctx context.Context, req *TimeValueRequest) (*SolveTimeValuesOK, error)
+	// YearFractions implements yearFractions operation.
+	//
+	// Each value is a period from start (included) to end (excluded). days is the convention's day count
+	// (for the actual conventions the days between the dates, for 30/360 conventions 360 × years + 30 ×
+	// months + days after the adjustment, for bus_252 the business days); year_fraction is the fraction of
+	// a year, with 34 significant digits, rounded half to even. Conventions and their sources are in
+	// DayCount.
+	//
+	// POST /day-count/year-fractions
+	YearFractions(ctx context.Context, req *YearFractionRequest) (*YearFractionsOK, error)
+	// NewError creates *ProblemStatusCode from error returned by handler.
+	//
+	// Used for common default response.
+	NewError(ctx context.Context, err error) *ProblemStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and

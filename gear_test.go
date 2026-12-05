@@ -64,7 +64,20 @@ func paths(t *testing.T) map[string]string {
 var batch = map[string]struct {
 	field string
 	item  []string
-}{}
+}{
+	"yearFractions":             {"values", []string{"value"}},
+	"buildSchedules":            {"values", []string{"value"}},
+	"solveTimeValues":           {"values", []string{"value"}},
+	"accrueInterest":            {"values", []string{"value"}},
+	"internalRates":             {"values", []string{"value"}},
+	"annualPercentageRates":     {"values", []string{"value"}},
+	"convertRates":              {"values", []string{"value"}},
+	"depreciate":                {"values", []string{"value"}},
+	"compareDepreciation":       {"values", []string{"value"}},
+	"costInventory":             {"values", []string{"value"}},
+	"amortiseEffectiveInterest": {"values", []string{"value"}},
+	"measureLeases":             {"values", []string{"value"}},
+}
 
 func item(c map[string]any, keys []string) any {
 	if len(keys) == 1 {
@@ -200,7 +213,6 @@ func casesOverHTTP(t *testing.T, s *httptest.Server, paths map[string]string, fi
 	}
 }
 
-// postBatch sends cases as one request of the batch field and compares each result.
 func postBatch(t *testing.T, s *httptest.Server, path, op, key, field string, keys []string, cases []map[string]any) {
 	t.Helper()
 	req := map[string]any{}
@@ -230,8 +242,6 @@ func postBatch(t *testing.T, s *httptest.Server, path, op, key, field string, ke
 	}
 }
 
-// maxItems reads the contract's maxItems of the batch field in the request body of path, following $ref; without
-// one, a batch holds every case.
 func maxItems(t *testing.T, path, field string) int {
 	t.Helper()
 	b, err := os.ReadFile(filepath.Join("contract", "openapi.yaml"))
@@ -268,7 +278,15 @@ func maxItems(t *testing.T, path, field string) int {
 var rejected = []struct {
 	name, path string
 	body       any
-}{}
+}{
+	{"empty batch", "/day-count/year-fractions", map[string]any{"convention": "act_360", "values": []any{}}},
+	{"unknown convention", "/day-count/year-fractions", map[string]any{"convention": "act_999", "values": []any{map[string]any{"start": "2026-01-01", "end": "2026-02-01"}}}},
+	{"no rounding", "/loans/schedules", map[string]any{"values": []any{map[string]any{"principal": "1", "start": "2026-01-01", "method": "annuity", "rates": []any{map[string]any{"from": "2026-01-01", "rate": "0.1"}}, "periods": 1}}}},
+	{"scale too large", "/interest/accruals", map[string]any{"rounding": map[string]any{"scale": 19, "mode": "half_up"}, "day_count": "act_360", "round": "segment", "values": []any{}}},
+	{"not a date", "/rates/internal", map[string]any{"kind": "dated", "rate_rounding": map[string]any{"places": 4, "mode": "half_up"}, "values": []any{map[string]any{"flows": []any{map[string]any{"date": "2026-13-01", "amount": "1"}, map[string]any{"amount": "1"}}}}}},
+	{"one flow", "/rates/apr", map[string]any{"method": "eu_ccd", "rate_rounding": map[string]any{"places": 3, "mode": "half_up"}, "values": []any{map[string]any{"flows": []any{map[string]any{"amount": "1"}}}}}},
+	{"too many leases", "/leases/measure", map[string]any{"standard": "ifrs16", "rounding": map[string]any{"scale": 2, "mode": "half_up"}, "values": make([]any, 101)}},
+}
 
 func TestRejectedRequests(t *testing.T) {
 	server := sync.OnceValue(func() *httptest.Server { return serverWith(t, dataDir(t), gearkit.Config{}) })

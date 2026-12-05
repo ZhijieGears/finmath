@@ -1,0 +1,314 @@
+{
+ "cases": [
+  {
+   "note": "Microsoft Excel IRR example: -70000 then 12000, 15000, 18000, 21000: -2.1%",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 3
+    }
+   },
+   "rate": "-0.021",
+   "value": {
+    "flows": [
+     {
+      "amount": "-70000"
+     },
+     {
+      "amount": "12000"
+     },
+     {
+      "amount": "15000"
+     },
+     {
+      "amount": "18000"
+     },
+     {
+      "amount": "21000"
+     }
+    ]
+   }
+  },
+  {
+   "note": "Excel IRR example with a fifth year of 26000: 8.7%",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 3
+    }
+   },
+   "rate": "0.087",
+   "value": {
+    "flows": [
+     {
+      "amount": "-70000"
+     },
+     {
+      "amount": "12000"
+     },
+     {
+      "amount": "15000"
+     },
+     {
+      "amount": "18000"
+     },
+     {
+      "amount": "21000"
+     },
+     {
+      "amount": "26000"
+     }
+    ]
+   }
+  },
+  {
+   "note": "Excel XIRR example: 0.373362535 (Excel's iteration stops near the root; the root to 9 places is 0.373362534)",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "rate": "0.373362534",
+   "value": {
+    "flows": [
+     {
+      "amount": "-10000",
+      "date": "2008-01-01"
+     },
+     {
+      "amount": "2750",
+      "date": "2008-03-01"
+     },
+     {
+      "amount": "4250",
+      "date": "2008-10-30"
+     },
+     {
+      "amount": "3250",
+      "date": "2009-02-15"
+     },
+     {
+      "amount": "2750",
+      "date": "2009-04-01"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated flows in any order",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "rate": "0.373362534",
+   "value": {
+    "flows": [
+     {
+      "amount": "2750",
+      "date": "2009-04-01"
+     },
+     {
+      "amount": "-10000",
+      "date": "2008-01-01"
+     },
+     {
+      "amount": "4250",
+      "date": "2008-10-30"
+     },
+     {
+      "amount": "3250",
+      "date": "2009-02-15"
+     },
+     {
+      "amount": "2750",
+      "date": "2008-03-01"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated with act_act_isda times",
+   "params": {
+    "day_count": "act_act_isda",
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "rate": "0.059997522",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000",
+      "date": "2023-07-01"
+     },
+     {
+      "amount": "60",
+      "date": "2024-07-01"
+     },
+     {
+      "amount": "1060",
+      "date": "2025-07-01"
+     }
+    ]
+   }
+  },
+  {
+   "note": "two rates: -100, 230, -132 has 10% and 20%",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "problem": "several_rates",
+   "rates": [
+    "0.100000000",
+    "0.200000000"
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "-100"
+     },
+     {
+      "amount": "230"
+     },
+     {
+      "amount": "-132"
+     }
+    ]
+   }
+  },
+  {
+   "note": "no rate: the flows do not change sign",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "problem": "no_rate",
+   "value": {
+    "flows": [
+     {
+      "amount": "100"
+     },
+     {
+      "amount": "50"
+     },
+     {
+      "amount": "25"
+     }
+    ]
+   }
+  },
+  {
+   "note": "no rate although the signs change: 1 - 3v + 3v² is never zero",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "problem": "no_rate",
+   "value": {
+    "flows": [
+     {
+      "amount": "1"
+     },
+     {
+      "amount": "-3"
+     },
+     {
+      "amount": "3"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a loss of 99%: -0.99",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "rate": "-0.990000000",
+   "value": {
+    "flows": [
+     {
+      "amount": "-100"
+     },
+     {
+      "amount": "1"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a zero rate",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "rate": "0.000000000",
+   "value": {
+    "flows": [
+     {
+      "amount": "-300"
+     },
+     {
+      "amount": "100"
+     },
+     {
+      "amount": "100"
+     },
+     {
+      "amount": "100"
+     }
+    ]
+   }
+  },
+  {
+   "field": "date",
+   "note": "a dated flow without a date",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1",
+      "date": "2026-01-01"
+     },
+     {
+      "amount": "2"
+     }
+    ]
+   }
+  }
+ ],
+ "note": "Expected results from tests/make (bisection in Python decimal); the spreadsheet examples assert their figures.",
+ "operation": "internalRates"
+}

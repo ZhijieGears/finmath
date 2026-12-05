@@ -1,0 +1,554 @@
+{
+ "cases": [
+  {
+   "days": 182,
+   "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1: 61/365 + 121/366 = 0.497724380567",
+   "params": {
+    "convention": "act_act_isda"
+   },
+   "value": {
+    "end": "2004-05-01",
+    "start": "2003-11-01"
+   },
+   "year_fraction": "0.4977243805674077401003069091997904"
+  },
+  {
+   "days": 182,
+   "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1, ICMA: 182 / (2 × 182) = 0.5",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "value": {
+    "end": "2004-05-01",
+    "frequency": "semiannual",
+    "reference_end": "2004-05-01",
+    "reference_start": "2003-11-01",
+    "start": "2003-11-01"
+   },
+   "year_fraction": "0.5"
+  },
+  {
+   "days": 182,
+   "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1, AFB: 182/366 = 0.497267759563",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "value": {
+    "end": "2004-05-01",
+    "start": "2003-11-01"
+   },
+   "year_fraction": "0.4972677595628415300546448087431694"
+  },
+  {
+   "days": 150,
+   "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2 (short first period): 150/365",
+   "params": {
+    "convention": "act_act_isda"
+   },
+   "value": {
+    "end": "1999-07-01",
+    "start": "1999-02-01"
+   },
+   "year_fraction": "0.4109589041095890410958904109589041"
+  },
+  {
+   "days": 150,
+   "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2, ICMA with the notional period 1998-07-01 to 1999-07-01: 150/365",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "value": {
+    "end": "1999-07-01",
+    "frequency": "annual",
+    "reference_end": "1999-07-01",
+    "reference_start": "1998-07-01",
+    "start": "1999-02-01"
+   },
+   "year_fraction": "0.4109589041095890410958904109589041"
+  },
+  {
+   "days": 150,
+   "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2, AFB: 150/365",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "value": {
+    "end": "1999-07-01",
+    "start": "1999-02-01"
+   },
+   "year_fraction": "0.4109589041095890410958904109589041"
+  },
+  {
+   "days": 334,
+   "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 3 (long first period, first part): 334/365",
+   "params": {
+    "convention": "act_act_isda"
+   },
+   "value": {
+    "end": "2003-07-15",
+    "start": "2002-08-15"
+   },
+   "year_fraction": "0.9150684931506849315068493150684932"
+  },
+  {
+   "days": 366,
+   "note": "a whole leap year across two calendar years: 1/365 + 365/366",
+   "params": {
+    "convention": "act_act_isda"
+   },
+   "value": {
+    "end": "2000-12-31",
+    "start": "1999-12-31"
+   },
+   "year_fraction": "1.000007485590238790328617411482895"
+  },
+  {
+   "days": 1461,
+   "note": "four whole years, one of them leap",
+   "params": {
+    "convention": "act_act_isda"
+   },
+   "value": {
+    "end": "2008-01-01",
+    "start": "2004-01-01"
+   },
+   "year_fraction": "4"
+  },
+  {
+   "days": 1236,
+   "note": "AFB over three years: whole years back from 1997-06-30, then 140/365",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "value": {
+    "end": "1997-06-30",
+    "start": "1994-02-10"
+   },
+   "year_fraction": "3.383561643835616438356164383561644"
+  },
+  {
+   "days": 1461,
+   "note": "AFB counting back from 28 February in a leap year lands on 29 February",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "value": {
+    "end": "2004-02-28",
+    "start": "2000-02-28"
+   },
+   "year_fraction": "4.002739726027397260273972602739726"
+  },
+  {
+   "days": 181,
+   "note": "人民币利率管理规定 article 20: 年利率 ÷ 360; 181 days",
+   "params": {
+    "convention": "act_360"
+   },
+   "value": {
+    "end": "2026-07-15",
+    "start": "2026-01-15"
+   },
+   "year_fraction": "0.5027777777777777777777777777777778"
+  },
+  {
+   "days": 0,
+   "note": "an empty period",
+   "params": {
+    "convention": "act_360"
+   },
+   "value": {
+    "end": "2026-03-01",
+    "start": "2026-03-01"
+   },
+   "year_fraction": "0"
+  },
+  {
+   "days": 366,
+   "note": "a leap year still counts 366/365",
+   "params": {
+    "convention": "act_365_fixed"
+   },
+   "value": {
+    "end": "2025-01-01",
+    "start": "2024-01-01"
+   },
+   "year_fraction": "1.002739726027397260273972602739726"
+  },
+  {
+   "days": 366,
+   "note": "ICMA rule 251.1(i), annual: the period contains 29 February",
+   "params": {
+    "convention": "act_365_l"
+   },
+   "value": {
+    "end": "2025-01-01",
+    "frequency": "annual",
+    "start": "2024-01-01"
+   },
+   "year_fraction": "1"
+  },
+  {
+   "days": 365,
+   "note": "annual, no 29 February in the period",
+   "params": {
+    "convention": "act_365_l"
+   },
+   "value": {
+    "end": "2025-03-01",
+    "frequency": "annual",
+    "start": "2024-03-01"
+   },
+   "year_fraction": "1"
+  },
+  {
+   "days": 184,
+   "note": "semiannual: the end date is in a leap year",
+   "params": {
+    "convention": "act_365_l"
+   },
+   "value": {
+    "end": "2024-02-15",
+    "frequency": "semiannual",
+    "start": "2023-08-15"
+   },
+   "year_fraction": "0.5027322404371584699453551912568306"
+  },
+  {
+   "days": 184,
+   "note": "semiannual: the end date is in a common year",
+   "params": {
+    "convention": "act_365_l"
+   },
+   "value": {
+    "end": "2025-02-15",
+    "frequency": "semiannual",
+    "start": "2024-08-15"
+   },
+   "year_fraction": "0.504109589041095890410958904109589"
+  },
+  {
+   "field": "frequency",
+   "note": "frequency is needed",
+   "params": {
+    "convention": "act_365_l"
+   },
+   "problem": "missing_field",
+   "value": {
+    "end": "2025-02-15",
+    "start": "2024-08-15"
+   }
+  },
+  {
+   "days": 365,
+   "note": "29 February 2024 is not counted",
+   "params": {
+    "convention": "nl_365"
+   },
+   "value": {
+    "end": "2025-01-01",
+    "start": "2024-01-01"
+   },
+   "year_fraction": "1"
+  },
+  {
+   "days": 1,
+   "note": "29 February as the first day is not after start",
+   "params": {
+    "convention": "nl_365"
+   },
+   "value": {
+    "end": "2024-03-01",
+    "start": "2024-02-29"
+   },
+   "year_fraction": "0.002739726027397260273972602739726027"
+  },
+  {
+   "days": 1520,
+   "note": "two 29 Februaries",
+   "params": {
+    "convention": "nl_365"
+   },
+   "value": {
+    "end": "2028-03-01",
+    "start": "2023-12-31"
+   },
+   "year_fraction": "4.164383561643835616438356164383562"
+  },
+  {
+   "days": 60,
+   "note": "ISDA 4.16(f): D1 31 → 30, then D2 31 → 30",
+   "params": {
+    "convention": "30_360"
+   },
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-01-31"
+   },
+   "year_fraction": "0.1666666666666666666666666666666667"
+  },
+  {
+   "days": 60,
+   "note": "D1 30, D2 31 → 30",
+   "params": {
+    "convention": "30_360"
+   },
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-01-30"
+   },
+   "year_fraction": "0.1666666666666666666666666666666667"
+  },
+  {
+   "days": 62,
+   "note": "D1 29: D2 stays 31",
+   "params": {
+    "convention": "30_360"
+   },
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-01-29"
+   },
+   "year_fraction": "0.1722222222222222222222222222222222"
+  },
+  {
+   "days": 33,
+   "note": "Bond Basis has no February rule",
+   "params": {
+    "convention": "30_360"
+   },
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-02-28"
+   },
+   "year_fraction": "0.09166666666666666666666666666666667"
+  },
+  {
+   "days": 61,
+   "note": "ISDA 4.16(g): D2 31 → 30 whatever D1",
+   "params": {
+    "convention": "30e_360"
+   },
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-01-29"
+   },
+   "year_fraction": "0.1694444444444444444444444444444444"
+  },
+  {
+   "days": 182,
+   "note": "February end stays 28",
+   "params": {
+    "convention": "30e_360"
+   },
+   "value": {
+    "end": "2007-08-31",
+    "start": "2007-02-28"
+   },
+   "year_fraction": "0.5055555555555555555555555555555556"
+  },
+  {
+   "days": 180,
+   "note": "ISDA 4.16(h): the last day of February → 30",
+   "params": {
+    "convention": "30e_360_isda"
+   },
+   "value": {
+    "end": "2007-08-31",
+    "maturity": "2008-02-29",
+    "start": "2007-02-28"
+   },
+   "year_fraction": "0.5"
+  },
+  {
+   "days": 179,
+   "note": "end is the maturity in February: D2 stays 29",
+   "params": {
+    "convention": "30e_360_isda"
+   },
+   "value": {
+    "end": "2008-02-29",
+    "maturity": "2008-02-29",
+    "start": "2007-08-31"
+   },
+   "year_fraction": "0.4972222222222222222222222222222222"
+  },
+  {
+   "days": 180,
+   "note": "end is the last day of February but not the maturity: → 30",
+   "params": {
+    "convention": "30e_360_isda"
+   },
+   "value": {
+    "end": "2008-02-29",
+    "maturity": "2009-02-28",
+    "start": "2007-08-31"
+   },
+   "year_fraction": "0.5"
+  },
+  {
+   "field": "maturity",
+   "note": "a February end needs the maturity",
+   "params": {
+    "convention": "30e_360_isda"
+   },
+   "problem": "missing_field",
+   "value": {
+    "end": "2008-02-29",
+    "start": "2007-08-31"
+   }
+  },
+  {
+   "days": 90,
+   "note": "no February: maturity is not needed",
+   "params": {
+    "convention": "30e_360_isda"
+   },
+   "value": {
+    "end": "2007-04-30",
+    "start": "2007-01-31"
+   },
+   "year_fraction": "0.25"
+  },
+  {
+   "days": 360,
+   "note": "SIA: both the last day of February → both 30",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "value": {
+    "end": "2008-02-29",
+    "start": "2007-02-28"
+   },
+   "year_fraction": "1"
+  },
+  {
+   "days": 30,
+   "note": "SIA: D1 the last day of February → 30, then D2 31 → 30",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-02-28"
+   },
+   "year_fraction": "0.08333333333333333333333333333333333"
+  },
+  {
+   "days": 60,
+   "note": "SIA: D2 31 and D1 31 → 30",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-01-31"
+   },
+   "year_fraction": "0.1666666666666666666666666666666667"
+  },
+  {
+   "days": 76,
+   "note": "SIA: D2 31 stays when D1 is 15",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-01-15"
+   },
+   "year_fraction": "0.2111111111111111111111111111111111"
+  },
+  {
+   "days": 8,
+   "note": "Brazil's business days: weekends and two holidays out",
+   "params": {
+    "convention": "bus_252"
+   },
+   "value": {
+    "end": "2027-01-04",
+    "holidays": [
+     "2026-12-25",
+     "2027-01-01"
+    ],
+    "start": "2026-12-21"
+   },
+   "year_fraction": "0.03174603174603174603174603174603175"
+  },
+  {
+   "days": 5,
+   "note": "without holidays only weekends",
+   "params": {
+    "convention": "bus_252"
+   },
+   "value": {
+    "end": "2026-12-28",
+    "start": "2026-12-21"
+   },
+   "year_fraction": "0.01984126984126984126984126984126984"
+  },
+  {
+   "days": 90,
+   "note": "ISDA 4.16(a): 1",
+   "params": {
+    "convention": "one_one"
+   },
+   "value": {
+    "end": "2026-04-01",
+    "start": "2026-01-01"
+   },
+   "year_fraction": "1"
+  },
+  {
+   "note": "end before start",
+   "params": {
+    "convention": "act_360"
+   },
+   "problem": "end_before_start",
+   "value": {
+    "end": "2026-01-01",
+    "start": "2026-02-01"
+   }
+  },
+  {
+   "field": "reference_start",
+   "note": "ICMA needs the reference period",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "problem": "missing_field",
+   "value": {
+    "end": "2026-07-01",
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "field": "reference_end",
+   "note": "only one end of the reference period",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "problem": "missing_field",
+   "value": {
+    "end": "2026-07-01",
+    "frequency": "semiannual",
+    "reference_start": "2026-01-01",
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "note": "the period starts before its reference period",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "problem": "outside_reference_period",
+   "value": {
+    "end": "2026-07-01",
+    "frequency": "semiannual",
+    "reference_end": "2026-07-01",
+    "reference_start": "2026-01-01",
+    "start": "2025-12-01"
+   }
+  }
+ ],
+ "note": "Expected results from tests/make (Python decimal); days checked against QuantLib 1.44 where it has the convention (tests/make/quantlib_check.py). Published examples assert their figures.",
+ "operation": "yearFractions"
+}

@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "note": "book straight-line, tax 双倍余额递减法 (accelerated depreciation allowed for tax), 25% 企业所得税: a deferred tax liability that reverses",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "book": "9600.00",
+     "deferred_tax": "2600.00",
+     "difference": "10400.00",
+     "period": "2026",
+     "tax": "20000.00",
+     "temporary_difference": "10400.00"
+    },
+    {
+     "book": "9600.00",
+     "deferred_tax": "3200.00",
+     "difference": "2400.00",
+     "period": "2027",
+     "tax": "12000.00",
+     "temporary_difference": "12800.00"
+    },
+    {
+     "book": "9600.00",
+     "deferred_tax": "2600.00",
+     "difference": "-2400.00",
+     "period": "2028",
+     "tax": "7200.00",
+     "temporary_difference": "10400.00"
+    },
+    {
+     "book": "9600.00",
+     "deferred_tax": "1300.00",
+     "difference": "-5200.00",
+     "period": "2029",
+     "tax": "4400.00",
+     "temporary_difference": "5200.00"
+    },
+    {
+     "book": "9600.00",
+     "deferred_tax": "0.00",
+     "difference": "-5200.00",
+     "period": "2030",
+     "tax": "4400.00",
+     "temporary_difference": "0.00"
+    }
+   ],
+   "value": {
+    "book": {
+     "kind": "straight_line",
+     "life_months": 60,
+     "salvage": "2000"
+    },
+    "cost": "50000",
+    "start": "2025-12-10",
+    "tax": {
+     "kind": "double_declining_cn",
+     "life_months": 60,
+     "salvage": "2000"
+    },
+    "tax_rate": "0.25"
+   }
+  },
+  {
+   "note": "the tax life is longer than the book life (a deductible difference); no tax rate",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "book": "3000.00",
+     "difference": "-1200.00",
+     "period": "2026",
+     "tax": "1800.00",
+     "temporary_difference": "-1200.00"
+    },
+    {
+     "book": "4000.00",
+     "difference": "-1600.00",
+     "period": "2027",
+     "tax": "2400.00",
+     "temporary_difference": "-2800.00"
+    },
+    {
+     "book": "4000.00",
+     "difference": "-1600.00",
+     "period": "2028",
+     "tax": "2400.00",
+     "temporary_difference": "-4400.00"
+    },
+    {
+     "book": "1000.00",
+     "difference": "1400.00",
+     "period": "2029",
+     "tax": "2400.00",
+     "temporary_difference": "-3000.00"
+    },
+    {
+     "book": "0.00",
+     "difference": "2400.00",
+     "period": "2030",
+     "tax": "2400.00",
+     "temporary_difference": "-600.00"
+    },
+    {
+     "book": "0.00",
+     "difference": "600.00",
+     "period": "2031",
+     "tax": "600.00",
+     "temporary_difference": "0.00"
+    }
+   ],
+   "value": {
+    "book": {
+     "kind": "straight_line",
+     "life_months": 36
+    },
+    "cost": "12000",
+    "start": "2026-03-10",
+    "tax": {
+     "kind": "straight_line",
+     "life_months": 60
+    }
+   }
+  },
+  {
+   "note": "Spain: tax by porcentaje constante, book straight-line, fiscal years ending June, 25% impuesto sobre sociedades",
+   "params": {
+    "fiscal_year_end_month": 6,
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "book": "772.85",
+     "deferred_tax": "96.61",
+     "difference": "386.42",
+     "period": "2026",
+     "tax": "1159.27",
+     "temporary_difference": "386.42"
+    },
+    {
+     "book": "2500.00",
+     "deferred_tax": "300.43",
+     "difference": "815.28",
+     "period": "2027",
+     "tax": "3315.28",
+     "temporary_difference": "1201.70"
+    },
+    {
+     "book": "2500.00",
+     "deferred_tax": "193.44",
+     "difference": "-427.96",
+     "period": "2028",
+     "tax": "2072.04",
+     "temporary_difference": "773.74"
+    },
+    {
+     "book": "2500.00",
+     "deferred_tax": "10.12",
+     "difference": "-733.26",
+     "period": "2029",
+     "tax": "1766.74",
+     "temporary_difference": "40.48"
+    },
+    {
+     "book": "1727.15",
+     "deferred_tax": "0.00",
+     "difference": "-40.48",
+     "period": "2030",
+     "tax": "1686.67",
+     "temporary_difference": "0.00"
+    }
+   ],
+   "value": {
+    "book": {
+     "kind": "straight_line",
+     "life_months": 48,
+     "start_rule": "day_pro_rata"
+    },
+    "cost": "10000",
+    "start": "2026-03-10",
+    "tax": {
+     "kind": "declining_balance_es",
+     "life_months": 48,
+     "start_rule": "day_pro_rata"
+    },
+    "tax_rate": "0.25"
+   }
+  },
+  {
+   "field": "tax.factor",
+   "note": "the tax method's missing field is named",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "book": {
+     "kind": "straight_line",
+     "life_months": 12
+    },
+    "cost": "1000",
+    "start": "2026-01-01",
+    "tax": {
+     "kind": "declining_balance",
+     "life_months": 12
+    }
+   }
+  }
+ ],
+ "note": "Expected results from tests/make.",
+ "operation": "compareDepreciation"
+}

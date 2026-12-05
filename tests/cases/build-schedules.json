@@ -1,0 +1,5775 @@
+{
+ "cases": [
+  {
+   "instalment": "6599.6",
+   "note": "中国人民银行公告〔2021〕第3号 annex, example 2: 1,000,000 over 240 months at 5%, 等额本息 from the end of the first month: 6599.6 a month (to one decimal)",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 1
+    }
+   },
+   "rows": [
+    {
+     "balance": "997567.1",
+     "date": "2026-02-28",
+     "interest": "4166.7",
+     "payment": "6599.6",
+     "period": 1,
+     "principal": "2432.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "995124.0",
+     "date": "2026-03-28",
+     "interest": "4156.5",
+     "payment": "6599.6",
+     "period": 2,
+     "principal": "2443.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "992670.8",
+     "date": "2026-04-28",
+     "interest": "4146.4",
+     "payment": "6599.6",
+     "period": 3,
+     "principal": "2453.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "990207.3",
+     "date": "2026-05-28",
+     "interest": "4136.1",
+     "payment": "6599.6",
+     "period": 4,
+     "principal": "2463.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "987733.6",
+     "date": "2026-06-28",
+     "interest": "4125.9",
+     "payment": "6599.6",
+     "period": 5,
+     "principal": "2473.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "985249.6",
+     "date": "2026-07-28",
+     "interest": "4115.6",
+     "payment": "6599.6",
+     "period": 6,
+     "principal": "2484.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "982755.2",
+     "date": "2026-08-28",
+     "interest": "4105.2",
+     "payment": "6599.6",
+     "period": 7,
+     "principal": "2494.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "980250.4",
+     "date": "2026-09-28",
+     "interest": "4094.8",
+     "payment": "6599.6",
+     "period": 8,
+     "principal": "2504.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "977735.2",
+     "date": "2026-10-28",
+     "interest": "4084.4",
+     "payment": "6599.6",
+     "period": 9,
+     "principal": "2515.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "975209.5",
+     "date": "2026-11-28",
+     "interest": "4073.9",
+     "payment": "6599.6",
+     "period": 10,
+     "principal": "2525.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "972673.3",
+     "date": "2026-12-28",
+     "interest": "4063.4",
+     "payment": "6599.6",
+     "period": 11,
+     "principal": "2536.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "970126.5",
+     "date": "2027-01-28",
+     "interest": "4052.8",
+     "payment": "6599.6",
+     "period": 12,
+     "principal": "2546.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "967569.1",
+     "date": "2027-02-28",
+     "interest": "4042.2",
+     "payment": "6599.6",
+     "period": 13,
+     "principal": "2557.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "965001.0",
+     "date": "2027-03-28",
+     "interest": "4031.5",
+     "payment": "6599.6",
+     "period": 14,
+     "principal": "2568.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "962422.2",
+     "date": "2027-04-28",
+     "interest": "4020.8",
+     "payment": "6599.6",
+     "period": 15,
+     "principal": "2578.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "959832.7",
+     "date": "2027-05-28",
+     "interest": "4010.1",
+     "payment": "6599.6",
+     "period": 16,
+     "principal": "2589.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "957232.4",
+     "date": "2027-06-28",
+     "interest": "3999.3",
+     "payment": "6599.6",
+     "period": 17,
+     "principal": "2600.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "954621.3",
+     "date": "2027-07-28",
+     "interest": "3988.5",
+     "payment": "6599.6",
+     "period": 18,
+     "principal": "2611.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "951999.3",
+     "date": "2027-08-28",
+     "interest": "3977.6",
+     "payment": "6599.6",
+     "period": 19,
+     "principal": "2622.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "949366.4",
+     "date": "2027-09-28",
+     "interest": "3966.7",
+     "payment": "6599.6",
+     "period": 20,
+     "principal": "2632.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "946722.5",
+     "date": "2027-10-28",
+     "interest": "3955.7",
+     "payment": "6599.6",
+     "period": 21,
+     "principal": "2643.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "944067.6",
+     "date": "2027-11-28",
+     "interest": "3944.7",
+     "payment": "6599.6",
+     "period": 22,
+     "principal": "2654.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "941401.6",
+     "date": "2027-12-28",
+     "interest": "3933.6",
+     "payment": "6599.6",
+     "period": 23,
+     "principal": "2666.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "938724.5",
+     "date": "2028-01-28",
+     "interest": "3922.5",
+     "payment": "6599.6",
+     "period": 24,
+     "principal": "2677.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "936036.3",
+     "date": "2028-02-28",
+     "interest": "3911.4",
+     "payment": "6599.6",
+     "period": 25,
+     "principal": "2688.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "933336.9",
+     "date": "2028-03-28",
+     "interest": "3900.2",
+     "payment": "6599.6",
+     "period": 26,
+     "principal": "2699.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "930626.2",
+     "date": "2028-04-28",
+     "interest": "3888.9",
+     "payment": "6599.6",
+     "period": 27,
+     "principal": "2710.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "927904.2",
+     "date": "2028-05-28",
+     "interest": "3877.6",
+     "payment": "6599.6",
+     "period": 28,
+     "principal": "2722.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "925170.9",
+     "date": "2028-06-28",
+     "interest": "3866.3",
+     "payment": "6599.6",
+     "period": 29,
+     "principal": "2733.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "922426.2",
+     "date": "2028-07-28",
+     "interest": "3854.9",
+     "payment": "6599.6",
+     "period": 30,
+     "principal": "2744.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "919670.0",
+     "date": "2028-08-28",
+     "interest": "3843.4",
+     "payment": "6599.6",
+     "period": 31,
+     "principal": "2756.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "916902.4",
+     "date": "2028-09-28",
+     "interest": "3832.0",
+     "payment": "6599.6",
+     "period": 32,
+     "principal": "2767.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "914123.2",
+     "date": "2028-10-28",
+     "interest": "3820.4",
+     "payment": "6599.6",
+     "period": 33,
+     "principal": "2779.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "911332.4",
+     "date": "2028-11-28",
+     "interest": "3808.8",
+     "payment": "6599.6",
+     "period": 34,
+     "principal": "2790.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "908530.0",
+     "date": "2028-12-28",
+     "interest": "3797.2",
+     "payment": "6599.6",
+     "period": 35,
+     "principal": "2802.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "905715.9",
+     "date": "2029-01-28",
+     "interest": "3785.5",
+     "payment": "6599.6",
+     "period": 36,
+     "principal": "2814.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "902890.1",
+     "date": "2029-02-28",
+     "interest": "3773.8",
+     "payment": "6599.6",
+     "period": 37,
+     "principal": "2825.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "900052.5",
+     "date": "2029-03-28",
+     "interest": "3762.0",
+     "payment": "6599.6",
+     "period": 38,
+     "principal": "2837.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "897203.1",
+     "date": "2029-04-28",
+     "interest": "3750.2",
+     "payment": "6599.6",
+     "period": 39,
+     "principal": "2849.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "894341.8",
+     "date": "2029-05-28",
+     "interest": "3738.3",
+     "payment": "6599.6",
+     "period": 40,
+     "principal": "2861.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "891468.6",
+     "date": "2029-06-28",
+     "interest": "3726.4",
+     "payment": "6599.6",
+     "period": 41,
+     "principal": "2873.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "888583.5",
+     "date": "2029-07-28",
+     "interest": "3714.5",
+     "payment": "6599.6",
+     "period": 42,
+     "principal": "2885.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "885686.3",
+     "date": "2029-08-28",
+     "interest": "3702.4",
+     "payment": "6599.6",
+     "period": 43,
+     "principal": "2897.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "882777.1",
+     "date": "2029-09-28",
+     "interest": "3690.4",
+     "payment": "6599.6",
+     "period": 44,
+     "principal": "2909.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "879855.7",
+     "date": "2029-10-28",
+     "interest": "3678.2",
+     "payment": "6599.6",
+     "period": 45,
+     "principal": "2921.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "876922.2",
+     "date": "2029-11-28",
+     "interest": "3666.1",
+     "payment": "6599.6",
+     "period": 46,
+     "principal": "2933.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "873976.4",
+     "date": "2029-12-28",
+     "interest": "3653.8",
+     "payment": "6599.6",
+     "period": 47,
+     "principal": "2945.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "871018.4",
+     "date": "2030-01-28",
+     "interest": "3641.6",
+     "payment": "6599.6",
+     "period": 48,
+     "principal": "2958.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "868048.0",
+     "date": "2030-02-28",
+     "interest": "3629.2",
+     "payment": "6599.6",
+     "period": 49,
+     "principal": "2970.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "865065.3",
+     "date": "2030-03-28",
+     "interest": "3616.9",
+     "payment": "6599.6",
+     "period": 50,
+     "principal": "2982.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "862070.1",
+     "date": "2030-04-28",
+     "interest": "3604.4",
+     "payment": "6599.6",
+     "period": 51,
+     "principal": "2995.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "859062.5",
+     "date": "2030-05-28",
+     "interest": "3592.0",
+     "payment": "6599.6",
+     "period": 52,
+     "principal": "3007.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "856042.3",
+     "date": "2030-06-28",
+     "interest": "3579.4",
+     "payment": "6599.6",
+     "period": 53,
+     "principal": "3020.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "853009.5",
+     "date": "2030-07-28",
+     "interest": "3566.8",
+     "payment": "6599.6",
+     "period": 54,
+     "principal": "3032.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "849964.1",
+     "date": "2030-08-28",
+     "interest": "3554.2",
+     "payment": "6599.6",
+     "period": 55,
+     "principal": "3045.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "846906.0",
+     "date": "2030-09-28",
+     "interest": "3541.5",
+     "payment": "6599.6",
+     "period": 56,
+     "principal": "3058.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "843835.2",
+     "date": "2030-10-28",
+     "interest": "3528.8",
+     "payment": "6599.6",
+     "period": 57,
+     "principal": "3070.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "840751.6",
+     "date": "2030-11-28",
+     "interest": "3516.0",
+     "payment": "6599.6",
+     "period": 58,
+     "principal": "3083.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "837655.1",
+     "date": "2030-12-28",
+     "interest": "3503.1",
+     "payment": "6599.6",
+     "period": 59,
+     "principal": "3096.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "834545.7",
+     "date": "2031-01-28",
+     "interest": "3490.2",
+     "payment": "6599.6",
+     "period": 60,
+     "principal": "3109.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "831423.4",
+     "date": "2031-02-28",
+     "interest": "3477.3",
+     "payment": "6599.6",
+     "period": 61,
+     "principal": "3122.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "828288.1",
+     "date": "2031-03-28",
+     "interest": "3464.3",
+     "payment": "6599.6",
+     "period": 62,
+     "principal": "3135.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "825139.7",
+     "date": "2031-04-28",
+     "interest": "3451.2",
+     "payment": "6599.6",
+     "period": 63,
+     "principal": "3148.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "821978.2",
+     "date": "2031-05-28",
+     "interest": "3438.1",
+     "payment": "6599.6",
+     "period": 64,
+     "principal": "3161.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "818803.5",
+     "date": "2031-06-28",
+     "interest": "3424.9",
+     "payment": "6599.6",
+     "period": 65,
+     "principal": "3174.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "815615.6",
+     "date": "2031-07-28",
+     "interest": "3411.7",
+     "payment": "6599.6",
+     "period": 66,
+     "principal": "3187.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "812414.4",
+     "date": "2031-08-28",
+     "interest": "3398.4",
+     "payment": "6599.6",
+     "period": 67,
+     "principal": "3201.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "809199.9",
+     "date": "2031-09-28",
+     "interest": "3385.1",
+     "payment": "6599.6",
+     "period": 68,
+     "principal": "3214.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "805972.0",
+     "date": "2031-10-28",
+     "interest": "3371.7",
+     "payment": "6599.6",
+     "period": 69,
+     "principal": "3227.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "802730.6",
+     "date": "2031-11-28",
+     "interest": "3358.2",
+     "payment": "6599.6",
+     "period": 70,
+     "principal": "3241.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "799475.7",
+     "date": "2031-12-28",
+     "interest": "3344.7",
+     "payment": "6599.6",
+     "period": 71,
+     "principal": "3254.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "796207.2",
+     "date": "2032-01-28",
+     "interest": "3331.1",
+     "payment": "6599.6",
+     "period": 72,
+     "principal": "3268.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "792925.1",
+     "date": "2032-02-28",
+     "interest": "3317.5",
+     "payment": "6599.6",
+     "period": 73,
+     "principal": "3282.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "789629.4",
+     "date": "2032-03-28",
+     "interest": "3303.9",
+     "payment": "6599.6",
+     "period": 74,
+     "principal": "3295.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "786319.9",
+     "date": "2032-04-28",
+     "interest": "3290.1",
+     "payment": "6599.6",
+     "period": 75,
+     "principal": "3309.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "782996.6",
+     "date": "2032-05-28",
+     "interest": "3276.3",
+     "payment": "6599.6",
+     "period": 76,
+     "principal": "3323.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "779659.5",
+     "date": "2032-06-28",
+     "interest": "3262.5",
+     "payment": "6599.6",
+     "period": 77,
+     "principal": "3337.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "776308.5",
+     "date": "2032-07-28",
+     "interest": "3248.6",
+     "payment": "6599.6",
+     "period": 78,
+     "principal": "3351.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "772943.5",
+     "date": "2032-08-28",
+     "interest": "3234.6",
+     "payment": "6599.6",
+     "period": 79,
+     "principal": "3365.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "769564.5",
+     "date": "2032-09-28",
+     "interest": "3220.6",
+     "payment": "6599.6",
+     "period": 80,
+     "principal": "3379.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "766171.4",
+     "date": "2032-10-28",
+     "interest": "3206.5",
+     "payment": "6599.6",
+     "period": 81,
+     "principal": "3393.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "762764.2",
+     "date": "2032-11-28",
+     "interest": "3192.4",
+     "payment": "6599.6",
+     "period": 82,
+     "principal": "3407.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "759342.8",
+     "date": "2032-12-28",
+     "interest": "3178.2",
+     "payment": "6599.6",
+     "period": 83,
+     "principal": "3421.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "755907.1",
+     "date": "2033-01-28",
+     "interest": "3163.9",
+     "payment": "6599.6",
+     "period": 84,
+     "principal": "3435.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "752457.1",
+     "date": "2033-02-28",
+     "interest": "3149.6",
+     "payment": "6599.6",
+     "period": 85,
+     "principal": "3450.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "748992.7",
+     "date": "2033-03-28",
+     "interest": "3135.2",
+     "payment": "6599.6",
+     "period": 86,
+     "principal": "3464.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "745513.9",
+     "date": "2033-04-28",
+     "interest": "3120.8",
+     "payment": "6599.6",
+     "period": 87,
+     "principal": "3478.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "742020.6",
+     "date": "2033-05-28",
+     "interest": "3106.3",
+     "payment": "6599.6",
+     "period": 88,
+     "principal": "3493.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "738512.8",
+     "date": "2033-06-28",
+     "interest": "3091.8",
+     "payment": "6599.6",
+     "period": 89,
+     "principal": "3507.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "734990.3",
+     "date": "2033-07-28",
+     "interest": "3077.1",
+     "payment": "6599.6",
+     "period": 90,
+     "principal": "3522.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "731453.2",
+     "date": "2033-08-28",
+     "interest": "3062.5",
+     "payment": "6599.6",
+     "period": 91,
+     "principal": "3537.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "727901.3",
+     "date": "2033-09-28",
+     "interest": "3047.7",
+     "payment": "6599.6",
+     "period": 92,
+     "principal": "3551.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "724334.6",
+     "date": "2033-10-28",
+     "interest": "3032.9",
+     "payment": "6599.6",
+     "period": 93,
+     "principal": "3566.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "720753.1",
+     "date": "2033-11-28",
+     "interest": "3018.1",
+     "payment": "6599.6",
+     "period": 94,
+     "principal": "3581.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "717156.6",
+     "date": "2033-12-28",
+     "interest": "3003.1",
+     "payment": "6599.6",
+     "period": 95,
+     "principal": "3596.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "713545.2",
+     "date": "2034-01-28",
+     "interest": "2988.2",
+     "payment": "6599.6",
+     "period": 96,
+     "principal": "3611.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "709918.7",
+     "date": "2034-02-28",
+     "interest": "2973.1",
+     "payment": "6599.6",
+     "period": 97,
+     "principal": "3626.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "706277.1",
+     "date": "2034-03-28",
+     "interest": "2958.0",
+     "payment": "6599.6",
+     "period": 98,
+     "principal": "3641.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "702620.3",
+     "date": "2034-04-28",
+     "interest": "2942.8",
+     "payment": "6599.6",
+     "period": 99,
+     "principal": "3656.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "698948.3",
+     "date": "2034-05-28",
+     "interest": "2927.6",
+     "payment": "6599.6",
+     "period": 100,
+     "principal": "3672.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "695261.0",
+     "date": "2034-06-28",
+     "interest": "2912.3",
+     "payment": "6599.6",
+     "period": 101,
+     "principal": "3687.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "691558.3",
+     "date": "2034-07-28",
+     "interest": "2896.9",
+     "payment": "6599.6",
+     "period": 102,
+     "principal": "3702.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "687840.2",
+     "date": "2034-08-28",
+     "interest": "2881.5",
+     "payment": "6599.6",
+     "period": 103,
+     "principal": "3718.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "684106.6",
+     "date": "2034-09-28",
+     "interest": "2866.0",
+     "payment": "6599.6",
+     "period": 104,
+     "principal": "3733.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "680357.4",
+     "date": "2034-10-28",
+     "interest": "2850.4",
+     "payment": "6599.6",
+     "period": 105,
+     "principal": "3749.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "676592.6",
+     "date": "2034-11-28",
+     "interest": "2834.8",
+     "payment": "6599.6",
+     "period": 106,
+     "principal": "3764.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "672812.1",
+     "date": "2034-12-28",
+     "interest": "2819.1",
+     "payment": "6599.6",
+     "period": 107,
+     "principal": "3780.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "669015.9",
+     "date": "2035-01-28",
+     "interest": "2803.4",
+     "payment": "6599.6",
+     "period": 108,
+     "principal": "3796.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "665203.9",
+     "date": "2035-02-28",
+     "interest": "2787.6",
+     "payment": "6599.6",
+     "period": 109,
+     "principal": "3812.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "661376.0",
+     "date": "2035-03-28",
+     "interest": "2771.7",
+     "payment": "6599.6",
+     "period": 110,
+     "principal": "3827.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "657532.1",
+     "date": "2035-04-28",
+     "interest": "2755.7",
+     "payment": "6599.6",
+     "period": 111,
+     "principal": "3843.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "653672.2",
+     "date": "2035-05-28",
+     "interest": "2739.7",
+     "payment": "6599.6",
+     "period": 112,
+     "principal": "3859.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "649796.2",
+     "date": "2035-06-28",
+     "interest": "2723.6",
+     "payment": "6599.6",
+     "period": 113,
+     "principal": "3876.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "645904.1",
+     "date": "2035-07-28",
+     "interest": "2707.5",
+     "payment": "6599.6",
+     "period": 114,
+     "principal": "3892.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "641995.8",
+     "date": "2035-08-28",
+     "interest": "2691.3",
+     "payment": "6599.6",
+     "period": 115,
+     "principal": "3908.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "638071.2",
+     "date": "2035-09-28",
+     "interest": "2675.0",
+     "payment": "6599.6",
+     "period": 116,
+     "principal": "3924.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "634130.2",
+     "date": "2035-10-28",
+     "interest": "2658.6",
+     "payment": "6599.6",
+     "period": 117,
+     "principal": "3941.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "630172.8",
+     "date": "2035-11-28",
+     "interest": "2642.2",
+     "payment": "6599.6",
+     "period": 118,
+     "principal": "3957.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "626198.9",
+     "date": "2035-12-28",
+     "interest": "2625.7",
+     "payment": "6599.6",
+     "period": 119,
+     "principal": "3973.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "622208.5",
+     "date": "2036-01-28",
+     "interest": "2609.2",
+     "payment": "6599.6",
+     "period": 120,
+     "principal": "3990.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "618201.4",
+     "date": "2036-02-28",
+     "interest": "2592.5",
+     "payment": "6599.6",
+     "period": 121,
+     "principal": "4007.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "614177.6",
+     "date": "2036-03-28",
+     "interest": "2575.8",
+     "payment": "6599.6",
+     "period": 122,
+     "principal": "4023.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "610137.1",
+     "date": "2036-04-28",
+     "interest": "2559.1",
+     "payment": "6599.6",
+     "period": 123,
+     "principal": "4040.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "606079.7",
+     "date": "2036-05-28",
+     "interest": "2542.2",
+     "payment": "6599.6",
+     "period": 124,
+     "principal": "4057.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "602005.4",
+     "date": "2036-06-28",
+     "interest": "2525.3",
+     "payment": "6599.6",
+     "period": 125,
+     "principal": "4074.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "597914.2",
+     "date": "2036-07-28",
+     "interest": "2508.4",
+     "payment": "6599.6",
+     "period": 126,
+     "principal": "4091.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "593805.9",
+     "date": "2036-08-28",
+     "interest": "2491.3",
+     "payment": "6599.6",
+     "period": 127,
+     "principal": "4108.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "589680.5",
+     "date": "2036-09-28",
+     "interest": "2474.2",
+     "payment": "6599.6",
+     "period": 128,
+     "principal": "4125.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "585537.9",
+     "date": "2036-10-28",
+     "interest": "2457.0",
+     "payment": "6599.6",
+     "period": 129,
+     "principal": "4142.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "581378.0",
+     "date": "2036-11-28",
+     "interest": "2439.7",
+     "payment": "6599.6",
+     "period": 130,
+     "principal": "4159.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "577200.8",
+     "date": "2036-12-28",
+     "interest": "2422.4",
+     "payment": "6599.6",
+     "period": 131,
+     "principal": "4177.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "573006.2",
+     "date": "2037-01-28",
+     "interest": "2405.0",
+     "payment": "6599.6",
+     "period": 132,
+     "principal": "4194.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "568794.1",
+     "date": "2037-02-28",
+     "interest": "2387.5",
+     "payment": "6599.6",
+     "period": 133,
+     "principal": "4212.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "564564.5",
+     "date": "2037-03-28",
+     "interest": "2370.0",
+     "payment": "6599.6",
+     "period": 134,
+     "principal": "4229.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "560317.3",
+     "date": "2037-04-28",
+     "interest": "2352.4",
+     "payment": "6599.6",
+     "period": 135,
+     "principal": "4247.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "556052.4",
+     "date": "2037-05-28",
+     "interest": "2334.7",
+     "payment": "6599.6",
+     "period": 136,
+     "principal": "4264.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "551769.7",
+     "date": "2037-06-28",
+     "interest": "2316.9",
+     "payment": "6599.6",
+     "period": 137,
+     "principal": "4282.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "547469.1",
+     "date": "2037-07-28",
+     "interest": "2299.0",
+     "payment": "6599.6",
+     "period": 138,
+     "principal": "4300.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "543150.6",
+     "date": "2037-08-28",
+     "interest": "2281.1",
+     "payment": "6599.6",
+     "period": 139,
+     "principal": "4318.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "538814.1",
+     "date": "2037-09-28",
+     "interest": "2263.1",
+     "payment": "6599.6",
+     "period": 140,
+     "principal": "4336.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "534459.6",
+     "date": "2037-10-28",
+     "interest": "2245.1",
+     "payment": "6599.6",
+     "period": 141,
+     "principal": "4354.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "530086.9",
+     "date": "2037-11-28",
+     "interest": "2226.9",
+     "payment": "6599.6",
+     "period": 142,
+     "principal": "4372.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "525696.0",
+     "date": "2037-12-28",
+     "interest": "2208.7",
+     "payment": "6599.6",
+     "period": 143,
+     "principal": "4390.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "521286.8",
+     "date": "2038-01-28",
+     "interest": "2190.4",
+     "payment": "6599.6",
+     "period": 144,
+     "principal": "4409.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "516859.2",
+     "date": "2038-02-28",
+     "interest": "2172.0",
+     "payment": "6599.6",
+     "period": 145,
+     "principal": "4427.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "512413.2",
+     "date": "2038-03-28",
+     "interest": "2153.6",
+     "payment": "6599.6",
+     "period": 146,
+     "principal": "4446.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "507948.7",
+     "date": "2038-04-28",
+     "interest": "2135.1",
+     "payment": "6599.6",
+     "period": 147,
+     "principal": "4464.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "503465.6",
+     "date": "2038-05-28",
+     "interest": "2116.5",
+     "payment": "6599.6",
+     "period": 148,
+     "principal": "4483.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "498963.8",
+     "date": "2038-06-28",
+     "interest": "2097.8",
+     "payment": "6599.6",
+     "period": 149,
+     "principal": "4501.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "494443.2",
+     "date": "2038-07-28",
+     "interest": "2079.0",
+     "payment": "6599.6",
+     "period": 150,
+     "principal": "4520.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "489903.8",
+     "date": "2038-08-28",
+     "interest": "2060.2",
+     "payment": "6599.6",
+     "period": 151,
+     "principal": "4539.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "485345.5",
+     "date": "2038-09-28",
+     "interest": "2041.3",
+     "payment": "6599.6",
+     "period": 152,
+     "principal": "4558.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "480768.2",
+     "date": "2038-10-28",
+     "interest": "2022.3",
+     "payment": "6599.6",
+     "period": 153,
+     "principal": "4577.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "476171.8",
+     "date": "2038-11-28",
+     "interest": "2003.2",
+     "payment": "6599.6",
+     "period": 154,
+     "principal": "4596.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "471556.2",
+     "date": "2038-12-28",
+     "interest": "1984.0",
+     "payment": "6599.6",
+     "period": 155,
+     "principal": "4615.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "466921.4",
+     "date": "2039-01-28",
+     "interest": "1964.8",
+     "payment": "6599.6",
+     "period": 156,
+     "principal": "4634.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "462267.3",
+     "date": "2039-02-28",
+     "interest": "1945.5",
+     "payment": "6599.6",
+     "period": 157,
+     "principal": "4654.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "457593.8",
+     "date": "2039-03-28",
+     "interest": "1926.1",
+     "payment": "6599.6",
+     "period": 158,
+     "principal": "4673.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "452900.8",
+     "date": "2039-04-28",
+     "interest": "1906.6",
+     "payment": "6599.6",
+     "period": 159,
+     "principal": "4693.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "448188.3",
+     "date": "2039-05-28",
+     "interest": "1887.1",
+     "payment": "6599.6",
+     "period": 160,
+     "principal": "4712.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "443456.2",
+     "date": "2039-06-28",
+     "interest": "1867.5",
+     "payment": "6599.6",
+     "period": 161,
+     "principal": "4732.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "438704.3",
+     "date": "2039-07-28",
+     "interest": "1847.7",
+     "payment": "6599.6",
+     "period": 162,
+     "principal": "4751.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "433932.6",
+     "date": "2039-08-28",
+     "interest": "1827.9",
+     "payment": "6599.6",
+     "period": 163,
+     "principal": "4771.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "429141.1",
+     "date": "2039-09-28",
+     "interest": "1808.1",
+     "payment": "6599.6",
+     "period": 164,
+     "principal": "4791.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "424329.6",
+     "date": "2039-10-28",
+     "interest": "1788.1",
+     "payment": "6599.6",
+     "period": 165,
+     "principal": "4811.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "419498.0",
+     "date": "2039-11-28",
+     "interest": "1768.0",
+     "payment": "6599.6",
+     "period": 166,
+     "principal": "4831.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "414646.3",
+     "date": "2039-12-28",
+     "interest": "1747.9",
+     "payment": "6599.6",
+     "period": 167,
+     "principal": "4851.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "409774.4",
+     "date": "2040-01-28",
+     "interest": "1727.7",
+     "payment": "6599.6",
+     "period": 168,
+     "principal": "4871.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "404882.2",
+     "date": "2040-02-28",
+     "interest": "1707.4",
+     "payment": "6599.6",
+     "period": 169,
+     "principal": "4892.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "399969.6",
+     "date": "2040-03-28",
+     "interest": "1687.0",
+     "payment": "6599.6",
+     "period": 170,
+     "principal": "4912.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "395036.5",
+     "date": "2040-04-28",
+     "interest": "1666.5",
+     "payment": "6599.6",
+     "period": 171,
+     "principal": "4933.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "390082.9",
+     "date": "2040-05-28",
+     "interest": "1646.0",
+     "payment": "6599.6",
+     "period": 172,
+     "principal": "4953.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "385108.6",
+     "date": "2040-06-28",
+     "interest": "1625.3",
+     "payment": "6599.6",
+     "period": 173,
+     "principal": "4974.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "380113.6",
+     "date": "2040-07-28",
+     "interest": "1604.6",
+     "payment": "6599.6",
+     "period": 174,
+     "principal": "4995.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "375097.8",
+     "date": "2040-08-28",
+     "interest": "1583.8",
+     "payment": "6599.6",
+     "period": 175,
+     "principal": "5015.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "370061.1",
+     "date": "2040-09-28",
+     "interest": "1562.9",
+     "payment": "6599.6",
+     "period": 176,
+     "principal": "5036.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "365003.4",
+     "date": "2040-10-28",
+     "interest": "1541.9",
+     "payment": "6599.6",
+     "period": 177,
+     "principal": "5057.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "359924.6",
+     "date": "2040-11-28",
+     "interest": "1520.8",
+     "payment": "6599.6",
+     "period": 178,
+     "principal": "5078.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "354824.7",
+     "date": "2040-12-28",
+     "interest": "1499.7",
+     "payment": "6599.6",
+     "period": 179,
+     "principal": "5099.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "349703.5",
+     "date": "2041-01-28",
+     "interest": "1478.4",
+     "payment": "6599.6",
+     "period": 180,
+     "principal": "5121.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "344561.0",
+     "date": "2041-02-28",
+     "interest": "1457.1",
+     "payment": "6599.6",
+     "period": 181,
+     "principal": "5142.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "339397.1",
+     "date": "2041-03-28",
+     "interest": "1435.7",
+     "payment": "6599.6",
+     "period": 182,
+     "principal": "5163.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "334211.7",
+     "date": "2041-04-28",
+     "interest": "1414.2",
+     "payment": "6599.6",
+     "period": 183,
+     "principal": "5185.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "329004.6",
+     "date": "2041-05-28",
+     "interest": "1392.5",
+     "payment": "6599.6",
+     "period": 184,
+     "principal": "5207.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "323775.9",
+     "date": "2041-06-28",
+     "interest": "1370.9",
+     "payment": "6599.6",
+     "period": 185,
+     "principal": "5228.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "318525.4",
+     "date": "2041-07-28",
+     "interest": "1349.1",
+     "payment": "6599.6",
+     "period": 186,
+     "principal": "5250.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "313253.0",
+     "date": "2041-08-28",
+     "interest": "1327.2",
+     "payment": "6599.6",
+     "period": 187,
+     "principal": "5272.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "307958.6",
+     "date": "2041-09-28",
+     "interest": "1305.2",
+     "payment": "6599.6",
+     "period": 188,
+     "principal": "5294.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "302642.2",
+     "date": "2041-10-28",
+     "interest": "1283.2",
+     "payment": "6599.6",
+     "period": 189,
+     "principal": "5316.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "297303.6",
+     "date": "2041-11-28",
+     "interest": "1261.0",
+     "payment": "6599.6",
+     "period": 190,
+     "principal": "5338.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "291942.8",
+     "date": "2041-12-28",
+     "interest": "1238.8",
+     "payment": "6599.6",
+     "period": 191,
+     "principal": "5360.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "286559.6",
+     "date": "2042-01-28",
+     "interest": "1216.4",
+     "payment": "6599.6",
+     "period": 192,
+     "principal": "5383.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "281154.0",
+     "date": "2042-02-28",
+     "interest": "1194.0",
+     "payment": "6599.6",
+     "period": 193,
+     "principal": "5405.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "275725.9",
+     "date": "2042-03-28",
+     "interest": "1171.5",
+     "payment": "6599.6",
+     "period": 194,
+     "principal": "5428.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "270275.2",
+     "date": "2042-04-28",
+     "interest": "1148.9",
+     "payment": "6599.6",
+     "period": 195,
+     "principal": "5450.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "264801.7",
+     "date": "2042-05-28",
+     "interest": "1126.1",
+     "payment": "6599.6",
+     "period": 196,
+     "principal": "5473.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "259305.4",
+     "date": "2042-06-28",
+     "interest": "1103.3",
+     "payment": "6599.6",
+     "period": 197,
+     "principal": "5496.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "253786.2",
+     "date": "2042-07-28",
+     "interest": "1080.4",
+     "payment": "6599.6",
+     "period": 198,
+     "principal": "5519.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "248244.0",
+     "date": "2042-08-28",
+     "interest": "1057.4",
+     "payment": "6599.6",
+     "period": 199,
+     "principal": "5542.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "242678.8",
+     "date": "2042-09-28",
+     "interest": "1034.4",
+     "payment": "6599.6",
+     "period": 200,
+     "principal": "5565.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "237090.4",
+     "date": "2042-10-28",
+     "interest": "1011.2",
+     "payment": "6599.6",
+     "period": 201,
+     "principal": "5588.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "231478.7",
+     "date": "2042-11-28",
+     "interest": "987.9",
+     "payment": "6599.6",
+     "period": 202,
+     "principal": "5611.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "225843.6",
+     "date": "2042-12-28",
+     "interest": "964.5",
+     "payment": "6599.6",
+     "period": 203,
+     "principal": "5635.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "220185.0",
+     "date": "2043-01-28",
+     "interest": "941.0",
+     "payment": "6599.6",
+     "period": 204,
+     "principal": "5658.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "214502.8",
+     "date": "2043-02-28",
+     "interest": "917.4",
+     "payment": "6599.6",
+     "period": 205,
+     "principal": "5682.2",
+     "rate": "0.05"
+    },
+    {
+     "balance": "208797.0",
+     "date": "2043-03-28",
+     "interest": "893.8",
+     "payment": "6599.6",
+     "period": 206,
+     "principal": "5705.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "203067.4",
+     "date": "2043-04-28",
+     "interest": "870.0",
+     "payment": "6599.6",
+     "period": 207,
+     "principal": "5729.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "197313.9",
+     "date": "2043-05-28",
+     "interest": "846.1",
+     "payment": "6599.6",
+     "period": 208,
+     "principal": "5753.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "191536.4",
+     "date": "2043-06-28",
+     "interest": "822.1",
+     "payment": "6599.6",
+     "period": 209,
+     "principal": "5777.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "185734.9",
+     "date": "2043-07-28",
+     "interest": "798.1",
+     "payment": "6599.6",
+     "period": 210,
+     "principal": "5801.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "179909.2",
+     "date": "2043-08-28",
+     "interest": "773.9",
+     "payment": "6599.6",
+     "period": 211,
+     "principal": "5825.7",
+     "rate": "0.05"
+    },
+    {
+     "balance": "174059.2",
+     "date": "2043-09-28",
+     "interest": "749.6",
+     "payment": "6599.6",
+     "period": 212,
+     "principal": "5850.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "168184.8",
+     "date": "2043-10-28",
+     "interest": "725.2",
+     "payment": "6599.6",
+     "period": 213,
+     "principal": "5874.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "162286.0",
+     "date": "2043-11-28",
+     "interest": "700.8",
+     "payment": "6599.6",
+     "period": 214,
+     "principal": "5898.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "156362.6",
+     "date": "2043-12-28",
+     "interest": "676.2",
+     "payment": "6599.6",
+     "period": 215,
+     "principal": "5923.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "150414.5",
+     "date": "2044-01-28",
+     "interest": "651.5",
+     "payment": "6599.6",
+     "period": 216,
+     "principal": "5948.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "144441.6",
+     "date": "2044-02-28",
+     "interest": "626.7",
+     "payment": "6599.6",
+     "period": 217,
+     "principal": "5972.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "138443.8",
+     "date": "2044-03-28",
+     "interest": "601.8",
+     "payment": "6599.6",
+     "period": 218,
+     "principal": "5997.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "132421.0",
+     "date": "2044-04-28",
+     "interest": "576.8",
+     "payment": "6599.6",
+     "period": 219,
+     "principal": "6022.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "126373.2",
+     "date": "2044-05-28",
+     "interest": "551.8",
+     "payment": "6599.6",
+     "period": 220,
+     "principal": "6047.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "120300.2",
+     "date": "2044-06-28",
+     "interest": "526.6",
+     "payment": "6599.6",
+     "period": 221,
+     "principal": "6073.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "114201.9",
+     "date": "2044-07-28",
+     "interest": "501.3",
+     "payment": "6599.6",
+     "period": 222,
+     "principal": "6098.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "108078.1",
+     "date": "2044-08-28",
+     "interest": "475.8",
+     "payment": "6599.6",
+     "period": 223,
+     "principal": "6123.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "101928.8",
+     "date": "2044-09-28",
+     "interest": "450.3",
+     "payment": "6599.6",
+     "period": 224,
+     "principal": "6149.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "95753.9",
+     "date": "2044-10-28",
+     "interest": "424.7",
+     "payment": "6599.6",
+     "period": 225,
+     "principal": "6174.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "89553.3",
+     "date": "2044-11-28",
+     "interest": "399.0",
+     "payment": "6599.6",
+     "period": 226,
+     "principal": "6200.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "83326.8",
+     "date": "2044-12-28",
+     "interest": "373.1",
+     "payment": "6599.6",
+     "period": 227,
+     "principal": "6226.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "77074.4",
+     "date": "2045-01-28",
+     "interest": "347.2",
+     "payment": "6599.6",
+     "period": 228,
+     "principal": "6252.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "70795.9",
+     "date": "2045-02-28",
+     "interest": "321.1",
+     "payment": "6599.6",
+     "period": 229,
+     "principal": "6278.5",
+     "rate": "0.05"
+    },
+    {
+     "balance": "64491.3",
+     "date": "2045-03-28",
+     "interest": "295.0",
+     "payment": "6599.6",
+     "period": 230,
+     "principal": "6304.6",
+     "rate": "0.05"
+    },
+    {
+     "balance": "58160.4",
+     "date": "2045-04-28",
+     "interest": "268.7",
+     "payment": "6599.6",
+     "period": 231,
+     "principal": "6330.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "51803.1",
+     "date": "2045-05-28",
+     "interest": "242.3",
+     "payment": "6599.6",
+     "period": 232,
+     "principal": "6357.3",
+     "rate": "0.05"
+    },
+    {
+     "balance": "45419.3",
+     "date": "2045-06-28",
+     "interest": "215.8",
+     "payment": "6599.6",
+     "period": 233,
+     "principal": "6383.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "39008.9",
+     "date": "2045-07-28",
+     "interest": "189.2",
+     "payment": "6599.6",
+     "period": 234,
+     "principal": "6410.4",
+     "rate": "0.05"
+    },
+    {
+     "balance": "32571.8",
+     "date": "2045-08-28",
+     "interest": "162.5",
+     "payment": "6599.6",
+     "period": 235,
+     "principal": "6437.1",
+     "rate": "0.05"
+    },
+    {
+     "balance": "26107.9",
+     "date": "2045-09-28",
+     "interest": "135.7",
+     "payment": "6599.6",
+     "period": 236,
+     "principal": "6463.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "19617.1",
+     "date": "2045-10-28",
+     "interest": "108.8",
+     "payment": "6599.6",
+     "period": 237,
+     "principal": "6490.8",
+     "rate": "0.05"
+    },
+    {
+     "balance": "13099.2",
+     "date": "2045-11-28",
+     "interest": "81.7",
+     "payment": "6599.6",
+     "period": 238,
+     "principal": "6517.9",
+     "rate": "0.05"
+    },
+    {
+     "balance": "6554.2",
+     "date": "2045-12-28",
+     "interest": "54.6",
+     "payment": "6599.6",
+     "period": 239,
+     "principal": "6545.0",
+     "rate": "0.05"
+    },
+    {
+     "balance": "0.0",
+     "date": "2046-01-28",
+     "interest": "27.3",
+     "payment": "6581.5",
+     "period": 240,
+     "principal": "6554.2",
+     "rate": "0.05"
+    }
+   ],
+   "total_interest": "583885.9",
+   "total_payment": "1583885.9",
+   "value": {
+    "method": "annuity",
+    "periods": 240,
+    "principal": "1000000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-01-31"
+   }
+  },
+  {
+   "instalment": "6599.56",
+   "note": "the same loan in cents: 6599.56; the last instalment repays the balance",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "997567.11",
+     "date": "2026-02-28",
+     "interest": "4166.67",
+     "payment": "6599.56",
+     "period": 1,
+     "principal": "2432.89",
+     "rate": "0.05"
+    },
+    {
+     "balance": "995124.08",
+     "date": "2026-03-28",
+     "interest": "4156.53",
+     "payment": "6599.56",
+     "period": 2,
+     "principal": "2443.03",
+     "rate": "0.05"
+    },
+    {
+     "balance": "992670.87",
+     "date": "2026-04-28",
+     "interest": "4146.35",
+     "payment": "6599.56",
+     "period": 3,
+     "principal": "2453.21",
+     "rate": "0.05"
+    },
+    {
+     "balance": "990207.44",
+     "date": "2026-05-28",
+     "interest": "4136.13",
+     "payment": "6599.56",
+     "period": 4,
+     "principal": "2463.43",
+     "rate": "0.05"
+    },
+    {
+     "balance": "987733.74",
+     "date": "2026-06-28",
+     "interest": "4125.86",
+     "payment": "6599.56",
+     "period": 5,
+     "principal": "2473.70",
+     "rate": "0.05"
+    },
+    {
+     "balance": "985249.74",
+     "date": "2026-07-28",
+     "interest": "4115.56",
+     "payment": "6599.56",
+     "period": 6,
+     "principal": "2484.00",
+     "rate": "0.05"
+    },
+    {
+     "balance": "982755.39",
+     "date": "2026-08-28",
+     "interest": "4105.21",
+     "payment": "6599.56",
+     "period": 7,
+     "principal": "2494.35",
+     "rate": "0.05"
+    },
+    {
+     "balance": "980250.64",
+     "date": "2026-09-28",
+     "interest": "4094.81",
+     "payment": "6599.56",
+     "period": 8,
+     "principal": "2504.75",
+     "rate": "0.05"
+    },
+    {
+     "balance": "977735.46",
+     "date": "2026-10-28",
+     "interest": "4084.38",
+     "payment": "6599.56",
+     "period": 9,
+     "principal": "2515.18",
+     "rate": "0.05"
+    },
+    {
+     "balance": "975209.80",
+     "date": "2026-11-28",
+     "interest": "4073.90",
+     "payment": "6599.56",
+     "period": 10,
+     "principal": "2525.66",
+     "rate": "0.05"
+    },
+    {
+     "balance": "972673.61",
+     "date": "2026-12-28",
+     "interest": "4063.37",
+     "payment": "6599.56",
+     "period": 11,
+     "principal": "2536.19",
+     "rate": "0.05"
+    },
+    {
+     "balance": "970126.86",
+     "date": "2027-01-28",
+     "interest": "4052.81",
+     "payment": "6599.56",
+     "period": 12,
+     "principal": "2546.75",
+     "rate": "0.05"
+    },
+    {
+     "balance": "967569.50",
+     "date": "2027-02-28",
+     "interest": "4042.20",
+     "payment": "6599.56",
+     "period": 13,
+     "principal": "2557.36",
+     "rate": "0.05"
+    },
+    {
+     "balance": "965001.48",
+     "date": "2027-03-28",
+     "interest": "4031.54",
+     "payment": "6599.56",
+     "period": 14,
+     "principal": "2568.02",
+     "rate": "0.05"
+    },
+    {
+     "balance": "962422.76",
+     "date": "2027-04-28",
+     "interest": "4020.84",
+     "payment": "6599.56",
+     "period": 15,
+     "principal": "2578.72",
+     "rate": "0.05"
+    },
+    {
+     "balance": "959833.29",
+     "date": "2027-05-28",
+     "interest": "4010.09",
+     "payment": "6599.56",
+     "period": 16,
+     "principal": "2589.47",
+     "rate": "0.05"
+    },
+    {
+     "balance": "957233.04",
+     "date": "2027-06-28",
+     "interest": "3999.31",
+     "payment": "6599.56",
+     "period": 17,
+     "principal": "2600.25",
+     "rate": "0.05"
+    },
+    {
+     "balance": "954621.95",
+     "date": "2027-07-28",
+     "interest": "3988.47",
+     "payment": "6599.56",
+     "period": 18,
+     "principal": "2611.09",
+     "rate": "0.05"
+    },
+    {
+     "balance": "951999.98",
+     "date": "2027-08-28",
+     "interest": "3977.59",
+     "payment": "6599.56",
+     "period": 19,
+     "principal": "2621.97",
+     "rate": "0.05"
+    },
+    {
+     "balance": "949367.09",
+     "date": "2027-09-28",
+     "interest": "3966.67",
+     "payment": "6599.56",
+     "period": 20,
+     "principal": "2632.89",
+     "rate": "0.05"
+    },
+    {
+     "balance": "946723.23",
+     "date": "2027-10-28",
+     "interest": "3955.70",
+     "payment": "6599.56",
+     "period": 21,
+     "principal": "2643.86",
+     "rate": "0.05"
+    },
+    {
+     "balance": "944068.35",
+     "date": "2027-11-28",
+     "interest": "3944.68",
+     "payment": "6599.56",
+     "period": 22,
+     "principal": "2654.88",
+     "rate": "0.05"
+    },
+    {
+     "balance": "941402.41",
+     "date": "2027-12-28",
+     "interest": "3933.62",
+     "payment": "6599.56",
+     "period": 23,
+     "principal": "2665.94",
+     "rate": "0.05"
+    },
+    {
+     "balance": "938725.36",
+     "date": "2028-01-28",
+     "interest": "3922.51",
+     "payment": "6599.56",
+     "period": 24,
+     "principal": "2677.05",
+     "rate": "0.05"
+    },
+    {
+     "balance": "936037.16",
+     "date": "2028-02-28",
+     "interest": "3911.36",
+     "payment": "6599.56",
+     "period": 25,
+     "principal": "2688.20",
+     "rate": "0.05"
+    },
+    {
+     "balance": "933337.75",
+     "date": "2028-03-28",
+     "interest": "3900.15",
+     "payment": "6599.56",
+     "period": 26,
+     "principal": "2699.41",
+     "rate": "0.05"
+    },
+    {
+     "balance": "930627.10",
+     "date": "2028-04-28",
+     "interest": "3888.91",
+     "payment": "6599.56",
+     "period": 27,
+     "principal": "2710.65",
+     "rate": "0.05"
+    },
+    {
+     "balance": "927905.15",
+     "date": "2028-05-28",
+     "interest": "3877.61",
+     "payment": "6599.56",
+     "period": 28,
+     "principal": "2721.95",
+     "rate": "0.05"
+    },
+    {
+     "balance": "925171.86",
+     "date": "2028-06-28",
+     "interest": "3866.27",
+     "payment": "6599.56",
+     "period": 29,
+     "principal": "2733.29",
+     "rate": "0.05"
+    },
+    {
+     "balance": "922427.18",
+     "date": "2028-07-28",
+     "interest": "3854.88",
+     "payment": "6599.56",
+     "period": 30,
+     "principal": "2744.68",
+     "rate": "0.05"
+    },
+    {
+     "balance": "919671.07",
+     "date": "2028-08-28",
+     "interest": "3843.45",
+     "payment": "6599.56",
+     "period": 31,
+     "principal": "2756.11",
+     "rate": "0.05"
+    },
+    {
+     "balance": "916903.47",
+     "date": "2028-09-28",
+     "interest": "3831.96",
+     "payment": "6599.56",
+     "period": 32,
+     "principal": "2767.60",
+     "rate": "0.05"
+    },
+    {
+     "balance": "914124.34",
+     "date": "2028-10-28",
+     "interest": "3820.43",
+     "payment": "6599.56",
+     "period": 33,
+     "principal": "2779.13",
+     "rate": "0.05"
+    },
+    {
+     "balance": "911333.63",
+     "date": "2028-11-28",
+     "interest": "3808.85",
+     "payment": "6599.56",
+     "period": 34,
+     "principal": "2790.71",
+     "rate": "0.05"
+    },
+    {
+     "balance": "908531.29",
+     "date": "2028-12-28",
+     "interest": "3797.22",
+     "payment": "6599.56",
+     "period": 35,
+     "principal": "2802.34",
+     "rate": "0.05"
+    },
+    {
+     "balance": "905717.28",
+     "date": "2029-01-28",
+     "interest": "3785.55",
+     "payment": "6599.56",
+     "period": 36,
+     "principal": "2814.01",
+     "rate": "0.05"
+    },
+    {
+     "balance": "902891.54",
+     "date": "2029-02-28",
+     "interest": "3773.82",
+     "payment": "6599.56",
+     "period": 37,
+     "principal": "2825.74",
+     "rate": "0.05"
+    },
+    {
+     "balance": "900054.03",
+     "date": "2029-03-28",
+     "interest": "3762.05",
+     "payment": "6599.56",
+     "period": 38,
+     "principal": "2837.51",
+     "rate": "0.05"
+    },
+    {
+     "balance": "897204.70",
+     "date": "2029-04-28",
+     "interest": "3750.23",
+     "payment": "6599.56",
+     "period": 39,
+     "principal": "2849.33",
+     "rate": "0.05"
+    },
+    {
+     "balance": "894343.49",
+     "date": "2029-05-28",
+     "interest": "3738.35",
+     "payment": "6599.56",
+     "period": 40,
+     "principal": "2861.21",
+     "rate": "0.05"
+    },
+    {
+     "balance": "891470.36",
+     "date": "2029-06-28",
+     "interest": "3726.43",
+     "payment": "6599.56",
+     "period": 41,
+     "principal": "2873.13",
+     "rate": "0.05"
+    },
+    {
+     "balance": "888585.26",
+     "date": "2029-07-28",
+     "interest": "3714.46",
+     "payment": "6599.56",
+     "period": 42,
+     "principal": "2885.10",
+     "rate": "0.05"
+    },
+    {
+     "balance": "885688.14",
+     "date": "2029-08-28",
+     "interest": "3702.44",
+     "payment": "6599.56",
+     "period": 43,
+     "principal": "2897.12",
+     "rate": "0.05"
+    },
+    {
+     "balance": "882778.95",
+     "date": "2029-09-28",
+     "interest": "3690.37",
+     "payment": "6599.56",
+     "period": 44,
+     "principal": "2909.19",
+     "rate": "0.05"
+    },
+    {
+     "balance": "879857.64",
+     "date": "2029-10-28",
+     "interest": "3678.25",
+     "payment": "6599.56",
+     "period": 45,
+     "principal": "2921.31",
+     "rate": "0.05"
+    },
+    {
+     "balance": "876924.15",
+     "date": "2029-11-28",
+     "interest": "3666.07",
+     "payment": "6599.56",
+     "period": 46,
+     "principal": "2933.49",
+     "rate": "0.05"
+    },
+    {
+     "balance": "873978.44",
+     "date": "2029-12-28",
+     "interest": "3653.85",
+     "payment": "6599.56",
+     "period": 47,
+     "principal": "2945.71",
+     "rate": "0.05"
+    },
+    {
+     "balance": "871020.46",
+     "date": "2030-01-28",
+     "interest": "3641.58",
+     "payment": "6599.56",
+     "period": 48,
+     "principal": "2957.98",
+     "rate": "0.05"
+    },
+    {
+     "balance": "868050.15",
+     "date": "2030-02-28",
+     "interest": "3629.25",
+     "payment": "6599.56",
+     "period": 49,
+     "principal": "2970.31",
+     "rate": "0.05"
+    },
+    {
+     "balance": "865067.47",
+     "date": "2030-03-28",
+     "interest": "3616.88",
+     "payment": "6599.56",
+     "period": 50,
+     "principal": "2982.68",
+     "rate": "0.05"
+    },
+    {
+     "balance": "862072.36",
+     "date": "2030-04-28",
+     "interest": "3604.45",
+     "payment": "6599.56",
+     "period": 51,
+     "principal": "2995.11",
+     "rate": "0.05"
+    },
+    {
+     "balance": "859064.77",
+     "date": "2030-05-28",
+     "interest": "3591.97",
+     "payment": "6599.56",
+     "period": 52,
+     "principal": "3007.59",
+     "rate": "0.05"
+    },
+    {
+     "balance": "856044.65",
+     "date": "2030-06-28",
+     "interest": "3579.44",
+     "payment": "6599.56",
+     "period": 53,
+     "principal": "3020.12",
+     "rate": "0.05"
+    },
+    {
+     "balance": "853011.94",
+     "date": "2030-07-28",
+     "interest": "3566.85",
+     "payment": "6599.56",
+     "period": 54,
+     "principal": "3032.71",
+     "rate": "0.05"
+    },
+    {
+     "balance": "849966.60",
+     "date": "2030-08-28",
+     "interest": "3554.22",
+     "payment": "6599.56",
+     "period": 55,
+     "principal": "3045.34",
+     "rate": "0.05"
+    },
+    {
+     "balance": "846908.57",
+     "date": "2030-09-28",
+     "interest": "3541.53",
+     "payment": "6599.56",
+     "period": 56,
+     "principal": "3058.03",
+     "rate": "0.05"
+    },
+    {
+     "balance": "843837.80",
+     "date": "2030-10-28",
+     "interest": "3528.79",
+     "payment": "6599.56",
+     "period": 57,
+     "principal": "3070.77",
+     "rate": "0.05"
+    },
+    {
+     "balance": "840754.23",
+     "date": "2030-11-28",
+     "interest": "3515.99",
+     "payment": "6599.56",
+     "period": 58,
+     "principal": "3083.57",
+     "rate": "0.05"
+    },
+    {
+     "balance": "837657.81",
+     "date": "2030-12-28",
+     "interest": "3503.14",
+     "payment": "6599.56",
+     "period": 59,
+     "principal": "3096.42",
+     "rate": "0.05"
+    },
+    {
+     "balance": "834548.49",
+     "date": "2031-01-28",
+     "interest": "3490.24",
+     "payment": "6599.56",
+     "period": 60,
+     "principal": "3109.32",
+     "rate": "0.05"
+    },
+    {
+     "balance": "831426.22",
+     "date": "2031-02-28",
+     "interest": "3477.29",
+     "payment": "6599.56",
+     "period": 61,
+     "principal": "3122.27",
+     "rate": "0.05"
+    },
+    {
+     "balance": "828290.94",
+     "date": "2031-03-28",
+     "interest": "3464.28",
+     "payment": "6599.56",
+     "period": 62,
+     "principal": "3135.28",
+     "rate": "0.05"
+    },
+    {
+     "balance": "825142.59",
+     "date": "2031-04-28",
+     "interest": "3451.21",
+     "payment": "6599.56",
+     "period": 63,
+     "principal": "3148.35",
+     "rate": "0.05"
+    },
+    {
+     "balance": "821981.12",
+     "date": "2031-05-28",
+     "interest": "3438.09",
+     "payment": "6599.56",
+     "period": 64,
+     "principal": "3161.47",
+     "rate": "0.05"
+    },
+    {
+     "balance": "818806.48",
+     "date": "2031-06-28",
+     "interest": "3424.92",
+     "payment": "6599.56",
+     "period": 65,
+     "principal": "3174.64",
+     "rate": "0.05"
+    },
+    {
+     "balance": "815618.61",
+     "date": "2031-07-28",
+     "interest": "3411.69",
+     "payment": "6599.56",
+     "period": 66,
+     "principal": "3187.87",
+     "rate": "0.05"
+    },
+    {
+     "balance": "812417.46",
+     "date": "2031-08-28",
+     "interest": "3398.41",
+     "payment": "6599.56",
+     "period": 67,
+     "principal": "3201.15",
+     "rate": "0.05"
+    },
+    {
+     "balance": "809202.97",
+     "date": "2031-09-28",
+     "interest": "3385.07",
+     "payment": "6599.56",
+     "period": 68,
+     "principal": "3214.49",
+     "rate": "0.05"
+    },
+    {
+     "balance": "805975.09",
+     "date": "2031-10-28",
+     "interest": "3371.68",
+     "payment": "6599.56",
+     "period": 69,
+     "principal": "3227.88",
+     "rate": "0.05"
+    },
+    {
+     "balance": "802733.76",
+     "date": "2031-11-28",
+     "interest": "3358.23",
+     "payment": "6599.56",
+     "period": 70,
+     "principal": "3241.33",
+     "rate": "0.05"
+    },
+    {
+     "balance": "799478.92",
+     "date": "2031-12-28",
+     "interest": "3344.72",
+     "payment": "6599.56",
+     "period": 71,
+     "principal": "3254.84",
+     "rate": "0.05"
+    },
+    {
+     "balance": "796210.52",
+     "date": "2032-01-28",
+     "interest": "3331.16",
+     "payment": "6599.56",
+     "period": 72,
+     "principal": "3268.40",
+     "rate": "0.05"
+    },
+    {
+     "balance": "792928.50",
+     "date": "2032-02-28",
+     "interest": "3317.54",
+     "payment": "6599.56",
+     "period": 73,
+     "principal": "3282.02",
+     "rate": "0.05"
+    },
+    {
+     "balance": "789632.81",
+     "date": "2032-03-28",
+     "interest": "3303.87",
+     "payment": "6599.56",
+     "period": 74,
+     "principal": "3295.69",
+     "rate": "0.05"
+    },
+    {
+     "balance": "786323.39",
+     "date": "2032-04-28",
+     "interest": "3290.14",
+     "payment": "6599.56",
+     "period": 75,
+     "principal": "3309.42",
+     "rate": "0.05"
+    },
+    {
+     "balance": "783000.18",
+     "date": "2032-05-28",
+     "interest": "3276.35",
+     "payment": "6599.56",
+     "period": 76,
+     "principal": "3323.21",
+     "rate": "0.05"
+    },
+    {
+     "balance": "779663.12",
+     "date": "2032-06-28",
+     "interest": "3262.50",
+     "payment": "6599.56",
+     "period": 77,
+     "principal": "3337.06",
+     "rate": "0.05"
+    },
+    {
+     "balance": "776312.16",
+     "date": "2032-07-28",
+     "interest": "3248.60",
+     "payment": "6599.56",
+     "period": 78,
+     "principal": "3350.96",
+     "rate": "0.05"
+    },
+    {
+     "balance": "772947.23",
+     "date": "2032-08-28",
+     "interest": "3234.63",
+     "payment": "6599.56",
+     "period": 79,
+     "principal": "3364.93",
+     "rate": "0.05"
+    },
+    {
+     "balance": "769568.28",
+     "date": "2032-09-28",
+     "interest": "3220.61",
+     "payment": "6599.56",
+     "period": 80,
+     "principal": "3378.95",
+     "rate": "0.05"
+    },
+    {
+     "balance": "766175.25",
+     "date": "2032-10-28",
+     "interest": "3206.53",
+     "payment": "6599.56",
+     "period": 81,
+     "principal": "3393.03",
+     "rate": "0.05"
+    },
+    {
+     "balance": "762768.09",
+     "date": "2032-11-28",
+     "interest": "3192.40",
+     "payment": "6599.56",
+     "period": 82,
+     "principal": "3407.16",
+     "rate": "0.05"
+    },
+    {
+     "balance": "759346.73",
+     "date": "2032-12-28",
+     "interest": "3178.20",
+     "payment": "6599.56",
+     "period": 83,
+     "principal": "3421.36",
+     "rate": "0.05"
+    },
+    {
+     "balance": "755911.11",
+     "date": "2033-01-28",
+     "interest": "3163.94",
+     "payment": "6599.56",
+     "period": 84,
+     "principal": "3435.62",
+     "rate": "0.05"
+    },
+    {
+     "balance": "752461.18",
+     "date": "2033-02-28",
+     "interest": "3149.63",
+     "payment": "6599.56",
+     "period": 85,
+     "principal": "3449.93",
+     "rate": "0.05"
+    },
+    {
+     "balance": "748996.87",
+     "date": "2033-03-28",
+     "interest": "3135.25",
+     "payment": "6599.56",
+     "period": 86,
+     "principal": "3464.31",
+     "rate": "0.05"
+    },
+    {
+     "balance": "745518.13",
+     "date": "2033-04-28",
+     "interest": "3120.82",
+     "payment": "6599.56",
+     "period": 87,
+     "principal": "3478.74",
+     "rate": "0.05"
+    },
+    {
+     "balance": "742024.90",
+     "date": "2033-05-28",
+     "interest": "3106.33",
+     "payment": "6599.56",
+     "period": 88,
+     "principal": "3493.23",
+     "rate": "0.05"
+    },
+    {
+     "balance": "738517.11",
+     "date": "2033-06-28",
+     "interest": "3091.77",
+     "payment": "6599.56",
+     "period": 89,
+     "principal": "3507.79",
+     "rate": "0.05"
+    },
+    {
+     "balance": "734994.70",
+     "date": "2033-07-28",
+     "interest": "3077.15",
+     "payment": "6599.56",
+     "period": 90,
+     "principal": "3522.41",
+     "rate": "0.05"
+    },
+    {
+     "balance": "731457.62",
+     "date": "2033-08-28",
+     "interest": "3062.48",
+     "payment": "6599.56",
+     "period": 91,
+     "principal": "3537.08",
+     "rate": "0.05"
+    },
+    {
+     "balance": "727905.80",
+     "date": "2033-09-28",
+     "interest": "3047.74",
+     "payment": "6599.56",
+     "period": 92,
+     "principal": "3551.82",
+     "rate": "0.05"
+    },
+    {
+     "balance": "724339.18",
+     "date": "2033-10-28",
+     "interest": "3032.94",
+     "payment": "6599.56",
+     "period": 93,
+     "principal": "3566.62",
+     "rate": "0.05"
+    },
+    {
+     "balance": "720757.70",
+     "date": "2033-11-28",
+     "interest": "3018.08",
+     "payment": "6599.56",
+     "period": 94,
+     "principal": "3581.48",
+     "rate": "0.05"
+    },
+    {
+     "balance": "717161.30",
+     "date": "2033-12-28",
+     "interest": "3003.16",
+     "payment": "6599.56",
+     "period": 95,
+     "principal": "3596.40",
+     "rate": "0.05"
+    },
+    {
+     "balance": "713549.91",
+     "date": "2034-01-28",
+     "interest": "2988.17",
+     "payment": "6599.56",
+     "period": 96,
+     "principal": "3611.39",
+     "rate": "0.05"
+    },
+    {
+     "balance": "709923.47",
+     "date": "2034-02-28",
+     "interest": "2973.12",
+     "payment": "6599.56",
+     "period": 97,
+     "principal": "3626.44",
+     "rate": "0.05"
+    },
+    {
+     "balance": "706281.92",
+     "date": "2034-03-28",
+     "interest": "2958.01",
+     "payment": "6599.56",
+     "period": 98,
+     "principal": "3641.55",
+     "rate": "0.05"
+    },
+    {
+     "balance": "702625.20",
+     "date": "2034-04-28",
+     "interest": "2942.84",
+     "payment": "6599.56",
+     "period": 99,
+     "principal": "3656.72",
+     "rate": "0.05"
+    },
+    {
+     "balance": "698953.25",
+     "date": "2034-05-28",
+     "interest": "2927.61",
+     "payment": "6599.56",
+     "period": 100,
+     "principal": "3671.95",
+     "rate": "0.05"
+    },
+    {
+     "balance": "695266.00",
+     "date": "2034-06-28",
+     "interest": "2912.31",
+     "payment": "6599.56",
+     "period": 101,
+     "principal": "3687.25",
+     "rate": "0.05"
+    },
+    {
+     "balance": "691563.38",
+     "date": "2034-07-28",
+     "interest": "2896.94",
+     "payment": "6599.56",
+     "period": 102,
+     "principal": "3702.62",
+     "rate": "0.05"
+    },
+    {
+     "balance": "687845.33",
+     "date": "2034-08-28",
+     "interest": "2881.51",
+     "payment": "6599.56",
+     "period": 103,
+     "principal": "3718.05",
+     "rate": "0.05"
+    },
+    {
+     "balance": "684111.79",
+     "date": "2034-09-28",
+     "interest": "2866.02",
+     "payment": "6599.56",
+     "period": 104,
+     "principal": "3733.54",
+     "rate": "0.05"
+    },
+    {
+     "balance": "680362.70",
+     "date": "2034-10-28",
+     "interest": "2850.47",
+     "payment": "6599.56",
+     "period": 105,
+     "principal": "3749.09",
+     "rate": "0.05"
+    },
+    {
+     "balance": "676597.98",
+     "date": "2034-11-28",
+     "interest": "2834.84",
+     "payment": "6599.56",
+     "period": 106,
+     "principal": "3764.72",
+     "rate": "0.05"
+    },
+    {
+     "balance": "672817.58",
+     "date": "2034-12-28",
+     "interest": "2819.16",
+     "payment": "6599.56",
+     "period": 107,
+     "principal": "3780.40",
+     "rate": "0.05"
+    },
+    {
+     "balance": "669021.43",
+     "date": "2035-01-28",
+     "interest": "2803.41",
+     "payment": "6599.56",
+     "period": 108,
+     "principal": "3796.15",
+     "rate": "0.05"
+    },
+    {
+     "balance": "665209.46",
+     "date": "2035-02-28",
+     "interest": "2787.59",
+     "payment": "6599.56",
+     "period": 109,
+     "principal": "3811.97",
+     "rate": "0.05"
+    },
+    {
+     "balance": "661381.61",
+     "date": "2035-03-28",
+     "interest": "2771.71",
+     "payment": "6599.56",
+     "period": 110,
+     "principal": "3827.85",
+     "rate": "0.05"
+    },
+    {
+     "balance": "657537.81",
+     "date": "2035-04-28",
+     "interest": "2755.76",
+     "payment": "6599.56",
+     "period": 111,
+     "principal": "3843.80",
+     "rate": "0.05"
+    },
+    {
+     "balance": "653677.99",
+     "date": "2035-05-28",
+     "interest": "2739.74",
+     "payment": "6599.56",
+     "period": 112,
+     "principal": "3859.82",
+     "rate": "0.05"
+    },
+    {
+     "balance": "649802.09",
+     "date": "2035-06-28",
+     "interest": "2723.66",
+     "payment": "6599.56",
+     "period": 113,
+     "principal": "3875.90",
+     "rate": "0.05"
+    },
+    {
+     "balance": "645910.04",
+     "date": "2035-07-28",
+     "interest": "2707.51",
+     "payment": "6599.56",
+     "period": 114,
+     "principal": "3892.05",
+     "rate": "0.05"
+    },
+    {
+     "balance": "642001.77",
+     "date": "2035-08-28",
+     "interest": "2691.29",
+     "payment": "6599.56",
+     "period": 115,
+     "principal": "3908.27",
+     "rate": "0.05"
+    },
+    {
+     "balance": "638077.22",
+     "date": "2035-09-28",
+     "interest": "2675.01",
+     "payment": "6599.56",
+     "period": 116,
+     "principal": "3924.55",
+     "rate": "0.05"
+    },
+    {
+     "balance": "634136.32",
+     "date": "2035-10-28",
+     "interest": "2658.66",
+     "payment": "6599.56",
+     "period": 117,
+     "principal": "3940.90",
+     "rate": "0.05"
+    },
+    {
+     "balance": "630178.99",
+     "date": "2035-11-28",
+     "interest": "2642.23",
+     "payment": "6599.56",
+     "period": 118,
+     "principal": "3957.33",
+     "rate": "0.05"
+    },
+    {
+     "balance": "626205.18",
+     "date": "2035-12-28",
+     "interest": "2625.75",
+     "payment": "6599.56",
+     "period": 119,
+     "principal": "3973.81",
+     "rate": "0.05"
+    },
+    {
+     "balance": "622214.81",
+     "date": "2036-01-28",
+     "interest": "2609.19",
+     "payment": "6599.56",
+     "period": 120,
+     "principal": "3990.37",
+     "rate": "0.05"
+    },
+    {
+     "balance": "618207.81",
+     "date": "2036-02-28",
+     "interest": "2592.56",
+     "payment": "6599.56",
+     "period": 121,
+     "principal": "4007.00",
+     "rate": "0.05"
+    },
+    {
+     "balance": "614184.12",
+     "date": "2036-03-28",
+     "interest": "2575.87",
+     "payment": "6599.56",
+     "period": 122,
+     "principal": "4023.69",
+     "rate": "0.05"
+    },
+    {
+     "balance": "610143.66",
+     "date": "2036-04-28",
+     "interest": "2559.10",
+     "payment": "6599.56",
+     "period": 123,
+     "principal": "4040.46",
+     "rate": "0.05"
+    },
+    {
+     "balance": "606086.37",
+     "date": "2036-05-28",
+     "interest": "2542.27",
+     "payment": "6599.56",
+     "period": 124,
+     "principal": "4057.29",
+     "rate": "0.05"
+    },
+    {
+     "balance": "602012.17",
+     "date": "2036-06-28",
+     "interest": "2525.36",
+     "payment": "6599.56",
+     "period": 125,
+     "principal": "4074.20",
+     "rate": "0.05"
+    },
+    {
+     "balance": "597920.99",
+     "date": "2036-07-28",
+     "interest": "2508.38",
+     "payment": "6599.56",
+     "period": 126,
+     "principal": "4091.18",
+     "rate": "0.05"
+    },
+    {
+     "balance": "593812.77",
+     "date": "2036-08-28",
+     "interest": "2491.34",
+     "payment": "6599.56",
+     "period": 127,
+     "principal": "4108.22",
+     "rate": "0.05"
+    },
+    {
+     "balance": "589687.43",
+     "date": "2036-09-28",
+     "interest": "2474.22",
+     "payment": "6599.56",
+     "period": 128,
+     "principal": "4125.34",
+     "rate": "0.05"
+    },
+    {
+     "balance": "585544.90",
+     "date": "2036-10-28",
+     "interest": "2457.03",
+     "payment": "6599.56",
+     "period": 129,
+     "principal": "4142.53",
+     "rate": "0.05"
+    },
+    {
+     "balance": "581385.11",
+     "date": "2036-11-28",
+     "interest": "2439.77",
+     "payment": "6599.56",
+     "period": 130,
+     "principal": "4159.79",
+     "rate": "0.05"
+    },
+    {
+     "balance": "577207.99",
+     "date": "2036-12-28",
+     "interest": "2422.44",
+     "payment": "6599.56",
+     "period": 131,
+     "principal": "4177.12",
+     "rate": "0.05"
+    },
+    {
+     "balance": "573013.46",
+     "date": "2037-01-28",
+     "interest": "2405.03",
+     "payment": "6599.56",
+     "period": 132,
+     "principal": "4194.53",
+     "rate": "0.05"
+    },
+    {
+     "balance": "568801.46",
+     "date": "2037-02-28",
+     "interest": "2387.56",
+     "payment": "6599.56",
+     "period": 133,
+     "principal": "4212.00",
+     "rate": "0.05"
+    },
+    {
+     "balance": "564571.91",
+     "date": "2037-03-28",
+     "interest": "2370.01",
+     "payment": "6599.56",
+     "period": 134,
+     "principal": "4229.55",
+     "rate": "0.05"
+    },
+    {
+     "balance": "560324.73",
+     "date": "2037-04-28",
+     "interest": "2352.38",
+     "payment": "6599.56",
+     "period": 135,
+     "principal": "4247.18",
+     "rate": "0.05"
+    },
+    {
+     "balance": "556059.86",
+     "date": "2037-05-28",
+     "interest": "2334.69",
+     "payment": "6599.56",
+     "period": 136,
+     "principal": "4264.87",
+     "rate": "0.05"
+    },
+    {
+     "balance": "551777.22",
+     "date": "2037-06-28",
+     "interest": "2316.92",
+     "payment": "6599.56",
+     "period": 137,
+     "principal": "4282.64",
+     "rate": "0.05"
+    },
+    {
+     "balance": "547476.73",
+     "date": "2037-07-28",
+     "interest": "2299.07",
+     "payment": "6599.56",
+     "period": 138,
+     "principal": "4300.49",
+     "rate": "0.05"
+    },
+    {
+     "balance": "543158.32",
+     "date": "2037-08-28",
+     "interest": "2281.15",
+     "payment": "6599.56",
+     "period": 139,
+     "principal": "4318.41",
+     "rate": "0.05"
+    },
+    {
+     "balance": "538821.92",
+     "date": "2037-09-28",
+     "interest": "2263.16",
+     "payment": "6599.56",
+     "period": 140,
+     "principal": "4336.40",
+     "rate": "0.05"
+    },
+    {
+     "balance": "534467.45",
+     "date": "2037-10-28",
+     "interest": "2245.09",
+     "payment": "6599.56",
+     "period": 141,
+     "principal": "4354.47",
+     "rate": "0.05"
+    },
+    {
+     "balance": "530094.84",
+     "date": "2037-11-28",
+     "interest": "2226.95",
+     "payment": "6599.56",
+     "period": 142,
+     "principal": "4372.61",
+     "rate": "0.05"
+    },
+    {
+     "balance": "525704.01",
+     "date": "2037-12-28",
+     "interest": "2208.73",
+     "payment": "6599.56",
+     "period": 143,
+     "principal": "4390.83",
+     "rate": "0.05"
+    },
+    {
+     "balance": "521294.88",
+     "date": "2038-01-28",
+     "interest": "2190.43",
+     "payment": "6599.56",
+     "period": 144,
+     "principal": "4409.13",
+     "rate": "0.05"
+    },
+    {
+     "balance": "516867.38",
+     "date": "2038-02-28",
+     "interest": "2172.06",
+     "payment": "6599.56",
+     "period": 145,
+     "principal": "4427.50",
+     "rate": "0.05"
+    },
+    {
+     "balance": "512421.43",
+     "date": "2038-03-28",
+     "interest": "2153.61",
+     "payment": "6599.56",
+     "period": 146,
+     "principal": "4445.95",
+     "rate": "0.05"
+    },
+    {
+     "balance": "507956.96",
+     "date": "2038-04-28",
+     "interest": "2135.09",
+     "payment": "6599.56",
+     "period": 147,
+     "principal": "4464.47",
+     "rate": "0.05"
+    },
+    {
+     "balance": "503473.89",
+     "date": "2038-05-28",
+     "interest": "2116.49",
+     "payment": "6599.56",
+     "period": 148,
+     "principal": "4483.07",
+     "rate": "0.05"
+    },
+    {
+     "balance": "498972.14",
+     "date": "2038-06-28",
+     "interest": "2097.81",
+     "payment": "6599.56",
+     "period": 149,
+     "principal": "4501.75",
+     "rate": "0.05"
+    },
+    {
+     "balance": "494451.63",
+     "date": "2038-07-28",
+     "interest": "2079.05",
+     "payment": "6599.56",
+     "period": 150,
+     "principal": "4520.51",
+     "rate": "0.05"
+    },
+    {
+     "balance": "489912.29",
+     "date": "2038-08-28",
+     "interest": "2060.22",
+     "payment": "6599.56",
+     "period": 151,
+     "principal": "4539.34",
+     "rate": "0.05"
+    },
+    {
+     "balance": "485354.03",
+     "date": "2038-09-28",
+     "interest": "2041.30",
+     "payment": "6599.56",
+     "period": 152,
+     "principal": "4558.26",
+     "rate": "0.05"
+    },
+    {
+     "balance": "480776.78",
+     "date": "2038-10-28",
+     "interest": "2022.31",
+     "payment": "6599.56",
+     "period": 153,
+     "principal": "4577.25",
+     "rate": "0.05"
+    },
+    {
+     "balance": "476180.46",
+     "date": "2038-11-28",
+     "interest": "2003.24",
+     "payment": "6599.56",
+     "period": 154,
+     "principal": "4596.32",
+     "rate": "0.05"
+    },
+    {
+     "balance": "471564.99",
+     "date": "2038-12-28",
+     "interest": "1984.09",
+     "payment": "6599.56",
+     "period": 155,
+     "principal": "4615.47",
+     "rate": "0.05"
+    },
+    {
+     "balance": "466930.28",
+     "date": "2039-01-28",
+     "interest": "1964.85",
+     "payment": "6599.56",
+     "period": 156,
+     "principal": "4634.71",
+     "rate": "0.05"
+    },
+    {
+     "balance": "462276.26",
+     "date": "2039-02-28",
+     "interest": "1945.54",
+     "payment": "6599.56",
+     "period": 157,
+     "principal": "4654.02",
+     "rate": "0.05"
+    },
+    {
+     "balance": "457602.85",
+     "date": "2039-03-28",
+     "interest": "1926.15",
+     "payment": "6599.56",
+     "period": 158,
+     "principal": "4673.41",
+     "rate": "0.05"
+    },
+    {
+     "balance": "452909.97",
+     "date": "2039-04-28",
+     "interest": "1906.68",
+     "payment": "6599.56",
+     "period": 159,
+     "principal": "4692.88",
+     "rate": "0.05"
+    },
+    {
+     "balance": "448197.53",
+     "date": "2039-05-28",
+     "interest": "1887.12",
+     "payment": "6599.56",
+     "period": 160,
+     "principal": "4712.44",
+     "rate": "0.05"
+    },
+    {
+     "balance": "443465.46",
+     "date": "2039-06-28",
+     "interest": "1867.49",
+     "payment": "6599.56",
+     "period": 161,
+     "principal": "4732.07",
+     "rate": "0.05"
+    },
+    {
+     "balance": "438713.67",
+     "date": "2039-07-28",
+     "interest": "1847.77",
+     "payment": "6599.56",
+     "period": 162,
+     "principal": "4751.79",
+     "rate": "0.05"
+    },
+    {
+     "balance": "433942.08",
+     "date": "2039-08-28",
+     "interest": "1827.97",
+     "payment": "6599.56",
+     "period": 163,
+     "principal": "4771.59",
+     "rate": "0.05"
+    },
+    {
+     "balance": "429150.61",
+     "date": "2039-09-28",
+     "interest": "1808.09",
+     "payment": "6599.56",
+     "period": 164,
+     "principal": "4791.47",
+     "rate": "0.05"
+    },
+    {
+     "balance": "424339.18",
+     "date": "2039-10-28",
+     "interest": "1788.13",
+     "payment": "6599.56",
+     "period": 165,
+     "principal": "4811.43",
+     "rate": "0.05"
+    },
+    {
+     "balance": "419507.70",
+     "date": "2039-11-28",
+     "interest": "1768.08",
+     "payment": "6599.56",
+     "period": 166,
+     "principal": "4831.48",
+     "rate": "0.05"
+    },
+    {
+     "balance": "414656.09",
+     "date": "2039-12-28",
+     "interest": "1747.95",
+     "payment": "6599.56",
+     "period": 167,
+     "principal": "4851.61",
+     "rate": "0.05"
+    },
+    {
+     "balance": "409784.26",
+     "date": "2040-01-28",
+     "interest": "1727.73",
+     "payment": "6599.56",
+     "period": 168,
+     "principal": "4871.83",
+     "rate": "0.05"
+    },
+    {
+     "balance": "404892.13",
+     "date": "2040-02-28",
+     "interest": "1707.43",
+     "payment": "6599.56",
+     "period": 169,
+     "principal": "4892.13",
+     "rate": "0.05"
+    },
+    {
+     "balance": "399979.62",
+     "date": "2040-03-28",
+     "interest": "1687.05",
+     "payment": "6599.56",
+     "period": 170,
+     "principal": "4912.51",
+     "rate": "0.05"
+    },
+    {
+     "balance": "395046.64",
+     "date": "2040-04-28",
+     "interest": "1666.58",
+     "payment": "6599.56",
+     "period": 171,
+     "principal": "4932.98",
+     "rate": "0.05"
+    },
+    {
+     "balance": "390093.11",
+     "date": "2040-05-28",
+     "interest": "1646.03",
+     "payment": "6599.56",
+     "period": 172,
+     "principal": "4953.53",
+     "rate": "0.05"
+    },
+    {
+     "balance": "385118.94",
+     "date": "2040-06-28",
+     "interest": "1625.39",
+     "payment": "6599.56",
+     "period": 173,
+     "principal": "4974.17",
+     "rate": "0.05"
+    },
+    {
+     "balance": "380124.04",
+     "date": "2040-07-28",
+     "interest": "1604.66",
+     "payment": "6599.56",
+     "period": 174,
+     "principal": "4994.90",
+     "rate": "0.05"
+    },
+    {
+     "balance": "375108.33",
+     "date": "2040-08-28",
+     "interest": "1583.85",
+     "payment": "6599.56",
+     "period": 175,
+     "principal": "5015.71",
+     "rate": "0.05"
+    },
+    {
+     "balance": "370071.72",
+     "date": "2040-09-28",
+     "interest": "1562.95",
+     "payment": "6599.56",
+     "period": 176,
+     "principal": "5036.61",
+     "rate": "0.05"
+    },
+    {
+     "balance": "365014.13",
+     "date": "2040-10-28",
+     "interest": "1541.97",
+     "payment": "6599.56",
+     "period": 177,
+     "principal": "5057.59",
+     "rate": "0.05"
+    },
+    {
+     "balance": "359935.46",
+     "date": "2040-11-28",
+     "interest": "1520.89",
+     "payment": "6599.56",
+     "period": 178,
+     "principal": "5078.67",
+     "rate": "0.05"
+    },
+    {
+     "balance": "354835.63",
+     "date": "2040-12-28",
+     "interest": "1499.73",
+     "payment": "6599.56",
+     "period": 179,
+     "principal": "5099.83",
+     "rate": "0.05"
+    },
+    {
+     "balance": "349714.55",
+     "date": "2041-01-28",
+     "interest": "1478.48",
+     "payment": "6599.56",
+     "period": 180,
+     "principal": "5121.08",
+     "rate": "0.05"
+    },
+    {
+     "balance": "344572.13",
+     "date": "2041-02-28",
+     "interest": "1457.14",
+     "payment": "6599.56",
+     "period": 181,
+     "principal": "5142.42",
+     "rate": "0.05"
+    },
+    {
+     "balance": "339408.29",
+     "date": "2041-03-28",
+     "interest": "1435.72",
+     "payment": "6599.56",
+     "period": 182,
+     "principal": "5163.84",
+     "rate": "0.05"
+    },
+    {
+     "balance": "334222.93",
+     "date": "2041-04-28",
+     "interest": "1414.20",
+     "payment": "6599.56",
+     "period": 183,
+     "principal": "5185.36",
+     "rate": "0.05"
+    },
+    {
+     "balance": "329015.97",
+     "date": "2041-05-28",
+     "interest": "1392.60",
+     "payment": "6599.56",
+     "period": 184,
+     "principal": "5206.96",
+     "rate": "0.05"
+    },
+    {
+     "balance": "323787.31",
+     "date": "2041-06-28",
+     "interest": "1370.90",
+     "payment": "6599.56",
+     "period": 185,
+     "principal": "5228.66",
+     "rate": "0.05"
+    },
+    {
+     "balance": "318536.86",
+     "date": "2041-07-28",
+     "interest": "1349.11",
+     "payment": "6599.56",
+     "period": 186,
+     "principal": "5250.45",
+     "rate": "0.05"
+    },
+    {
+     "balance": "313264.54",
+     "date": "2041-08-28",
+     "interest": "1327.24",
+     "payment": "6599.56",
+     "period": 187,
+     "principal": "5272.32",
+     "rate": "0.05"
+    },
+    {
+     "balance": "307970.25",
+     "date": "2041-09-28",
+     "interest": "1305.27",
+     "payment": "6599.56",
+     "period": 188,
+     "principal": "5294.29",
+     "rate": "0.05"
+    },
+    {
+     "balance": "302653.90",
+     "date": "2041-10-28",
+     "interest": "1283.21",
+     "payment": "6599.56",
+     "period": 189,
+     "principal": "5316.35",
+     "rate": "0.05"
+    },
+    {
+     "balance": "297315.40",
+     "date": "2041-11-28",
+     "interest": "1261.06",
+     "payment": "6599.56",
+     "period": 190,
+     "principal": "5338.50",
+     "rate": "0.05"
+    },
+    {
+     "balance": "291954.65",
+     "date": "2041-12-28",
+     "interest": "1238.81",
+     "payment": "6599.56",
+     "period": 191,
+     "principal": "5360.75",
+     "rate": "0.05"
+    },
+    {
+     "balance": "286571.57",
+     "date": "2042-01-28",
+     "interest": "1216.48",
+     "payment": "6599.56",
+     "period": 192,
+     "principal": "5383.08",
+     "rate": "0.05"
+    },
+    {
+     "balance": "281166.06",
+     "date": "2042-02-28",
+     "interest": "1194.05",
+     "payment": "6599.56",
+     "period": 193,
+     "principal": "5405.51",
+     "rate": "0.05"
+    },
+    {
+     "balance": "275738.03",
+     "date": "2042-03-28",
+     "interest": "1171.53",
+     "payment": "6599.56",
+     "period": 194,
+     "principal": "5428.03",
+     "rate": "0.05"
+    },
+    {
+     "balance": "270287.38",
+     "date": "2042-04-28",
+     "interest": "1148.91",
+     "payment": "6599.56",
+     "period": 195,
+     "principal": "5450.65",
+     "rate": "0.05"
+    },
+    {
+     "balance": "264814.02",
+     "date": "2042-05-28",
+     "interest": "1126.20",
+     "payment": "6599.56",
+     "period": 196,
+     "principal": "5473.36",
+     "rate": "0.05"
+    },
+    {
+     "balance": "259317.85",
+     "date": "2042-06-28",
+     "interest": "1103.39",
+     "payment": "6599.56",
+     "period": 197,
+     "principal": "5496.17",
+     "rate": "0.05"
+    },
+    {
+     "balance": "253798.78",
+     "date": "2042-07-28",
+     "interest": "1080.49",
+     "payment": "6599.56",
+     "period": 198,
+     "principal": "5519.07",
+     "rate": "0.05"
+    },
+    {
+     "balance": "248256.71",
+     "date": "2042-08-28",
+     "interest": "1057.49",
+     "payment": "6599.56",
+     "period": 199,
+     "principal": "5542.07",
+     "rate": "0.05"
+    },
+    {
+     "balance": "242691.55",
+     "date": "2042-09-28",
+     "interest": "1034.40",
+     "payment": "6599.56",
+     "period": 200,
+     "principal": "5565.16",
+     "rate": "0.05"
+    },
+    {
+     "balance": "237103.20",
+     "date": "2042-10-28",
+     "interest": "1011.21",
+     "payment": "6599.56",
+     "period": 201,
+     "principal": "5588.35",
+     "rate": "0.05"
+    },
+    {
+     "balance": "231491.57",
+     "date": "2042-11-28",
+     "interest": "987.93",
+     "payment": "6599.56",
+     "period": 202,
+     "principal": "5611.63",
+     "rate": "0.05"
+    },
+    {
+     "balance": "225856.56",
+     "date": "2042-12-28",
+     "interest": "964.55",
+     "payment": "6599.56",
+     "period": 203,
+     "principal": "5635.01",
+     "rate": "0.05"
+    },
+    {
+     "balance": "220198.07",
+     "date": "2043-01-28",
+     "interest": "941.07",
+     "payment": "6599.56",
+     "period": 204,
+     "principal": "5658.49",
+     "rate": "0.05"
+    },
+    {
+     "balance": "214516.00",
+     "date": "2043-02-28",
+     "interest": "917.49",
+     "payment": "6599.56",
+     "period": 205,
+     "principal": "5682.07",
+     "rate": "0.05"
+    },
+    {
+     "balance": "208810.26",
+     "date": "2043-03-28",
+     "interest": "893.82",
+     "payment": "6599.56",
+     "period": 206,
+     "principal": "5705.74",
+     "rate": "0.05"
+    },
+    {
+     "balance": "203080.74",
+     "date": "2043-04-28",
+     "interest": "870.04",
+     "payment": "6599.56",
+     "period": 207,
+     "principal": "5729.52",
+     "rate": "0.05"
+    },
+    {
+     "balance": "197327.35",
+     "date": "2043-05-28",
+     "interest": "846.17",
+     "payment": "6599.56",
+     "period": 208,
+     "principal": "5753.39",
+     "rate": "0.05"
+    },
+    {
+     "balance": "191549.99",
+     "date": "2043-06-28",
+     "interest": "822.20",
+     "payment": "6599.56",
+     "period": 209,
+     "principal": "5777.36",
+     "rate": "0.05"
+    },
+    {
+     "balance": "185748.55",
+     "date": "2043-07-28",
+     "interest": "798.12",
+     "payment": "6599.56",
+     "period": 210,
+     "principal": "5801.44",
+     "rate": "0.05"
+    },
+    {
+     "balance": "179922.94",
+     "date": "2043-08-28",
+     "interest": "773.95",
+     "payment": "6599.56",
+     "period": 211,
+     "principal": "5825.61",
+     "rate": "0.05"
+    },
+    {
+     "balance": "174073.06",
+     "date": "2043-09-28",
+     "interest": "749.68",
+     "payment": "6599.56",
+     "period": 212,
+     "principal": "5849.88",
+     "rate": "0.05"
+    },
+    {
+     "balance": "168198.80",
+     "date": "2043-10-28",
+     "interest": "725.30",
+     "payment": "6599.56",
+     "period": 213,
+     "principal": "5874.26",
+     "rate": "0.05"
+    },
+    {
+     "balance": "162300.07",
+     "date": "2043-11-28",
+     "interest": "700.83",
+     "payment": "6599.56",
+     "period": 214,
+     "principal": "5898.73",
+     "rate": "0.05"
+    },
+    {
+     "balance": "156376.76",
+     "date": "2043-12-28",
+     "interest": "676.25",
+     "payment": "6599.56",
+     "period": 215,
+     "principal": "5923.31",
+     "rate": "0.05"
+    },
+    {
+     "balance": "150428.77",
+     "date": "2044-01-28",
+     "interest": "651.57",
+     "payment": "6599.56",
+     "period": 216,
+     "principal": "5947.99",
+     "rate": "0.05"
+    },
+    {
+     "balance": "144456.00",
+     "date": "2044-02-28",
+     "interest": "626.79",
+     "payment": "6599.56",
+     "period": 217,
+     "principal": "5972.77",
+     "rate": "0.05"
+    },
+    {
+     "balance": "138458.34",
+     "date": "2044-03-28",
+     "interest": "601.90",
+     "payment": "6599.56",
+     "period": 218,
+     "principal": "5997.66",
+     "rate": "0.05"
+    },
+    {
+     "balance": "132435.69",
+     "date": "2044-04-28",
+     "interest": "576.91",
+     "payment": "6599.56",
+     "period": 219,
+     "principal": "6022.65",
+     "rate": "0.05"
+    },
+    {
+     "balance": "126387.95",
+     "date": "2044-05-28",
+     "interest": "551.82",
+     "payment": "6599.56",
+     "period": 220,
+     "principal": "6047.74",
+     "rate": "0.05"
+    },
+    {
+     "balance": "120315.01",
+     "date": "2044-06-28",
+     "interest": "526.62",
+     "payment": "6599.56",
+     "period": 221,
+     "principal": "6072.94",
+     "rate": "0.05"
+    },
+    {
+     "balance": "114216.76",
+     "date": "2044-07-28",
+     "interest": "501.31",
+     "payment": "6599.56",
+     "period": 222,
+     "principal": "6098.25",
+     "rate": "0.05"
+    },
+    {
+     "balance": "108093.10",
+     "date": "2044-08-28",
+     "interest": "475.90",
+     "payment": "6599.56",
+     "period": 223,
+     "principal": "6123.66",
+     "rate": "0.05"
+    },
+    {
+     "balance": "101943.93",
+     "date": "2044-09-28",
+     "interest": "450.39",
+     "payment": "6599.56",
+     "period": 224,
+     "principal": "6149.17",
+     "rate": "0.05"
+    },
+    {
+     "balance": "95769.14",
+     "date": "2044-10-28",
+     "interest": "424.77",
+     "payment": "6599.56",
+     "period": 225,
+     "principal": "6174.79",
+     "rate": "0.05"
+    },
+    {
+     "balance": "89568.62",
+     "date": "2044-11-28",
+     "interest": "399.04",
+     "payment": "6599.56",
+     "period": 226,
+     "principal": "6200.52",
+     "rate": "0.05"
+    },
+    {
+     "balance": "83342.26",
+     "date": "2044-12-28",
+     "interest": "373.20",
+     "payment": "6599.56",
+     "period": 227,
+     "principal": "6226.36",
+     "rate": "0.05"
+    },
+    {
+     "balance": "77089.96",
+     "date": "2045-01-28",
+     "interest": "347.26",
+     "payment": "6599.56",
+     "period": 228,
+     "principal": "6252.30",
+     "rate": "0.05"
+    },
+    {
+     "balance": "70811.61",
+     "date": "2045-02-28",
+     "interest": "321.21",
+     "payment": "6599.56",
+     "period": 229,
+     "principal": "6278.35",
+     "rate": "0.05"
+    },
+    {
+     "balance": "64507.10",
+     "date": "2045-03-28",
+     "interest": "295.05",
+     "payment": "6599.56",
+     "period": 230,
+     "principal": "6304.51",
+     "rate": "0.05"
+    },
+    {
+     "balance": "58176.32",
+     "date": "2045-04-28",
+     "interest": "268.78",
+     "payment": "6599.56",
+     "period": 231,
+     "principal": "6330.78",
+     "rate": "0.05"
+    },
+    {
+     "balance": "51819.16",
+     "date": "2045-05-28",
+     "interest": "242.40",
+     "payment": "6599.56",
+     "period": 232,
+     "principal": "6357.16",
+     "rate": "0.05"
+    },
+    {
+     "balance": "45435.51",
+     "date": "2045-06-28",
+     "interest": "215.91",
+     "payment": "6599.56",
+     "period": 233,
+     "principal": "6383.65",
+     "rate": "0.05"
+    },
+    {
+     "balance": "39025.26",
+     "date": "2045-07-28",
+     "interest": "189.31",
+     "payment": "6599.56",
+     "period": 234,
+     "principal": "6410.25",
+     "rate": "0.05"
+    },
+    {
+     "balance": "32588.31",
+     "date": "2045-08-28",
+     "interest": "162.61",
+     "payment": "6599.56",
+     "period": 235,
+     "principal": "6436.95",
+     "rate": "0.05"
+    },
+    {
+     "balance": "26124.53",
+     "date": "2045-09-28",
+     "interest": "135.78",
+     "payment": "6599.56",
+     "period": 236,
+     "principal": "6463.78",
+     "rate": "0.05"
+    },
+    {
+     "balance": "19633.82",
+     "date": "2045-10-28",
+     "interest": "108.85",
+     "payment": "6599.56",
+     "period": 237,
+     "principal": "6490.71",
+     "rate": "0.05"
+    },
+    {
+     "balance": "13116.07",
+     "date": "2045-11-28",
+     "interest": "81.81",
+     "payment": "6599.56",
+     "period": 238,
+     "principal": "6517.75",
+     "rate": "0.05"
+    },
+    {
+     "balance": "6571.16",
+     "date": "2045-12-28",
+     "interest": "54.65",
+     "payment": "6599.56",
+     "period": 239,
+     "principal": "6544.91",
+     "rate": "0.05"
+    },
+    {
+     "balance": "0.00",
+     "date": "2046-01-28",
+     "interest": "27.38",
+     "payment": "6598.54",
+     "period": 240,
+     "principal": "6571.16",
+     "rate": "0.05"
+    }
+   ],
+   "total_interest": "583893.38",
+   "total_payment": "1583893.38",
+   "value": {
+    "method": "annuity",
+    "periods": 240,
+    "principal": "1000000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-01-31"
+   }
+  },
+  {
+   "instalment": "10165.98",
+   "note": "等额本息 over 12 months at an LPR-like 3.05%; month ends from 31 January keep the 31st where the month has one",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "110139.02",
+     "date": "2026-02-28",
+     "interest": "305.00",
+     "payment": "10165.98",
+     "period": 1,
+     "principal": "9860.98",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "100252.98",
+     "date": "2026-03-28",
+     "interest": "279.94",
+     "payment": "10165.98",
+     "period": 2,
+     "principal": "9886.04",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "90341.81",
+     "date": "2026-04-28",
+     "interest": "254.81",
+     "payment": "10165.98",
+     "period": 3,
+     "principal": "9911.17",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "80405.45",
+     "date": "2026-05-28",
+     "interest": "229.62",
+     "payment": "10165.98",
+     "period": 4,
+     "principal": "9936.36",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "70443.83",
+     "date": "2026-06-28",
+     "interest": "204.36",
+     "payment": "10165.98",
+     "period": 5,
+     "principal": "9961.62",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "60456.89",
+     "date": "2026-07-28",
+     "interest": "179.04",
+     "payment": "10165.98",
+     "period": 6,
+     "principal": "9986.94",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "50444.57",
+     "date": "2026-08-28",
+     "interest": "153.66",
+     "payment": "10165.98",
+     "period": 7,
+     "principal": "10012.32",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "40406.80",
+     "date": "2026-09-28",
+     "interest": "128.21",
+     "payment": "10165.98",
+     "period": 8,
+     "principal": "10037.77",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "30343.52",
+     "date": "2026-10-28",
+     "interest": "102.70",
+     "payment": "10165.98",
+     "period": 9,
+     "principal": "10063.28",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "20254.66",
+     "date": "2026-11-28",
+     "interest": "77.12",
+     "payment": "10165.98",
+     "period": 10,
+     "principal": "10088.86",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "10140.16",
+     "date": "2026-12-28",
+     "interest": "51.48",
+     "payment": "10165.98",
+     "period": 11,
+     "principal": "10114.50",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "0.00",
+     "date": "2027-01-28",
+     "interest": "25.77",
+     "payment": "10165.93",
+     "period": 12,
+     "principal": "10140.16",
+     "rate": "0.0305"
+    }
+   ],
+   "total_interest": "1991.71",
+   "total_payment": "121991.71",
+   "value": {
+    "method": "annuity",
+    "periods": 12,
+    "principal": "120000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0305"
+     }
+    ],
+    "start": "2026-01-31"
+   }
+  },
+  {
+   "instalment": "10305.00",
+   "note": "等额本金 over 12 months: 10000 of principal a month plus the interest on the balance",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "110000.00",
+     "date": "2026-02-28",
+     "interest": "305.00",
+     "payment": "10305.00",
+     "period": 1,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "100000.00",
+     "date": "2026-03-28",
+     "interest": "279.58",
+     "payment": "10279.58",
+     "period": 2,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "90000.00",
+     "date": "2026-04-28",
+     "interest": "254.17",
+     "payment": "10254.17",
+     "period": 3,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "80000.00",
+     "date": "2026-05-28",
+     "interest": "228.75",
+     "payment": "10228.75",
+     "period": 4,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "70000.00",
+     "date": "2026-06-28",
+     "interest": "203.33",
+     "payment": "10203.33",
+     "period": 5,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "60000.00",
+     "date": "2026-07-28",
+     "interest": "177.92",
+     "payment": "10177.92",
+     "period": 6,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "50000.00",
+     "date": "2026-08-28",
+     "interest": "152.50",
+     "payment": "10152.50",
+     "period": 7,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "40000.00",
+     "date": "2026-09-28",
+     "interest": "127.08",
+     "payment": "10127.08",
+     "period": 8,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "30000.00",
+     "date": "2026-10-28",
+     "interest": "101.67",
+     "payment": "10101.67",
+     "period": 9,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "20000.00",
+     "date": "2026-11-28",
+     "interest": "76.25",
+     "payment": "10076.25",
+     "period": 10,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "10000.00",
+     "date": "2026-12-28",
+     "interest": "50.83",
+     "payment": "10050.83",
+     "period": 11,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    },
+    {
+     "balance": "0.00",
+     "date": "2027-01-28",
+     "interest": "25.42",
+     "payment": "10025.42",
+     "period": 12,
+     "principal": "10000.00",
+     "rate": "0.0305"
+    }
+   ],
+   "total_interest": "1982.50",
+   "total_payment": "121982.50",
+   "value": {
+    "method": "equal_principal",
+    "periods": 12,
+    "principal": "120000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0305"
+     }
+    ],
+    "start": "2026-01-31"
+   }
+  },
+  {
+   "instalment": "33750.00",
+   "note": "等额本金 with a principal that does not divide: the last period takes the rest",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "66666.67",
+     "date": "2026-02-10",
+     "interest": "416.67",
+     "payment": "33750.00",
+     "period": 1,
+     "principal": "33333.33",
+     "rate": "0.05"
+    },
+    {
+     "balance": "33333.34",
+     "date": "2026-03-10",
+     "interest": "277.78",
+     "payment": "33611.11",
+     "period": 2,
+     "principal": "33333.33",
+     "rate": "0.05"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-04-10",
+     "interest": "138.89",
+     "payment": "33472.23",
+     "period": 3,
+     "principal": "33333.34",
+     "rate": "0.05"
+    }
+   ],
+   "total_interest": "833.34",
+   "total_payment": "100833.34",
+   "value": {
+    "method": "equal_principal",
+    "periods": 3,
+    "principal": "100000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-01-10"
+   }
+  },
+  {
+   "note": "先息后本 quarterly",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "500000.00",
+     "date": "2026-06-20",
+     "interest": "6250.00",
+     "payment": "6250.00",
+     "period": 1,
+     "principal": "0.00",
+     "rate": "0.05"
+    },
+    {
+     "balance": "500000.00",
+     "date": "2026-09-20",
+     "interest": "6250.00",
+     "payment": "6250.00",
+     "period": 2,
+     "principal": "0.00",
+     "rate": "0.05"
+    },
+    {
+     "balance": "500000.00",
+     "date": "2026-12-20",
+     "interest": "6250.00",
+     "payment": "6250.00",
+     "period": 3,
+     "principal": "0.00",
+     "rate": "0.05"
+    },
+    {
+     "balance": "0.00",
+     "date": "2027-03-20",
+     "interest": "6250.00",
+     "payment": "506250.00",
+     "period": 4,
+     "principal": "500000.00",
+     "rate": "0.05"
+    }
+   ],
+   "total_interest": "25000.00",
+   "total_payment": "525000.00",
+   "value": {
+    "frequency": "quarterly",
+    "method": "interest_only",
+    "periods": 4,
+    "principal": "500000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-03-20"
+   }
+  },
+  {
+   "note": "到期一次还本付息 after 12 months, simple interest of the 12 periods",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "0.00",
+     "date": "2027-01-15",
+     "interest": "4350.00",
+     "payment": "104350.00",
+     "period": 1,
+     "principal": "100000.00",
+     "rate": "0.0435"
+    }
+   ],
+   "total_interest": "4350.00",
+   "total_payment": "104350.00",
+   "value": {
+    "method": "bullet",
+    "periods": 12,
+    "principal": "100000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0435"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "note": "到期一次还本付息 on one date by actual days ÷ 360",
+   "params": {
+    "day_count": "act_360",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "0.00",
+     "date": "2026-10-20",
+     "interest": "3359.17",
+     "payment": "103359.17",
+     "period": 1,
+     "principal": "100000.00",
+     "rate": "0.0435"
+    }
+   ],
+   "total_interest": "3359.17",
+   "total_payment": "103359.17",
+   "value": {
+    "dates": [
+     "2026-10-20"
+    ],
+    "interest": "actual_days",
+    "method": "bullet",
+    "principal": "100000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0435"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "instalment": "25237.51",
+   "note": "sistema francés, interest by actual days ÷ 365 on the balance; the instalment from the periodic rate",
+   "params": {
+    "day_count": "act_365_fixed",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "125136.46",
+     "date": "2026-03-10",
+     "interest": "373.97",
+     "payment": "25237.51",
+     "period": 1,
+     "principal": "24863.54",
+     "rate": "0.0325"
+    },
+    {
+     "balance": "100244.36",
+     "date": "2026-04-10",
+     "interest": "345.41",
+     "payment": "25237.51",
+     "period": 2,
+     "principal": "24892.10",
+     "rate": "0.0325"
+    },
+    {
+     "balance": "75274.63",
+     "date": "2026-05-10",
+     "interest": "267.78",
+     "payment": "25237.51",
+     "period": 3,
+     "principal": "24969.73",
+     "rate": "0.0325"
+    },
+    {
+     "balance": "50244.90",
+     "date": "2026-06-10",
+     "interest": "207.78",
+     "payment": "25237.51",
+     "period": 4,
+     "principal": "25029.73",
+     "rate": "0.0325"
+    },
+    {
+     "balance": "25141.61",
+     "date": "2026-07-10",
+     "interest": "134.22",
+     "payment": "25237.51",
+     "period": 5,
+     "principal": "25103.29",
+     "rate": "0.0325"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-08-10",
+     "interest": "69.40",
+     "payment": "25211.01",
+     "period": 6,
+     "principal": "25141.61",
+     "rate": "0.0325"
+    }
+   ],
+   "total_interest": "1398.56",
+   "total_payment": "151398.56",
+   "value": {
+    "interest": "actual_days",
+    "method": "annuity",
+    "periods": 6,
+    "principal": "150000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0325"
+     }
+    ],
+    "start": "2026-02-10"
+   }
+  },
+  {
+   "instalment": "10146.34",
+   "note": "an odd first period: paid out on the 5th, due on the 20th; the first interest is by days ÷ 360",
+   "params": {
+    "day_count": "act_360",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "50236.99",
+     "date": "2026-04-20",
+     "interest": "383.33",
+     "payment": "10146.34",
+     "period": 1,
+     "principal": "9763.01",
+     "rate": "0.05"
+    },
+    {
+     "balance": "40299.97",
+     "date": "2026-05-20",
+     "interest": "209.32",
+     "payment": "10146.34",
+     "period": 2,
+     "principal": "9937.02",
+     "rate": "0.05"
+    },
+    {
+     "balance": "30321.55",
+     "date": "2026-06-20",
+     "interest": "167.92",
+     "payment": "10146.34",
+     "period": 3,
+     "principal": "9978.42",
+     "rate": "0.05"
+    },
+    {
+     "balance": "20301.55",
+     "date": "2026-07-20",
+     "interest": "126.34",
+     "payment": "10146.34",
+     "period": 4,
+     "principal": "10020.00",
+     "rate": "0.05"
+    },
+    {
+     "balance": "10239.80",
+     "date": "2026-08-20",
+     "interest": "84.59",
+     "payment": "10146.34",
+     "period": 5,
+     "principal": "10061.75",
+     "rate": "0.05"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-09-20",
+     "interest": "42.67",
+     "payment": "10282.47",
+     "period": 6,
+     "principal": "10239.80",
+     "rate": "0.05"
+    }
+   ],
+   "total_interest": "1014.17",
+   "total_payment": "61014.17",
+   "value": {
+    "first_payment": "2026-04-20",
+    "method": "annuity",
+    "periods": 6,
+    "principal": "60000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-03-05"
+   }
+  },
+  {
+   "field": "day_count",
+   "note": "an odd first period needs day_count",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "first_payment": "2026-04-20",
+    "method": "annuity",
+    "periods": 6,
+    "principal": "60000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-03-05"
+   }
+  },
+  {
+   "instalment": "20457.91",
+   "note": "floating: the rate changes on a due date, the instalment is computed again on the balance over the periods left",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "220382.09",
+     "date": "2026-02-15",
+     "interest": "840.00",
+     "payment": "20457.91",
+     "period": 1,
+     "principal": "19617.91",
+     "rate": "0.042"
+    },
+    {
+     "balance": "200695.52",
+     "date": "2026-03-15",
+     "interest": "771.34",
+     "payment": "20457.91",
+     "period": 2,
+     "principal": "19686.57",
+     "rate": "0.042"
+    },
+    {
+     "balance": "180940.04",
+     "date": "2026-04-15",
+     "interest": "702.43",
+     "payment": "20457.91",
+     "period": 3,
+     "principal": "19755.48",
+     "rate": "0.042"
+    },
+    {
+     "balance": "161115.42",
+     "date": "2026-05-15",
+     "interest": "633.29",
+     "payment": "20457.91",
+     "period": 4,
+     "principal": "19824.62",
+     "rate": "0.042"
+    },
+    {
+     "balance": "141221.41",
+     "date": "2026-06-15",
+     "interest": "563.90",
+     "payment": "20457.91",
+     "period": 5,
+     "principal": "19894.01",
+     "rate": "0.042"
+    },
+    {
+     "balance": "121257.77",
+     "date": "2026-07-15",
+     "interest": "494.27",
+     "payment": "20457.91",
+     "period": 6,
+     "principal": "19963.64",
+     "rate": "0.042"
+    },
+    {
+     "balance": "101211.73",
+     "date": "2026-08-15",
+     "interest": "394.09",
+     "payment": "20440.13",
+     "period": 7,
+     "principal": "20046.04",
+     "rate": "0.039"
+    },
+    {
+     "balance": "81100.54",
+     "date": "2026-09-15",
+     "interest": "328.94",
+     "payment": "20440.13",
+     "period": 8,
+     "principal": "20111.19",
+     "rate": "0.039"
+    },
+    {
+     "balance": "60923.99",
+     "date": "2026-10-15",
+     "interest": "263.58",
+     "payment": "20440.13",
+     "period": 9,
+     "principal": "20176.55",
+     "rate": "0.039"
+    },
+    {
+     "balance": "40681.86",
+     "date": "2026-11-15",
+     "interest": "198.00",
+     "payment": "20440.13",
+     "period": 10,
+     "principal": "20242.13",
+     "rate": "0.039"
+    },
+    {
+     "balance": "20373.95",
+     "date": "2026-12-15",
+     "interest": "132.22",
+     "payment": "20440.13",
+     "period": 11,
+     "principal": "20307.91",
+     "rate": "0.039"
+    },
+    {
+     "balance": "0.00",
+     "date": "2027-01-15",
+     "interest": "66.22",
+     "payment": "20440.17",
+     "period": 12,
+     "principal": "20373.95",
+     "rate": "0.039"
+    }
+   ],
+   "total_interest": "5388.28",
+   "total_payment": "245388.28",
+   "value": {
+    "method": "annuity",
+    "periods": 12,
+    "principal": "240000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-07-15",
+      "rate": "0.0390"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "instalment": "40491.43",
+   "note": "floating, next_period: a change on 1 January inside a period applies from the next period",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "200348.57",
+     "date": "2025-11-15",
+     "interest": "840.00",
+     "payment": "40491.43",
+     "period": 1,
+     "principal": "39651.43",
+     "rate": "0.042"
+    },
+    {
+     "balance": "160558.36",
+     "date": "2025-12-15",
+     "interest": "701.22",
+     "payment": "40491.43",
+     "period": 2,
+     "principal": "39790.21",
+     "rate": "0.042"
+    },
+    {
+     "balance": "120628.88",
+     "date": "2026-01-15",
+     "interest": "561.95",
+     "payment": "40491.43",
+     "period": 3,
+     "principal": "39929.48",
+     "rate": "0.042"
+    },
+    {
+     "balance": "80536.30",
+     "date": "2026-02-15",
+     "interest": "351.83",
+     "payment": "40444.41",
+     "period": 4,
+     "principal": "40092.58",
+     "rate": "0.035"
+    },
+    {
+     "balance": "40326.79",
+     "date": "2026-03-15",
+     "interest": "234.90",
+     "payment": "40444.41",
+     "period": 5,
+     "principal": "40209.51",
+     "rate": "0.035"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-04-15",
+     "interest": "117.62",
+     "payment": "40444.41",
+     "period": 6,
+     "principal": "40326.79",
+     "rate": "0.035"
+    }
+   ],
+   "total_interest": "2807.52",
+   "total_payment": "242807.52",
+   "value": {
+    "method": "annuity",
+    "periods": 6,
+    "principal": "240000",
+    "rates": [
+     {
+      "from": "2025-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-01-01",
+      "rate": "0.0350"
+     }
+    ],
+    "start": "2025-10-15"
+   }
+  },
+  {
+   "instalment": "40491.43",
+   "note": "floating, split_days: the period across 1 January is charged by days at each rate (repricing on 1 January as LPR loans do)",
+   "params": {
+    "day_count": "act_360",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "200348.57",
+     "date": "2025-11-15",
+     "interest": "840.00",
+     "payment": "40491.43",
+     "period": 1,
+     "principal": "39651.43",
+     "rate": "0.042"
+    },
+    {
+     "balance": "160558.36",
+     "date": "2025-12-15",
+     "interest": "701.22",
+     "payment": "40491.43",
+     "period": 2,
+     "principal": "39790.21",
+     "rate": "0.042"
+    },
+    {
+     "balance": "120603.91",
+     "date": "2026-01-15",
+     "interest": "536.98",
+     "payment": "40491.43",
+     "period": 3,
+     "principal": "39954.45",
+     "rate": "0.042"
+    },
+    {
+     "balance": "80519.63",
+     "date": "2026-02-15",
+     "interest": "351.76",
+     "payment": "40436.04",
+     "period": 4,
+     "principal": "40084.28",
+     "rate": "0.035"
+    },
+    {
+     "balance": "40318.44",
+     "date": "2026-03-15",
+     "interest": "234.85",
+     "payment": "40436.04",
+     "period": 5,
+     "principal": "40201.19",
+     "rate": "0.035"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-04-15",
+     "interest": "117.60",
+     "payment": "40436.04",
+     "period": 6,
+     "principal": "40318.44",
+     "rate": "0.035"
+    }
+   ],
+   "total_interest": "2782.41",
+   "total_payment": "242782.41",
+   "value": {
+    "method": "annuity",
+    "periods": 6,
+    "principal": "240000",
+    "rate_change": "split_days",
+    "rates": [
+     {
+      "from": "2025-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-01-01",
+      "rate": "0.0350"
+     }
+    ],
+    "start": "2025-10-15"
+   }
+  },
+  {
+   "instalment": "20420.00",
+   "note": "floating 等额本金: the principal part stays, the interest follows the rate",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "100000.00",
+     "date": "2026-02-15",
+     "interest": "420.00",
+     "payment": "20420.00",
+     "period": 1,
+     "principal": "20000.00",
+     "rate": "0.042"
+    },
+    {
+     "balance": "80000.00",
+     "date": "2026-03-15",
+     "interest": "350.00",
+     "payment": "20350.00",
+     "period": 2,
+     "principal": "20000.00",
+     "rate": "0.042"
+    },
+    {
+     "balance": "60000.00",
+     "date": "2026-04-15",
+     "interest": "280.00",
+     "payment": "20280.00",
+     "period": 3,
+     "principal": "20000.00",
+     "rate": "0.042"
+    },
+    {
+     "balance": "40000.00",
+     "date": "2026-05-15",
+     "interest": "180.00",
+     "payment": "20180.00",
+     "period": 4,
+     "principal": "20000.00",
+     "rate": "0.036"
+    },
+    {
+     "balance": "20000.00",
+     "date": "2026-06-15",
+     "interest": "120.00",
+     "payment": "20120.00",
+     "period": 5,
+     "principal": "20000.00",
+     "rate": "0.036"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-07-15",
+     "interest": "60.00",
+     "payment": "20060.00",
+     "period": 6,
+     "principal": "20000.00",
+     "rate": "0.036"
+    }
+   ],
+   "total_interest": "1410.00",
+   "total_payment": "121410.00",
+   "value": {
+    "method": "equal_principal",
+    "periods": 6,
+    "principal": "120000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-04-15",
+      "rate": "0.0360"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "instalment": "30000.00",
+   "note": "Euribor + margin floored at zero by the caller (Ley 5/2019 article 21.3): a zero rate gives principal ÷ periods",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "60000.00",
+     "date": "2026-02-01",
+     "interest": "0.00",
+     "payment": "30000.00",
+     "period": 1,
+     "principal": "30000.00",
+     "rate": "0"
+    },
+    {
+     "balance": "30000.00",
+     "date": "2026-03-01",
+     "interest": "0.00",
+     "payment": "30000.00",
+     "period": 2,
+     "principal": "30000.00",
+     "rate": "0"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-04-01",
+     "interest": "0.00",
+     "payment": "30000.00",
+     "period": 3,
+     "principal": "30000.00",
+     "rate": "0"
+    }
+   ],
+   "total_interest": "0.00",
+   "total_payment": "90000.00",
+   "value": {
+    "method": "annuity",
+    "periods": 3,
+    "principal": "90000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0"
+     }
+    ],
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "instalment": "1307.51",
+   "note": "weekly instalments",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "3904.49",
+     "date": "2026-01-12",
+     "interest": "12.00",
+     "payment": "1307.51",
+     "period": 1,
+     "principal": "1295.51",
+     "rate": "0.12"
+    },
+    {
+     "balance": "2605.99",
+     "date": "2026-01-19",
+     "interest": "9.01",
+     "payment": "1307.51",
+     "period": 2,
+     "principal": "1298.50",
+     "rate": "0.12"
+    },
+    {
+     "balance": "1304.49",
+     "date": "2026-01-26",
+     "interest": "6.01",
+     "payment": "1307.51",
+     "period": 3,
+     "principal": "1301.50",
+     "rate": "0.12"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-02-02",
+     "interest": "3.01",
+     "payment": "1307.50",
+     "period": 4,
+     "principal": "1304.49",
+     "rate": "0.12"
+    }
+   ],
+   "total_interest": "30.03",
+   "total_payment": "5230.03",
+   "value": {
+    "frequency": "weekly",
+    "method": "annuity",
+    "periods": 4,
+    "principal": "5200",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.12"
+     }
+    ],
+    "start": "2026-01-05"
+   }
+  },
+  {
+   "field": "day_count",
+   "note": "explicit due dates moved for holidays by the caller",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "dates": [
+     "2026-03-02",
+     "2026-03-30",
+     "2026-04-30"
+    ],
+    "method": "annuity",
+    "principal": "30000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-01-30"
+   }
+  },
+  {
+   "instalment": "33611",
+   "note": "rounding down to whole units (scale 0)",
+   "params": {
+    "rounding": {
+     "mode": "down",
+     "scale": 0
+    }
+   },
+   "rows": [
+    {
+     "balance": "66805",
+     "date": "2026-02-15",
+     "interest": "416",
+     "payment": "33611",
+     "period": 1,
+     "principal": "33195",
+     "rate": "0.05"
+    },
+    {
+     "balance": "33472",
+     "date": "2026-03-15",
+     "interest": "278",
+     "payment": "33611",
+     "period": 2,
+     "principal": "33333",
+     "rate": "0.05"
+    },
+    {
+     "balance": "0",
+     "date": "2026-04-15",
+     "interest": "139",
+     "payment": "33611",
+     "period": 3,
+     "principal": "33472",
+     "rate": "0.05"
+    }
+   ],
+   "total_interest": "833",
+   "total_payment": "100833",
+   "value": {
+    "method": "annuity",
+    "periods": 3,
+    "principal": "100000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "note": "a long first period whose interest exceeds the instalment",
+   "params": {
+    "day_count": "act_360",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "payment_below_interest",
+   "value": {
+    "first_payment": "2027-12-01",
+    "method": "annuity",
+    "periods": 24,
+    "principal": "100000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.30"
+     }
+    ],
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "note": "the first rate starts after the loan",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "rates_start_late",
+   "value": {
+    "method": "annuity",
+    "periods": 2,
+    "principal": "1000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2025-12-01"
+   }
+  },
+  {
+   "field": "rates",
+   "note": "rates out of order",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "dates_out_of_order",
+   "value": {
+    "method": "annuity",
+    "periods": 2,
+    "principal": "1000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     },
+     {
+      "from": "2026-01-01",
+      "rate": "0.04"
+     }
+    ],
+    "start": "2026-02-01"
+   }
+  },
+  {
+   "field": "periods",
+   "note": "periods or dates are needed",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "method": "annuity",
+    "principal": "1000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-02-01"
+   }
+  },
+  {
+   "note": "more periods than the configured limit (1200)",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "over_limit",
+   "value": {
+    "method": "annuity",
+    "periods": 1201,
+    "principal": "1000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-02-01"
+   }
+  },
+  {
+   "field": "principal",
+   "note": "a principal of zero",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "nonpositive",
+   "value": {
+    "method": "annuity",
+    "periods": 2,
+    "principal": "0",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-02-01"
+   }
+  },
+  {
+   "field": "dates",
+   "note": "due dates must increase",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "dates_out_of_order",
+   "value": {
+    "dates": [
+     "2026-03-01",
+     "2026-03-01"
+    ],
+    "method": "annuity",
+    "principal": "1000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-02-01"
+   }
+  }
+ ],
+ "note": "Expected results from tests/make (Python decimal, the contract's rules); published examples assert their figures.",
+ "operation": "buildSchedules"
+}

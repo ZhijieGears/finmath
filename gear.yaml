@@ -3,7 +3,19 @@ category: D3
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  yearFractions: {call: request}
+  buildSchedules: {call: request}
+  solveTimeValues: {call: request}
+  accrueInterest: {call: request}
+  internalRates: {call: request}
+  annualPercentageRates: {call: request}
+  convertRates: {call: request}
+  depreciate: {call: request}
+  compareDepreciation: {call: request}
+  costInventory: {call: request}
+  amortiseEffectiveInterest: {call: request}
+  measureLeases: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -11,7 +23,16 @@ config:
     lazy:
       type: array
       items: {type: string}
-      description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
+      description: Load units loaded on first use instead of at start-up, as path.Match patterns; the Gear has none.
+    limits:
+      type: object
+      additionalProperties: false
+      description: >-
+        The largest value each operation computes; a value over a limit gets the problem over_limit.
+      properties:
+        periods: {type: integer, minimum: 1, maximum: 100000, default: 1200, description: Instalments of a schedule, months of a depreciation schedule, periods of a lease (1200 is 100 years monthly)}
+        flows: {type: integer, minimum: 2, maximum: 100000, default: 10000, description: Cash flows of an internal rate, APR or effective interest, and the dates of an accrual}
+        movements: {type: integer, minimum: 1, maximum: 100000, default: 100000, description: Receipts and issues of one inventory item}
 health: /healthz
 models: []
 data: []

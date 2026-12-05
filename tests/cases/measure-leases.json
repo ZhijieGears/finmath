@@ -1,0 +1,697 @@
+{
+ "cases": [
+  {
+   "liability": "405391",
+   "note": "IFRS 16 illustrative example 13: 10 years, 50000 a year in advance, 5%, initial direct costs 20000, incentive 5000: liability after the first payment 355391, right-of-use asset 420391, first year's interest 17770 and depreciation 42039",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 0
+    },
+    "standard": "ifrs16"
+   },
+   "right_of_use": "420391",
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "depreciation": "42039",
+     "interest": "17770",
+     "liability": "373161",
+     "payment": "50000",
+     "period": 1,
+     "right_of_use": "378352"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "42039",
+     "interest": "16158",
+     "liability": "339319",
+     "payment": "50000",
+     "period": 2,
+     "right_of_use": "336313"
+    },
+    {
+     "date": "2028-01-01",
+     "depreciation": "42039",
+     "interest": "14466",
+     "liability": "303785",
+     "payment": "50000",
+     "period": 3,
+     "right_of_use": "294274"
+    },
+    {
+     "date": "2029-01-01",
+     "depreciation": "42039",
+     "interest": "12689",
+     "liability": "266474",
+     "payment": "50000",
+     "period": 4,
+     "right_of_use": "252235"
+    },
+    {
+     "date": "2030-01-01",
+     "depreciation": "42039",
+     "interest": "10824",
+     "liability": "227298",
+     "payment": "50000",
+     "period": 5,
+     "right_of_use": "210196"
+    },
+    {
+     "date": "2031-01-01",
+     "depreciation": "42039",
+     "interest": "8865",
+     "liability": "186163",
+     "payment": "50000",
+     "period": 6,
+     "right_of_use": "168157"
+    },
+    {
+     "date": "2032-01-01",
+     "depreciation": "42039",
+     "interest": "6808",
+     "liability": "142971",
+     "payment": "50000",
+     "period": 7,
+     "right_of_use": "126118"
+    },
+    {
+     "date": "2033-01-01",
+     "depreciation": "42039",
+     "interest": "4649",
+     "liability": "97620",
+     "payment": "50000",
+     "period": 8,
+     "right_of_use": "84079"
+    },
+    {
+     "date": "2034-01-01",
+     "depreciation": "42039",
+     "interest": "2381",
+     "liability": "50001",
+     "payment": "50000",
+     "period": 9,
+     "right_of_use": "42040"
+    },
+    {
+     "date": "2035-01-01",
+     "depreciation": "42040",
+     "interest": "-1",
+     "liability": "0",
+     "payment": "50000",
+     "period": 10,
+     "right_of_use": "0"
+    }
+   ],
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "incentives": "5000",
+    "initial_direct_costs": "20000",
+    "payments": [
+     "50000"
+    ],
+    "periods": 10,
+    "rate": "0.05",
+    "timing": "advance"
+   }
+  },
+  {
+   "liability": "33768.91",
+   "note": "monthly in arrears, 3 years, 4.2% nominal",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "ifrs16"
+   },
+   "right_of_use": "33768.91",
+   "rows": [
+    {
+     "date": "2026-04-01",
+     "depreciation": "938.03",
+     "interest": "118.19",
+     "liability": "32887.10",
+     "payment": "1000.00",
+     "period": 1,
+     "right_of_use": "32830.88"
+    },
+    {
+     "date": "2026-05-01",
+     "depreciation": "938.03",
+     "interest": "115.10",
+     "liability": "32002.20",
+     "payment": "1000.00",
+     "period": 2,
+     "right_of_use": "31892.85"
+    },
+    {
+     "date": "2026-06-01",
+     "depreciation": "938.03",
+     "interest": "112.01",
+     "liability": "31114.21",
+     "payment": "1000.00",
+     "period": 3,
+     "right_of_use": "30954.82"
+    },
+    {
+     "date": "2026-07-01",
+     "depreciation": "938.03",
+     "interest": "108.90",
+     "liability": "30223.11",
+     "payment": "1000.00",
+     "period": 4,
+     "right_of_use": "30016.79"
+    },
+    {
+     "date": "2026-08-01",
+     "depreciation": "938.03",
+     "interest": "105.78",
+     "liability": "29328.89",
+     "payment": "1000.00",
+     "period": 5,
+     "right_of_use": "29078.76"
+    },
+    {
+     "date": "2026-09-01",
+     "depreciation": "938.03",
+     "interest": "102.65",
+     "liability": "28431.54",
+     "payment": "1000.00",
+     "period": 6,
+     "right_of_use": "28140.73"
+    },
+    {
+     "date": "2026-10-01",
+     "depreciation": "938.03",
+     "interest": "99.51",
+     "liability": "27531.05",
+     "payment": "1000.00",
+     "period": 7,
+     "right_of_use": "27202.70"
+    },
+    {
+     "date": "2026-11-01",
+     "depreciation": "938.03",
+     "interest": "96.36",
+     "liability": "26627.41",
+     "payment": "1000.00",
+     "period": 8,
+     "right_of_use": "26264.67"
+    },
+    {
+     "date": "2026-12-01",
+     "depreciation": "938.03",
+     "interest": "93.20",
+     "liability": "25720.61",
+     "payment": "1000.00",
+     "period": 9,
+     "right_of_use": "25326.64"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "938.03",
+     "interest": "90.02",
+     "liability": "24810.63",
+     "payment": "1000.00",
+     "period": 10,
+     "right_of_use": "24388.61"
+    },
+    {
+     "date": "2027-02-01",
+     "depreciation": "938.03",
+     "interest": "86.84",
+     "liability": "23897.47",
+     "payment": "1000.00",
+     "period": 11,
+     "right_of_use": "23450.58"
+    },
+    {
+     "date": "2027-03-01",
+     "depreciation": "938.03",
+     "interest": "83.64",
+     "liability": "22981.11",
+     "payment": "1000.00",
+     "period": 12,
+     "right_of_use": "22512.55"
+    },
+    {
+     "date": "2027-04-01",
+     "depreciation": "938.03",
+     "interest": "80.43",
+     "liability": "22061.54",
+     "payment": "1000.00",
+     "period": 13,
+     "right_of_use": "21574.52"
+    },
+    {
+     "date": "2027-05-01",
+     "depreciation": "938.03",
+     "interest": "77.22",
+     "liability": "21138.76",
+     "payment": "1000.00",
+     "period": 14,
+     "right_of_use": "20636.49"
+    },
+    {
+     "date": "2027-06-01",
+     "depreciation": "938.03",
+     "interest": "73.99",
+     "liability": "20212.75",
+     "payment": "1000.00",
+     "period": 15,
+     "right_of_use": "19698.46"
+    },
+    {
+     "date": "2027-07-01",
+     "depreciation": "938.03",
+     "interest": "70.74",
+     "liability": "19283.49",
+     "payment": "1000.00",
+     "period": 16,
+     "right_of_use": "18760.43"
+    },
+    {
+     "date": "2027-08-01",
+     "depreciation": "938.03",
+     "interest": "67.49",
+     "liability": "18350.98",
+     "payment": "1000.00",
+     "period": 17,
+     "right_of_use": "17822.40"
+    },
+    {
+     "date": "2027-09-01",
+     "depreciation": "938.03",
+     "interest": "64.23",
+     "liability": "17415.21",
+     "payment": "1000.00",
+     "period": 18,
+     "right_of_use": "16884.37"
+    },
+    {
+     "date": "2027-10-01",
+     "depreciation": "938.03",
+     "interest": "60.95",
+     "liability": "16476.16",
+     "payment": "1000.00",
+     "period": 19,
+     "right_of_use": "15946.34"
+    },
+    {
+     "date": "2027-11-01",
+     "depreciation": "938.03",
+     "interest": "57.67",
+     "liability": "15533.83",
+     "payment": "1000.00",
+     "period": 20,
+     "right_of_use": "15008.31"
+    },
+    {
+     "date": "2027-12-01",
+     "depreciation": "938.03",
+     "interest": "54.37",
+     "liability": "14588.20",
+     "payment": "1000.00",
+     "period": 21,
+     "right_of_use": "14070.28"
+    },
+    {
+     "date": "2028-01-01",
+     "depreciation": "938.03",
+     "interest": "51.06",
+     "liability": "13639.26",
+     "payment": "1000.00",
+     "period": 22,
+     "right_of_use": "13132.25"
+    },
+    {
+     "date": "2028-02-01",
+     "depreciation": "938.03",
+     "interest": "47.74",
+     "liability": "12687.00",
+     "payment": "1000.00",
+     "period": 23,
+     "right_of_use": "12194.22"
+    },
+    {
+     "date": "2028-03-01",
+     "depreciation": "938.03",
+     "interest": "44.40",
+     "liability": "11731.40",
+     "payment": "1000.00",
+     "period": 24,
+     "right_of_use": "11256.19"
+    },
+    {
+     "date": "2028-04-01",
+     "depreciation": "938.03",
+     "interest": "41.06",
+     "liability": "10772.46",
+     "payment": "1000.00",
+     "period": 25,
+     "right_of_use": "10318.16"
+    },
+    {
+     "date": "2028-05-01",
+     "depreciation": "938.03",
+     "interest": "37.70",
+     "liability": "9810.16",
+     "payment": "1000.00",
+     "period": 26,
+     "right_of_use": "9380.13"
+    },
+    {
+     "date": "2028-06-01",
+     "depreciation": "938.03",
+     "interest": "34.34",
+     "liability": "8844.50",
+     "payment": "1000.00",
+     "period": 27,
+     "right_of_use": "8442.10"
+    },
+    {
+     "date": "2028-07-01",
+     "depreciation": "938.03",
+     "interest": "30.96",
+     "liability": "7875.46",
+     "payment": "1000.00",
+     "period": 28,
+     "right_of_use": "7504.07"
+    },
+    {
+     "date": "2028-08-01",
+     "depreciation": "938.03",
+     "interest": "27.56",
+     "liability": "6903.02",
+     "payment": "1000.00",
+     "period": 29,
+     "right_of_use": "6566.04"
+    },
+    {
+     "date": "2028-09-01",
+     "depreciation": "938.03",
+     "interest": "24.16",
+     "liability": "5927.18",
+     "payment": "1000.00",
+     "period": 30,
+     "right_of_use": "5628.01"
+    },
+    {
+     "date": "2028-10-01",
+     "depreciation": "938.03",
+     "interest": "20.75",
+     "liability": "4947.93",
+     "payment": "1000.00",
+     "period": 31,
+     "right_of_use": "4689.98"
+    },
+    {
+     "date": "2028-11-01",
+     "depreciation": "938.03",
+     "interest": "17.32",
+     "liability": "3965.25",
+     "payment": "1000.00",
+     "period": 32,
+     "right_of_use": "3751.95"
+    },
+    {
+     "date": "2028-12-01",
+     "depreciation": "938.03",
+     "interest": "13.88",
+     "liability": "2979.13",
+     "payment": "1000.00",
+     "period": 33,
+     "right_of_use": "2813.92"
+    },
+    {
+     "date": "2029-01-01",
+     "depreciation": "938.03",
+     "interest": "10.43",
+     "liability": "1989.56",
+     "payment": "1000.00",
+     "period": 34,
+     "right_of_use": "1875.89"
+    },
+    {
+     "date": "2029-02-01",
+     "depreciation": "938.03",
+     "interest": "6.96",
+     "liability": "996.52",
+     "payment": "1000.00",
+     "period": 35,
+     "right_of_use": "937.86"
+    },
+    {
+     "date": "2029-03-01",
+     "depreciation": "937.86",
+     "interest": "3.48",
+     "liability": "0.00",
+     "payment": "1000.00",
+     "period": 36,
+     "right_of_use": "0.00"
+    }
+   ],
+   "value": {
+    "commencement": "2026-04-01",
+    "payments": [
+     "1000"
+    ],
+    "periods": 36,
+    "rate": "0.042"
+   }
+  },
+  {
+   "liability": "24128.19",
+   "note": "payments that step up, effective annual rate, restoration costs and prepaid rent",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "ifrs16"
+   },
+   "right_of_use": "25828.19",
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "depreciation": "3228.52",
+     "interest": "259.29",
+     "liability": "21387.48",
+     "payment": "3000.00",
+     "period": 1,
+     "right_of_use": "22599.67"
+    },
+    {
+     "date": "2026-04-01",
+     "depreciation": "3228.52",
+     "interest": "225.66",
+     "liability": "18613.14",
+     "payment": "3000.00",
+     "period": 2,
+     "right_of_use": "19371.15"
+    },
+    {
+     "date": "2026-07-01",
+     "depreciation": "3228.52",
+     "interest": "191.61",
+     "liability": "15804.75",
+     "payment": "3000.00",
+     "period": 3,
+     "right_of_use": "16142.63"
+    },
+    {
+     "date": "2026-10-01",
+     "depreciation": "3228.52",
+     "interest": "157.14",
+     "liability": "12961.89",
+     "payment": "3000.00",
+     "period": 4,
+     "right_of_use": "12914.11"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "3228.52",
+     "interest": "118.57",
+     "liability": "9780.46",
+     "payment": "3300.00",
+     "period": 5,
+     "right_of_use": "9685.59"
+    },
+    {
+     "date": "2027-04-01",
+     "depreciation": "3228.52",
+     "interest": "79.53",
+     "liability": "6559.99",
+     "payment": "3300.00",
+     "period": 6,
+     "right_of_use": "6457.07"
+    },
+    {
+     "date": "2027-07-01",
+     "depreciation": "3228.52",
+     "interest": "40.01",
+     "liability": "3300.00",
+     "payment": "3300.00",
+     "period": 7,
+     "right_of_use": "3228.55"
+    },
+    {
+     "date": "2027-10-01",
+     "depreciation": "3228.55",
+     "interest": "0.00",
+     "liability": "0.00",
+     "payment": "3300.00",
+     "period": 8,
+     "right_of_use": "0.00"
+    }
+   ],
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "quarterly",
+    "payments": [
+     "3000",
+     "3000",
+     "3000",
+     "3000",
+     "3300",
+     "3300",
+     "3300",
+     "3300"
+    ],
+    "prepaid": "500",
+    "rate": "0.05",
+    "rate_basis": "effective",
+    "restoration_costs": "1200",
+    "timing": "advance"
+   }
+  },
+  {
+   "liability": "26730.12",
+   "note": "ASC 842 finance lease depreciated over a longer useful life (ownership transfers)",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "asc842_finance"
+   },
+   "right_of_use": "26730.12",
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "depreciation": "5346.02",
+     "interest": "1603.81",
+     "liability": "18333.93",
+     "payment": "10000.00",
+     "period": 1,
+     "right_of_use": "21384.10"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "5346.02",
+     "interest": "1100.04",
+     "liability": "9433.97",
+     "payment": "10000.00",
+     "period": 2,
+     "right_of_use": "16038.08"
+    },
+    {
+     "date": "2028-01-01",
+     "depreciation": "5346.02",
+     "interest": "566.03",
+     "liability": "0.00",
+     "payment": "10000.00",
+     "period": 3,
+     "right_of_use": "10692.06"
+    },
+    {
+     "date": "2029-01-01",
+     "depreciation": "5346.02",
+     "interest": "0.00",
+     "liability": "0.00",
+     "payment": "0.00",
+     "period": 4,
+     "right_of_use": "5346.04"
+    },
+    {
+     "date": "2030-01-01",
+     "depreciation": "5346.04",
+     "interest": "0.00",
+     "liability": "0.00",
+     "payment": "0.00",
+     "period": 5,
+     "right_of_use": "0.00"
+    }
+   ],
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "payments": [
+     "10000"
+    ],
+    "periods": 3,
+    "rate": "0.06",
+    "rou_periods": 5
+   }
+  },
+  {
+   "liability": "28014.74",
+   "note": "ASC 842 operating lease: a straight-line lease cost, the right-of-use asset reduced by cost less interest",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "asc842_operating"
+   },
+   "right_of_use": "28314.74",
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "depreciation": "8919.12",
+     "interest": "1680.88",
+     "lease_cost": "10600.00",
+     "liability": "19695.62",
+     "payment": "10000.00",
+     "period": 1,
+     "right_of_use": "19395.62"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "9418.26",
+     "interest": "1181.74",
+     "lease_cost": "10600.00",
+     "liability": "10377.36",
+     "payment": "10500.00",
+     "period": 2,
+     "right_of_use": "9977.36"
+    },
+    {
+     "date": "2028-01-01",
+     "depreciation": "9977.36",
+     "interest": "622.64",
+     "lease_cost": "10600.00",
+     "liability": "0.00",
+     "payment": "11000.00",
+     "period": 3,
+     "right_of_use": "0.00"
+    }
+   ],
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "initial_direct_costs": "300",
+    "payments": [
+     "10000",
+     "10500",
+     "11000"
+    ],
+    "rate": "0.06"
+   }
+  }
+ ],
+ "note": "Expected results from tests/make; IFRS 16 illustrative example 13 asserts its figures.",
+ "operation": "measureLeases"
+}
