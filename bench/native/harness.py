@@ -56,6 +56,16 @@ def rate(x, case):
     return fixed(x, case["params"]["rate_rounding"], "places")
 
 
+def times(case):
+    """A dated case's flow times on ACT/365 fixed, as the cases write them (34 significant digits)."""
+    import decimal
+    ds = [day(f["date"]) for f in case["value"]["flows"]]
+    first = min(ds)
+    with decimal.localcontext() as ctx:
+        ctx.prec = 34
+        return [format((Decimal((d - first).days) / Decimal(365)).normalize(), "f") for d in ds]
+
+
 def close(got, case):
     """Days, problems and fields exactly, the year fraction to 1e-15 relative (bench/compare yearFractionCheck)."""
     w = want(case)

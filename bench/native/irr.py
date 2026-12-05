@@ -9,8 +9,8 @@ LIB = sys.argv[1]
 lib = __import__(LIB)
 
 
-# The day_count names of pyxirr 0.10.8 for the contract's conventions it shares.
-DAY_COUNTS = {"act_365_fixed": "ACT/365F", "act_360": "ACT/360", "act_act_isda": "ACT/ACT ISDA", "nl_365": "NL/365"}
+# pyxirr 0.10.8 also has ACT/360, ACT/ACT ISDA and NL/365; harness.times writes ACT/365 fixed times only.
+DAY_COUNTS = {"act_365_fixed": "ACT/365F"}
 
 
 def run(c):
@@ -26,9 +26,10 @@ def run(c):
     else:
         r = lib.irr(amounts)
     r = float(r) if r is not None else float("nan")
-    if r != r or r in (float("inf"), float("-inf")):
-        return {"problem": "no_rate"}
-    return {"rate": harness.rate(r, c)}
+    out = {"problem": "no_rate"} if r != r or r in (float("inf"), float("-inf")) else {"rate": harness.rate(r, c)}
+    if p["kind"] == "dated":
+        out["times"] = harness.times(c)
+    return out
 
 
 harness.main("internal-rates.json", run)

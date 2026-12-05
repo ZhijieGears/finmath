@@ -20,13 +20,14 @@ const (
 	ProblemPerDayUndefined        gen.ValueProblem = "per_day_undefined"
 	ProblemInsufficientQuantity   gen.ValueProblem = "insufficient_quantity"
 	ProblemNonpositive            gen.ValueProblem = "nonpositive"
+	ProblemNoRules                gen.ValueProblem = "no_rules"
 )
 
 var Problems = []gen.ValueProblem{
 	ProblemNotANumber, ProblemOutOfRange, ProblemEndBeforeStart, ProblemMissingField,
 	ProblemOutsideReferencePeriod, ProblemDatesOutOfOrder, ProblemRatesStartLate, ProblemOverLimit,
 	ProblemPaymentBelowInterest, ProblemNoSolution, ProblemNoRate, ProblemSeveralRates, ProblemNotWholeYears,
-	ProblemPerDayUndefined, ProblemInsufficientQuantity, ProblemNonpositive,
+	ProblemPerDayUndefined, ProblemInsufficientQuantity, ProblemNonpositive, ProblemNoRules,
 }
 
 type Fault struct {

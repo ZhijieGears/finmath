@@ -33,11 +33,16 @@ func AnnualPercentageRates(_ context.Context, req *gen.AprRequest, lim Limits) [
 	for i, v := range req.Values {
 		var cf cashFlows
 		var f *Fault
+		var rules string
 		switch {
 		case req.Method == gen.AprRequestMethodEuCcd && !req.TimeUnit.Set:
 			f = missing("time_unit")
+		case req.Method == gen.AprRequestMethodEuCcd && !req.ApplicableOn.Set:
+			f = missing("applicable_on")
 		case req.Method == gen.AprRequestMethodEuCcd:
-			cf, f = datedFlows(v.Flows, lim, euTime(req.TimeUnit.Value))
+			if rules, f = rulesOn("eu_ccd", DayOf(req.ApplicableOn.Value)); f == nil {
+				cf, f = datedFlows(v.Flows, lim, euTime(req.TimeUnit.Value))
+			}
 		case !req.Frequency.Set:
 			f = missing("frequency")
 		default:
@@ -49,11 +54,13 @@ func AnnualPercentageRates(_ context.Context, req *gen.AprRequest, lim Limits) [
 		}
 		changes := signChanges(cf.amounts)
 		if req.Method == gen.AprRequestMethodEuCcd {
-			if changes == 0 {
-				out[i] = rateResult(nil, places)
-				continue
+			var roots []Dec
+			if changes > 0 {
+				roots = Roots(cf.npv, changes == 1, places, mode)
 			}
-			out[i] = rateResult(Roots(cf.npv, changes == 1, places, mode), places)
+			out[i] = rateResult(roots, places)
+			out[i].Rules = gen.Rules{rules}
+			out[i].Times = cf.times
 			continue
 		}
 		n := Int(int64(periodsPerYear(string(req.Frequency.Value))))

@@ -1,5 +1,5 @@
-github.com/ZhijieGears/devkit/go v0.12.0 h1:ap3wXcFPrsh8QpGFE4hvM48PN3K/YHL0aRmsER5UJW0=
-github.com/ZhijieGears/devkit/go v0.12.0/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
+github.com/ZhijieGears/devkit/go v0.12.3 h1:Y1I11Hy8Ix3fbxYtUv3ZR8DaCByAxuiWveATLsDyOnc=
+github.com/ZhijieGears/devkit/go v0.12.3/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
 github.com/ZhijieGears/gearkit/go v0.4.2 h1:X60igJEn8zMf2D8qJlvJ6wFFo5dyc3cPW/wVtUquf9E=
 github.com/ZhijieGears/gearkit/go v0.4.2/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/alpeb/go-finance v0.0.0-20261001223842-f58acb7292b7 h1:rAakypuI27Z8Qe+Uq2v1BT5+23c2AiGQGybhGKoxd7g=

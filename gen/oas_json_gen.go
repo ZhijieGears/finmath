@@ -1299,6 +1299,12 @@ func (s *AprRequest) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ApplicableOn.Set {
+			e.FieldStart("applicable_on")
+			s.ApplicableOn.Encode(e, json.EncodeDate)
+		}
+	}
+	{
 		if s.Frequency.Set {
 			e.FieldStart("frequency")
 			s.Frequency.Encode(e)
@@ -1318,12 +1324,13 @@ func (s *AprRequest) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfAprRequest = [5]string{
+var jsonFieldsNameOfAprRequest = [6]string{
 	0: "method",
 	1: "time_unit",
-	2: "frequency",
-	3: "rate_rounding",
-	4: "values",
+	2: "applicable_on",
+	3: "frequency",
+	4: "rate_rounding",
+	5: "values",
 }
 
 // Decode decodes AprRequest from json.
@@ -1355,6 +1362,16 @@ func (s *AprRequest) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"time_unit\"")
 			}
+		case "applicable_on":
+			if err := func() error {
+				s.ApplicableOn.Reset()
+				if err := s.ApplicableOn.Decode(d, json.DecodeDate); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"applicable_on\"")
+			}
 		case "frequency":
 			if err := func() error {
 				s.Frequency.Reset()
@@ -1366,7 +1383,7 @@ func (s *AprRequest) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"frequency\"")
 			}
 		case "rate_rounding":
-			requiredBitSet[0] |= 1 << 3
+			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
 				if err := s.RateRounding.Decode(d); err != nil {
 					return err
@@ -1376,7 +1393,7 @@ func (s *AprRequest) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"rate_rounding\"")
 			}
 		case "values":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				s.Values = make([]AprRequestValuesItem, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -1403,7 +1420,7 @@ func (s *AprRequest) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00011001,
+		0b00110001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -2835,6 +2852,12 @@ func (s *DepreciationDifferenceResult) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Rules != nil {
+			e.FieldStart("rules")
+			s.Rules.Encode(e)
+		}
+	}
+	{
 		if s.Problem.Set {
 			e.FieldStart("problem")
 			s.Problem.Encode(e)
@@ -2848,10 +2871,11 @@ func (s *DepreciationDifferenceResult) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfDepreciationDifferenceResult = [3]string{
+var jsonFieldsNameOfDepreciationDifferenceResult = [4]string{
 	0: "rows",
-	1: "problem",
-	2: "field",
+	1: "rules",
+	2: "problem",
+	3: "field",
 }
 
 // Decode decodes DepreciationDifferenceResult from json.
@@ -2878,6 +2902,15 @@ func (s *DepreciationDifferenceResult) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rows\"")
+			}
+		case "rules":
+			if err := func() error {
+				if err := s.Rules.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules\"")
 			}
 		case "problem":
 			if err := func() error {
@@ -3785,6 +3818,12 @@ func (s *DepreciationResult) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Rules != nil {
+			e.FieldStart("rules")
+			s.Rules.Encode(e)
+		}
+	}
+	{
 		if s.Problem.Set {
 			e.FieldStart("problem")
 			s.Problem.Encode(e)
@@ -3798,11 +3837,12 @@ func (s *DepreciationResult) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfDepreciationResult = [4]string{
+var jsonFieldsNameOfDepreciationResult = [5]string{
 	0: "rows",
 	1: "total",
-	2: "problem",
-	3: "field",
+	2: "rules",
+	3: "problem",
+	4: "field",
 }
 
 // Decode decodes DepreciationResult from json.
@@ -3839,6 +3879,15 @@ func (s *DepreciationResult) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"total\"")
+			}
+		case "rules":
+			if err := func() error {
+				if err := s.Rules.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules\"")
 			}
 		case "problem":
 			if err := func() error {
@@ -9420,6 +9469,22 @@ func (s *RateResult) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Rules != nil {
+			e.FieldStart("rules")
+			s.Rules.Encode(e)
+		}
+	}
+	{
+		if s.Times != nil {
+			e.FieldStart("times")
+			e.ArrStart()
+			for _, elem := range s.Times {
+				e.Str(elem)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
 		if s.Rates != nil {
 			e.FieldStart("rates")
 			e.ArrStart()
@@ -9443,12 +9508,14 @@ func (s *RateResult) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfRateResult = [5]string{
+var jsonFieldsNameOfRateResult = [7]string{
 	0: "rate",
 	1: "periodic_rate",
-	2: "rates",
-	3: "problem",
-	4: "field",
+	2: "rules",
+	3: "times",
+	4: "rates",
+	5: "problem",
+	6: "field",
 }
 
 // Decode decodes RateResult from json.
@@ -9478,6 +9545,34 @@ func (s *RateResult) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"periodic_rate\"")
+			}
+		case "rules":
+			if err := func() error {
+				if err := s.Rules.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rules\"")
+			}
+		case "times":
+			if err := func() error {
+				s.Times = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Times = append(s.Times, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"times\"")
 			}
 		case "rates":
 			if err := func() error {
@@ -9814,6 +9909,63 @@ func (s RoundingMode) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *RoundingMode) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes Rules as json.
+func (s Rules) Encode(e *jx.Encoder) {
+	unwrapped := []string(s)
+	if unwrapped == nil {
+		e.ArrEmpty()
+		return
+	}
+	if unwrapped != nil {
+		e.ArrStart()
+		for _, elem := range unwrapped {
+			e.Str(elem)
+		}
+		e.ArrEnd()
+	}
+}
+
+// Decode decodes Rules from json.
+func (s *Rules) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode Rules to nil")
+	}
+	var unwrapped []string
+	if err := func() error {
+		unwrapped = make([]string, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem string
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			unwrapped = append(unwrapped, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = Rules(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s Rules) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *Rules) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

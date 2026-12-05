@@ -50,6 +50,9 @@
      "temporary_difference": "0.00"
     }
    ],
+   "rules": [
+    "企业会计准则第4号—固定资产（2006）应用指南"
+   ],
    "value": {
     "book": {
      "kind": "straight_line",
@@ -181,6 +184,9 @@
      "tax": "1686.67",
      "temporary_difference": "0.00"
     }
+   ],
+   "rules": [
+    "Ley 27/2014 artículo 12.1.b"
    ],
    "value": {
     "book": {

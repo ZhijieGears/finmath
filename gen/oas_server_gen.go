@@ -59,7 +59,11 @@ type Handler interface {
 	// days in common years ÷ 365 plus the days in leap years ÷ 366. The same equation is the TAE of
 	// Spain's Ley 16/2011 annex I and, for mortgage credit, of Directive 2014/17/EU annex I and Ley
 	// 5/2019. Annex I remark (d) asks for at least one decimal place of the percentage, a following figure
-	// of 5 or more rounding up: rate_rounding places 3, mode half_up.
+	// of 5 or more rounding up: rate_rounding places 3, mode half_up. The rules are picked by
+	// applicable_on, the date of the credit agreement: Directive 2008/48/EC annex I from 2010-06-11
+	// (article 27 as corrected), Directive (EU) 2023/2225 annex III from 2026-11-20 (articles 47 and 48),
+	// whose equation and time units are the same; an earlier date is no_rules. rules in the result names
+	// the version used.
 	//
 	// irr_compound and irr_simple: the annualised rate (年化利率) of
 	// 中国人民银行公告〔2021〕第3号 and its annex, from flows one per period, frequency
@@ -156,6 +160,11 @@ type Handler interface {
 	// depreciation to its end, rounded by rounding, less that to the month before, so every span of months
 	// (a year of use, a fiscal year) adds up to its rounded total; the last month takes what is left to
 	// reach the salvage value.
+	//
+	// Methods that a rule set defines take the version in force on start (the date the asset is put to
+	// use): double_declining_cn 企业会计准则第4号—固定资产 (2006) from 2007-01-01,
+	// declining_balance_es Ley 27/2014 for tax periods from 2015-01-01 (disposición final duodécima); an
+	// earlier start is no_rules. rules in the result names the versions used.
 	//
 	// POST /assets/depreciation
 	Depreciate(ctx context.Context, req *DepreciationRequest) (*DepreciateOK, error)

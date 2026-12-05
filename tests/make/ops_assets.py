@@ -118,6 +118,23 @@ def months(cost, start, m, sc, mode):
     return out
 
 
+# Directive 2008/48/EC article 27 (as corrected), Directive (EU) 2023/2225 articles 47–48, 企业会计准则第4号 (2006),
+# Ley 27/2014 disposición final duodécima: each version from the day it applies.
+RULES = {
+    "eu_ccd": [(dt.date(2010, 6, 11), "Directive 2008/48/EC annex I"),
+               (dt.date(2026, 11, 20), "Directive (EU) 2023/2225 annex III")],
+    "double_declining_cn": [(dt.date(2007, 1, 1), "企业会计准则第4号—固定资产（2006）应用指南")],
+    "declining_balance_es": [(dt.date(2015, 1, 1), "Ley 27/2014 artículo 12.1.b")],
+}
+
+
+def rules_on(kind, d):
+    names = [n for f, n in RULES.get(kind, []) if f <= d]
+    if kind in RULES and not names:
+        raise Problem("no_rules")
+    return names[-1] if names else None
+
+
 def grouped(ms, by_year, end):
     out = []
     for y, m, a in ms:
@@ -134,6 +151,7 @@ def op_depreciate(params, v):
     cost = D(v["cost"])
     try:
         ms = months(cost, day(v["start"]), v["method"], sc, mode)
+        rules = rules_on(v["method"]["kind"], day(v["start"]))
     except Missing as m:
         return {"problem": "missing_field", "field": m.field}
     except Problem as p:
@@ -143,17 +161,23 @@ def op_depreciate(params, v):
         acc += a
         rows.append({"period": label, "depreciation": fixed(a, sc, mode), "accumulated": fixed(acc, sc, mode),
                      "book_value": fixed(cost - acc, sc, mode)})
-    return {"rows": rows, "total": fixed(acc, sc, mode)}
+    out = {"rows": rows, "total": fixed(acc, sc, mode)}
+    if rules:
+        out["rules"] = [rules]
+    return out
 
 
 def op_compare(params, v):
     sc, mode = params["rounding"]["scale"], params["rounding"]["mode"]
     end = params.get("fiscal_year_end_month", 12)
     cost = D(v["cost"])
-    years = []
+    years, rules = [], []
     for which in ("book", "tax"):
         try:
             years.append(dict((l, a) for l, a in grouped(months(cost, day(v["start"]), v[which], sc, mode), True, end)))
+            r = rules_on(v[which]["kind"], day(v["start"]))
+            if r and r not in rules:
+                rules.append(r)
         except Missing as m:
             return {"problem": "missing_field", "field": which + "." + m.field}
         except Problem as p:
@@ -167,7 +191,7 @@ def op_compare(params, v):
         if "tax_rate" in v:
             row["deferred_tax"] = fixed(mul(temp, D(v["tax_rate"])), sc, mode)
         rows.append(row)
-    return {"rows": rows}
+    return {"rows": rows, **({"rules": rules} if rules else {})}
 
 
 def op_inventory(params, v):

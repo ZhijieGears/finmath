@@ -1621,6 +1621,7 @@
   {
    "note": "Directive 2008/48/EC annex I: 1000 repaid in 12 monthly 90, equal months; one decimal of the percentage, 5 or more rounding up (remark (d))",
    "params": {
+    "applicable_on": "2026-01-15",
     "method": "eu_ccd",
     "rate_rounding": {
      "mode": "half_up",
@@ -1629,6 +1630,24 @@
     "time_unit": "months"
    },
    "rate": "0.154",
+   "rules": [
+    "Directive 2008/48/EC annex I"
+   ],
+   "times": [
+    "0",
+    "0.08333333333333333333333333333333333",
+    "0.1666666666666666666666666666666667",
+    "0.25",
+    "0.3333333333333333333333333333333333",
+    "0.4166666666666666666666666666666667",
+    "0.5",
+    "0.5833333333333333333333333333333333",
+    "0.6666666666666666666666666666666667",
+    "0.75",
+    "0.8333333333333333333333333333333333",
+    "0.9166666666666666666666666666666667",
+    "1"
+   ],
    "value": {
     "flows": [
      {
@@ -1689,6 +1708,7 @@
   {
    "note": "the same flows with times in days ÷ 365",
    "params": {
+    "applicable_on": "2026-01-15",
     "method": "eu_ccd",
     "rate_rounding": {
      "mode": "half_up",
@@ -1697,6 +1717,24 @@
     "time_unit": "days_365"
    },
    "rate": "0.155",
+   "rules": [
+    "Directive 2008/48/EC annex I"
+   ],
+   "times": [
+    "0",
+    "0.08493150684931506849315068493150685",
+    "0.1616438356164383561643835616438356",
+    "0.2465753424657534246575342465753425",
+    "0.3287671232876712328767123287671233",
+    "0.4136986301369863013698630136986301",
+    "0.495890410958904109589041095890411",
+    "0.5808219178082191780821917808219178",
+    "0.6657534246575342465753424657534247",
+    "0.7479452054794520547945205479452055",
+    "0.8328767123287671232876712328767123",
+    "0.9150684931506849315068493150684932",
+    "1"
+   ],
    "value": {
     "flows": [
      {
@@ -1757,6 +1795,7 @@
   {
    "note": "days in the leap year 2028 count 1/366",
    "params": {
+    "applicable_on": "2027-11-20",
     "method": "eu_ccd",
     "rate_rounding": {
      "mode": "half_up",
@@ -1765,6 +1804,15 @@
     "time_unit": "days_leap"
    },
    "rate": "0.10307",
+   "rules": [
+    "Directive (EU) 2023/2225 annex III"
+   ],
+   "times": [
+    "0",
+    "0.2516805150086084287746088779100232",
+    "0.4975821543528707238565760910247773",
+    "0.7489482745714499588292536866531926"
+   ],
    "value": {
     "flows": [
      {
@@ -1789,6 +1837,7 @@
   {
    "note": "a fee taken at the drawdown; a first instalment 1 month and 10 days later: 1/12 + 10/365",
    "params": {
+    "applicable_on": "2026-01-31",
     "method": "eu_ccd",
     "rate_rounding": {
      "mode": "half_up",
@@ -1797,6 +1846,15 @@
     "time_unit": "months"
    },
    "rate": "0.65743",
+   "rules": [
+    "Directive 2008/48/EC annex I"
+   ],
+   "times": [
+    "0",
+    "0",
+    "0.1107305936073059360730593607305936",
+    "0.25"
+   ],
    "value": {
     "flows": [
      {
@@ -1821,6 +1879,7 @@
   {
    "note": "weekly repayments, weeks of 1/52 year",
    "params": {
+    "applicable_on": "2026-01-05",
     "method": "eu_ccd",
     "rate_rounding": {
      "mode": "half_up",
@@ -1829,6 +1888,15 @@
     "time_unit": "weeks"
    },
    "rate": "0.3311",
+   "rules": [
+    "Directive 2008/48/EC annex I"
+   ],
+   "times": [
+    "0",
+    "0.01923076923076923076923076923076923",
+    "0.03846153846153846153846153846153846",
+    "0.05769230769230769230769230769230769"
+   ],
    "value": {
     "flows": [
      {
@@ -1870,6 +1938,88 @@
      {
       "amount": "1100",
       "date": "2027-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "field": "applicable_on",
+   "note": "eu_ccd needs applicable_on",
+   "params": {
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 3
+    },
+    "time_unit": "days_365"
+   },
+   "problem": "missing_field",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000",
+      "date": "2026-01-15"
+     },
+     {
+      "amount": "1100",
+      "date": "2027-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "note": "before Directive 2008/48/EC applied (11 June 2010, article 27 as corrected) no version applies",
+   "params": {
+    "applicable_on": "2009-03-01",
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 3
+    },
+    "time_unit": "days_365"
+   },
+   "problem": "no_rules",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000",
+      "date": "2009-03-01"
+     },
+     {
+      "amount": "1100",
+      "date": "2010-03-01"
+     }
+    ]
+   }
+  },
+  {
+   "note": "Directive (EU) 2023/2225 applies from 20 November 2026 (articles 47 and 48): 10%",
+   "params": {
+    "applicable_on": "2026-11-20",
+    "method": "eu_ccd",
+    "rate_rounding": {
+     "mode": "half_up",
+     "places": 3
+    },
+    "time_unit": "days_365"
+   },
+   "rate": "0.100",
+   "rules": [
+    "Directive (EU) 2023/2225 annex III"
+   ],
+   "times": [
+    "0",
+    "1"
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000",
+      "date": "2026-11-20"
+     },
+     {
+      "amount": "1100",
+      "date": "2027-11-20"
      }
     ]
    }

@@ -1,5 +1,6 @@
 """Reference: internalRates, annualPercentageRates, convertRates, amortiseEffectiveInterest (contract/openapi.yaml)."""
 from reference import *  # noqa: F403
+from ops_assets import rules_on
 
 
 def flows_dated(flows, timeof):
@@ -8,6 +9,16 @@ def flows_dated(flows, timeof):
     fs = sorted(flows, key=lambda f: f["date"])
     first = day(fs[0]["date"])
     return [D(f["amount"]) for f in fs], [timeof(first, day(f["date"])) for f in fs], [f["date"] for f in fs]
+
+
+def times(flows, timeof):
+    """Each flow's time from the first date in years, in the order given (contract RateResult times)."""
+    first = min(day(f["date"]) for f in flows)
+    out = []
+    for f in flows:
+        t = timeof(first, day(f["date"]))
+        out.append(sig(div(D(t.numerator), D(t.denominator))))
+    return out
 
 
 def dc_time(dc):
@@ -31,13 +42,16 @@ def find(amounts, times, places, mode):
 def op_internal(params, v):
     rp, mode = params["rate_rounding"]["places"], params["rate_rounding"]["mode"]
     try:
+        extra = {}
         if params["kind"] == "dated":
-            am, ts, _ = flows_dated(v["flows"], dc_time(params.get("day_count", "act_365_fixed")))
+            timeof = dc_time(params.get("day_count", "act_365_fixed"))
+            am, ts, _ = flows_dated(v["flows"], timeof)
+            extra = {"times": times(v["flows"], timeof)}
         else:
             am, ts = [D(f["amount"]) for f in v["flows"]], [Fraction(k) for k in range(len(v["flows"]))]
     except Missing as m:
         return {"problem": "missing_field", "field": m.field}
-    return rate_result(find(am, ts, rp, mode), rp)
+    return {**rate_result(find(am, ts, rp, mode), rp), **extra}
 
 
 def eu_time(unit):
@@ -62,8 +76,15 @@ def op_apr(params, v):
     if m == "eu_ccd":
         if "time_unit" not in params:
             return {"problem": "missing_field", "field": "time_unit"}
+        if "applicable_on" not in params:
+            return {"problem": "missing_field", "field": "applicable_on"}
+        try:
+            rules = rules_on("eu_ccd", day(params["applicable_on"]))
+        except Problem as p:
+            return {"problem": p.problem}
         am, ts, _ = flows_dated(v["flows"], eu_time(params["time_unit"]))
-        return rate_result(find(am, ts, rp, mode), rp)
+        return {**rate_result(find(am, ts, rp, mode), rp), "rules": [rules],
+                "times": times(v["flows"], eu_time(params["time_unit"]))}
     if "frequency" not in params:
         return {"problem": "missing_field", "field": "frequency"}
     n = D(PPY[params["frequency"]])

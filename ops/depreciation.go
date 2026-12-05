@@ -16,6 +16,7 @@ type asset struct {
 	cost, salvage Dec
 	start         Day
 	method        gen.DepreciationMethod
+	rules         string
 }
 
 func assetOf(costS gen.Decimal, start Day, m gen.DepreciationMethod) (asset, *Fault) {
@@ -34,6 +35,12 @@ func assetOf(costS gen.Decimal, start Day, m gen.DepreciationMethod) (asset, *Fa
 	}
 	if a.salvage.Sign() < 0 || a.cost.Less(a.salvage) {
 		return a, &Fault{Problem: ProblemNonpositive, Field: "salvage"}
+	}
+	if _, ok := ruleSets[string(m.Kind)]; ok {
+		var f *Fault
+		if a.rules, f = rulesOn(string(m.Kind), start); f != nil {
+			return a, f
+		}
 	}
 	return a, nil
 }
@@ -325,6 +332,9 @@ func Depreciate(_ context.Context, req *gen.DepreciationRequest, lim Limits) []g
 			})
 		}
 		res.Total = gen.NewOptString(acc.Places(sc, mode).String())
+		if a.rules != "" {
+			res.Rules = gen.Rules{a.rules}
+		}
 		out[i] = res
 	}
 	return out
@@ -351,6 +361,9 @@ func compare(v gen.DepreciationDifferenceRequestValuesItem, sc int, mode gen.Rou
 		a, f := assetOf(v.Cost, DayOf(v.Start), m)
 		if f != nil {
 			return res, prefixed(f, []string{"book.", "tax."}[j])
+		}
+		if a.rules != "" && (len(res.Rules) == 0 || res.Rules[0] != a.rules) {
+			res.Rules = append(res.Rules, a.rules)
 		}
 		ms, f := a.months(sc, mode, lim)
 		if f != nil {

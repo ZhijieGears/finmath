@@ -123,6 +123,47 @@ fn days(s: &str) -> Option<i64> {
     Some(era * 146097 + yoe * 365 + yoe / 4 - yoe / 100 + doy)
 }
 
+fn ratio(n: u128, d: u128) -> String {
+    if n == 0 {
+        return "0".into();
+    }
+    let int = n / d;
+    let mut rem = n % d;
+    let mut digits: Vec<u8> = int.to_string().bytes().map(|b| b - b'0').collect();
+    let point = digits.len();
+    let lead = if int == 0 { 0 } else { digits.len() };
+    let mut significant = lead;
+    let mut seen = int != 0;
+    while significant < 35 {
+        rem *= 10;
+        let q = (rem / d) as u8;
+        rem %= d;
+        digits.push(q);
+        if seen || q != 0 {
+            seen = true;
+            significant += 1;
+        }
+    }
+    let last = digits.pop().unwrap_or(0);
+    let tie = last == 5 && rem == 0;
+    if last > 5 || (last == 5 && !tie) || (tie && digits.last().is_some_and(|d| d % 2 == 1)) {
+        let mut i = digits.len();
+        loop {
+            i -= 1;
+            if digits[i] == 9 {
+                digits[i] = 0;
+            } else {
+                digits[i] += 1;
+                break;
+            }
+        }
+    }
+    let s: String = digits.iter().map(|d| (b'0' + d) as char).collect();
+    let (a, b) = s.split_at(point);
+    let b = b.trim_end_matches('0');
+    if b.is_empty() { a.to_string() } else { format!("{a}.{b}") }
+}
+
 fn rate(c: &Value) -> Option<Value> {
     let p = &c["params"];
     let flows = c["value"]["flows"].as_array()?;
@@ -131,17 +172,25 @@ fn rate(c: &Value) -> Option<Value> {
         if !matches!(p["day_count"].as_str(), None | Some("act_365_fixed")) {
             return Some(json!(UNSUPPORTED));
         }
-        let mut table = Vec::with_capacity(flows.len());
-        let mut first = None;
+        let mut ds = Vec::with_capacity(flows.len());
         for f in flows {
             let Some(d) = f["date"].as_str() else {
                 return Some(json!({"problem": "missing_field", "field": "date"}));
             };
-            let d = days(d)?;
-            let base = *first.get_or_insert(d);
-            table.push((dec(&f["amount"])?, (d - base) as i32));
+            ds.push(days(d)?);
         }
-        xirr(&table, None, tolerance, Some(100))
+        let first = *ds.iter().min()?;
+        let mut table = Vec::with_capacity(flows.len());
+        for (f, d) in flows.iter().zip(&ds) {
+            table.push((dec(&f["amount"])?, (d - first) as i32));
+        }
+        let times: Vec<String> = ds.iter().map(|d| ratio((d - first) as u128, 365)).collect();
+        let mut out = match xirr(&table, None, tolerance, Some(100)) {
+            Ok(r) => json!({"rate": fixed(r, &p["rate_rounding"], "places")}),
+            Err(_) => json!({"problem": "no_rate"}),
+        };
+        out["times"] = json!(times);
+        return Some(out);
     } else {
         let amounts: Option<Vec<Decimal>> = flows.iter().map(|f| dec(&f["amount"])).collect();
         irr(&amounts?, None, tolerance, Some(100))

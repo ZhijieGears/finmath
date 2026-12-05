@@ -12,6 +12,7 @@ type cashFlows struct {
 	num     []int64
 	den     int64
 	days    []Day
+	times   []string
 }
 
 func periodicFlows(fs []gen.Flow, lim Limits) (cashFlows, *Fault) {
@@ -43,7 +44,10 @@ func datedFlows(fs []gen.Flow, lim Limits, t timeOf) (cashFlows, *Fault) {
 		idx[i] = i
 	}
 	sort.SliceStable(idx, func(a, b int) bool { return fs[idx[a]].Date.Value.Before(fs[idx[b]].Date.Value) })
-	cf := cashFlows{amounts: make([]Dec, len(fs)), num: make([]int64, len(fs)), days: make([]Day, len(fs)), den: 1}
+	cf := cashFlows{
+		amounts: make([]Dec, len(fs)), num: make([]int64, len(fs)), days: make([]Day, len(fs)), den: 1,
+		times: make([]string, len(fs)),
+	}
 	first := DayOf(fs[idx[0]].Date.Value)
 	fr := make([]Fraction, len(fs))
 	for j, i := range idx {
@@ -58,6 +62,7 @@ func datedFlows(fs []gen.Flow, lim Limits, t timeOf) (cashFlows, *Fault) {
 			return cf, e
 		}
 		fr[j] = f
+		cf.times[i] = f.Dec().Sig()
 		cf.den = lcm(cf.den, f.den)
 	}
 	for j, f := range fr {
@@ -146,6 +151,7 @@ func InternalRates(_ context.Context, req *gen.InternalRateRequest, lim Limits) 
 			continue
 		}
 		out[i] = rateResult(cf.rates(req.RateRounding.Places, req.RateRounding.Mode), req.RateRounding.Places)
+		out[i].Times = cf.times
 	}
 	return out
 }

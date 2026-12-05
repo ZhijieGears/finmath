@@ -43,10 +43,29 @@ func Flows(c map[string]any) ([]float64, []time.Time, bool) {
 }
 
 func RateOut(c map[string]any, r float64, err error) any {
+	out := map[string]any{}
 	if err != nil || math.IsNaN(r) || math.IsInf(r, 0) {
-		return Problem("no_rate")
+		out["problem"] = "no_rate"
+	} else {
+		out["rate"] = PlacesOf(c).Float(r)
 	}
-	return map[string]any{"rate": PlacesOf(c).Float(r)}
+	if Str(Params(c)["kind"]) == "dated" {
+		var first time.Time
+		ds := []time.Time{}
+		for _, f := range List(Value(c)["flows"]) {
+			d := Date(Obj(f)["date"])
+			if len(ds) == 0 || d.Before(first) {
+				first = d
+			}
+			ds = append(ds, d)
+		}
+		times := make([]any, len(ds))
+		for i, d := range ds {
+			times[i] = Ratio(int64(d.Sub(first).Hours()/24), 365)
+		}
+		out["times"] = times
+	}
+	return out
 }
 
 func Act365(c map[string]any) bool {

@@ -398,6 +398,8 @@ type AprRequest struct {
 	Method AprRequestMethod `json:"method"`
 	// Eu_ccd only.
 	TimeUnit OptAprRequestTimeUnit `json:"time_unit"`
+	// Eu_ccd only and required there; the date whose rules apply.
+	ApplicableOn OptDate `json:"applicable_on"`
 	// Irr_compound and irr_simple only.
 	Frequency    OptFrequency           `json:"frequency"`
 	RateRounding RateRounding           `json:"rate_rounding"`
@@ -412,6 +414,11 @@ func (s *AprRequest) GetMethod() AprRequestMethod {
 // GetTimeUnit returns the value of TimeUnit.
 func (s *AprRequest) GetTimeUnit() OptAprRequestTimeUnit {
 	return s.TimeUnit
+}
+
+// GetApplicableOn returns the value of ApplicableOn.
+func (s *AprRequest) GetApplicableOn() OptDate {
+	return s.ApplicableOn
 }
 
 // GetFrequency returns the value of Frequency.
@@ -437,6 +444,11 @@ func (s *AprRequest) SetMethod(val AprRequestMethod) {
 // SetTimeUnit sets the value of TimeUnit.
 func (s *AprRequest) SetTimeUnit(val OptAprRequestTimeUnit) {
 	s.TimeUnit = val
+}
+
+// SetApplicableOn sets the value of ApplicableOn.
+func (s *AprRequest) SetApplicableOn(val OptDate) {
+	s.ApplicableOn = val
 }
 
 // SetFrequency sets the value of Frequency.
@@ -944,6 +956,7 @@ func (s *DepreciationDifferenceRequestValuesItem) SetTaxRate(val OptDecimal) {
 // Ref: #/components/schemas/DepreciationDifferenceResult
 type DepreciationDifferenceResult struct {
 	Rows    []DepreciationDifferenceResultRowsItem `json:"rows"`
+	Rules   Rules                                  `json:"rules"`
 	Problem OptValueProblem                        `json:"problem"`
 	Field   OptString                              `json:"field"`
 }
@@ -951,6 +964,11 @@ type DepreciationDifferenceResult struct {
 // GetRows returns the value of Rows.
 func (s *DepreciationDifferenceResult) GetRows() []DepreciationDifferenceResultRowsItem {
 	return s.Rows
+}
+
+// GetRules returns the value of Rules.
+func (s *DepreciationDifferenceResult) GetRules() Rules {
+	return s.Rules
 }
 
 // GetProblem returns the value of Problem.
@@ -966,6 +984,11 @@ func (s *DepreciationDifferenceResult) GetField() OptString {
 // SetRows sets the value of Rows.
 func (s *DepreciationDifferenceResult) SetRows(val []DepreciationDifferenceResultRowsItem) {
 	s.Rows = val
+}
+
+// SetRules sets the value of Rules.
+func (s *DepreciationDifferenceResult) SetRules(val Rules) {
+	s.Rules = val
 }
 
 // SetProblem sets the value of Problem.
@@ -1410,6 +1433,7 @@ func (s *DepreciationRequestValuesItem) SetMethod(val DepreciationMethod) {
 type DepreciationResult struct {
 	Rows    []DepreciationResultRowsItem `json:"rows"`
 	Total   OptString                    `json:"total"`
+	Rules   Rules                        `json:"rules"`
 	Problem OptValueProblem              `json:"problem"`
 	Field   OptString                    `json:"field"`
 }
@@ -1422,6 +1446,11 @@ func (s *DepreciationResult) GetRows() []DepreciationResultRowsItem {
 // GetTotal returns the value of Total.
 func (s *DepreciationResult) GetTotal() OptString {
 	return s.Total
+}
+
+// GetRules returns the value of Rules.
+func (s *DepreciationResult) GetRules() Rules {
+	return s.Rules
 }
 
 // GetProblem returns the value of Problem.
@@ -1442,6 +1471,11 @@ func (s *DepreciationResult) SetRows(val []DepreciationResultRowsItem) {
 // SetTotal sets the value of Total.
 func (s *DepreciationResult) SetTotal(val OptString) {
 	s.Total = val
+}
+
+// SetRules sets the value of Rules.
+func (s *DepreciationResult) SetRules(val Rules) {
+	s.Rules = val
 }
 
 // SetProblem sets the value of Problem.
@@ -4801,10 +4835,14 @@ func (s *RatePeriod) SetRate(val Decimal) {
 type RateResult struct {
 	Rate OptString `json:"rate"`
 	// Irr_compound and irr_simple.
-	PeriodicRate OptString       `json:"periodic_rate"`
-	Rates        []string        `json:"rates"`
-	Problem      OptValueProblem `json:"problem"`
-	Field        OptString       `json:"field"`
+	PeriodicRate OptString `json:"periodic_rate"`
+	Rules        Rules     `json:"rules"`
+	// Dated flows (internalRates kind dated, annualPercentageRates eu_ccd): each flow's time from the
+	// first date in years, in the order given, to 34 significant digits.
+	Times   []string        `json:"times"`
+	Rates   []string        `json:"rates"`
+	Problem OptValueProblem `json:"problem"`
+	Field   OptString       `json:"field"`
 }
 
 // GetRate returns the value of Rate.
@@ -4815,6 +4853,16 @@ func (s *RateResult) GetRate() OptString {
 // GetPeriodicRate returns the value of PeriodicRate.
 func (s *RateResult) GetPeriodicRate() OptString {
 	return s.PeriodicRate
+}
+
+// GetRules returns the value of Rules.
+func (s *RateResult) GetRules() Rules {
+	return s.Rules
+}
+
+// GetTimes returns the value of Times.
+func (s *RateResult) GetTimes() []string {
+	return s.Times
 }
 
 // GetRates returns the value of Rates.
@@ -4840,6 +4888,16 @@ func (s *RateResult) SetRate(val OptString) {
 // SetPeriodicRate sets the value of PeriodicRate.
 func (s *RateResult) SetPeriodicRate(val OptString) {
 	s.PeriodicRate = val
+}
+
+// SetRules sets the value of Rules.
+func (s *RateResult) SetRules(val Rules) {
+	s.Rules = val
+}
+
+// SetTimes sets the value of Times.
+func (s *RateResult) SetTimes(val []string) {
+	s.Times = val
 }
 
 // SetRates sets the value of Rates.
@@ -5009,6 +5067,8 @@ func (s *RoundingMode) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
+
+type Rules []string
 
 // Ref: #/components/schemas/ScheduleRequest
 type ScheduleRequest struct {
