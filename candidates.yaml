@@ -1,0 +1,9 @@
+# The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
+lang: go
+functions:
+  "利息与还款计划：等额本息、等额本金、复利、罚息、随基准利率浮动": []
+  "计息天数规则（ACT/360 等）": []
+  "利率换算：IRR、APR、年化": []
+  "折旧与摊销：直线、加速、税会差异": []
+  "存货计价：先进先出、加权平均": []
+  "实际利率法与租赁计量": []
