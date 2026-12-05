@@ -8,12 +8,18 @@ require (
 	github.com/ZhijieGears/devkit/go v0.12.0
 	github.com/ZhijieGears/finmath v0.0.0
 	github.com/ZhijieGears/gearkit/go v0.4.2
+	github.com/alpeb/go-finance v0.0.0-20261001223842-f58acb7292b7
+	github.com/cskr/go-xirr v1.0.2
+	github.com/goinvest/fin v0.9.0
+	github.com/razorpay/go-financial v1.1.0
+	github.com/shopspring/decimal v1.6.0
 )
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.13.3 // indirect
 	github.com/fatih/color v1.19.0 // indirect
+	github.com/go-echarts/go-echarts/v2 v2.2.4 // indirect
 	github.com/go-faster/errors v0.8.0 // indirect
 	github.com/go-faster/jx v1.2.0 // indirect
 	github.com/go-faster/yaml v0.4.6 // indirect
@@ -24,7 +30,6 @@ require (
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
-	github.com/shopspring/decimal v1.6.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
 	go.opentelemetry.io/otel/log v1.47.0 // indirect

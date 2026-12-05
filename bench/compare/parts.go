@@ -29,8 +29,6 @@ type Part struct {
 	Check      func(got any, k map[string]any) bool
 }
 
-var Parts []Part
-
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {
 		return Parts, nil

@@ -1,0 +1,13 @@
+[package]
+name = "finmath-finprim"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rust_finprim = { version = "=0.5.1", features = ["rust_decimal"] }
+rust_decimal = "1"
+serde_json = "1"
+
+[profile.release]
+debug = false
