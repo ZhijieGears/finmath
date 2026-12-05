@@ -1,2 +1,6 @@
 # go test -cpuprofile and -c leave the test binary here; it must not be committed.
 *.test
+# Cargo builds of the native Rust benchmarks under bench/.
+target/
+# Python bytecode tests/make and bench/native leave behind.
+__pycache__/

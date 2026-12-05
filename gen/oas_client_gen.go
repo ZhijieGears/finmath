@@ -91,10 +91,10 @@ type Invoker interface {
 	// BuildSchedules invokes buildSchedules operation.
 	//
 	// Each value is a loan: principal, rates, due dates and a repayment method. Due dates are the dates
-	// given, or periods dates from first_payment (one period after start by default), each a whole number
-	// of periods after first_payment and on its day of the month, or the last day of a shorter month
-	// (weekly and fortnightly: 7 and 14 days). Dates are not moved for holidays; give the dates when they
-	// are.
+	// given, or periods dates a whole number of periods after an anchor and on its day of the month, or
+	// the last day of a shorter month (weekly and fortnightly: 7 and 14 days): the first at first_payment
+	// when given, otherwise one period after start (so a loan from 31 January is due on 28 February, then
+	// 31 March). Dates are not moved for holidays; give the dates when they are.
 	//
 	// The interest of a period is the balance at its start times the period rate, rounded by rounding. The
 	// period rate is, with interest periodic, the annual rate divided by the periods a year of frequency
@@ -570,10 +570,10 @@ func (c *Client) sendAnnualPercentageRates(ctx context.Context, request *AprRequ
 // BuildSchedules invokes buildSchedules operation.
 //
 // Each value is a loan: principal, rates, due dates and a repayment method. Due dates are the dates
-// given, or periods dates from first_payment (one period after start by default), each a whole number
-// of periods after first_payment and on its day of the month, or the last day of a shorter month
-// (weekly and fortnightly: 7 and 14 days). Dates are not moved for holidays; give the dates when they
-// are.
+// given, or periods dates a whole number of periods after an anchor and on its day of the month, or
+// the last day of a shorter month (weekly and fortnightly: 7 and 14 days): the first at first_payment
+// when given, otherwise one period after start (so a loan from 31 January is due on 28 February, then
+// 31 March). Dates are not moved for holidays; give the dates when they are.
 //
 // The interest of a period is the balance at its start times the period rate, rounded by rounding. The
 // period rate is, with interest periodic, the annual rate divided by the periods a year of frequency

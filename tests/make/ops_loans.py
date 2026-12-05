@@ -74,8 +74,10 @@ def schedule(params, v, limit):
             raise Missing("periods")
         if v["periods"] > limit:
             raise Problem("over_limit")
-        first = day(v["first_payment"]) if "first_payment" in v else step(start, freq, 1)
-        dates = [step(first, freq, k) for k in range(v["periods"])]
+        if "first_payment" in v:
+            dates = [step(day(v["first_payment"]), freq, k) for k in range(v["periods"])]
+        else:
+            dates = [step(start, freq, k + 1) for k in range(v["periods"])]
     rs = rates_of(v["rates"], start)
     ppy = D(PPY[freq])
     n = len(dates)

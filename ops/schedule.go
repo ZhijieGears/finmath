@@ -84,15 +84,15 @@ func loanOf(v gen.Loan, dc gen.OptDayCount, lim Limits) (loanTerms, *Fault) {
 		if v.Periods.Value > lim.Periods {
 			return t, fault(ProblemOverLimit)
 		}
-		first := step(t.start, t.freq, 1)
+		anchor, from := t.start, 1
 		if v.FirstPayment.Set {
-			first = DayOf(v.FirstPayment.Value)
-		}
-		if first <= t.start {
-			return t, &Fault{Problem: ProblemDatesOutOfOrder, Field: "first_payment"}
+			anchor, from = DayOf(v.FirstPayment.Value), 0
+			if anchor <= t.start {
+				return t, &Fault{Problem: ProblemDatesOutOfOrder, Field: "first_payment"}
+			}
 		}
 		for k := range v.Periods.Value {
-			t.dates = append(t.dates, step(first, t.freq, k))
+			t.dates = append(t.dates, step(anchor, t.freq, k+from))
 		}
 	}
 	rs, f := ratesOf(v.Rates, t.start)
