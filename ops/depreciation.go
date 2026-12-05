@@ -36,7 +36,7 @@ func assetOf(costS gen.Decimal, start Day, m gen.DepreciationMethod) (asset, *Fa
 	if a.salvage.Sign() < 0 || a.cost.Less(a.salvage) {
 		return a, &Fault{Problem: ProblemNonpositive, Field: "salvage"}
 	}
-	if _, ok := ruleSets[string(m.Kind)]; ok {
+	if ruleSet(string(m.Kind)) != nil {
 		var f *Fault
 		if a.rules, f = rulesOn(string(m.Kind), start); f != nil {
 			return a, f
