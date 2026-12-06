@@ -12,6 +12,7 @@
    },
    "periodic_rate": "0.0488",
    "rate": "0.0488",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -38,6 +39,7 @@
    },
    "periodic_rate": "0.0042",
    "rate": "0.0512",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -778,6 +780,7 @@
    },
    "periodic_rate": "0.0042",
    "rate": "0.0500",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -1518,6 +1521,7 @@
    },
    "periodic_rate": "0.0107",
    "rate": "0.1358",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -1574,6 +1578,7 @@
    },
    "periodic_rate": "0.0107",
    "rate": "0.1280",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -1633,6 +1638,7 @@
    "rules": [
     "Directive 2008/48/EC annex I"
    ],
+   "source": "reference",
    "times": [
     "0",
     "0.08333333333333333333333333333333333",
@@ -1720,6 +1726,7 @@
    "rules": [
     "Directive 2008/48/EC annex I"
    ],
+   "source": "reference",
    "times": [
     "0",
     "0.08493150684931506849315068493150685",
@@ -1807,6 +1814,7 @@
    "rules": [
     "Directive (EU) 2023/2225 annex III"
    ],
+   "source": "reference",
    "times": [
     "0",
     "0.2516805150086084287746088779100232",
@@ -1849,6 +1857,7 @@
    "rules": [
     "Directive 2008/48/EC annex I"
    ],
+   "source": "reference",
    "times": [
     "0",
     "0",
@@ -1891,6 +1900,7 @@
    "rules": [
     "Directive 2008/48/EC annex I"
    ],
+   "source": "reference",
    "times": [
     "0",
     "0.01923076923076923076923076923076923",
@@ -1932,6 +1942,7 @@
    "rules": [
     "Directive (EU) 2023/2225 annex III"
    ],
+   "source": "reference",
    "times": [
     "0",
     "2"
@@ -1961,6 +1972,7 @@
     "time_unit": "days_365"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -1986,6 +1998,7 @@
     "time_unit": "days_365"
    },
    "problem": "no_rules",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -2014,6 +2027,7 @@
    "rules": [
     "Directive (EU) 2023/2225 annex III"
    ],
+   "source": "reference",
    "times": [
     "0",
     "1"
@@ -2042,6 +2056,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "flows": [
      {

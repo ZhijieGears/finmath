@@ -270,7 +270,7 @@ fn annuity(c: &Value) -> Option<Value> {
 
 fn want(c: &Value) -> Value {
     let mut m = c.as_object().cloned().unwrap_or_default();
-    for k in ["value", "params", "note"] {
+    for k in ["value", "params", "note", "source"] {
         m.remove(k);
     }
     Value::Object(m)
@@ -294,6 +294,14 @@ fn main() {
         let all = f["cases"].as_array().cloned().unwrap_or_default();
         all.into_iter().filter(|c| part != "annuity" || annuity_case(c)).collect()
     };
+    if std::env::var("FINMATH_VECTORS").as_deref() == Ok("1") {
+        for c in load() {
+            if let Some(g) = run(&c) {
+                println!("{}", json!({"note": c["note"], "output": g}));
+            }
+        }
+        return;
+    }
     let mem = std::env::var("GEARBENCH_MEM").as_deref() == Ok("1");
     if mem {
         let before = LIVE.load(Ordering::Relaxed);

@@ -1,0 +1,353 @@
+{
+ "operation": "solveTimeValues",
+ "note": "Expected results from tests/make; the spreadsheet examples (Microsoft Excel function reference, the same in LibreOffice Calc 25.2) assert their figures.",
+ "cases": [
+  {
+   "note": "Microsoft Excel PMT example: PMT(8%/12, 10, 10000) = -1037.03",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "payment",
+    "rate": "0.006666666666666666666666666666666667",
+    "periods": "10",
+    "present_value": "10000",
+    "due": "end"
+   },
+   "check": {
+    "result": "-1037.03"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(6%/12, 10, -200, -500, 1) = 2581.40",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "future_value",
+    "rate": "0.005",
+    "periods": "10",
+    "payment": "-200",
+    "present_value": "-500",
+    "due": "start"
+   },
+   "check": {
+    "result": "2581.40"
+   }
+  },
+  {
+   "note": "Excel PV example: PV(0.08/12, 12*20, 500, , 0) = -59777.15",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "present_value",
+    "rate": "0.006666666666666666666666666666666667",
+    "periods": "240",
+    "payment": "500",
+    "due": "end"
+   },
+   "check": {
+    "result": "-59777.15"
+   }
+  },
+  {
+   "note": "Excel NPER example: NPER(12%/12, -100, -1000, 10000, 1) = 59.6738657",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "periods",
+    "rate": "0.01",
+    "payment": "-100",
+    "present_value": "-1000",
+    "future_value": "10000",
+    "due": "start"
+   },
+   "check": {
+    "result": "59.673865674"
+   }
+  },
+  {
+   "note": "Excel RATE example: RATE(4*12, -200, 8000) = 0.77% a month",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "rate",
+    "periods": "48",
+    "payment": "-200",
+    "present_value": "8000",
+    "due": "end"
+   },
+   "check": {
+    "result": "0.007701472"
+   }
+  },
+  {
+   "note": "复利: 10000 at 3% a year for 10 years",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "future_value",
+    "rate": "0.03",
+    "periods": "10",
+    "present_value": "-10000"
+   }
+  },
+  {
+   "note": "compound over a fractional number of periods",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "future_value",
+    "rate": "0.04",
+    "periods": "2.5",
+    "present_value": "-1000"
+   }
+  },
+  {
+   "note": "a zero rate: payments add up",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "payment",
+    "rate": "0",
+    "periods": "4",
+    "present_value": "1000",
+    "due": "end"
+   }
+  },
+  {
+   "note": "periods at a zero rate",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "periods",
+    "rate": "0",
+    "payment": "-250",
+    "present_value": "1000",
+    "due": "end"
+   }
+  },
+  {
+   "note": "the rate that doubles money in 7 periods",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "rate",
+    "periods": "7",
+    "present_value": "-100",
+    "future_value": "200"
+   }
+  },
+  {
+   "note": "a negative rate",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "rate",
+    "periods": "2",
+    "present_value": "-100",
+    "future_value": "98"
+   }
+  },
+  {
+   "note": "periods that cannot pay off the loan",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "periods",
+    "rate": "0.01",
+    "payment": "-5",
+    "present_value": "1000",
+    "due": "end"
+   }
+  },
+  {
+   "note": "no rate when every amount has the same sign",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "rate",
+    "periods": "5",
+    "present_value": "100",
+    "payment": "10",
+    "due": "end"
+   }
+  },
+  {
+   "note": "rate is needed unless solved",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "payment",
+    "periods": "10",
+    "present_value": "100",
+    "due": "end"
+   }
+  },
+  {
+   "note": "due (end or start) has no default when there is a payment",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "payment",
+    "rate": "0.01",
+    "periods": "10",
+    "present_value": "100"
+   }
+  },
+  {
+   "note": "rounding by the request: ceiling to cents",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "ceiling"
+    },
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "solve": "payment",
+    "rate": "0.01",
+    "periods": "3",
+    "present_value": "100",
+    "due": "end"
+   }
+  }
+ ]
+}

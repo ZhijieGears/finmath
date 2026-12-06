@@ -1,0 +1,257 @@
+{
+ "operation": "costInventory",
+ "note": "Expected results from tests/make.",
+ "cases": [
+  {
+   "note": "先进先出: the issue of 150 takes the opening 100 at 10 and 50 at 12",
+   "source": "reference",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "100",
+     "cost": "1000"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "200",
+      "cost": "2400"
+     },
+     {
+      "kind": "issue",
+      "quantity": "150"
+     },
+     {
+      "kind": "receipt",
+      "quantity": "100",
+      "cost": "1300"
+     },
+     {
+      "kind": "issue",
+      "quantity": "180"
+     }
+    ]
+   }
+  },
+  {
+   "note": "移动加权平均",
+   "source": "reference",
+   "params": {
+    "method": "moving_average",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "100",
+     "cost": "1000"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "200",
+      "cost": "2400"
+     },
+     {
+      "kind": "issue",
+      "quantity": "150"
+     },
+     {
+      "kind": "receipt",
+      "quantity": "100",
+      "cost": "1300"
+     },
+     {
+      "kind": "issue",
+      "quantity": "180"
+     }
+    ]
+   }
+  },
+  {
+   "note": "月末一次加权平均: (1000 + 2400 + 1300) ÷ (100 + 200 + 100)",
+   "source": "reference",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "100",
+     "cost": "1000"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "200",
+      "cost": "2400"
+     },
+     {
+      "kind": "issue",
+      "quantity": "150"
+     },
+     {
+      "kind": "receipt",
+      "quantity": "100",
+      "cost": "1300"
+     },
+     {
+      "kind": "issue",
+      "quantity": "180"
+     }
+    ]
+   }
+  },
+  {
+   "note": "移动加权平均 with the unit cost rounded to cents first (as 企业会计准则 textbooks present it)",
+   "source": "reference",
+   "params": {
+    "method": "moving_average",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "unit_cost_rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "3",
+     "cost": "10"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "7",
+      "cost": "25"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     },
+     {
+      "kind": "issue",
+      "quantity": "6"
+     }
+    ]
+   }
+  },
+  {
+   "note": "月末一次加权平均 emptying the stock: the last issue takes the rest (倒挤)",
+   "source": "reference",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "3",
+     "cost": "10"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "7",
+      "cost": "25"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     },
+     {
+      "kind": "issue",
+      "quantity": "6"
+     }
+    ]
+   }
+  },
+  {
+   "note": "先进先出 with a partial layer of a fractional quantity",
+   "source": "reference",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "2.5",
+      "cost": "10"
+     },
+     {
+      "kind": "receipt",
+      "quantity": "3",
+      "cost": "10"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     }
+    ]
+   }
+  },
+  {
+   "note": "an issue of more than is on hand",
+   "source": "reference",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "1",
+      "cost": "5"
+     },
+     {
+      "kind": "issue",
+      "quantity": "2"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a receipt needs its cost",
+   "source": "reference",
+   "params": {
+    "method": "moving_average",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "1"
+     }
+    ]
+   }
+  }
+ ]
+}

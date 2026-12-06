@@ -13,6 +13,7 @@
     }
    },
    "result": "-1037.03",
+   "source": "reference",
    "value": {
     "due": "end",
     "periods": "10",
@@ -34,6 +35,7 @@
     }
    },
    "result": "2581.40",
+   "source": "reference",
    "value": {
     "due": "start",
     "payment": "-200",
@@ -56,6 +58,7 @@
     }
    },
    "result": "-59777.15",
+   "source": "reference",
    "value": {
     "due": "end",
     "payment": "500",
@@ -77,6 +80,7 @@
     }
    },
    "result": "59.673865674",
+   "source": "reference",
    "value": {
     "due": "start",
     "future_value": "10000",
@@ -99,6 +103,7 @@
     }
    },
    "result": "0.007701472",
+   "source": "reference",
    "value": {
     "due": "end",
     "payment": "-200",
@@ -120,6 +125,7 @@
     }
    },
    "result": "13439.16",
+   "source": "reference",
    "value": {
     "periods": "10",
     "present_value": "-10000",
@@ -140,6 +146,7 @@
     }
    },
    "result": "1103.02",
+   "source": "reference",
    "value": {
     "periods": "2.5",
     "present_value": "-1000",
@@ -160,6 +167,7 @@
     }
    },
    "result": "-250.00",
+   "source": "reference",
    "value": {
     "due": "end",
     "periods": "4",
@@ -181,6 +189,7 @@
     }
    },
    "result": "4.000000000",
+   "source": "reference",
    "value": {
     "due": "end",
     "payment": "-250",
@@ -202,6 +211,7 @@
     }
    },
    "result": "0.104089514",
+   "source": "reference",
    "value": {
     "future_value": "200",
     "periods": "7",
@@ -222,6 +232,7 @@
     }
    },
    "result": "-0.010050506",
+   "source": "reference",
    "value": {
     "future_value": "98",
     "periods": "2",
@@ -242,6 +253,7 @@
     }
    },
    "problem": "no_solution",
+   "source": "reference",
    "value": {
     "due": "end",
     "payment": "-5",
@@ -263,6 +275,7 @@
     }
    },
    "problem": "no_solution",
+   "source": "reference",
    "value": {
     "due": "end",
     "payment": "10",
@@ -285,6 +298,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "due": "end",
     "periods": "10",
@@ -306,6 +320,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "periods": "10",
     "present_value": "100",
@@ -326,6 +341,7 @@
     }
    },
    "result": "-34.00",
+   "source": "reference",
    "value": {
     "due": "end",
     "periods": "3",

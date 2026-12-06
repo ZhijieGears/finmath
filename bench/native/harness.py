@@ -1,5 +1,6 @@
-"""Native benchmark loop for devkit v0.12.5 gearbench (bench/native.yaml): prints "value <ns> <cpu-ns> <B>" per
-sample, "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>". Allocations come from tracemalloc. Run in
+"""Native benchmark loop for devkit v0.13.0 gearbench (bench/native.yaml): prints "value <ns> <cpu-ns> <B>" per
+sample, "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>"; with FINMATH_VECTORS=1 only each
+supported case's note and output as a JSON line, the vectors of tests/sources. Allocations come from tracemalloc. Run in
 bench/ with a case file of tests/cases; the candidate's run(case) returns the result as the cases hold it."""
 import datetime as dt
 import gc
@@ -11,7 +12,7 @@ from decimal import ROUND_CEILING, ROUND_DOWN, ROUND_FLOOR, ROUND_HALF_DOWN, ROU
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
-INPUTS = ("value", "params", "note")
+INPUTS = ("value", "params", "note", "source")
 UNSUPPORTED = "unsupported"
 MODES = {"half_up": ROUND_HALF_UP, "half_even": ROUND_HALF_EVEN, "half_down": ROUND_HALF_DOWN, "up": ROUND_UP,
          "down": ROUND_DOWN, "ceiling": ROUND_CEILING, "floor": ROUND_FLOOR}
@@ -88,6 +89,13 @@ def safe(run, case):
 
 
 def main(name, run, check=same, setup=lambda: None):
+    if os.environ.get("FINMATH_VECTORS") == "1":
+        setup()
+        for c in load(name):
+            got = safe(run, c)
+            if got is not None and got != UNSUPPORTED:
+                print(json.dumps({"note": c.get("note"), "output": got}, ensure_ascii=False))
+        return
     mem = os.environ.get("GEARBENCH_MEM") == "1"
     if mem:
         tracemalloc.start()

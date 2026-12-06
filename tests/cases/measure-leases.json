@@ -103,6 +103,7 @@
      "right_of_use": "0"
     }
    ],
+   "source": "reference",
    "value": {
     "commencement": "2026-01-01",
     "frequency": "annual",
@@ -455,6 +456,7 @@
      "right_of_use": "0.00"
     }
    ],
+   "source": "reference",
    "value": {
     "commencement": "2026-04-01",
     "frequency": "monthly",
@@ -553,6 +555,7 @@
      "right_of_use": "0.00"
     }
    ],
+   "source": "reference",
    "value": {
     "commencement": "2026-01-01",
     "frequency": "quarterly",
@@ -632,6 +635,7 @@
      "right_of_use": "0.00"
     }
    ],
+   "source": "reference",
    "value": {
     "commencement": "2026-01-01",
     "frequency": "annual",
@@ -688,6 +692,7 @@
      "right_of_use": "0.00"
     }
    ],
+   "source": "reference",
    "value": {
     "commencement": "2026-01-01",
     "frequency": "annual",
@@ -713,6 +718,7 @@
     "standard": "ifrs16"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "commencement": "2026-01-01",
     "payments": [
@@ -736,6 +742,7 @@
     "standard": "ifrs16"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "commencement": "2026-01-01",
     "frequency": "annual",
@@ -759,6 +766,7 @@
     "standard": "ifrs16"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "commencement": "2026-01-01",
     "frequency": "annual",
@@ -782,6 +790,7 @@
     "standard": "ifrs16"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "commencement": "2026-01-01",
     "frequency": "annual",

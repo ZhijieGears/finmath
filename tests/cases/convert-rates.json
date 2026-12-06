@@ -9,6 +9,7 @@
     }
    },
    "rate": "0.053543",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "nominal",
@@ -29,6 +30,7 @@
     }
    },
    "rate": "0.052500",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "effective"
@@ -49,6 +51,7 @@
     }
    },
    "rate": "0.0512710964",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "continuous"
@@ -68,6 +71,7 @@
     }
    },
    "rate": "0.0487901642",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "effective"
@@ -87,6 +91,7 @@
     }
    },
    "rate": "-0.051293294387550533426196144255",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "effective"
@@ -106,6 +111,7 @@
     }
    },
    "rate": "0.0048675506",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "effective"
@@ -126,6 +132,7 @@
     }
    },
    "rate": "0.0480000000",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "periodic",
@@ -147,6 +154,7 @@
     }
    },
    "rate": "0.08243216",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "term",
@@ -167,6 +175,7 @@
     }
    },
    "rate": "0.08000000",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "term",
@@ -188,6 +197,7 @@
     }
    },
    "rate": "0.08160000",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "simple",
@@ -209,6 +219,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "nominal"
@@ -229,6 +240,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "from": {
      "kind": "effective"

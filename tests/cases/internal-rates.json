@@ -10,6 +10,7 @@
     }
    },
    "rate": "-0.021",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -40,6 +41,7 @@
     }
    },
    "rate": "0.087",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -74,6 +76,7 @@
     }
    },
    "rate": "0.373362534",
+   "source": "reference",
    "times": [
     "0",
     "0.1643835616438356164383561643835616",
@@ -117,6 +120,7 @@
     }
    },
    "rate": "0.373362534",
+   "source": "reference",
    "times": [
     "1.249315068493150684931506849315068",
     "0",
@@ -160,6 +164,7 @@
     }
    },
    "rate": "0.059997522",
+   "source": "reference",
    "times": [
     "0",
     "1.001377348603937420465603712852758",
@@ -196,6 +201,7 @@
     "0.100000000",
     "0.200000000"
    ],
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -220,6 +226,7 @@
     }
    },
    "problem": "no_rate",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -244,6 +251,7 @@
     }
    },
    "problem": "no_rate",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -268,6 +276,7 @@
     }
    },
    "rate": "-0.990000000",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -289,6 +298,7 @@
     }
    },
    "rate": "0.000000000",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -318,6 +328,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -341,6 +352,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -355,6 +367,6 @@
    }
   }
  ],
- "note": "Expected results from tests/make (bisection in Python decimal); the spreadsheet examples assert their figures.",
+ "note": "Expected results from tests/make; the spreadsheet examples assert their figures.",
  "operation": "internalRates"
 }

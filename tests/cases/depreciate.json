@@ -72,6 +72,7 @@
      "period": "2035"
     }
    ],
+   "source": "reference",
    "total": "22500.00",
    "value": {
     "cost": "30000",
@@ -156,6 +157,7 @@
      "period": "2035"
     }
    ],
+   "source": "reference",
    "total": "2100.00",
    "value": {
     "cost": "2400",
@@ -242,6 +244,7 @@
      "period": "2035"
     }
    ],
+   "source": "reference",
    "total": "22500.00",
    "value": {
     "cost": "30000",
@@ -300,6 +303,7 @@
    "rules": [
     "企业会计准则第4号—固定资产（2006）应用指南"
    ],
+   "source": "reference",
    "total": "48000.00",
    "value": {
     "cost": "50000",
@@ -538,6 +542,7 @@
      "period": "2029-03"
     }
    ],
+   "source": "reference",
    "total": "34200.00",
    "value": {
     "cost": "36000",
@@ -705,6 +710,7 @@
      "period": "2028-05"
     }
    ],
+   "source": "reference",
    "total": "22800.00",
    "value": {
     "cost": "24000",
@@ -799,6 +805,7 @@
      "period": "2027-04"
     }
    ],
+   "source": "reference",
    "total": "1200.00",
    "value": {
     "cost": "1200",
@@ -899,6 +906,7 @@
      "period": "2027-05"
     }
    ],
+   "source": "reference",
    "total": "1200.00",
    "value": {
     "cost": "1200",
@@ -959,6 +967,7 @@
      "period": "2031"
     }
    ],
+   "source": "reference",
    "total": "100000.00",
    "value": {
     "cost": "100000",
@@ -1046,6 +1055,7 @@
    "rules": [
     "Ley 27/2014 artículo 12.1.b"
    ],
+   "source": "reference",
    "total": "10000.00",
    "value": {
     "cost": "10000",
@@ -1097,6 +1107,7 @@
    "rules": [
     "Ley 27/2014 artículo 12.1.b"
    ],
+   "source": "reference",
    "total": "8000.00",
    "value": {
     "cost": "8000",
@@ -1244,6 +1255,7 @@
    "rules": [
     "Ley 27/2014 artículo 12.1.b"
    ],
+   "source": "reference",
    "total": "20000.00",
    "value": {
     "cost": "20000",
@@ -1307,6 +1319,7 @@
    "rules": [
     "Ley 27/2014 artículo 12.1.b"
    ],
+   "source": "reference",
    "total": "6000.00",
    "value": {
     "cost": "6000",
@@ -1330,6 +1343,7 @@
     }
    },
    "problem": "no_rules",
+   "source": "reference",
    "value": {
     "cost": "6000",
     "method": {
@@ -1352,6 +1366,7 @@
     }
    },
    "problem": "no_rules",
+   "source": "reference",
    "value": {
     "cost": "6000",
     "method": {
@@ -1405,6 +1420,7 @@
      "period": "2030"
     }
    ],
+   "source": "reference",
    "total": "15000.00",
    "value": {
     "cost": "15000",
@@ -1460,6 +1476,7 @@
      "period": "2030"
     }
    ],
+   "source": "reference",
    "total": "9000.00",
    "value": {
     "cost": "10000",
@@ -1634,6 +1651,7 @@
      "period": "2028-03"
     }
    ],
+   "source": "reference",
    "total": "12000.00",
    "value": {
     "cost": "12000",
@@ -1688,6 +1706,7 @@
      "period": "2026-06"
     }
    ],
+   "source": "reference",
    "total": "5040.00",
    "value": {
     "cost": "50000",
@@ -1736,6 +1755,7 @@
      "period": "2026-04"
     }
    ],
+   "source": "reference",
    "total": "1000.00",
    "value": {
     "cost": "1000",
@@ -1763,6 +1783,7 @@
     }
    },
    "problem": "not_whole_years",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {
@@ -1785,6 +1806,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {
@@ -1807,6 +1829,7 @@
     }
    },
    "problem": "nonpositive",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {
@@ -1828,6 +1851,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {
@@ -1852,6 +1876,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {
@@ -1872,6 +1897,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {
@@ -1892,6 +1918,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {
@@ -1913,6 +1940,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {
@@ -1936,6 +1964,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "cost": "1000",
     "method": {

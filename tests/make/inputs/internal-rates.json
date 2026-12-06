@@ -1,0 +1,341 @@
+{
+ "operation": "internalRates",
+ "note": "Expected results from tests/make; the spreadsheet examples assert their figures.",
+ "cases": [
+  {
+   "note": "Microsoft Excel IRR example: -70000 then 12000, 15000, 18000, 21000: -2.1%",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "places": 3,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-70000"
+     },
+     {
+      "amount": "12000"
+     },
+     {
+      "amount": "15000"
+     },
+     {
+      "amount": "18000"
+     },
+     {
+      "amount": "21000"
+     }
+    ]
+   },
+   "check": {
+    "rate": "-0.021"
+   }
+  },
+  {
+   "note": "Excel IRR example with a fifth year of 26000: 8.7%",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "places": 3,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-70000"
+     },
+     {
+      "amount": "12000"
+     },
+     {
+      "amount": "15000"
+     },
+     {
+      "amount": "18000"
+     },
+     {
+      "amount": "21000"
+     },
+     {
+      "amount": "26000"
+     }
+    ]
+   },
+   "check": {
+    "rate": "0.087"
+   }
+  },
+  {
+   "note": "Excel XIRR example: 0.373362535 (Excel's iteration stops near the root; the root to 9 places is 0.373362534)",
+   "source": "reference",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    },
+    "day_count": "act_365_fixed"
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2008-01-01",
+      "amount": "-10000"
+     },
+     {
+      "date": "2008-03-01",
+      "amount": "2750"
+     },
+     {
+      "date": "2008-10-30",
+      "amount": "4250"
+     },
+     {
+      "date": "2009-02-15",
+      "amount": "3250"
+     },
+     {
+      "date": "2009-04-01",
+      "amount": "2750"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated flows in any order",
+   "source": "reference",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    },
+    "day_count": "act_365_fixed"
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2009-04-01",
+      "amount": "2750"
+     },
+     {
+      "date": "2008-01-01",
+      "amount": "-10000"
+     },
+     {
+      "date": "2008-10-30",
+      "amount": "4250"
+     },
+     {
+      "date": "2009-02-15",
+      "amount": "3250"
+     },
+     {
+      "date": "2008-03-01",
+      "amount": "2750"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated with act_act_isda times",
+   "source": "reference",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    },
+    "day_count": "act_act_isda"
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2023-07-01",
+      "amount": "-1000"
+     },
+     {
+      "date": "2024-07-01",
+      "amount": "60"
+     },
+     {
+      "date": "2025-07-01",
+      "amount": "1060"
+     }
+    ]
+   }
+  },
+  {
+   "note": "two rates: -100, 230, -132 has 10% and 20%",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-100"
+     },
+     {
+      "amount": "230"
+     },
+     {
+      "amount": "-132"
+     }
+    ]
+   }
+  },
+  {
+   "note": "no rate: the flows do not change sign",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "100"
+     },
+     {
+      "amount": "50"
+     },
+     {
+      "amount": "25"
+     }
+    ]
+   }
+  },
+  {
+   "note": "no rate although the signs change: 1 - 3v + 3v² is never zero",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "1"
+     },
+     {
+      "amount": "-3"
+     },
+     {
+      "amount": "3"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a loss of 99%: -0.99",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-100"
+     },
+     {
+      "amount": "1"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a zero rate",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-300"
+     },
+     {
+      "amount": "100"
+     },
+     {
+      "amount": "100"
+     },
+     {
+      "amount": "100"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a dated flow without a date",
+   "source": "reference",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    },
+    "day_count": "act_365_fixed"
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2026-01-01",
+      "amount": "-1"
+     },
+     {
+      "amount": "2"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated flows need day_count: it has no default",
+   "source": "reference",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "places": 9,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2026-01-01",
+      "amount": "-1"
+     },
+     {
+      "date": "2027-01-01",
+      "amount": "2"
+     }
+    ]
+   }
+  }
+ ]
+}

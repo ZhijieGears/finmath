@@ -6,6 +6,7 @@ tool github.com/ogen-go/ogen/cmd/ogen
 
 require (
 	github.com/ZhijieGears/gearkit/go v0.4.5
+	github.com/cockroachdb/apd/v3 v3.2.3
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
 	github.com/ogen-go/ogen v1.27.0

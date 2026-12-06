@@ -22,6 +22,7 @@
      "to": "2026-04-30"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -69,6 +70,7 @@
      "to": "2026-04-30"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -149,6 +151,7 @@
      "to": "2026-04-21"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -193,6 +196,7 @@
      "to": "2026-08-01"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -232,6 +236,7 @@
      "to": "2026-04-01"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -287,6 +292,7 @@
      "to": "2026-04-01"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -350,6 +356,7 @@
      "to": "2026-04-01"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -422,6 +429,7 @@
      "to": "2026-06-21"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -477,6 +485,7 @@
      "to": "2028-02-01"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -524,6 +533,7 @@
      "to": "2028-01-03"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -563,6 +573,7 @@
      "to": "2026-02-28"
     }
    ],
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -591,6 +602,7 @@
     }
    },
    "problem": "per_day_undefined",
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -620,6 +632,7 @@
     }
    },
    "problem": "rates_start_late",
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -648,6 +661,7 @@
     }
    },
    "problem": "end_before_start",
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -677,6 +691,7 @@
     }
    },
    "problem": "dates_out_of_order",
+   "source": "reference",
    "value": {
     "balances": [
      {
@@ -698,6 +713,6 @@
    }
   }
  ],
- "note": "Expected results from tests/make (Python decimal); penalty uplifts and capitalisation are the cases' parameters, as the contract leaves them to the caller.",
+ "note": "Expected results from tests/make; penalty uplifts and capitalisation are the cases' parameters, as the contract leaves them to the caller.",
  "operation": "accrueInterest"
 }

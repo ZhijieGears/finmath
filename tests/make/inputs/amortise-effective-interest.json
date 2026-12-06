@@ -1,0 +1,263 @@
+{
+ "operation": "amortiseEffectiveInterest",
+ "note": "Expected results from tests/make; IAS 39 IG B.26 asserts its table.",
+ "cases": [
+  {
+   "note": "IAS 39 implementation guidance B.26 (as IFRS 9 B5.4): bought for 1000, principal 1250, coupon 4.7% (59): the effective rate the example rounds to 10% is 9.9953%; its table rounds unrounded amounts to units (100, 104, 109, 113, 119), these are rounded to cents each year",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 6,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "1309"
+     }
+    ]
+   },
+   "check": {
+    "rate": "0.099953"
+   }
+  },
+  {
+   "note": "the same bond at a given rate of 10%, rounded to units each year",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rounding": {
+     "scale": 0,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 6,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "59"
+     },
+     {
+      "amount": "1309"
+     }
+    ],
+    "rate": "0.1"
+   }
+  },
+  {
+   "note": "a liability received net of 2000 of costs: carrying amounts negative",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "98000"
+     },
+     {
+      "amount": "-3000"
+     },
+     {
+      "amount": "-3000"
+     },
+     {
+      "amount": "-103000"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated flows, act_365_fixed: interest by (1 + r)^t − 1 for each interval",
+   "source": "reference",
+   "params": {
+    "kind": "dated",
+    "day_count": "act_365_fixed",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2026-03-10",
+      "amount": "-9700"
+     },
+     {
+      "date": "2026-09-30",
+      "amount": "250"
+     },
+     {
+      "date": "2027-03-31",
+      "amount": "250"
+     },
+     {
+      "date": "2027-09-30",
+      "amount": "10250"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated flows, act_act_isda",
+   "source": "reference",
+   "params": {
+    "kind": "dated",
+    "day_count": "act_act_isda",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2027-06-30",
+      "amount": "-10000"
+     },
+     {
+      "date": "2028-06-30",
+      "amount": "400"
+     },
+     {
+      "date": "2029-06-30",
+      "amount": "10400"
+     }
+    ]
+   }
+  },
+  {
+   "note": "two rates",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-100"
+     },
+     {
+      "amount": "230"
+     },
+     {
+      "amount": "-132"
+     }
+    ]
+   }
+  },
+  {
+   "note": "no rate",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-100"
+     },
+     {
+      "amount": "-10"
+     }
+    ]
+   }
+  },
+  {
+   "note": "dated flows need day_count: it has no default",
+   "source": "reference",
+   "params": {
+    "kind": "dated",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2026-03-10",
+      "amount": "-9700"
+     },
+     {
+      "date": "2027-03-10",
+      "amount": "10250"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+{
+ "operation": "accrueInterest",
+ "note": "Expected results from tests/make; penalty uplifts and capitalisation are the cases' parameters, as the contract leaves them to the caller.",
+ "cases": [
+  {
+   "note": "罚息 on overdue principal of 10000 for 46 days at 4.35% raised by 50% (银发〔2003〕251号 article 3 allows 30% to 50%), ÷ 360",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-03-15",
+    "to": "2026-04-30",
+    "balances": [
+     {
+      "from": "2026-03-15",
+      "amount": "10000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06525"
+     }
+    ]
+   }
+  },
+  {
+   "note": "罚息 with a partial repayment on 1 April lowering the overdue principal",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-03-15",
+    "to": "2026-04-30",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06525"
+     }
+    ],
+    "balances": [
+     {
+      "from": "2026-03-15",
+      "amount": "10000"
+     },
+     {
+      "from": "2026-04-01",
+      "amount": "6000"
+     }
+    ]
+   }
+  },
+  {
+   "note": "复利 on 362.50 of unpaid interest at the penalty rate, capitalised each month end",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-01-21",
+    "to": "2026-04-21",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06525"
+     }
+    ],
+    "balances": [
+     {
+      "from": "2026-01-21",
+      "amount": "362.50"
+     }
+    ],
+    "capitalise": [
+     "2026-01-31",
+     "2026-02-28",
+     "2026-03-31"
+    ]
+   }
+  },
+  {
+   "note": "interés de demora of Ley 5/2019 article 25: contract 3.10% + 3 points on overdue principal, ÷ 365, not capitalised",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_365_fixed",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-05-01",
+    "to": "2026-08-01",
+    "balances": [
+     {
+      "from": "2026-05-01",
+      "amount": "1500"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0610"
+     }
+    ]
+   }
+  },
+  {
+   "note": "按日计息: daily interest in cents times the days",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "day"
+   },
+   "value": {
+    "from": "2026-03-01",
+    "to": "2026-04-01",
+    "balances": [
+     {
+      "from": "2026-01-01",
+      "amount": "123456.78"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0365"
+     }
+    ]
+   }
+  },
+  {
+   "note": "rounded only in total",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "total"
+   },
+   "value": {
+    "from": "2026-03-01",
+    "to": "2026-04-01",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0365"
+     }
+    ],
+    "balances": [
+     {
+      "from": "2026-01-01",
+      "amount": "123456.78"
+     },
+     {
+      "from": "2026-03-10",
+      "amount": "100000.01"
+     },
+     {
+      "from": "2026-03-20",
+      "amount": "77777.77"
+     }
+    ]
+   }
+  },
+  {
+   "note": "each segment rounded",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-03-01",
+    "to": "2026-04-01",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0365"
+     }
+    ],
+    "balances": [
+     {
+      "from": "2026-01-01",
+      "amount": "123456.78"
+     },
+     {
+      "from": "2026-03-10",
+      "amount": "100000.01"
+     },
+     {
+      "from": "2026-03-20",
+      "amount": "77777.77"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a rate change and a deposit 结息 on 20 March (quarter-end month), act_365_fixed",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_365_fixed",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2025-12-21",
+    "to": "2026-06-21",
+    "balances": [
+     {
+      "from": "2025-12-21",
+      "amount": "50000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2025-01-01",
+      "rate": "0.0015"
+     },
+     {
+      "from": "2026-02-01",
+      "rate": "0.0010"
+     }
+    ],
+    "capitalise": [
+     "2026-03-21",
+     "2026-06-21"
+    ]
+   }
+  },
+  {
+   "note": "act_act_isda across the turn of a year into a leap year",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_act_isda",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2027-12-01",
+    "to": "2028-02-01",
+    "balances": [
+     {
+      "from": "2027-12-01",
+      "amount": "1000000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2027-01-01",
+      "rate": "0.05"
+     }
+    ]
+   }
+  },
+  {
+   "note": "act_act_isda by day: each day of 2028 is 1/366",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_act_isda",
+    "round": "day"
+   },
+   "value": {
+    "from": "2027-12-30",
+    "to": "2028-01-03",
+    "balances": [
+     {
+      "from": "2027-12-01",
+      "amount": "1000000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2027-01-01",
+      "rate": "0.05"
+     }
+    ]
+   }
+  },
+  {
+   "note": "30/360 interest on a month",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "30_360",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-01-31",
+    "to": "2026-02-28",
+    "balances": [
+     {
+      "from": "2026-01-31",
+      "amount": "1000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06525"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a day is not a fixed fraction of a year under 30/360",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "30_360",
+    "round": "day"
+   },
+   "value": {
+    "from": "2026-01-31",
+    "to": "2026-02-28",
+    "balances": [
+     {
+      "from": "2026-01-31",
+      "amount": "1000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06525"
+     }
+    ]
+   }
+  },
+  {
+   "note": "the balance starts too late",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-03-15",
+    "to": "2026-04-30",
+    "balances": [
+     {
+      "from": "2026-03-16",
+      "amount": "1"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06525"
+     }
+    ]
+   }
+  },
+  {
+   "note": "end before start",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-03-15",
+    "to": "2026-03-01",
+    "balances": [
+     {
+      "from": "2026-03-15",
+      "amount": "1"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06525"
+     }
+    ]
+   }
+  },
+  {
+   "note": "capitalisation dates must be inside the period and increase",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360",
+    "round": "segment"
+   },
+   "value": {
+    "from": "2026-03-15",
+    "to": "2026-04-30",
+    "balances": [
+     {
+      "from": "2026-03-15",
+      "amount": "1"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06525"
+     }
+    ],
+    "capitalise": [
+     "2026-05-01"
+    ]
+   }
+  }
+ ]
+}

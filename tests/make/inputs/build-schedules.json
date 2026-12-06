@@ -1,0 +1,939 @@
+{
+ "operation": "buildSchedules",
+ "note": "Expected results from tests/make; published examples assert their figures.",
+ "cases": [
+  {
+   "note": "中国人民银行公告〔2021〕第3号 annex, example 2: 1,000,000 over 240 months at 5%, 等额本息 from the end of the first month: 6599.6 a month (to one decimal)",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 1,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000000",
+    "start": "2026-01-31",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 240
+   },
+   "check": {
+    "instalment": "6599.6"
+   }
+  },
+  {
+   "note": "the same loan in cents: 6599.56; the last instalment repays the balance",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000000",
+    "start": "2026-01-31",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 240
+   },
+   "check": {
+    "instalment": "6599.56"
+   }
+  },
+  {
+   "note": "等额本息 over 12 months at an LPR-like 3.05%; month ends from 31 January keep the 31st where the month has one",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "120000",
+    "start": "2026-01-31",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0305"
+     }
+    ],
+    "periods": 12
+   }
+  },
+  {
+   "note": "等额本金 over 12 months: 10000 of principal a month plus the interest on the balance",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "120000",
+    "start": "2026-01-31",
+    "method": "equal_principal",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0305"
+     }
+    ],
+    "periods": 12
+   }
+  },
+  {
+   "note": "等额本金 with a principal that does not divide: the last period takes the rest",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "100000",
+    "start": "2026-01-10",
+    "method": "equal_principal",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 3
+   }
+  },
+  {
+   "note": "先息后本 quarterly",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "quarterly",
+    "principal": "500000",
+    "start": "2026-03-20",
+    "method": "interest_only",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 4
+   }
+  },
+  {
+   "note": "到期一次还本付息 after 12 months, simple interest of the 12 periods",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "100000",
+    "start": "2026-01-15",
+    "method": "bullet",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0435"
+     }
+    ],
+    "periods": 12
+   }
+  },
+  {
+   "note": "到期一次还本付息 on one date by actual days ÷ 360",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360"
+   },
+   "value": {
+    "interest": "actual_days",
+    "frequency": "monthly",
+    "principal": "100000",
+    "start": "2026-01-15",
+    "method": "bullet",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0435"
+     }
+    ],
+    "dates": [
+     "2026-10-20"
+    ]
+   }
+  },
+  {
+   "note": "sistema francés, interest by actual days ÷ 365 on the balance; the instalment from the periodic rate",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_365_fixed"
+   },
+   "value": {
+    "interest": "actual_days",
+    "frequency": "monthly",
+    "principal": "150000",
+    "start": "2026-02-10",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0325"
+     }
+    ],
+    "periods": 6
+   }
+  },
+  {
+   "note": "an odd first period: paid out on the 5th, due on the 20th; the first interest is by days ÷ 360",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360"
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "60000",
+    "start": "2026-03-05",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 6,
+    "first_payment": "2026-04-20"
+   }
+  },
+  {
+   "note": "an odd first period needs day_count",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "60000",
+    "start": "2026-03-05",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 6,
+    "first_payment": "2026-04-20"
+   }
+  },
+  {
+   "note": "floating: the rate changes on a due date, the instalment is computed again on the balance over the periods left",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "240000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "periods": 12,
+    "instalment_on_rate_change": "recompute",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-07-15",
+      "rate": "0.0390"
+     }
+    ]
+   }
+  },
+  {
+   "note": "floating, next_period: a change on 1 January inside a period applies from the next period",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "240000",
+    "start": "2025-10-15",
+    "method": "annuity",
+    "periods": 6,
+    "instalment_on_rate_change": "recompute",
+    "rates": [
+     {
+      "from": "2025-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-01-01",
+      "rate": "0.0350"
+     }
+    ]
+   }
+  },
+  {
+   "note": "floating, split_days: the period across 1 January is charged by days at each rate (repricing on 1 January as LPR loans do)",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360"
+   },
+   "value": {
+    "rate_change": "split_days",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "240000",
+    "start": "2025-10-15",
+    "method": "annuity",
+    "periods": 6,
+    "instalment_on_rate_change": "recompute",
+    "rates": [
+     {
+      "from": "2025-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-01-01",
+      "rate": "0.0350"
+     }
+    ]
+   }
+  },
+  {
+   "note": "floating, keep: the rate falls, the instalment stays and the loan ends early, its last period repaying the balance",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "240000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "periods": 36,
+    "instalment_on_rate_change": "keep",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-07-15",
+      "rate": "0.0050"
+     }
+    ]
+   }
+  },
+  {
+   "note": "floating, keep: the rate rises, due dates continue monthly past the twelfth on the day of the month of start",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "240000",
+    "start": "2026-01-31",
+    "method": "annuity",
+    "periods": 12,
+    "instalment_on_rate_change": "keep",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-07-31",
+      "rate": "0.0900"
+     }
+    ]
+   }
+  },
+  {
+   "note": "floating, keep, with due dates given: more dates follow the last one given at the frequency",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360"
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "30000",
+    "start": "2026-01-30",
+    "method": "annuity",
+    "instalment_on_rate_change": "keep",
+    "dates": [
+     "2026-03-02",
+     "2026-03-30",
+     "2026-04-30"
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     },
+     {
+      "from": "2026-03-30",
+      "rate": "0.40"
+     }
+    ]
+   }
+  },
+  {
+   "note": "floating, keep: a rate whose interest is not below the instalment never repays",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "240000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "periods": 12,
+    "instalment_on_rate_change": "keep",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-03-15",
+      "rate": "3"
+     }
+    ]
+   }
+  },
+  {
+   "note": "floating, keep: the term would pass the configured limit (1200 periods)",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "periods": 1199,
+    "instalment_on_rate_change": "keep",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.01"
+     },
+     {
+      "from": "2026-02-15",
+      "rate": "0.012"
+     }
+    ]
+   }
+  },
+  {
+   "note": "interest (periodic or actual_days) has no default",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "principal": "1000",
+    "start": "2026-02-01",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 2,
+    "frequency": "monthly"
+   }
+  },
+  {
+   "note": "frequency has no default",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "principal": "1000",
+    "start": "2026-02-01",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 2,
+    "interest": "periodic"
+   }
+  },
+  {
+   "note": "with more than one rate, rate_change (next_period or split_days) has no default",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "principal": "120000",
+    "start": "2026-01-15",
+    "method": "equal_principal",
+    "periods": 6,
+    "interest": "periodic",
+    "frequency": "monthly",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-04-15",
+      "rate": "0.0360"
+     }
+    ]
+   }
+  },
+  {
+   "note": "an annuity with more than one rate must say what a rate change does to the instalment",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "240000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "periods": 12,
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-07-15",
+      "rate": "0.0390"
+     }
+    ]
+   }
+  },
+  {
+   "note": "floating 等额本金: the principal part stays, the interest follows the rate",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "120000",
+    "start": "2026-01-15",
+    "method": "equal_principal",
+    "periods": 6,
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-04-15",
+      "rate": "0.0360"
+     }
+    ]
+   }
+  },
+  {
+   "note": "Euribor + margin floored at zero by the caller (Ley 5/2019 article 21.3): a zero rate gives principal ÷ periods",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "90000",
+    "start": "2026-01-01",
+    "method": "annuity",
+    "periods": 3,
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0"
+     }
+    ]
+   }
+  },
+  {
+   "note": "weekly instalments",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "weekly",
+    "principal": "5200",
+    "start": "2026-01-05",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.12"
+     }
+    ],
+    "periods": 4
+   }
+  },
+  {
+   "note": "explicit due dates moved for holidays by the caller",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "30000",
+    "start": "2026-01-30",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "dates": [
+     "2026-03-02",
+     "2026-03-30",
+     "2026-04-30"
+    ]
+   }
+  },
+  {
+   "note": "rounding down to whole units (scale 0)",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 0,
+     "mode": "down"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "100000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 3
+   }
+  },
+  {
+   "note": "a long first period whose interest exceeds the instalment",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "day_count": "act_360"
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "100000",
+    "start": "2026-01-01",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.30"
+     }
+    ],
+    "periods": 24,
+    "first_payment": "2027-12-01"
+   }
+  },
+  {
+   "note": "the first rate starts after the loan",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2025-12-01",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 2
+   }
+  },
+  {
+   "note": "rates out of order",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "rate_change": "next_period",
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-02-01",
+    "method": "annuity",
+    "periods": 2,
+    "instalment_on_rate_change": "recompute",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     },
+     {
+      "from": "2026-01-01",
+      "rate": "0.04"
+     }
+    ]
+   }
+  },
+  {
+   "note": "periods or dates are needed",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-02-01",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ]
+   }
+  },
+  {
+   "note": "more periods than the configured limit (1200)",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-02-01",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 1201
+   }
+  },
+  {
+   "note": "a principal of zero",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "0",
+    "start": "2026-02-01",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 2
+   }
+  },
+  {
+   "note": "due dates must increase",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-02-01",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "dates": [
+     "2026-03-01",
+     "2026-03-01"
+    ]
+   }
+  }
+ ]
+}

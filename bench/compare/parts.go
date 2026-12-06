@@ -75,6 +75,10 @@ func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
 	return out
 }
 
+// notCompared are the case fields that are not results: the batch parameters, the note and where the expected
+// values come from (launchpad docs/platform/gears.md section 2.4).
+var notCompared = []string{"params", "note", "source"}
+
 func (p Part) Passes(c Candidate, in any, k map[string]any) (pass bool) {
 	defer func() {
 		if recover() != nil {
@@ -86,7 +90,7 @@ func (p Part) Passes(c Candidate, in any, k map[string]any) (pass bool) {
 	}
 	want := map[string]any{}
 	for f, v := range k {
-		if f != "params" && f != "note" && !slices.ContainsFunc(p.Input, func(in string) bool { return strings.Split(in, ":")[0] == f }) {
+		if !slices.Contains(notCompared, f) && !slices.ContainsFunc(p.Input, func(in string) bool { return strings.Split(in, ":")[0] == f }) {
 			want[f] = v
 		}
 	}

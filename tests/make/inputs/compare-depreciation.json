@@ -1,0 +1,143 @@
+{
+ "operation": "compareDepreciation",
+ "note": "Expected results from tests/make.",
+ "cases": [
+  {
+   "note": "book straight-line, tax 双倍余额递减法 (accelerated depreciation allowed for tax), 25% 企业所得税: a deferred tax liability that reverses",
+   "source": "reference",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "cost": "50000",
+    "start": "2025-12-10",
+    "book": {
+     "salvage": "2000",
+     "start_rule": "next_month",
+     "kind": "straight_line",
+     "life_months": 60
+    },
+    "tax": {
+     "salvage": "2000",
+     "start_rule": "next_month",
+     "kind": "double_declining_cn",
+     "life_months": 60
+    },
+    "tax_rate": "0.25"
+   }
+  },
+  {
+   "note": "the tax life is longer than the book life (a deductible difference); no tax rate",
+   "source": "reference",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "cost": "12000",
+    "start": "2026-03-10",
+    "book": {
+     "salvage": "0",
+     "start_rule": "next_month",
+     "kind": "straight_line",
+     "life_months": 36
+    },
+    "tax": {
+     "salvage": "0",
+     "start_rule": "next_month",
+     "kind": "straight_line",
+     "life_months": 60
+    }
+   }
+  },
+  {
+   "note": "Spain: tax by porcentaje constante, book straight-line, fiscal years ending June, 25% impuesto sobre sociedades",
+   "source": "reference",
+   "params": {
+    "fiscal_year_end_month": 6,
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "cost": "10000",
+    "start": "2026-03-10",
+    "book": {
+     "salvage": "0",
+     "start_rule": "day_pro_rata",
+     "kind": "straight_line",
+     "life_months": 48
+    },
+    "tax": {
+     "salvage": "0",
+     "start_rule": "day_pro_rata",
+     "kind": "declining_balance_es",
+     "life_months": 48
+    },
+    "tax_rate": "0.25"
+   }
+  },
+  {
+   "note": "the tax method's missing field is named",
+   "source": "reference",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "cost": "1000",
+    "start": "2026-01-01",
+    "book": {
+     "salvage": "0",
+     "start_rule": "next_month",
+     "kind": "straight_line",
+     "life_months": 12
+    },
+    "tax": {
+     "switch_to_straight_line": false,
+     "salvage": "0",
+     "start_rule": "next_month",
+     "kind": "declining_balance",
+     "life_months": 12
+    }
+   }
+  },
+  {
+   "note": "fiscal_year_end_month has no default: the rows are fiscal years",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "cost": "12000",
+    "start": "2026-03-10",
+    "book": {
+     "salvage": "0",
+     "start_rule": "next_month",
+     "kind": "straight_line",
+     "life_months": 36
+    },
+    "tax": {
+     "salvage": "0",
+     "start_rule": "next_month",
+     "kind": "straight_line",
+     "life_months": 60
+    }
+   }
+  }
+ ]
+}

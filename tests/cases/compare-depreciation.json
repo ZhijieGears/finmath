@@ -54,6 +54,7 @@
    "rules": [
     "企业会计准则第4号—固定资产（2006）应用指南"
    ],
+   "source": "reference",
    "value": {
     "book": {
      "kind": "straight_line",
@@ -125,6 +126,7 @@
      "temporary_difference": "0.00"
     }
    ],
+   "source": "reference",
    "value": {
     "book": {
      "kind": "straight_line",
@@ -196,6 +198,7 @@
    "rules": [
     "Ley 27/2014 artículo 12.1.b"
    ],
+   "source": "reference",
    "value": {
     "book": {
      "kind": "straight_line",
@@ -225,6 +228,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "book": {
      "kind": "straight_line",
@@ -253,6 +257,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "book": {
      "kind": "straight_line",

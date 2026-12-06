@@ -51,6 +51,7 @@
      "period": 5
     }
    ],
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -125,6 +126,7 @@
      "period": 5
     }
    ],
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -186,6 +188,7 @@
      "period": 3
     }
    ],
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -244,6 +247,7 @@
      "period": 3
     }
    ],
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -298,6 +302,7 @@
      "period": 2
     }
    ],
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -333,6 +338,7 @@
     "0.10000000",
     "0.20000000"
    ],
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -361,6 +367,7 @@
     }
    },
    "problem": "no_rate",
+   "source": "reference",
    "value": {
     "flows": [
      {
@@ -387,6 +394,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "flows": [
      {

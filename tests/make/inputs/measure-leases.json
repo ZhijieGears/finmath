@@ -1,0 +1,225 @@
+{
+ "operation": "measureLeases",
+ "note": "Expected results from tests/make; IFRS 16 illustrative example 13 asserts its figures.",
+ "cases": [
+  {
+   "note": "IFRS 16 illustrative example 13: 10 years, 50000 a year in advance, 5%, initial direct costs 20000, incentive 5000: liability after the first payment 355391, right-of-use asset 420391, first year's interest 17770 and depreciation 42039",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 0,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "frequency": "annual",
+    "timing": "advance",
+    "rate_basis": "nominal",
+    "commencement": "2026-01-01",
+    "payments": [
+     "50000"
+    ],
+    "periods": 10,
+    "rate": "0.05",
+    "initial_direct_costs": "20000",
+    "incentives": "5000",
+    "rou_periods": 10
+   },
+   "check": {
+    "right_of_use": "420391",
+    "rows.0.interest": "17770",
+    "rows.0.depreciation": "42039"
+   }
+  },
+  {
+   "note": "monthly in arrears, 3 years, 4.2% nominal",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "frequency": "monthly",
+    "timing": "arrears",
+    "rate_basis": "nominal",
+    "commencement": "2026-04-01",
+    "payments": [
+     "1000"
+    ],
+    "periods": 36,
+    "rate": "0.042",
+    "rou_periods": 36
+   }
+  },
+  {
+   "note": "payments that step up, effective annual rate, restoration costs and prepaid rent",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "frequency": "quarterly",
+    "timing": "advance",
+    "rate_basis": "effective",
+    "commencement": "2026-01-01",
+    "payments": [
+     "3000",
+     "3000",
+     "3000",
+     "3000",
+     "3300",
+     "3300",
+     "3300",
+     "3300"
+    ],
+    "rate": "0.05",
+    "prepaid": "500",
+    "restoration_costs": "1200",
+    "rou_periods": 8
+   }
+  },
+  {
+   "note": "ASC 842 finance lease depreciated over a longer useful life (ownership transfers)",
+   "source": "reference",
+   "params": {
+    "standard": "asc842_finance",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "frequency": "annual",
+    "timing": "arrears",
+    "rate_basis": "nominal",
+    "commencement": "2026-01-01",
+    "payments": [
+     "10000"
+    ],
+    "periods": 3,
+    "rate": "0.06",
+    "rou_periods": 5
+   }
+  },
+  {
+   "note": "ASC 842 operating lease: a straight-line lease cost, the right-of-use asset reduced by cost less interest",
+   "source": "reference",
+   "params": {
+    "standard": "asc842_operating",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "frequency": "annual",
+    "timing": "arrears",
+    "rate_basis": "nominal",
+    "commencement": "2026-01-01",
+    "payments": [
+     "10000",
+     "10500",
+     "11000"
+    ],
+    "rate": "0.06",
+    "initial_direct_costs": "300"
+   }
+  },
+  {
+   "note": "frequency has no default",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "commencement": "2026-01-01",
+    "payments": [
+     "1000"
+    ],
+    "periods": 3,
+    "timing": "arrears",
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "rou_periods": 3
+   }
+  },
+  {
+   "note": "timing (advance or arrears) has no default",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "commencement": "2026-01-01",
+    "payments": [
+     "1000"
+    ],
+    "periods": 3,
+    "frequency": "annual",
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "rou_periods": 3
+   }
+  },
+  {
+   "note": "rate_basis (nominal or effective) has no default",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "commencement": "2026-01-01",
+    "payments": [
+     "1000"
+    ],
+    "periods": 3,
+    "frequency": "annual",
+    "timing": "arrears",
+    "rate": "0.05",
+    "rou_periods": 3
+   }
+  },
+  {
+   "note": "rou_periods has no default under IFRS 16: the lease term or the useful life is the lessee's judgement",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "commencement": "2026-01-01",
+    "payments": [
+     "1000"
+    ],
+    "periods": 3,
+    "frequency": "annual",
+    "timing": "arrears",
+    "rate": "0.05",
+    "rate_basis": "nominal"
+   }
+  }
+ ]
+}

@@ -6,6 +6,7 @@
    "params": {
     "convention": "act_act_isda"
    },
+   "source": "reference",
    "value": {
     "end": "2004-05-01",
     "start": "2003-11-01"
@@ -18,6 +19,7 @@
    "params": {
     "convention": "act_act_icma"
    },
+   "source": "reference",
    "value": {
     "end": "2004-05-01",
     "frequency": "semiannual",
@@ -33,6 +35,7 @@
    "params": {
     "convention": "act_act_afb"
    },
+   "source": "reference",
    "value": {
     "end": "2004-05-01",
     "start": "2003-11-01"
@@ -45,6 +48,7 @@
    "params": {
     "convention": "act_act_isda"
    },
+   "source": "reference",
    "value": {
     "end": "1999-07-01",
     "start": "1999-02-01"
@@ -57,6 +61,7 @@
    "params": {
     "convention": "act_act_icma"
    },
+   "source": "reference",
    "value": {
     "end": "1999-07-01",
     "frequency": "annual",
@@ -72,6 +77,7 @@
    "params": {
     "convention": "act_act_afb"
    },
+   "source": "reference",
    "value": {
     "end": "1999-07-01",
     "start": "1999-02-01"
@@ -84,6 +90,7 @@
    "params": {
     "convention": "act_act_isda"
    },
+   "source": "reference",
    "value": {
     "end": "2003-07-15",
     "start": "2002-08-15"
@@ -96,6 +103,7 @@
    "params": {
     "convention": "act_act_isda"
    },
+   "source": "reference",
    "value": {
     "end": "2000-12-31",
     "start": "1999-12-31"
@@ -108,6 +116,7 @@
    "params": {
     "convention": "act_act_isda"
    },
+   "source": "reference",
    "value": {
     "end": "2008-01-01",
     "start": "2004-01-01"
@@ -120,6 +129,7 @@
    "params": {
     "convention": "act_act_afb"
    },
+   "source": "reference",
    "value": {
     "end": "1997-06-30",
     "start": "1994-02-10"
@@ -132,6 +142,7 @@
    "params": {
     "convention": "act_act_afb"
    },
+   "source": "reference",
    "value": {
     "end": "2004-02-28",
     "start": "2000-02-28"
@@ -144,6 +155,7 @@
    "params": {
     "convention": "act_360"
    },
+   "source": "reference",
    "value": {
     "end": "2026-07-15",
     "start": "2026-01-15"
@@ -156,6 +168,7 @@
    "params": {
     "convention": "act_360"
    },
+   "source": "reference",
    "value": {
     "end": "2026-03-01",
     "start": "2026-03-01"
@@ -168,6 +181,7 @@
    "params": {
     "convention": "act_365_fixed"
    },
+   "source": "reference",
    "value": {
     "end": "2025-01-01",
     "start": "2024-01-01"
@@ -180,6 +194,7 @@
    "params": {
     "convention": "act_365_l"
    },
+   "source": "reference",
    "value": {
     "end": "2025-01-01",
     "frequency": "annual",
@@ -193,6 +208,7 @@
    "params": {
     "convention": "act_365_l"
    },
+   "source": "reference",
    "value": {
     "end": "2025-03-01",
     "frequency": "annual",
@@ -206,6 +222,7 @@
    "params": {
     "convention": "act_365_l"
    },
+   "source": "reference",
    "value": {
     "end": "2024-02-15",
     "frequency": "semiannual",
@@ -219,6 +236,7 @@
    "params": {
     "convention": "act_365_l"
    },
+   "source": "reference",
    "value": {
     "end": "2025-02-15",
     "frequency": "semiannual",
@@ -233,6 +251,7 @@
     "convention": "act_365_l"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "end": "2025-02-15",
     "start": "2024-08-15"
@@ -244,6 +263,7 @@
    "params": {
     "convention": "nl_365"
    },
+   "source": "reference",
    "value": {
     "end": "2025-01-01",
     "start": "2024-01-01"
@@ -256,6 +276,7 @@
    "params": {
     "convention": "nl_365"
    },
+   "source": "reference",
    "value": {
     "end": "2024-03-01",
     "start": "2024-02-29"
@@ -268,6 +289,7 @@
    "params": {
     "convention": "nl_365"
    },
+   "source": "reference",
    "value": {
     "end": "2028-03-01",
     "start": "2023-12-31"
@@ -280,6 +302,7 @@
    "params": {
     "convention": "30_360"
    },
+   "source": "reference",
    "value": {
     "end": "2007-03-31",
     "start": "2007-01-31"
@@ -292,6 +315,7 @@
    "params": {
     "convention": "30_360"
    },
+   "source": "reference",
    "value": {
     "end": "2007-03-31",
     "start": "2007-01-30"
@@ -304,6 +328,7 @@
    "params": {
     "convention": "30_360"
    },
+   "source": "reference",
    "value": {
     "end": "2007-03-31",
     "start": "2007-01-29"
@@ -316,6 +341,7 @@
    "params": {
     "convention": "30_360"
    },
+   "source": "reference",
    "value": {
     "end": "2007-03-31",
     "start": "2007-02-28"
@@ -328,6 +354,7 @@
    "params": {
     "convention": "30e_360"
    },
+   "source": "reference",
    "value": {
     "end": "2007-03-31",
     "start": "2007-01-29"
@@ -340,6 +367,7 @@
    "params": {
     "convention": "30e_360"
    },
+   "source": "reference",
    "value": {
     "end": "2007-08-31",
     "start": "2007-02-28"
@@ -352,6 +380,7 @@
    "params": {
     "convention": "30e_360_isda"
    },
+   "source": "reference",
    "value": {
     "end": "2007-08-31",
     "maturity": "2008-02-29",
@@ -365,6 +394,7 @@
    "params": {
     "convention": "30e_360_isda"
    },
+   "source": "reference",
    "value": {
     "end": "2008-02-29",
     "maturity": "2008-02-29",
@@ -378,6 +408,7 @@
    "params": {
     "convention": "30e_360_isda"
    },
+   "source": "reference",
    "value": {
     "end": "2008-02-29",
     "maturity": "2009-02-28",
@@ -392,6 +423,7 @@
     "convention": "30e_360_isda"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "end": "2008-02-29",
     "start": "2007-08-31"
@@ -403,6 +435,7 @@
    "params": {
     "convention": "30e_360_isda"
    },
+   "source": "reference",
    "value": {
     "end": "2007-04-30",
     "start": "2007-01-31"
@@ -415,6 +448,7 @@
    "params": {
     "convention": "30_360_us"
    },
+   "source": "reference",
    "value": {
     "end": "2008-02-29",
     "start": "2007-02-28"
@@ -427,6 +461,7 @@
    "params": {
     "convention": "30_360_us"
    },
+   "source": "reference",
    "value": {
     "end": "2007-03-31",
     "start": "2007-02-28"
@@ -439,6 +474,7 @@
    "params": {
     "convention": "30_360_us"
    },
+   "source": "reference",
    "value": {
     "end": "2007-03-31",
     "start": "2007-01-31"
@@ -451,6 +487,7 @@
    "params": {
     "convention": "30_360_us"
    },
+   "source": "reference",
    "value": {
     "end": "2007-03-31",
     "start": "2007-01-15"
@@ -463,6 +500,7 @@
    "params": {
     "convention": "bus_252"
    },
+   "source": "reference",
    "value": {
     "end": "2027-01-04",
     "holidays": [
@@ -479,6 +517,7 @@
    "params": {
     "convention": "bus_252"
    },
+   "source": "reference",
    "value": {
     "end": "2026-12-28",
     "start": "2026-12-21"
@@ -491,6 +530,7 @@
    "params": {
     "convention": "one_one"
    },
+   "source": "reference",
    "value": {
     "end": "2026-04-01",
     "start": "2026-01-01"
@@ -503,6 +543,7 @@
     "convention": "act_360"
    },
    "problem": "end_before_start",
+   "source": "reference",
    "value": {
     "end": "2026-01-01",
     "start": "2026-02-01"
@@ -515,6 +556,7 @@
     "convention": "act_act_icma"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "end": "2026-07-01",
     "start": "2026-01-01"
@@ -527,6 +569,7 @@
     "convention": "act_act_icma"
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "end": "2026-07-01",
     "frequency": "semiannual",
@@ -540,6 +583,7 @@
     "convention": "act_act_icma"
    },
    "problem": "outside_reference_period",
+   "source": "reference",
    "value": {
     "end": "2026-07-01",
     "frequency": "semiannual",
@@ -549,6 +593,6 @@
    }
   }
  ],
- "note": "Expected results from tests/make (Python decimal); days checked against QuantLib 1.44 where it has the convention (tests/make/quantlib_check.py). Published examples assert their figures.",
+ "note": "Expected results from tests/make; days and fractions compared with QuantLib 1.44 in tests/sources/quantlib-1.44.json. Published examples assert their figures.",
  "operation": "yearFractions"
 }

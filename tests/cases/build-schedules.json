@@ -2171,6 +2171,7 @@
      "rate": "0.05"
     }
    ],
+   "source": "reference",
    "total_interest": "583885.9",
    "total_payment": "1583885.9",
    "value": {
@@ -4359,6 +4360,7 @@
      "rate": "0.05"
     }
    ],
+   "source": "reference",
    "total_interest": "583893.38",
    "total_payment": "1583893.38",
    "value": {
@@ -4495,6 +4497,7 @@
      "rate": "0.0305"
     }
    ],
+   "source": "reference",
    "total_interest": "1991.71",
    "total_payment": "121991.71",
    "value": {
@@ -4631,6 +4634,7 @@
      "rate": "0.0305"
     }
    ],
+   "source": "reference",
    "total_interest": "1982.50",
    "total_payment": "121982.50",
    "value": {
@@ -4686,6 +4690,7 @@
      "rate": "0.05"
     }
    ],
+   "source": "reference",
    "total_interest": "833.34",
    "total_payment": "100833.34",
    "value": {
@@ -4749,6 +4754,7 @@
      "rate": "0.05"
     }
    ],
+   "source": "reference",
    "total_interest": "25000.00",
    "total_payment": "525000.00",
    "value": {
@@ -4785,6 +4791,7 @@
      "rate": "0.0435"
     }
    ],
+   "source": "reference",
    "total_interest": "4350.00",
    "total_payment": "104350.00",
    "value": {
@@ -4822,6 +4829,7 @@
      "rate": "0.0435"
     }
    ],
+   "source": "reference",
    "total_interest": "3359.17",
    "total_payment": "103359.17",
    "value": {
@@ -4907,6 +4915,7 @@
      "rate": "0.0325"
     }
    ],
+   "source": "reference",
    "total_interest": "1398.56",
    "total_payment": "151398.56",
    "value": {
@@ -4990,6 +4999,7 @@
      "rate": "0.05"
     }
    ],
+   "source": "reference",
    "total_interest": "1014.17",
    "total_payment": "61014.17",
    "value": {
@@ -5018,6 +5028,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "first_payment": "2026-04-20",
     "frequency": "monthly",
@@ -5153,6 +5164,7 @@
      "rate": "0.039"
     }
    ],
+   "source": "reference",
    "total_interest": "5388.28",
    "total_payment": "245388.28",
    "value": {
@@ -5241,6 +5253,7 @@
      "rate": "0.035"
     }
    ],
+   "source": "reference",
    "total_interest": "2807.52",
    "total_payment": "242807.52",
    "value": {
@@ -5330,6 +5343,7 @@
      "rate": "0.035"
     }
    ],
+   "source": "reference",
    "total_interest": "2782.41",
    "total_payment": "242782.41",
    "value": {
@@ -5679,6 +5693,7 @@
      "rate": "0.005"
     }
    ],
+   "source": "reference",
    "total_interest": "5958.58",
    "total_payment": "245958.58",
    "value": {
@@ -5830,6 +5845,7 @@
      "rate": "0.09"
     }
    ],
+   "source": "reference",
    "total_interest": "7253.61",
    "total_payment": "247253.61",
    "value": {
@@ -5901,6 +5917,7 @@
      "rate": "0.4"
     }
    ],
+   "source": "reference",
    "total_interest": "557.46",
    "total_payment": "30557.46",
    "value": {
@@ -5937,6 +5954,7 @@
     }
    },
    "problem": "payment_below_interest",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "instalment_on_rate_change": "keep",
@@ -5967,6 +5985,7 @@
     }
    },
    "problem": "over_limit",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "instalment_on_rate_change": "keep",
@@ -5998,6 +6017,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "method": "annuity",
@@ -6022,6 +6042,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "interest": "periodic",
     "method": "annuity",
@@ -6046,6 +6067,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "interest": "periodic",
@@ -6075,6 +6097,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "interest": "periodic",
@@ -6160,6 +6183,7 @@
      "rate": "0.036"
     }
    ],
+   "source": "reference",
    "total_interest": "1410.00",
    "total_payment": "121410.00",
    "value": {
@@ -6220,6 +6244,7 @@
      "rate": "0"
     }
    ],
+   "source": "reference",
    "total_interest": "0.00",
    "total_payment": "90000.00",
    "value": {
@@ -6284,6 +6309,7 @@
      "rate": "0.12"
     }
    ],
+   "source": "reference",
    "total_interest": "30.03",
    "total_payment": "5230.03",
    "value": {
@@ -6311,6 +6337,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "dates": [
      "2026-03-02",
@@ -6368,6 +6395,7 @@
      "rate": "0.05"
     }
    ],
+   "source": "reference",
    "total_interest": "833",
    "total_payment": "100833",
    "value": {
@@ -6395,6 +6423,7 @@
     }
    },
    "problem": "payment_below_interest",
+   "source": "reference",
    "value": {
     "first_payment": "2027-12-01",
     "frequency": "monthly",
@@ -6420,6 +6449,7 @@
     }
    },
    "problem": "rates_start_late",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "interest": "periodic",
@@ -6445,6 +6475,7 @@
     }
    },
    "problem": "dates_out_of_order",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "instalment_on_rate_change": "recompute",
@@ -6476,6 +6507,7 @@
     }
    },
    "problem": "missing_field",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "interest": "periodic",
@@ -6499,6 +6531,7 @@
     }
    },
    "problem": "over_limit",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "interest": "periodic",
@@ -6524,6 +6557,7 @@
     }
    },
    "problem": "nonpositive",
+   "source": "reference",
    "value": {
     "frequency": "monthly",
     "interest": "periodic",
@@ -6549,6 +6583,7 @@
     }
    },
    "problem": "dates_out_of_order",
+   "source": "reference",
    "value": {
     "dates": [
      "2026-03-01",
@@ -6568,6 +6603,6 @@
    }
   }
  ],
- "note": "Expected results from tests/make (Python decimal, the contract's rules); published examples assert their figures.",
+ "note": "Expected results from tests/make; published examples assert their figures.",
  "operation": "buildSchedules"
 }

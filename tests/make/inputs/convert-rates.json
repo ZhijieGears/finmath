@@ -1,0 +1,249 @@
+{
+ "operation": "convertRates",
+ "note": "Expected results from tests/make; Excel's EFFECT and NOMINAL examples assert their figures.",
+ "cases": [
+  {
+   "note": "Microsoft Excel EFFECT example: EFFECT(5.25%, 4) = 0.053543",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 6,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.0525",
+    "from": {
+     "kind": "nominal",
+     "periods": 4
+    },
+    "to": {
+     "kind": "effective"
+    }
+   },
+   "check": {
+    "rate": "0.053543"
+   }
+  },
+  {
+   "note": "Excel NOMINAL example: NOMINAL(5.3543%, 4) = 0.0525",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 6,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.053543",
+    "from": {
+     "kind": "effective"
+    },
+    "to": {
+     "kind": "nominal",
+     "periods": 4
+    }
+   },
+   "check": {
+    "rate": "0.052500"
+   }
+  },
+  {
+   "note": "e^0.05 − 1",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 10,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.05",
+    "from": {
+     "kind": "continuous"
+    },
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "ln 1.05",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 10,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.05",
+    "from": {
+     "kind": "effective"
+    },
+    "to": {
+     "kind": "continuous"
+    }
+   }
+  },
+  {
+   "note": "ln 0.95 to 30 places: below 1, so the logarithm uses ln 10",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 30,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "-0.05",
+    "from": {
+     "kind": "effective"
+    },
+    "to": {
+     "kind": "continuous"
+    }
+   }
+  },
+  {
+   "note": "the monthly rate equivalent to 6% effective",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 10,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.06",
+    "from": {
+     "kind": "effective"
+    },
+    "to": {
+     "kind": "periodic",
+     "periods": 12
+    }
+   }
+  },
+  {
+   "note": "a periodic rate of 0.4% a month is 4.8% nominal monthly",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 10,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.004",
+    "from": {
+     "kind": "periodic",
+     "periods": 12
+    },
+    "to": {
+     "kind": "nominal",
+     "periods": 12
+    }
+   }
+  },
+  {
+   "note": "2% over three months annualised by compounding",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.02",
+    "from": {
+     "kind": "term",
+     "years": "0.25"
+    },
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "2% over three months as a simple annual rate: 8%",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.02",
+    "from": {
+     "kind": "term",
+     "years": "0.25"
+    },
+    "to": {
+     "kind": "simple",
+     "years": "0.25"
+    }
+   }
+  },
+  {
+   "note": "8% simple over half a year: (1.04)² − 1",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.08",
+    "from": {
+     "kind": "simple",
+     "years": "0.5"
+    },
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "nominal needs periods",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.05",
+    "from": {
+     "kind": "nominal"
+    },
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "term needs years",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 8,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.05",
+    "from": {
+     "kind": "effective"
+    },
+    "to": {
+     "kind": "term"
+    }
+   }
+  }
+ ]
+}
