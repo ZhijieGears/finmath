@@ -54,7 +54,7 @@ func Make(root string) ([]byte, error) {
 	}
 	out := vectors{Reference: reference, Cases: "depreciate.json", Vectors: []vector{}}
 	for _, p := range ps {
-		cs, err := p.Cases(root)
+		cs, _, err := p.Cases(root)
 		if err != nil {
 			return nil, err
 		}

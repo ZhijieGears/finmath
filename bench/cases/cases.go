@@ -64,19 +64,23 @@ func Of(part string) (Source, error) {
 	return s, nil
 }
 
-func (s Source) Read(part, root string) ([]map[string]any, error) {
+// Read gives the part's cases and the case file's echo fields, which are not compared.
+func (s Source) Read(part, root string) ([]map[string]any, []string, error) {
 	var out []map[string]any
+	var echo []string
 	if s.File != "" {
 		b, err := os.ReadFile(filepath.Join(root, "tests", "cases", s.File))
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		var f struct {
+			Echo  []string         `json:"echo"`
 			Cases []map[string]any `json:"cases"`
 		}
 		if err := casejson.Decode(b, &f); err != nil {
-			return nil, fmt.Errorf("%s: %w", s.File, err)
+			return nil, nil, fmt.Errorf("%s: %w", s.File, err)
 		}
+		echo = f.Echo
 		for _, c := range f.Cases {
 			if s.Select == nil || s.Select(c) {
 				out = append(out, c)
@@ -87,7 +91,7 @@ func (s Source) Read(part, root string) ([]map[string]any, error) {
 		out = append(out, s.Generate()...)
 	}
 	if len(out) == 0 {
-		return nil, fmt.Errorf("%s: no cases selected from the file %q and none generated", part, s.File)
+		return nil, nil, fmt.Errorf("%s: no cases selected from the file %q and none generated", part, s.File)
 	}
-	return out, nil
+	return out, echo, nil
 }

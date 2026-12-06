@@ -3,7 +3,6 @@ package compare
 import (
 	"fmt"
 	"slices"
-	"strings"
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
@@ -54,32 +53,28 @@ func (p Part) OwnIndex() int {
 	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
 }
 
-func (p Part) Cases(root string) ([]map[string]any, error) {
+func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	src, err := cases.Of(p.Name)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	return src.Read(p.Name, root)
 }
 
-func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
+func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
 	out := make([]bench.Candidate, len(p.Candidates))
 	for i, c := range p.Candidates {
 		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
 		for j, k := range cs {
 			in := c.Input(k)
 			out[i].Calls[j] = func() { c.Run(in) }
-			out[i].Pass[j] = p.Passes(c, in, k)
+			out[i].Pass[j] = p.Passes(c, in, k, echo)
 		}
 	}
 	return out
 }
 
-// notCompared are the case fields that are not results: the batch parameters, the note and where the expected
-// values come from (launchpad docs/platform/gears.md section 2.4).
-var notCompared = []string{"params", "note", "source"}
-
-func (p Part) Passes(c Candidate, in any, k map[string]any) (pass bool) {
+func (p Part) Passes(c Candidate, in any, k map[string]any, echo []string) (pass bool) {
 	defer func() {
 		if recover() != nil {
 			pass = false
@@ -88,11 +83,5 @@ func (p Part) Passes(c Candidate, in any, k map[string]any) (pass bool) {
 	if p.Check != nil {
 		return p.Check(c.Run(in), k)
 	}
-	want := map[string]any{}
-	for f, v := range k {
-		if !slices.Contains(notCompared, f) && !slices.ContainsFunc(p.Input, func(in string) bool { return strings.Split(in, ":")[0] == f }) {
-			want[f] = v
-		}
-	}
-	return casejson.Equal(c.Run(in), want)
+	return casejson.Matches(c.Run(in), k, p.Input, echo)
 }

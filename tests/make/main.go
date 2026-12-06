@@ -140,7 +140,7 @@ func checkPublished(res obj, published map[string]any) error {
 				return fmt.Errorf("%s: nothing at %s", path, k)
 			}
 		}
-		if !casejson.Equal(got, want) {
+		if !casejson.Matches(obj{"figure": got}, obj{"figure": want}, nil, nil) {
 			return fmt.Errorf("%s = %v, the published figure is %v", path, got, want)
 		}
 	}
