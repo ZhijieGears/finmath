@@ -3,6 +3,14 @@
 package gen
 
 // setDefaults set default value of fields.
+func (s *AprRequest) setDefaults() {
+	{
+		val := AprRequestTimeUnit("days_leap")
+		s.TimeUnit.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *DepreciationDifferenceRequest) setDefaults() {
 	{
 		val := int(12)

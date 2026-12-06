@@ -74,17 +74,15 @@ def op_apr(params, v):
     rp, mode = params["rate_rounding"]["places"], params["rate_rounding"]["mode"]
     m = params["method"]
     if m == "eu_ccd":
-        if "time_unit" not in params:
-            return {"problem": "missing_field", "field": "time_unit"}
         if "applicable_on" not in params:
             return {"problem": "missing_field", "field": "applicable_on"}
         try:
             rules = rules_on("eu_ccd", day(params["applicable_on"]))
         except Problem as p:
             return {"problem": p.problem}
-        am, ts, _ = flows_dated(v["flows"], eu_time(params["time_unit"]))
+        am, ts, _ = flows_dated(v["flows"], eu_time(params.get("time_unit", "days_leap")))
         return {**rate_result(find(am, ts, rp, mode), rp), "rules": [rules],
-                "times": times(v["flows"], eu_time(params["time_unit"]))}
+                "times": times(v["flows"], eu_time(params.get("time_unit", "days_leap")))}
     if "frequency" not in params:
         return {"problem": "missing_field", "field": "frequency"}
     n = D(PPY[params["frequency"]])

@@ -48,10 +48,15 @@ type loanTerms struct {
 	dates     []Day
 	dayCount  gen.DayCount
 	hasDC     bool
+	keep      bool
+	anchor    Day
+	from      int
+	given     int
+	limit     int
 }
 
 func loanOf(v gen.Loan, dc gen.OptDayCount, lim Limits) (loanTerms, *Fault) {
-	t := loanTerms{start: DayOf(v.Start), method: v.Method, freq: "monthly", dayCount: dc.Value, hasDC: dc.Set}
+	t := loanTerms{start: DayOf(v.Start), method: v.Method, freq: "monthly", dayCount: dc.Value, hasDC: dc.Set, limit: lim.Periods}
 	var p gen.ValueProblem
 	if t.principal, p = ParseDec(string(v.Principal)); p != "" {
 		return t, &Fault{Problem: p, Field: "principal"}
@@ -64,6 +69,12 @@ func loanOf(v gen.Loan, dc gen.OptDayCount, lim Limits) (loanTerms, *Fault) {
 	}
 	t.actual = v.Interest.Set && v.Interest.Value == gen.LoanInterestActualDays
 	t.split = v.RateChange.Set && v.RateChange.Value == gen.LoanRateChangeSplitDays
+	if v.Method == gen.LoanMethodAnnuity && len(v.Rates) > 1 {
+		if !v.InstalmentOnRateChange.Set {
+			return t, missing("instalment_on_rate_change")
+		}
+		t.keep = v.InstalmentOnRateChange.Value == gen.LoanInstalmentOnRateChangeKeep
+	}
 	switch {
 	case len(v.Dates) > 0:
 		if len(v.Dates) > lim.Periods {
@@ -78,6 +89,7 @@ func loanOf(v gen.Loan, dc gen.OptDayCount, lim Limits) (loanTerms, *Fault) {
 			t.dates = append(t.dates, day)
 			prev = day
 		}
+		t.anchor, t.from = prev, -len(t.dates)+1
 	case !v.Periods.Set:
 		return t, missing("periods")
 	default:
@@ -94,7 +106,9 @@ func loanOf(v gen.Loan, dc gen.OptDayCount, lim Limits) (loanTerms, *Fault) {
 		for k := range v.Periods.Value {
 			t.dates = append(t.dates, step(anchor, t.freq, k+from))
 		}
+		t.anchor, t.from = anchor, from
 	}
+	t.given = len(t.dates)
 	rs, f := ratesOf(v.Rates, t.start)
 	if f != nil {
 		return t, f
@@ -166,13 +180,15 @@ func (t loanTerms) schedule(sc int, mode gen.RoundingMode) (gen.ScheduleResult, 
 	prevRate := -1
 	a := t.start
 	bulletInterest := zero
-	for k, b := range t.dates {
+	changed := false
+	for k := 0; k < len(t.dates); k++ {
+		b := t.dates[k]
 		ri := in(t.rates, a)
 		raw, f := t.periodInterest(balance, k, a, b)
 		if f != nil {
 			return res, f
 		}
-		last := k == n-1
+		last := k == n-1 && (!t.keep || !changed)
 		if t.method == gen.LoanMethodBullet {
 			bulletInterest = work.add(bulletInterest, raw)
 			if !last {
@@ -185,12 +201,29 @@ func (t loanTerms) schedule(sc int, mode gen.RoundingMode) (gen.ScheduleResult, 
 		switch t.method { //nolint:exhaustive // interest_only repays nothing before the last period, the default
 		case gen.LoanMethodAnnuity:
 			if ri != prevRate && (prevRate < 0 || t.rates[ri].rate.Cmp(t.rates[prevRate].rate) != 0) {
-				instalment = annuity(balance, work.quo(t.rates[ri].rate, ppy), n-k).Places(sc, mode)
-				if k == 0 {
+				switch {
+				case k == 0:
+					instalment = annuity(balance, work.quo(t.rates[ri].rate, ppy), n).Places(sc, mode)
 					res.Instalment = gen.NewOptString(instalment.String())
+				case t.keep:
+					changed = true
+				default:
+					instalment = annuity(balance, work.quo(t.rates[ri].rate, ppy), n-k).Places(sc, mode)
 				}
 			}
 			principal = instalment.Sub(interest)
+			if t.keep && changed {
+				if principal.Sign() <= 0 {
+					return res, fault(ProblemPaymentBelowInterest)
+				}
+				last = !principal.Less(balance)
+				if !last && k == len(t.dates)-1 {
+					if len(t.dates) >= t.limit {
+						return res, fault(ProblemOverLimit)
+					}
+					t.dates = append(t.dates, step(t.anchor, t.freq, len(t.dates)+t.from))
+				}
+			}
 			if principal.Sign() < 0 && !last {
 				return res, fault(ProblemPaymentBelowInterest)
 			}
@@ -223,6 +256,9 @@ func (t loanTerms) schedule(sc int, mode gen.RoundingMode) (gen.ScheduleResult, 
 			Payment: payment.String(), Principal: principal.Places(sc, mode).String(), Interest: interest.String(),
 			Balance: balance.Places(sc, mode).String(),
 		})
+		if last {
+			break
+		}
 		a = b
 	}
 	res.TotalPayment = gen.NewOptString(totalPay.Places(sc, mode).String())

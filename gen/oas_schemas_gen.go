@@ -396,7 +396,8 @@ func (s *AnnualPercentageRatesOK) SetResults(val []RateResult) {
 // Ref: #/components/schemas/AprRequest
 type AprRequest struct {
 	Method AprRequestMethod `json:"method"`
-	// Eu_ccd only.
+	// Eu_ccd only; days_leap when left out, the reading that Directive (EU) 2023/2225 annex III's examples
+	// follow.
 	TimeUnit OptAprRequestTimeUnit `json:"time_unit"`
 	// Eu_ccd only and required there; the date whose rules apply.
 	ApplicableOn OptDate `json:"applicable_on"`
@@ -514,7 +515,8 @@ func (s *AprRequestMethod) UnmarshalText(data []byte) error {
 	}
 }
 
-// Eu_ccd only.
+// Eu_ccd only; days_leap when left out, the reading that Directive (EU) 2023/2225 annex III's examples
+// follow.
 type AprRequestTimeUnit string
 
 const (
@@ -3177,7 +3179,9 @@ type Loan struct {
 	Rates      []RatePeriod      `json:"rates"`
 	Interest   OptLoanInterest   `json:"interest"`
 	RateChange OptLoanRateChange `json:"rate_change"`
-	Frequency  OptLoanFrequency  `json:"frequency"`
+	// Annuity with more than one rate only, and required there; see the operation.
+	InstalmentOnRateChange OptLoanInstalmentOnRateChange `json:"instalment_on_rate_change"`
+	Frequency              OptLoanFrequency              `json:"frequency"`
 	// Number of instalments when dates is not given.
 	Periods      OptInt  `json:"periods"`
 	FirstPayment OptDate `json:"first_payment"`
@@ -3213,6 +3217,11 @@ func (s *Loan) GetInterest() OptLoanInterest {
 // GetRateChange returns the value of RateChange.
 func (s *Loan) GetRateChange() OptLoanRateChange {
 	return s.RateChange
+}
+
+// GetInstalmentOnRateChange returns the value of InstalmentOnRateChange.
+func (s *Loan) GetInstalmentOnRateChange() OptLoanInstalmentOnRateChange {
+	return s.InstalmentOnRateChange
 }
 
 // GetFrequency returns the value of Frequency.
@@ -3263,6 +3272,11 @@ func (s *Loan) SetInterest(val OptLoanInterest) {
 // SetRateChange sets the value of RateChange.
 func (s *Loan) SetRateChange(val OptLoanRateChange) {
 	s.RateChange = val
+}
+
+// SetInstalmentOnRateChange sets the value of InstalmentOnRateChange.
+func (s *Loan) SetInstalmentOnRateChange(val OptLoanInstalmentOnRateChange) {
+	s.InstalmentOnRateChange = val
 }
 
 // SetFrequency sets the value of Frequency.
@@ -3356,6 +3370,48 @@ func (s *LoanFrequency) UnmarshalText(data []byte) error {
 		return nil
 	case LoanFrequencyAnnual:
 		*s = LoanFrequencyAnnual
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Annuity with more than one rate only, and required there; see the operation.
+type LoanInstalmentOnRateChange string
+
+const (
+	LoanInstalmentOnRateChangeRecompute LoanInstalmentOnRateChange = "recompute"
+	LoanInstalmentOnRateChangeKeep      LoanInstalmentOnRateChange = "keep"
+)
+
+// AllValues returns all LoanInstalmentOnRateChange values.
+func (LoanInstalmentOnRateChange) AllValues() []LoanInstalmentOnRateChange {
+	return []LoanInstalmentOnRateChange{
+		LoanInstalmentOnRateChangeRecompute,
+		LoanInstalmentOnRateChangeKeep,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s LoanInstalmentOnRateChange) MarshalText() ([]byte, error) {
+	switch s {
+	case LoanInstalmentOnRateChangeRecompute:
+		return []byte(s), nil
+	case LoanInstalmentOnRateChangeKeep:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *LoanInstalmentOnRateChange) UnmarshalText(data []byte) error {
+	switch LoanInstalmentOnRateChange(data) {
+	case LoanInstalmentOnRateChangeRecompute:
+		*s = LoanInstalmentOnRateChangeRecompute
+		return nil
+	case LoanInstalmentOnRateChangeKeep:
+		*s = LoanInstalmentOnRateChangeKeep
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -4243,6 +4299,52 @@ func (o OptLoanFrequency) Get() (v LoanFrequency, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptLoanFrequency) Or(d LoanFrequency) LoanFrequency {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptLoanInstalmentOnRateChange returns new OptLoanInstalmentOnRateChange with value set to v.
+func NewOptLoanInstalmentOnRateChange(v LoanInstalmentOnRateChange) OptLoanInstalmentOnRateChange {
+	return OptLoanInstalmentOnRateChange{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptLoanInstalmentOnRateChange is optional LoanInstalmentOnRateChange.
+type OptLoanInstalmentOnRateChange struct {
+	Value LoanInstalmentOnRateChange
+	Set   bool
+}
+
+// IsSet returns true if OptLoanInstalmentOnRateChange was set.
+func (o OptLoanInstalmentOnRateChange) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptLoanInstalmentOnRateChange) Reset() {
+	var v LoanInstalmentOnRateChange
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptLoanInstalmentOnRateChange) SetTo(v LoanInstalmentOnRateChange) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptLoanInstalmentOnRateChange) Get() (v LoanInstalmentOnRateChange, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptLoanInstalmentOnRateChange) Or(d LoanInstalmentOnRateChange) LoanInstalmentOnRateChange {
 	if v, ok := o.Get(); ok {
 		return v
 	}

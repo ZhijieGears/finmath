@@ -96,13 +96,19 @@ type Handler interface {
 	// Methods. annuity (等额本息, sistema francés): the instalment is principal × i / (1 − (1 +
 	// i)^−n) for the periodic rate i (annual ÷ periods a year) and n periods, rounded by rounding
 	// (principal ÷ n when i is 0); the principal part is the instalment minus the interest. When the
-	// annual rate changes, the instalment is computed again on the balance over the periods left
-	// (重新计算月供; Spanish revisión del tipo). The last period repays the balance, so its
-	// instalment differs. equal_principal (等额本金): the principal part is principal ÷ n rounded by
-	// rounding, the last period the balance; the instalment is principal part plus interest. interest_only
-	// (先息后本): interest every period, the principal in the last. bullet (到期一次还本付息):
-	// one row on the last due date with the principal and the interest of every period summed unrounded,
-	// not compounded, and rounded once.
+	// annual rate changes, the loan's own terms decide, given in instalment_on_rate_change: recompute, the
+	// instalment is computed again on the balance over the periods left (重新计算月供; Spanish
+	// revisión del tipo), and the last due date repays the balance, so its instalment differs; keep, the
+	// instalment stays and the term moves (月供不变、调整期限): due dates continue past the last
+	// one given at the same frequency (from the last date given, or on the day of the month of start or
+	// first_payment) until a period's instalment minus interest reaches the balance, and that period
+	// repays the balance; a rate whose interest is not below the instalment is payment_below_interest,
+	// more due dates than limits.periods over_limit. Without a rate change the instalment is the first and
+	// the last due date repays the balance. equal_principal (等额本金): the principal part is
+	// principal ÷ n rounded by rounding, the last period the balance; the instalment is principal part
+	// plus interest. interest_only (先息后本): interest every period, the principal in the last.
+	// bullet (到期一次还本付息): one row on the last due date with the principal and the interest
+	// of every period summed unrounded, not compounded, and rounded once.
 	//
 	// POST /loans/schedules
 	BuildSchedules(ctx context.Context, req *ScheduleRequest) (*BuildSchedulesOK, error)

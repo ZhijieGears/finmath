@@ -1339,6 +1339,7 @@ func (s *AprRequest) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode AprRequest to nil")
 	}
 	var requiredBitSet [1]uint8
+	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -7389,6 +7390,12 @@ func (s *Loan) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.InstalmentOnRateChange.Set {
+			e.FieldStart("instalment_on_rate_change")
+			s.InstalmentOnRateChange.Encode(e)
+		}
+	}
+	{
 		if s.Frequency.Set {
 			e.FieldStart("frequency")
 			s.Frequency.Encode(e)
@@ -7418,17 +7425,18 @@ func (s *Loan) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfLoan = [10]string{
-	0: "principal",
-	1: "start",
-	2: "method",
-	3: "rates",
-	4: "interest",
-	5: "rate_change",
-	6: "frequency",
-	7: "periods",
-	8: "first_payment",
-	9: "dates",
+var jsonFieldsNameOfLoan = [11]string{
+	0:  "principal",
+	1:  "start",
+	2:  "method",
+	3:  "rates",
+	4:  "interest",
+	5:  "rate_change",
+	6:  "instalment_on_rate_change",
+	7:  "frequency",
+	8:  "periods",
+	9:  "first_payment",
+	10: "dates",
 }
 
 // Decode decodes Loan from json.
@@ -7510,6 +7518,16 @@ func (s *Loan) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"rate_change\"")
+			}
+		case "instalment_on_rate_change":
+			if err := func() error {
+				s.InstalmentOnRateChange.Reset()
+				if err := s.InstalmentOnRateChange.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"instalment_on_rate_change\"")
 			}
 		case "frequency":
 			if err := func() error {
@@ -7663,6 +7681,46 @@ func (s LoanFrequency) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *LoanFrequency) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes LoanInstalmentOnRateChange as json.
+func (s LoanInstalmentOnRateChange) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes LoanInstalmentOnRateChange from json.
+func (s *LoanInstalmentOnRateChange) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode LoanInstalmentOnRateChange to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch LoanInstalmentOnRateChange(v) {
+	case LoanInstalmentOnRateChangeRecompute:
+		*s = LoanInstalmentOnRateChangeRecompute
+	case LoanInstalmentOnRateChangeKeep:
+		*s = LoanInstalmentOnRateChangeKeep
+	default:
+		*s = LoanInstalmentOnRateChange(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s LoanInstalmentOnRateChange) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *LoanInstalmentOnRateChange) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8537,6 +8595,46 @@ func (s OptLoanFrequency) MarshalJSON() ([]byte, error) {
 func (s *OptLoanFrequency) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptLoanFrequency{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes LoanInstalmentOnRateChange as json.
+func (o OptLoanInstalmentOnRateChange) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	e.Str(string(o.Value))
+}
+
+// Decode decodes LoanInstalmentOnRateChange from json.
+func (o *OptLoanInstalmentOnRateChange) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptLoanInstalmentOnRateChange to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptLoanInstalmentOnRateChange) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptLoanInstalmentOnRateChange) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptLoanInstalmentOnRateChange{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)

@@ -60,6 +60,11 @@ def schedule(params, v, limit):
     freq = v.get("frequency", "monthly")
     actual = v.get("interest") == "actual_days"
     split = v.get("rate_change") == "split_days"
+    keep = False
+    if v["method"] == "annuity" and len(v["rates"]) > 1:
+        if "instalment_on_rate_change" not in v:
+            raise Missing("instalment_on_rate_change")
+        keep = v["instalment_on_rate_change"] == "keep"
     if "dates" in v:
         dates = [day(x) for x in v["dates"]]
         if len(dates) > limit:
@@ -69,6 +74,7 @@ def schedule(params, v, limit):
             if d <= prev:
                 raise Problem("dates_out_of_order", "dates")
             prev = d
+        more = lambda j: step(dates_given[-1], freq, j)  # noqa: E731
     else:
         if "periods" not in v:
             raise Missing("periods")
@@ -76,8 +82,11 @@ def schedule(params, v, limit):
             raise Problem("over_limit")
         if "first_payment" in v:
             dates = [step(day(v["first_payment"]), freq, k) for k in range(v["periods"])]
+            more = lambda j: step(day(v["first_payment"]), freq, n - 1 + j)  # noqa: E731
         else:
             dates = [step(start, freq, k + 1) for k in range(v["periods"])]
+            more = lambda j: step(start, freq, n + j)  # noqa: E731
+    dates_given = list(dates)
     rs = rates_of(v["rates"], start)
     ppy = D(PPY[freq])
     n = len(dates)
@@ -106,10 +115,14 @@ def schedule(params, v, limit):
     inst = fixed_p = None
     a = start
     bullet = ZERO
-    for k, b in enumerate(dates):
+    changed = False
+    k = -1
+    while k + 1 < len(dates):
+        k += 1
+        b = dates[k]
         ri = rate_index(rs, a)
         raw = interest(bal, k, a, b)
-        last = k == n - 1
+        last = k == n - 1 and not (keep and changed)
         if v["method"] == "bullet":
             bullet = add(bullet, raw)
             if not last:
@@ -118,7 +131,9 @@ def schedule(params, v, limit):
         it = rnd(raw, sc, mode)
         if v["method"] == "annuity":
             r = rs[ri][1]
-            if prev_rate is None or r != prev_rate:
+            if prev_rate is not None and r != prev_rate and keep:
+                changed = True
+            elif prev_rate is None or r != prev_rate:
                 i = div(r, ppy)
                 m = n - k
                 if i == 0:
@@ -129,6 +144,14 @@ def schedule(params, v, limit):
                     out["instalment"] = format(inst, "f")
             prev_rate = r
             pr = inst - it
+            if keep and changed:
+                if pr <= 0:
+                    raise Problem("payment_below_interest")
+                last = pr >= bal
+                if not last and k == len(dates) - 1:
+                    if len(dates) >= limit:
+                        raise Problem("over_limit")
+                    dates.append(more(len(dates) - n + 1))
             if pr < 0 and not last:
                 raise Problem("payment_below_interest")
         elif v["method"] == "equal_principal":
@@ -150,6 +173,8 @@ def schedule(params, v, limit):
         tot_int += it
         rows.append({"period": len(rows) + 1, "date": iso(b), "rate": trim(rs[ri][1]), "payment": fixed(pay, sc, mode),
                      "principal": fixed(pr, sc, mode), "interest": fixed(it, sc, mode), "balance": fixed(bal, sc, mode)})
+        if last:
+            break
         a = b
     out["rows"] = rows
     out["total_payment"] = fixed(tot_pay, sc, mode)

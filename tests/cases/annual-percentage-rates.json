@@ -1919,25 +1919,32 @@
    }
   },
   {
-   "field": "time_unit",
-   "note": "eu_ccd needs time_unit",
+   "note": "no time_unit: days_leap, so 2028 (a leap year) counts its 366 days as one year",
    "params": {
+    "applicable_on": "2027-11-20",
     "method": "eu_ccd",
     "rate_rounding": {
      "mode": "half_up",
-     "places": 3
+     "places": 5
     }
    },
-   "problem": "missing_field",
+   "rate": "0.10000",
+   "rules": [
+    "Directive (EU) 2023/2225 annex III"
+   ],
+   "times": [
+    "0",
+    "2"
+   ],
    "value": {
     "flows": [
      {
       "amount": "-1000",
-      "date": "2026-01-15"
+      "date": "2027-11-20"
      },
      {
-      "amount": "1100",
-      "date": "2027-01-15"
+      "amount": "1210",
+      "date": "2029-11-20"
      }
     ]
    }

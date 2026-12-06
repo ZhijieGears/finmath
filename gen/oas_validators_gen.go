@@ -2424,6 +2424,24 @@ func (s *Loan) Validate() error {
 		})
 	}
 	if err := func() error {
+		if value, ok := s.InstalmentOnRateChange.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "instalment_on_rate_change",
+			Error: err,
+		})
+	}
+	if err := func() error {
 		if value, ok := s.Frequency.Get(); ok {
 			if err := func() error {
 				if err := value.Validate(); err != nil {
@@ -2509,6 +2527,17 @@ func (s LoanFrequency) Validate() error {
 	case "semiannual":
 		return nil
 	case "annual":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s LoanInstalmentOnRateChange) Validate() error {
+	switch s {
+	case "recompute":
+		return nil
+	case "keep":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)

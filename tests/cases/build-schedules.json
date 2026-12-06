@@ -5137,6 +5137,7 @@
    "total_interest": "5388.28",
    "total_payment": "245388.28",
    "value": {
+    "instalment_on_rate_change": "recompute",
     "method": "annuity",
     "periods": 12,
     "principal": "240000",
@@ -5221,6 +5222,7 @@
    "total_interest": "2807.52",
    "total_payment": "242807.52",
    "value": {
+    "instalment_on_rate_change": "recompute",
     "method": "annuity",
     "periods": 6,
     "principal": "240000",
@@ -5306,6 +5308,7 @@
    "total_interest": "2782.41",
    "total_payment": "242782.41",
    "value": {
+    "instalment_on_rate_change": "recompute",
     "method": "annuity",
     "periods": 6,
     "principal": "240000",
@@ -5321,6 +5324,653 @@
      }
     ],
     "start": "2025-10-15"
+   }
+  },
+  {
+   "instalment": "7107.13",
+   "note": "floating, keep: the rate falls, the instalment stays and the loan ends early, its last period repaying the balance",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "233732.87",
+     "date": "2026-02-15",
+     "interest": "840.00",
+     "payment": "7107.13",
+     "period": 1,
+     "principal": "6267.13",
+     "rate": "0.042"
+    },
+    {
+     "balance": "227443.81",
+     "date": "2026-03-15",
+     "interest": "818.07",
+     "payment": "7107.13",
+     "period": 2,
+     "principal": "6289.06",
+     "rate": "0.042"
+    },
+    {
+     "balance": "221132.73",
+     "date": "2026-04-15",
+     "interest": "796.05",
+     "payment": "7107.13",
+     "period": 3,
+     "principal": "6311.08",
+     "rate": "0.042"
+    },
+    {
+     "balance": "214799.56",
+     "date": "2026-05-15",
+     "interest": "773.96",
+     "payment": "7107.13",
+     "period": 4,
+     "principal": "6333.17",
+     "rate": "0.042"
+    },
+    {
+     "balance": "208444.23",
+     "date": "2026-06-15",
+     "interest": "751.80",
+     "payment": "7107.13",
+     "period": 5,
+     "principal": "6355.33",
+     "rate": "0.042"
+    },
+    {
+     "balance": "202066.65",
+     "date": "2026-07-15",
+     "interest": "729.55",
+     "payment": "7107.13",
+     "period": 6,
+     "principal": "6377.58",
+     "rate": "0.042"
+    },
+    {
+     "balance": "195043.71",
+     "date": "2026-08-15",
+     "interest": "84.19",
+     "payment": "7107.13",
+     "period": 7,
+     "principal": "7022.94",
+     "rate": "0.005"
+    },
+    {
+     "balance": "188017.85",
+     "date": "2026-09-15",
+     "interest": "81.27",
+     "payment": "7107.13",
+     "period": 8,
+     "principal": "7025.86",
+     "rate": "0.005"
+    },
+    {
+     "balance": "180989.06",
+     "date": "2026-10-15",
+     "interest": "78.34",
+     "payment": "7107.13",
+     "period": 9,
+     "principal": "7028.79",
+     "rate": "0.005"
+    },
+    {
+     "balance": "173957.34",
+     "date": "2026-11-15",
+     "interest": "75.41",
+     "payment": "7107.13",
+     "period": 10,
+     "principal": "7031.72",
+     "rate": "0.005"
+    },
+    {
+     "balance": "166922.69",
+     "date": "2026-12-15",
+     "interest": "72.48",
+     "payment": "7107.13",
+     "period": 11,
+     "principal": "7034.65",
+     "rate": "0.005"
+    },
+    {
+     "balance": "159885.11",
+     "date": "2027-01-15",
+     "interest": "69.55",
+     "payment": "7107.13",
+     "period": 12,
+     "principal": "7037.58",
+     "rate": "0.005"
+    },
+    {
+     "balance": "152844.60",
+     "date": "2027-02-15",
+     "interest": "66.62",
+     "payment": "7107.13",
+     "period": 13,
+     "principal": "7040.51",
+     "rate": "0.005"
+    },
+    {
+     "balance": "145801.16",
+     "date": "2027-03-15",
+     "interest": "63.69",
+     "payment": "7107.13",
+     "period": 14,
+     "principal": "7043.44",
+     "rate": "0.005"
+    },
+    {
+     "balance": "138754.78",
+     "date": "2027-04-15",
+     "interest": "60.75",
+     "payment": "7107.13",
+     "period": 15,
+     "principal": "7046.38",
+     "rate": "0.005"
+    },
+    {
+     "balance": "131705.46",
+     "date": "2027-05-15",
+     "interest": "57.81",
+     "payment": "7107.13",
+     "period": 16,
+     "principal": "7049.32",
+     "rate": "0.005"
+    },
+    {
+     "balance": "124653.21",
+     "date": "2027-06-15",
+     "interest": "54.88",
+     "payment": "7107.13",
+     "period": 17,
+     "principal": "7052.25",
+     "rate": "0.005"
+    },
+    {
+     "balance": "117598.02",
+     "date": "2027-07-15",
+     "interest": "51.94",
+     "payment": "7107.13",
+     "period": 18,
+     "principal": "7055.19",
+     "rate": "0.005"
+    },
+    {
+     "balance": "110539.89",
+     "date": "2027-08-15",
+     "interest": "49.00",
+     "payment": "7107.13",
+     "period": 19,
+     "principal": "7058.13",
+     "rate": "0.005"
+    },
+    {
+     "balance": "103478.82",
+     "date": "2027-09-15",
+     "interest": "46.06",
+     "payment": "7107.13",
+     "period": 20,
+     "principal": "7061.07",
+     "rate": "0.005"
+    },
+    {
+     "balance": "96414.81",
+     "date": "2027-10-15",
+     "interest": "43.12",
+     "payment": "7107.13",
+     "period": 21,
+     "principal": "7064.01",
+     "rate": "0.005"
+    },
+    {
+     "balance": "89347.85",
+     "date": "2027-11-15",
+     "interest": "40.17",
+     "payment": "7107.13",
+     "period": 22,
+     "principal": "7066.96",
+     "rate": "0.005"
+    },
+    {
+     "balance": "82277.95",
+     "date": "2027-12-15",
+     "interest": "37.23",
+     "payment": "7107.13",
+     "period": 23,
+     "principal": "7069.90",
+     "rate": "0.005"
+    },
+    {
+     "balance": "75205.10",
+     "date": "2028-01-15",
+     "interest": "34.28",
+     "payment": "7107.13",
+     "period": 24,
+     "principal": "7072.85",
+     "rate": "0.005"
+    },
+    {
+     "balance": "68129.31",
+     "date": "2028-02-15",
+     "interest": "31.34",
+     "payment": "7107.13",
+     "period": 25,
+     "principal": "7075.79",
+     "rate": "0.005"
+    },
+    {
+     "balance": "61050.57",
+     "date": "2028-03-15",
+     "interest": "28.39",
+     "payment": "7107.13",
+     "period": 26,
+     "principal": "7078.74",
+     "rate": "0.005"
+    },
+    {
+     "balance": "53968.88",
+     "date": "2028-04-15",
+     "interest": "25.44",
+     "payment": "7107.13",
+     "period": 27,
+     "principal": "7081.69",
+     "rate": "0.005"
+    },
+    {
+     "balance": "46884.24",
+     "date": "2028-05-15",
+     "interest": "22.49",
+     "payment": "7107.13",
+     "period": 28,
+     "principal": "7084.64",
+     "rate": "0.005"
+    },
+    {
+     "balance": "39796.65",
+     "date": "2028-06-15",
+     "interest": "19.54",
+     "payment": "7107.13",
+     "period": 29,
+     "principal": "7087.59",
+     "rate": "0.005"
+    },
+    {
+     "balance": "32706.10",
+     "date": "2028-07-15",
+     "interest": "16.58",
+     "payment": "7107.13",
+     "period": 30,
+     "principal": "7090.55",
+     "rate": "0.005"
+    },
+    {
+     "balance": "25612.60",
+     "date": "2028-08-15",
+     "interest": "13.63",
+     "payment": "7107.13",
+     "period": 31,
+     "principal": "7093.50",
+     "rate": "0.005"
+    },
+    {
+     "balance": "18516.14",
+     "date": "2028-09-15",
+     "interest": "10.67",
+     "payment": "7107.13",
+     "period": 32,
+     "principal": "7096.46",
+     "rate": "0.005"
+    },
+    {
+     "balance": "11416.73",
+     "date": "2028-10-15",
+     "interest": "7.72",
+     "payment": "7107.13",
+     "period": 33,
+     "principal": "7099.41",
+     "rate": "0.005"
+    },
+    {
+     "balance": "4314.36",
+     "date": "2028-11-15",
+     "interest": "4.76",
+     "payment": "7107.13",
+     "period": 34,
+     "principal": "7102.37",
+     "rate": "0.005"
+    },
+    {
+     "balance": "0.00",
+     "date": "2028-12-15",
+     "interest": "1.80",
+     "payment": "4316.16",
+     "period": 35,
+     "principal": "4314.36",
+     "rate": "0.005"
+    }
+   ],
+   "total_interest": "5958.58",
+   "total_payment": "245958.58",
+   "value": {
+    "instalment_on_rate_change": "keep",
+    "method": "annuity",
+    "periods": 36,
+    "principal": "240000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-07-15",
+      "rate": "0.0050"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "instalment": "20457.91",
+   "note": "floating, keep: the rate rises, due dates continue monthly past the twelfth on the day of the month of start",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "220382.09",
+     "date": "2026-02-28",
+     "interest": "840.00",
+     "payment": "20457.91",
+     "period": 1,
+     "principal": "19617.91",
+     "rate": "0.042"
+    },
+    {
+     "balance": "200695.52",
+     "date": "2026-03-31",
+     "interest": "771.34",
+     "payment": "20457.91",
+     "period": 2,
+     "principal": "19686.57",
+     "rate": "0.042"
+    },
+    {
+     "balance": "180940.04",
+     "date": "2026-04-30",
+     "interest": "702.43",
+     "payment": "20457.91",
+     "period": 3,
+     "principal": "19755.48",
+     "rate": "0.042"
+    },
+    {
+     "balance": "161115.42",
+     "date": "2026-05-31",
+     "interest": "633.29",
+     "payment": "20457.91",
+     "period": 4,
+     "principal": "19824.62",
+     "rate": "0.042"
+    },
+    {
+     "balance": "141221.41",
+     "date": "2026-06-30",
+     "interest": "563.90",
+     "payment": "20457.91",
+     "period": 5,
+     "principal": "19894.01",
+     "rate": "0.042"
+    },
+    {
+     "balance": "121257.77",
+     "date": "2026-07-31",
+     "interest": "494.27",
+     "payment": "20457.91",
+     "period": 6,
+     "principal": "19963.64",
+     "rate": "0.042"
+    },
+    {
+     "balance": "101709.29",
+     "date": "2026-08-31",
+     "interest": "909.43",
+     "payment": "20457.91",
+     "period": 7,
+     "principal": "19548.48",
+     "rate": "0.09"
+    },
+    {
+     "balance": "82014.20",
+     "date": "2026-09-30",
+     "interest": "762.82",
+     "payment": "20457.91",
+     "period": 8,
+     "principal": "19695.09",
+     "rate": "0.09"
+    },
+    {
+     "balance": "62171.40",
+     "date": "2026-10-31",
+     "interest": "615.11",
+     "payment": "20457.91",
+     "period": 9,
+     "principal": "19842.80",
+     "rate": "0.09"
+    },
+    {
+     "balance": "42179.78",
+     "date": "2026-11-30",
+     "interest": "466.29",
+     "payment": "20457.91",
+     "period": 10,
+     "principal": "19991.62",
+     "rate": "0.09"
+    },
+    {
+     "balance": "22038.22",
+     "date": "2026-12-31",
+     "interest": "316.35",
+     "payment": "20457.91",
+     "period": 11,
+     "principal": "20141.56",
+     "rate": "0.09"
+    },
+    {
+     "balance": "1745.60",
+     "date": "2027-01-31",
+     "interest": "165.29",
+     "payment": "20457.91",
+     "period": 12,
+     "principal": "20292.62",
+     "rate": "0.09"
+    },
+    {
+     "balance": "0.00",
+     "date": "2027-02-28",
+     "interest": "13.09",
+     "payment": "1758.69",
+     "period": 13,
+     "principal": "1745.60",
+     "rate": "0.09"
+    }
+   ],
+   "total_interest": "7253.61",
+   "total_payment": "247253.61",
+   "value": {
+    "instalment_on_rate_change": "keep",
+    "method": "annuity",
+    "periods": 12,
+    "principal": "240000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-07-31",
+      "rate": "0.0900"
+     }
+    ],
+    "start": "2026-01-31"
+   }
+  },
+  {
+   "instalment": "10083.45",
+   "note": "floating, keep, with due dates given: more dates follow the last one given at the frequency",
+   "params": {
+    "day_count": "act_360",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "20045.72",
+     "date": "2026-03-02",
+     "interest": "129.17",
+     "payment": "10083.45",
+     "period": 1,
+     "principal": "9954.28",
+     "rate": "0.05"
+    },
+    {
+     "balance": "10045.79",
+     "date": "2026-03-30",
+     "interest": "83.52",
+     "payment": "10083.45",
+     "period": 2,
+     "principal": "9999.93",
+     "rate": "0.05"
+    },
+    {
+     "balance": "297.20",
+     "date": "2026-04-30",
+     "interest": "334.86",
+     "payment": "10083.45",
+     "period": 3,
+     "principal": "9748.59",
+     "rate": "0.4"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-05-30",
+     "interest": "9.91",
+     "payment": "307.11",
+     "period": 4,
+     "principal": "297.20",
+     "rate": "0.4"
+    }
+   ],
+   "total_interest": "557.46",
+   "total_payment": "30557.46",
+   "value": {
+    "dates": [
+     "2026-03-02",
+     "2026-03-30",
+     "2026-04-30"
+    ],
+    "instalment_on_rate_change": "keep",
+    "method": "annuity",
+    "principal": "30000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     },
+     {
+      "from": "2026-03-30",
+      "rate": "0.40"
+     }
+    ],
+    "start": "2026-01-30"
+   }
+  },
+  {
+   "note": "floating, keep: a rate whose interest is not below the instalment never repays",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "payment_below_interest",
+   "value": {
+    "instalment_on_rate_change": "keep",
+    "method": "annuity",
+    "periods": 12,
+    "principal": "240000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-03-15",
+      "rate": "3"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "note": "floating, keep: the term would pass the configured limit (1200 periods)",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "over_limit",
+   "value": {
+    "instalment_on_rate_change": "keep",
+    "method": "annuity",
+    "periods": 1199,
+    "principal": "1000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.01"
+     },
+     {
+      "from": "2026-02-15",
+      "rate": "0.012"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "field": "instalment_on_rate_change",
+   "note": "an annuity with more than one rate must say what a rate change does to the instalment",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "method": "annuity",
+    "periods": 12,
+    "principal": "240000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-07-15",
+      "rate": "0.0390"
+     }
+    ],
+    "start": "2026-01-15"
    }
   },
   {
@@ -5660,6 +6310,7 @@
    },
    "problem": "dates_out_of_order",
    "value": {
+    "instalment_on_rate_change": "recompute",
     "method": "annuity",
     "periods": 2,
     "principal": "1000",

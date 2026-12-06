@@ -35,13 +35,11 @@ func AnnualPercentageRates(_ context.Context, req *gen.AprRequest, lim Limits) [
 		var f *Fault
 		var rules string
 		switch {
-		case req.Method == gen.AprRequestMethodEuCcd && !req.TimeUnit.Set:
-			f = missing("time_unit")
 		case req.Method == gen.AprRequestMethodEuCcd && !req.ApplicableOn.Set:
 			f = missing("applicable_on")
 		case req.Method == gen.AprRequestMethodEuCcd:
 			if rules, f = rulesOn("eu_ccd", DayOf(req.ApplicableOn.Value)); f == nil {
-				cf, f = datedFlows(v.Flows, lim, euTime(req.TimeUnit.Value))
+				cf, f = datedFlows(v.Flows, lim, euTime(req.TimeUnit.Or(gen.AprRequestTimeUnitDaysLeap)))
 			}
 		case !req.Frequency.Set:
 			f = missing("frequency")
