@@ -61,7 +61,6 @@ func TestPassesComparesNumbersByValue(t *testing.T) {
 	}
 }
 
-// A case's source and the file's echo fields are not results: a candidate passes without returning them.
 func TestPassesLeavesOutSourceAndEcho(t *testing.T) {
 	var k map[string]any
 	if err := casejson.Decode([]byte(`{"x": 3, "sum": 2, "at": "t0", "source": "reference"}`), &k); err != nil {

@@ -14,8 +14,6 @@ import (
 // note and where the expected values come from (launchpad docs/platform/gears.md section 2.4).
 var NotCompared = []string{"request", "params", "note", "source"}
 
-// Expected is the result a case expects: its fields except NotCompared, the case file's echo fields and the input
-// fields (a name, or name:item-field).
 func Expected(c map[string]any, inputs, echo []string) map[string]any {
 	r := map[string]any{}
 	for k, v := range c {
@@ -27,7 +25,6 @@ func Expected(c map[string]any, inputs, echo []string) map[string]any {
 	return r
 }
 
-// Matches reports whether got, as JSON, is the result the case expects; the echo fields of got are not compared.
 func Matches(got any, c map[string]any, inputs, echo []string) bool {
 	g, err := asJSON(got)
 	if err != nil {

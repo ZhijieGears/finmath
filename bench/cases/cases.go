@@ -64,7 +64,6 @@ func Of(part string) (Source, error) {
 	return s, nil
 }
 
-// Read gives the part's cases and the case file's echo fields, which are not compared.
 func (s Source) Read(part, root string) ([]map[string]any, []string, error) {
 	var out []map[string]any
 	var echo []string
