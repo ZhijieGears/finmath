@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/ZhijieGears/finmath => ../
 
 require (
-	github.com/ZhijieGears/devkit/go v0.12.3
+	github.com/ZhijieGears/devkit/go v0.12.5
 	github.com/ZhijieGears/finmath v0.0.0
 	github.com/ZhijieGears/gearkit/go v0.4.2
 	github.com/alpeb/go-finance v0.0.0-20261001223842-f58acb7292b7

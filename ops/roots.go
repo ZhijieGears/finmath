@@ -66,7 +66,7 @@ func scanGrid() []Dec {
 		d, _ := ParseDec(s)
 		g = append(g, d)
 	}
-	for i := -80; i <= 200; i++ { // −0.80 to 2.00 by 0.01
+	for i := -80; i <= 200; i++ {
 		g = append(g, Dec{c: Int(int64(i)).c, e: -2})
 	}
 	for _, s := range []string{"3", "5", "10", "20", "50", "100", "200", "500", "1000"} {
