@@ -1,10 +1,12 @@
-//! Native benchmark of rust_finprim 0.5.1 (on rust_decimal) for devkit v0.12.5 gearbench (bench/native.yaml):
+//! Native benchmark of rust_finprim 0.5.1 (on rust_decimal) for devkit v0.13.0 gearbench (bench/native.yaml):
 //! `finprim tvm|irr|convert|annuity` runs one part's cases and prints "value <ns> <cpu-ns> <B>" per sample,
-//! "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>". Allocations come from a counting global
-//! allocator; mem is the live heap after the cases ran 100 times and were dropped, less the live heap before
-//! they were loaded. rust_finprim 0.5.1 keeps nothing between calls (no statics, caches or thread-locals in its
-//! source), and Rust has no runtime heap of its own, so mem reads 0 because nothing stays, not because nothing is
-//! counted: the same allocator counts 170 kB per value for the annuity schedules.
+//! "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>"; with FINMATH_VECTORS=1 it prints its output
+//! for each case that has a result (not a problem) and that it computes, the vectors of
+//! tests/sources/rust_finprim-<case file>. Allocations come from a counting global allocator; mem is the live heap
+//! after the cases ran 100 times and were dropped, less the live heap before they were loaded. rust_finprim 0.5.1
+//! keeps nothing between calls (no statics, caches or thread-locals in its source), and Rust has no runtime heap of
+//! its own, so mem reads 0 because nothing stays, not because nothing is counted: the same allocator counts 170 kB
+//! per value for the annuity schedules.
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::str::FromStr;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -295,11 +297,14 @@ fn main() {
         all.into_iter().filter(|c| part != "annuity" || annuity_case(c)).collect()
     };
     if std::env::var("FINMATH_VECTORS").as_deref() == Ok("1") {
-        for c in load() {
-            if let Some(g) = run(&c) {
-                println!("{}", json!({"note": c["note"], "output": g}));
-            }
-        }
+        let unsupported = format!("\"{UNSUPPORTED}\"");
+        let vectors: Vec<Value> = load()
+            .iter()
+            .filter(|c| c.get("problem").is_none())
+            .filter_map(|c| run(c).filter(|g| !g.to_string().contains(&unsupported)).map(|g| json!({"note": c["note"], "output": g})))
+            .collect();
+        let doc = json!({"reference": "rust_finprim 0.5.1", "cases": file, "vectors": vectors});
+        println!("{}", serde_json::to_string_pretty(&doc).expect("vectors JSON"));
         return;
     }
     let mem = std::env::var("GEARBENCH_MEM").as_deref() == Ok("1");

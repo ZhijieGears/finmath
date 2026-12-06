@@ -1,6 +1,6 @@
 {
  "operation": "yearFractions",
- "note": "Expected results from tests/make; days and fractions compared with QuantLib 1.44 in tests/sources/quantlib-1.44.json. Published examples assert their figures.",
+ "note": "Expected results from tests/make; QuantLib 1.44 gives the same days and fractions (tests/sources/QuantLib-year-fractions.json). Published examples assert their figures.",
  "cases": [
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1: 61/365 + 121/366 = 0.497724380567",

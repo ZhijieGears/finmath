@@ -625,6 +625,6 @@
    "year_fraction": "0.2547945205479452054794520547945205"
   }
  ],
- "note": "Expected results from tests/make; days and fractions compared with QuantLib 1.44 in tests/sources/quantlib-1.44.json. Published examples assert their figures.",
+ "note": "Expected results from tests/make; QuantLib 1.44 gives the same days and fractions (tests/sources/QuantLib-year-fractions.json). Published examples assert their figures.",
  "operation": "yearFractions"
 }

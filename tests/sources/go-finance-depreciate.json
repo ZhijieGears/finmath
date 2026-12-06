@@ -1,0 +1,142 @@
+{
+ "reference": "alpeb/go-finance v0.0.0-20261001223842-f58acb7292b7",
+ "cases": "depreciate.json",
+ "vectors": [
+  {
+   "note": "Microsoft Excel SLN example: SLN(30000, 7500, 10) = 2250 a year; by year from January",
+   "output": {
+    "rows": [
+     {
+      "accumulated": "2250.00",
+      "book_value": "27750.00",
+      "depreciation": "2250.00",
+      "period": "2026"
+     },
+     {
+      "accumulated": "4500.00",
+      "book_value": "25500.00",
+      "depreciation": "2250.00",
+      "period": "2027"
+     },
+     {
+      "accumulated": "6750.00",
+      "book_value": "23250.00",
+      "depreciation": "2250.00",
+      "period": "2028"
+     },
+     {
+      "accumulated": "9000.00",
+      "book_value": "21000.00",
+      "depreciation": "2250.00",
+      "period": "2029"
+     },
+     {
+      "accumulated": "11250.00",
+      "book_value": "18750.00",
+      "depreciation": "2250.00",
+      "period": "2030"
+     },
+     {
+      "accumulated": "13500.00",
+      "book_value": "16500.00",
+      "depreciation": "2250.00",
+      "period": "2031"
+     },
+     {
+      "accumulated": "15750.00",
+      "book_value": "14250.00",
+      "depreciation": "2250.00",
+      "period": "2032"
+     },
+     {
+      "accumulated": "18000.00",
+      "book_value": "12000.00",
+      "depreciation": "2250.00",
+      "period": "2033"
+     },
+     {
+      "accumulated": "20250.00",
+      "book_value": "9750.00",
+      "depreciation": "2250.00",
+      "period": "2034"
+     },
+     {
+      "accumulated": "22500.00",
+      "book_value": "7500.00",
+      "depreciation": "2250.00",
+      "period": "2035"
+     }
+    ],
+    "total": "22500.00"
+   }
+  },
+  {
+   "note": "Excel SYD example: SYD(30000, 7500, 10, 1) = 4090.91, year 10 = 409.09; by year from January",
+   "output": {
+    "rows": [
+     {
+      "accumulated": "4090.91",
+      "book_value": "25909.09",
+      "depreciation": "4090.91",
+      "period": "2026"
+     },
+     {
+      "accumulated": "7772.73",
+      "book_value": "22227.27",
+      "depreciation": "3681.82",
+      "period": "2027"
+     },
+     {
+      "accumulated": "11045.45",
+      "book_value": "18954.55",
+      "depreciation": "3272.72",
+      "period": "2028"
+     },
+     {
+      "accumulated": "13909.09",
+      "book_value": "16090.91",
+      "depreciation": "2863.64",
+      "period": "2029"
+     },
+     {
+      "accumulated": "16363.64",
+      "book_value": "13636.36",
+      "depreciation": "2454.55",
+      "period": "2030"
+     },
+     {
+      "accumulated": "18409.09",
+      "book_value": "11590.91",
+      "depreciation": "2045.45",
+      "period": "2031"
+     },
+     {
+      "accumulated": "20045.45",
+      "book_value": "9954.55",
+      "depreciation": "1636.36",
+      "period": "2032"
+     },
+     {
+      "accumulated": "21272.73",
+      "book_value": "8727.27",
+      "depreciation": "1227.28",
+      "period": "2033"
+     },
+     {
+      "accumulated": "22090.91",
+      "book_value": "7909.09",
+      "depreciation": "818.18",
+      "period": "2034"
+     },
+     {
+      "accumulated": "22500.00",
+      "book_value": "7500.00",
+      "depreciation": "409.09",
+      "period": "2035"
+     }
+    ],
+    "total": "22500.00"
+   }
+  }
+ ]
+}

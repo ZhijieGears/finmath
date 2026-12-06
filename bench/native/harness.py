@@ -1,11 +1,13 @@
 """Native benchmark loop for devkit v0.13.0 gearbench (bench/native.yaml): prints "value <ns> <cpu-ns> <B>" per
-sample, "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>"; with FINMATH_VECTORS=1 only each
-supported case's note and output as a JSON line, the vectors of tests/sources. Allocations come from tracemalloc. Run in
-bench/ with a case file of tests/cases; the candidate's run(case) returns the result as the cases hold it."""
+sample, "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>"; with FINMATH_VECTORS=1 the candidate's
+output for each case that has a result (not a problem) and that it computes, the vectors of
+tests/sources/<candidate>-<case file>. Allocations come from tracemalloc. Run in bench/ with a case file of
+tests/cases; the candidate's run(case) returns the result as the cases hold it."""
 import datetime as dt
 import gc
 import json
 import os
+import sys
 import time
 import tracemalloc
 from decimal import ROUND_CEILING, ROUND_DOWN, ROUND_FLOOR, ROUND_HALF_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_UP
@@ -88,13 +90,23 @@ def safe(run, case):
         return None
 
 
+def reference():
+    """The candidate's distribution and version, as candidates.yaml names it."""
+    from importlib import metadata
+    dist = {"numpy_financial": "numpy-financial", "pyxirr": "pyxirr", "QuantLib": "QuantLib"}
+    names = [d for m, d in dist.items() if m in sys.modules]
+    return " ".join(f"{d} {metadata.version(d)}" for d in names)
+
+
 def main(name, run, check=same, setup=lambda: None):
     if os.environ.get("FINMATH_VECTORS") == "1":
         setup()
-        for c in load(name):
+        vectors = []
+        for c in (c for c in load(name) if "problem" not in c):
             got = safe(run, c)
-            if got is not None and got != UNSUPPORTED:
-                print(json.dumps({"note": c.get("note"), "output": got}, ensure_ascii=False))
+            if got is not None and f'"{UNSUPPORTED}"' not in json.dumps(got):
+                vectors.append({"note": c.get("note"), "output": got})
+        print(json.dumps({"reference": reference(), "cases": name, "vectors": vectors}, ensure_ascii=False, indent=1))
         return
     mem = os.environ.get("GEARBENCH_MEM") == "1"
     if mem:

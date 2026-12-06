@@ -1,0 +1,120 @@
+{
+ "reference": "numpy-financial 1.1.0",
+ "cases": "solve-time-values.json",
+ "vectors": [
+  {
+   "note": "Microsoft Excel PMT example: PMT(8%/12, 10, 10000) = -1037.03",
+   "output": {
+    "result": "-1037.03"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(6%/12, 10, -200, -500, 1) = 2581.40",
+   "output": {
+    "result": "2581.40"
+   }
+  },
+  {
+   "note": "Excel PV example: PV(0.08/12, 12*20, 500, , 0) = -59777.15",
+   "output": {
+    "result": "-59777.15"
+   }
+  },
+  {
+   "note": "Excel NPER example: NPER(12%/12, -100, -1000, 10000, 1) = 59.6738657",
+   "output": {
+    "result": "59.673865674"
+   }
+  },
+  {
+   "note": "Excel RATE example: RATE(4*12, -200, 8000) × 12 = 9.24% a year, so 0.0077 a month",
+   "output": {
+    "result": "0.0077"
+   }
+  },
+  {
+   "note": "复利: 10000 at 3% a year for 10 years",
+   "output": {
+    "result": "13439.16"
+   }
+  },
+  {
+   "note": "compound over a fractional number of periods",
+   "output": {
+    "result": "1103.02"
+   }
+  },
+  {
+   "note": "a zero rate: payments add up",
+   "output": {
+    "result": "-250.00"
+   }
+  },
+  {
+   "note": "periods at a zero rate",
+   "output": {
+    "result": "4.000000000"
+   }
+  },
+  {
+   "note": "the rate that doubles money in 7 periods",
+   "output": {
+    "result": "0.104089514"
+   }
+  },
+  {
+   "note": "a negative rate",
+   "output": {
+    "result": "-0.010050506"
+   }
+  },
+  {
+   "note": "rounding by the request: ceiling to cents",
+   "output": {
+    "result": "-34.00"
+   }
+  },
+  {
+   "note": "Excel PMT example: PMT(8%/12, 10, 10000, , 1) = -1030.16, payments at the start",
+   "output": {
+    "result": "-1030.16"
+   }
+  },
+  {
+   "note": "Excel PMT example: PMT(6%/12, 18*12, 0, 50000) = -129.08 a month to save 50000",
+   "output": {
+    "result": "-129.08"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(12%/12, 12, -1000) = 12682.50",
+   "output": {
+    "result": "12682.50"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(11%/12, 35, -2000, , 1) = 82846.25",
+   "output": {
+    "result": "82846.25"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(6%/12, 12, -100, -1000, 1) = 2301.40",
+   "output": {
+    "result": "2301.40"
+   }
+  },
+  {
+   "note": "Excel NPER example: NPER(12%/12, -100, -1000, 10000) = 60.0821229, payments at the end",
+   "output": {
+    "result": "60.0821229"
+   }
+  },
+  {
+   "note": "Excel NPER example: NPER(12%/12, -100, -1000) = -9.57859404",
+   "output": {
+    "result": "-9.57859404"
+   }
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "reference": "QuantLib 1.44",
+ "cases": "convert-rates.json",
+ "vectors": [
+  {
+   "note": "Microsoft Excel EFFECT example: EFFECT(5.25%, 4) = 0.0535427",
+   "output": {
+    "rate": "0.0535427"
+   }
+  },
+  {
+   "note": "Excel NOMINAL example: NOMINAL(5.3543%, 4) = 0.05250032",
+   "output": {
+    "rate": "0.05250032"
+   }
+  },
+  {
+   "note": "e^0.05 − 1",
+   "output": {
+    "rate": "0.0512710964"
+   }
+  },
+  {
+   "note": "ln 1.05",
+   "output": {
+    "rate": "0.0487901642"
+   }
+  },
+  {
+   "note": "the monthly rate equivalent to 6% effective",
+   "output": {
+    "rate": "0.0048675506"
+   }
+  },
+  {
+   "note": "a periodic rate of 0.4% a month is 4.8% nominal monthly",
+   "output": {
+    "rate": "0.0480000000"
+   }
+  },
+  {
+   "note": "8% simple over half a year: (1.04)² − 1",
+   "output": {
+    "rate": "0.08160000"
+   }
+  },
+  {
+   "note": "LibreOffice Calc help, financial functions part three: EFFECT(9.75%; 4) = 10.11%",
+   "output": {
+    "rate": "0.1011"
+   }
+  }
+ ]
+}

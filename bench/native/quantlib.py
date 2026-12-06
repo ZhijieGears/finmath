@@ -1,5 +1,5 @@
 """yearFractions and convertRates with QuantLib's day counters and InterestRate: python -I native/quantlib.py
-daycount|convert, run in bench/. The day counters are those tests/make/quantlib_check.py checks the cases against."""
+daycount|convert, run in bench/."""
 import sys
 
 import QuantLib as ql
