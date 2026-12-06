@@ -49,6 +49,12 @@
    "output": {
     "rate": "0.1011"
    }
+  },
+  {
+   "note": "a daily periodic rate to the nominal rate of the same 365 periods is exactly 365 times it, 118.76078: rounding up at 25 places must not add a unit for a computing error",
+   "output": {
+    "rate": "118.7607800000000000000000000"
+   }
   }
  ]
 }

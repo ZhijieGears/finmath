@@ -271,6 +271,49 @@
      "kind": "effective"
     }
    }
+  },
+  {
+   "note": "a daily periodic rate to the nominal rate of the same 365 periods is exactly 365 times it, 118.76078: rounding up at 25 places must not add a unit for a computing error",
+   "params": {
+    "rate_rounding": {
+     "mode": "up",
+     "places": 25
+    }
+   },
+   "rate": "118.7607800000000000000000000",
+   "source": "reference",
+   "value": {
+    "from": {
+     "kind": "periodic",
+     "periods": 365
+    },
+    "rate": "0.325372",
+    "to": {
+     "kind": "nominal",
+     "periods": 365
+    }
+   }
+  },
+  {
+   "note": "a result above 10^34 keeps the contract's 34 significant digits, the digits after them are zeros",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 2
+    }
+   },
+   "rate": "128130891006601854553775517739544900.00",
+   "source": "reference",
+   "value": {
+    "from": {
+     "kind": "periodic",
+     "periods": 365
+    },
+    "rate": "0.247916",
+    "to": {
+     "kind": "effective"
+    }
+   }
   }
  ],
  "note": "Expected results from tests/make; Excel's EFFECT and NOMINAL examples assert their figures.",

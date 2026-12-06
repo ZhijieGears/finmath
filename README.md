@@ -84,7 +84,7 @@ FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/qua
 
 税会差异（`compareDepreciation`）还在进行中、不随 v0.1.0 发布：权威的外部例子只有 IAS 12 IE 例 1 与例 2，还差一个（用例里的中级会计实务讲义出版方不明，不算）。
 
-只有利率换算有不止一个候选通过适配（自己写的、cockroachdb/apd、shopspring/decimal，用例全过），由 gearbench 计时后定；别的部分只有自己写的用例全过，适配已定，不测（launchpad `docs/platform/gears.md` 2.3 节），各候选没通过的原因写在 `candidates.yaml`。
+利率换算有三个候选用例全过，计时（bench/results/2026-12-06-e6957c6，性能电源模式）：shopspring/decimal 每个值 4.0 µs、自己写的 10.0 µs、cockroachdb/apd 24.7 µs。shopspring/decimal 按小数位数而不是 34 位有效数字计算，补的两个用例它过不了，不算适配；选自己写的，apd 慢 2.4 倍落选。别的部分只有自己写的用例全过，适配已定，不测（launchpad `docs/platform/gears.md` 2.3 节），各候选没通过的原因写在 `candidates.yaml`；加载全部单位 120 µs、常驻 5.7 KB。
 
 自己写的部分跟随的上游与对照的频率：
 

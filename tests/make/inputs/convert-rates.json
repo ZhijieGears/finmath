@@ -267,6 +267,50 @@
    "check": {
     "rate": "0.1011"
    }
+  },
+  {
+   "note": "a daily periodic rate to the nominal rate of the same 365 periods is exactly 365 times it, 118.76078: rounding up at 25 places must not add a unit for a computing error",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 25,
+     "mode": "up"
+    }
+   },
+   "value": {
+    "rate": "0.325372",
+    "from": {
+     "kind": "periodic",
+     "periods": 365
+    },
+    "to": {
+     "kind": "nominal",
+     "periods": 365
+    }
+   },
+   "check": {
+    "rate": "118.7607800000000000000000000"
+   }
+  },
+  {
+   "note": "a result above 10^34 keeps the contract's 34 significant digits, the digits after them are zeros",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "places": 2,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "rate": "0.247916",
+    "from": {
+     "kind": "periodic",
+     "periods": 365
+    },
+    "to": {
+     "kind": "effective"
+    }
+   }
   }
  ]
 }
