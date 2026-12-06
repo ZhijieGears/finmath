@@ -167,9 +167,12 @@ func InternalRates(_ context.Context, req *gen.InternalRateRequest, lim Limits) 
 	for i, v := range req.Values {
 		var cf cashFlows
 		var p *Fault
-		if req.Kind == gen.InternalRateRequestKindDated {
+		switch {
+		case req.Kind == gen.InternalRateRequestKindDated && !req.DayCount.Set:
+			p = missing("day_count")
+		case req.Kind == gen.InternalRateRequestKindDated:
 			cf, p = datedFlows(v.Flows, lim, dayCountTime(dc))
-		} else {
+		default:
 			cf, p = periodicFlows(v.Flows, lim)
 		}
 		if p != nil {

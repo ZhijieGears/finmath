@@ -700,7 +700,7 @@ components:
         due:
           type: string
           enum: [end, start]
-          default: end
+          description: Payments at the end or the start of each period; required when a payment is given or solved for
     TimeValueResult:
       type: object
       properties:
@@ -793,7 +793,7 @@ components:
           enum: [periodic, dated]
         day_count:
           allOf: [{$ref: '#/components/schemas/DayCount'}]
-          default: act_365_fixed
+          description: Required with kind dated (the year fractions of the flows); missing_field when left out
         rate_rounding: {$ref: '#/components/schemas/RateRounding'}
         values:
           type: array
@@ -905,10 +905,12 @@ components:
           type: string
           enum: [straight_line, units_of_production, declining_balance, double_declining_cn, declining_balance_es, sum_of_years_digits]
         life_months: {type: integer, minimum: 1, maximum: 12000}
-        salvage: {$ref: '#/components/schemas/Decimal'}
+        salvage:
+          allOf: [{$ref: '#/components/schemas/Decimal'}]
+          description: The residual value, 0 when there is none; required
         factor: {$ref: '#/components/schemas/Decimal'}
-        switch_to_straight_line: {type: boolean, default: false}
-        ascending: {type: boolean, default: false}
+        switch_to_straight_line: {type: boolean, description: Required with declining_balance}
+        ascending: {type: boolean, description: Required with sum_of_years_digits}
         total_units: {$ref: '#/components/schemas/Decimal'}
         units:
           type: array
@@ -917,7 +919,7 @@ components:
         start_rule:
           type: string
           enum: [next_month, this_month, day_pro_rata]
-          default: next_month
+          description: Required; next_month starts in the month after the asset is put to use (China's 当月增加的固定资产当月不计提), this_month in that month, day_pro_rata in that month for its days left
     DepreciationRequest:
       type: object
       required: [rounding, values]
@@ -927,7 +929,8 @@ components:
           type: string
           enum: [month, year]
           default: month
-        fiscal_year_end_month: {type: integer, minimum: 1, maximum: 12, default: 12}
+          description: Rows per month, or per fiscal year summing its months; the amounts are the same either way
+        fiscal_year_end_month: {type: integer, minimum: 1, maximum: 12, description: Required with group year}
         values:
           type: array
           minItems: 1
@@ -961,7 +964,7 @@ components:
       required: [rounding, values]
       properties:
         rounding: {$ref: '#/components/schemas/Rounding'}
-        fiscal_year_end_month: {type: integer, minimum: 1, maximum: 12, default: 12}
+        fiscal_year_end_month: {type: integer, minimum: 1, maximum: 12, description: Required; the rows are fiscal years}
         values:
           type: array
           minItems: 1
@@ -1059,7 +1062,7 @@ components:
           enum: [periodic, dated]
         day_count:
           allOf: [{$ref: '#/components/schemas/DayCount'}]
-          default: act_365_fixed
+          description: Required with kind dated (the year fractions of the flows); missing_field when left out
         rounding: {$ref: '#/components/schemas/Rounding'}
         rate_rounding: {$ref: '#/components/schemas/RateRounding'}
         values:
@@ -1124,21 +1127,21 @@ components:
         periods: {type: integer, minimum: 1, maximum: 100000, description: With a single payment, the number of periods}
         frequency:
           allOf: [{$ref: '#/components/schemas/Frequency'}]
-          default: monthly
+          description: Required
         timing:
           type: string
           enum: [advance, arrears]
-          default: arrears
+          description: Required
         rate: {$ref: '#/components/schemas/Decimal'}
         rate_basis:
           type: string
           enum: [nominal, effective]
-          default: nominal
+          description: Required; whether rate is nominal (÷ periods a year) or effective annual
         prepaid: {$ref: '#/components/schemas/Decimal'}
         initial_direct_costs: {$ref: '#/components/schemas/Decimal'}
         restoration_costs: {$ref: '#/components/schemas/Decimal'}
         incentives: {$ref: '#/components/schemas/Decimal'}
-        rou_periods: {type: integer, minimum: 1, maximum: 100000, description: Periods the right-of-use asset is depreciated over; the lease's periods by default}
+        rou_periods: {type: integer, minimum: 1, maximum: 100000, description: "Periods the right-of-use asset is depreciated over (IFRS 16.31–32: the lease term, or the useful life when ownership transfers); required with ifrs16 and asc842_finance"}
     LeaseResult:
       type: object
       properties:

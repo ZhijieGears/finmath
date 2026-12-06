@@ -28,9 +28,12 @@ func amortise(req *gen.EffectiveInterestRequest, v gen.EffectiveInterestRequestV
 	dated := req.Kind == gen.EffectiveInterestRequestKindDated
 	var cf cashFlows
 	var f *Fault
-	if dated {
+	switch {
+	case dated && !req.DayCount.Set:
+		return res, missing("day_count")
+	case dated:
 		cf, f = datedFlows(v.Flows, lim, dayCountTime(dc))
-	} else {
+	default:
 		cf, f = periodicFlows(v.Flows, lim)
 	}
 	if f != nil {

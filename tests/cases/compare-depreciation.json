@@ -3,6 +3,7 @@
   {
    "note": "book straight-line, tax 双倍余额递减法 (accelerated depreciation allowed for tax), 25% 企业所得税: a deferred tax liability that reverses",
    "params": {
+    "fiscal_year_end_month": 12,
     "rounding": {
      "mode": "half_up",
      "scale": 2
@@ -57,14 +58,16 @@
     "book": {
      "kind": "straight_line",
      "life_months": 60,
-     "salvage": "2000"
+     "salvage": "2000",
+     "start_rule": "next_month"
     },
     "cost": "50000",
     "start": "2025-12-10",
     "tax": {
      "kind": "double_declining_cn",
      "life_months": 60,
-     "salvage": "2000"
+     "salvage": "2000",
+     "start_rule": "next_month"
     },
     "tax_rate": "0.25"
    }
@@ -72,6 +75,7 @@
   {
    "note": "the tax life is longer than the book life (a deductible difference); no tax rate",
    "params": {
+    "fiscal_year_end_month": 12,
     "rounding": {
      "mode": "half_up",
      "scale": 2
@@ -124,13 +128,17 @@
    "value": {
     "book": {
      "kind": "straight_line",
-     "life_months": 36
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "cost": "12000",
     "start": "2026-03-10",
     "tax": {
      "kind": "straight_line",
-     "life_months": 60
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
     }
    }
   },
@@ -192,6 +200,7 @@
     "book": {
      "kind": "straight_line",
      "life_months": 48,
+     "salvage": "0",
      "start_rule": "day_pro_rata"
     },
     "cost": "10000",
@@ -199,6 +208,7 @@
     "tax": {
      "kind": "declining_balance_es",
      "life_months": 48,
+     "salvage": "0",
      "start_rule": "day_pro_rata"
     },
     "tax_rate": "0.25"
@@ -207,6 +217,35 @@
   {
    "field": "tax.factor",
    "note": "the tax method's missing field is named",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "book": {
+     "kind": "straight_line",
+     "life_months": 12,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "cost": "1000",
+    "start": "2026-01-01",
+    "tax": {
+     "kind": "declining_balance",
+     "life_months": 12,
+     "salvage": "0",
+     "start_rule": "next_month",
+     "switch_to_straight_line": false
+    }
+   }
+  },
+  {
+   "field": "fiscal_year_end_month",
+   "note": "fiscal_year_end_month has no default: the rows are fiscal years",
    "params": {
     "rounding": {
      "mode": "half_up",
@@ -217,13 +256,17 @@
    "value": {
     "book": {
      "kind": "straight_line",
-     "life_months": 12
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
-    "cost": "1000",
-    "start": "2026-01-01",
+    "cost": "12000",
+    "start": "2026-03-10",
     "tax": {
-     "kind": "declining_balance",
-     "life_months": 12
+     "kind": "straight_line",
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
     }
    }
   }

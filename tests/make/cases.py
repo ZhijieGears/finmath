@@ -209,7 +209,9 @@ schedule_cases = [
 
 
 
-def tv(note, value, check=None, rounding=None, rate_rounding=None):
+def tv(note, value, check=None, rounding=None, rate_rounding=None, terms=True):
+    if terms and "due" not in value and ("payment" in value or value["solve"] == "payment"):
+        value = {**value, "due": "end"}
     c = {"params": {"rounding": rounding or {"scale": 2, "mode": "half_up"},
                     "rate_rounding": rate_rounding or {"places": 9, "mode": "half_even"}}, "value": value, "note": note}
     if check:
@@ -241,6 +243,7 @@ time_value_cases = [
     tv("periods that cannot pay off the loan", {"solve": "periods", "rate": "0.01", "payment": "-5", "present_value": "1000"}),
     tv("no rate when every amount has the same sign", {"solve": "rate", "periods": "5", "present_value": "100", "payment": "10"}),
     tv("rate is needed unless solved", {"solve": "payment", "periods": "10", "present_value": "100"}),
+    tv("due (end or start) has no default when there is a payment", {"solve": "payment", "rate": "0.01", "periods": "10", "present_value": "100"}, terms=False),
     tv("rounding by the request: ceiling to cents", {"solve": "payment", "rate": "0.01", "periods": "3", "present_value": "100"},
        rounding={"scale": 2, "mode": "ceiling"}),
 ]
@@ -295,8 +298,10 @@ accrual_cases = [
 
 
 
-def irr(note, kind, flows, places=9, dc=None, check=None):
+def irr(note, kind, flows, places=9, dc=None, check=None, terms=True):
     params = {"kind": kind, "rate_rounding": {"places": places, "mode": "half_even"}}
+    if terms and kind == "dated" and not dc:
+        dc = "act_365_fixed"
     if dc:
         params["day_count"] = dc
     c = {"params": params, "value": {"flows": flows}, "note": note}
@@ -325,6 +330,7 @@ internal_cases = [
     irr("a loss of 99%: -0.99", "periodic", p("-100", "1")),
     irr("a zero rate", "periodic", p("-300", "100", "100", "100")),
     irr("a dated flow without a date", "dated", [{"date": "2026-01-01", "amount": "-1"}, {"amount": "2"}]),
+    irr("dated flows need day_count: it has no default", "dated", d(("2026-01-01", "-1"), ("2027-01-01", "2")), terms=False),
 ]
 
 apr_cases = [
@@ -402,7 +408,7 @@ eir_cases = [
     {"params": {"kind": "periodic", "rounding": {"scale": 2, "mode": "half_up"}, "rate_rounding": {"places": 8, "mode": "half_even"}},
      "value": {"flows": p("98000", "-3000", "-3000", "-103000")},
      "note": "a liability received net of 2000 of costs: carrying amounts negative"},
-    {"params": {"kind": "dated", "rounding": {"scale": 2, "mode": "half_up"}, "rate_rounding": {"places": 8, "mode": "half_even"}},
+    {"params": {"kind": "dated", "day_count": "act_365_fixed", "rounding": {"scale": 2, "mode": "half_up"}, "rate_rounding": {"places": 8, "mode": "half_even"}},
      "value": {"flows": d(("2026-03-10", "-9700"), ("2026-09-30", "250"), ("2027-03-31", "250"), ("2027-09-30", "10250"))},
      "note": "dated flows, act_365_fixed: interest by (1 + r)^t − 1 for each interval"},
     {"params": {"kind": "dated", "day_count": "act_act_isda", "rounding": {"scale": 2, "mode": "half_up"}, "rate_rounding": {"places": 8, "mode": "half_even"}},
@@ -412,11 +418,27 @@ eir_cases = [
      "value": {"flows": p("-100", "230", "-132")}, "note": "two rates"},
     {"params": {"kind": "periodic", "rounding": {"scale": 2, "mode": "half_up"}, "rate_rounding": {"places": 8, "mode": "half_even"}},
      "value": {"flows": p("-100", "-10")}, "note": "no rate"},
+    {"params": {"kind": "dated", "rounding": {"scale": 2, "mode": "half_up"}, "rate_rounding": {"places": 8, "mode": "half_even"}},
+     "value": {"flows": d(("2026-03-10", "-9700"), ("2027-03-10", "10250"))}, "note": "dated flows need day_count: it has no default"},
 ]
 
 
 
-def dep(note, cost, start, method, group=None, fy=None, rounding=None, check=None):
+def method_terms(m):
+    """The terms a depreciation method case leaves out, filled with the usual ones (the contract has no defaults)."""
+    m = {"salvage": "0", "start_rule": "next_month", **m}
+    if m["kind"] == "sum_of_years_digits":
+        m = {"ascending": False, **m}
+    if m["kind"] == "declining_balance":
+        m = {"switch_to_straight_line": False, **m}
+    return m
+
+
+def dep(note, cost, start, method, group=None, fy=None, rounding=None, check=None, terms=True):
+    if terms:
+        method = method_terms(method)
+        if group == "year" and not fy:
+            fy = 12
     params = {"rounding": rounding or {"scale": 2, "mode": "half_up"}}
     if group:
         params["group"] = group
@@ -472,9 +494,23 @@ depreciation_cases = [
     dep("declining_balance needs factor", "1000", "2026-01-01", {"kind": "declining_balance", "life_months": 36}),
     dep("salvage above cost", "1000", "2026-01-01", {"kind": "straight_line", "life_months": 36, "salvage": "1001"}),
     dep("units of production needs total_units", "1000", "2026-01-01", {"kind": "units_of_production", "life_months": 36, "units": ["1"]}),
+    dep("salvage has no default (give 0 when there is none)", "1000", "2026-01-01",
+        {"kind": "straight_line", "life_months": 36, "start_rule": "next_month"}, terms=False),
+    dep("start_rule has no default", "1000", "2026-01-01", {"kind": "straight_line", "life_months": 36, "salvage": "0"}, terms=False),
+    dep("sum_of_years_digits needs ascending", "1000", "2026-01-01",
+        {"kind": "sum_of_years_digits", "life_months": 36, "salvage": "0", "start_rule": "next_month"}, terms=False),
+    dep("declining_balance needs switch_to_straight_line", "1000", "2026-01-01",
+        {"kind": "declining_balance", "life_months": 36, "salvage": "0", "start_rule": "next_month", "factor": "2"}, terms=False),
+    dep("rows by year need fiscal_year_end_month", "1000", "2026-01-01",
+        {"kind": "straight_line", "life_months": 36, "salvage": "0", "start_rule": "next_month"}, group="year", terms=False),
 ]
 
-difference_cases = [
+def diff_terms(c):
+    v = {**c["value"], "book": method_terms(c["value"]["book"]), "tax": method_terms(c["value"]["tax"])}
+    return {**c, "params": {"fiscal_year_end_month": 12, **c["params"]}, "value": v}
+
+
+difference_cases = [diff_terms(c) for c in [
     {"params": {"rounding": {"scale": 2, "mode": "half_up"}},
      "value": {"cost": "50000", "start": "2025-12-10", "book": {"kind": "straight_line", "life_months": 60, "salvage": "2000"},
                "tax": {"kind": "double_declining_cn", "life_months": 60, "salvage": "2000"}, "tax_rate": "0.25"},
@@ -490,6 +526,11 @@ difference_cases = [
     {"params": {"rounding": {"scale": 2, "mode": "half_up"}},
      "value": {"cost": "1000", "start": "2026-01-01", "book": {"kind": "straight_line", "life_months": 12},
                "tax": {"kind": "declining_balance", "life_months": 12}}, "note": "the tax method's missing field is named"},
+]] + [
+    {"params": {"rounding": {"scale": 2, "mode": "half_up"}},
+     "value": {"cost": "12000", "start": "2026-03-10", "book": method_terms({"kind": "straight_line", "life_months": 36}),
+               "tax": method_terms({"kind": "straight_line", "life_months": 60})},
+     "note": "fiscal_year_end_month has no default: the rows are fiscal years"},
 ]
 
 
@@ -522,7 +563,11 @@ inventory_cases = [
 ]
 
 
-def lease(note, standard, value, check=None, rounding=None):
+def lease(note, standard, value, check=None, rounding=None, terms=True):
+    if terms:
+        value = {"frequency": "monthly", "timing": "arrears", "rate_basis": "nominal", **value}
+        if standard != "asc842_operating" and "rou_periods" not in value:
+            value["rou_periods"] = len(value["payments"]) if len(value["payments"]) > 1 else value.get("periods", 1)
     c = {"params": {"standard": standard, "rounding": rounding or {"scale": 2, "mode": "half_up"}}, "value": value, "note": note}
     if check:
         c["check"] = check
@@ -543,6 +588,14 @@ lease_cases = [
           {"commencement": "2026-01-01", "payments": ["10000"], "periods": 3, "frequency": "annual", "rate": "0.06", "rou_periods": 5}),
     lease("ASC 842 operating lease: a straight-line lease cost, the right-of-use asset reduced by cost less interest", "asc842_operating",
           {"commencement": "2026-01-01", "payments": ["10000", "10500", "11000"], "frequency": "annual", "rate": "0.06", "initial_direct_costs": "300"}),
+    lease("frequency has no default", "ifrs16",
+          {"commencement": "2026-01-01", "payments": ["1000"], "periods": 3, "timing": "arrears", "rate": "0.05", "rate_basis": "nominal", "rou_periods": 3}, terms=False),
+    lease("timing (advance or arrears) has no default", "ifrs16",
+          {"commencement": "2026-01-01", "payments": ["1000"], "periods": 3, "frequency": "annual", "rate": "0.05", "rate_basis": "nominal", "rou_periods": 3}, terms=False),
+    lease("rate_basis (nominal or effective) has no default", "ifrs16",
+          {"commencement": "2026-01-01", "payments": ["1000"], "periods": 3, "frequency": "annual", "timing": "arrears", "rate": "0.05", "rou_periods": 3}, terms=False),
+    lease("rou_periods has no default under IFRS 16: the lease term or the useful life is the lessee's judgement", "ifrs16",
+          {"commencement": "2026-01-01", "payments": ["1000"], "periods": 3, "frequency": "annual", "timing": "arrears", "rate": "0.05", "rate_basis": "nominal"}, terms=False),
 ]
 
 

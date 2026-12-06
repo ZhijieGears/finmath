@@ -2577,7 +2577,6 @@ func (s *DepreciationDifferenceRequest) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode DepreciationDifferenceRequest to nil")
 	}
 	var requiredBitSet [1]uint8
-	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -3221,7 +3220,6 @@ func (s *DepreciationMethod) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode DepreciationMethod to nil")
 	}
 	var requiredBitSet [2]uint8
-	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -4132,7 +4130,6 @@ func (s *EffectiveInterestRequest) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode EffectiveInterestRequest to nil")
 	}
 	var requiredBitSet [1]uint8
-	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -4246,68 +4243,6 @@ func (s *EffectiveInterestRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *EffectiveInterestRequest) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes EffectiveInterestRequestDayCount as json.
-func (s EffectiveInterestRequestDayCount) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes EffectiveInterestRequestDayCount from json.
-func (s *EffectiveInterestRequestDayCount) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode EffectiveInterestRequestDayCount to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch EffectiveInterestRequestDayCount(v) {
-	case EffectiveInterestRequestDayCountAct360:
-		*s = EffectiveInterestRequestDayCountAct360
-	case EffectiveInterestRequestDayCountAct365Fixed:
-		*s = EffectiveInterestRequestDayCountAct365Fixed
-	case EffectiveInterestRequestDayCountAct365L:
-		*s = EffectiveInterestRequestDayCountAct365L
-	case EffectiveInterestRequestDayCountActActIsda:
-		*s = EffectiveInterestRequestDayCountActActIsda
-	case EffectiveInterestRequestDayCountActActIcma:
-		*s = EffectiveInterestRequestDayCountActActIcma
-	case EffectiveInterestRequestDayCountActActAfb:
-		*s = EffectiveInterestRequestDayCountActActAfb
-	case EffectiveInterestRequestDayCountNl365:
-		*s = EffectiveInterestRequestDayCountNl365
-	case EffectiveInterestRequestDayCount30360:
-		*s = EffectiveInterestRequestDayCount30360
-	case EffectiveInterestRequestDayCount30e360:
-		*s = EffectiveInterestRequestDayCount30e360
-	case EffectiveInterestRequestDayCount30e360Isda:
-		*s = EffectiveInterestRequestDayCount30e360Isda
-	case EffectiveInterestRequestDayCount30360Us:
-		*s = EffectiveInterestRequestDayCount30360Us
-	case EffectiveInterestRequestDayCountBus252:
-		*s = EffectiveInterestRequestDayCountBus252
-	case EffectiveInterestRequestDayCountOneOne:
-		*s = EffectiveInterestRequestDayCountOneOne
-	default:
-		*s = EffectiveInterestRequestDayCount(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s EffectiveInterestRequestDayCount) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *EffectiveInterestRequestDayCount) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -5018,7 +4953,6 @@ func (s *InternalRateRequest) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode InternalRateRequest to nil")
 	}
 	var requiredBitSet [1]uint8
-	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -5122,68 +5056,6 @@ func (s *InternalRateRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *InternalRateRequest) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes InternalRateRequestDayCount as json.
-func (s InternalRateRequestDayCount) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes InternalRateRequestDayCount from json.
-func (s *InternalRateRequestDayCount) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode InternalRateRequestDayCount to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch InternalRateRequestDayCount(v) {
-	case InternalRateRequestDayCountAct360:
-		*s = InternalRateRequestDayCountAct360
-	case InternalRateRequestDayCountAct365Fixed:
-		*s = InternalRateRequestDayCountAct365Fixed
-	case InternalRateRequestDayCountAct365L:
-		*s = InternalRateRequestDayCountAct365L
-	case InternalRateRequestDayCountActActIsda:
-		*s = InternalRateRequestDayCountActActIsda
-	case InternalRateRequestDayCountActActIcma:
-		*s = InternalRateRequestDayCountActActIcma
-	case InternalRateRequestDayCountActActAfb:
-		*s = InternalRateRequestDayCountActActAfb
-	case InternalRateRequestDayCountNl365:
-		*s = InternalRateRequestDayCountNl365
-	case InternalRateRequestDayCount30360:
-		*s = InternalRateRequestDayCount30360
-	case InternalRateRequestDayCount30e360:
-		*s = InternalRateRequestDayCount30e360
-	case InternalRateRequestDayCount30e360Isda:
-		*s = InternalRateRequestDayCount30e360Isda
-	case InternalRateRequestDayCount30360Us:
-		*s = InternalRateRequestDayCount30360Us
-	case InternalRateRequestDayCountBus252:
-		*s = InternalRateRequestDayCountBus252
-	case InternalRateRequestDayCountOneOne:
-		*s = InternalRateRequestDayCountOneOne
-	default:
-		*s = InternalRateRequestDayCount(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s InternalRateRequestDayCount) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *InternalRateRequestDayCount) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -6492,7 +6364,6 @@ func (s *Lease) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode Lease to nil")
 	}
 	var requiredBitSet [2]uint8
-	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -6679,56 +6550,6 @@ func (s *Lease) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *Lease) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes LeaseFrequency as json.
-func (s LeaseFrequency) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes LeaseFrequency from json.
-func (s *LeaseFrequency) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode LeaseFrequency to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch LeaseFrequency(v) {
-	case LeaseFrequencyWeekly:
-		*s = LeaseFrequencyWeekly
-	case LeaseFrequencyFortnightly:
-		*s = LeaseFrequencyFortnightly
-	case LeaseFrequencyMonthly:
-		*s = LeaseFrequencyMonthly
-	case LeaseFrequencyBimonthly:
-		*s = LeaseFrequencyBimonthly
-	case LeaseFrequencyQuarterly:
-		*s = LeaseFrequencyQuarterly
-	case LeaseFrequencySemiannual:
-		*s = LeaseFrequencySemiannual
-	case LeaseFrequencyAnnual:
-		*s = LeaseFrequencyAnnual
-	default:
-		*s = LeaseFrequency(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s LeaseFrequency) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *LeaseFrequency) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8188,46 +8009,6 @@ func (s *OptDepreciationRequestGroup) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes EffectiveInterestRequestDayCount as json.
-func (o OptEffectiveInterestRequestDayCount) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes EffectiveInterestRequestDayCount from json.
-func (o *OptEffectiveInterestRequestDayCount) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptEffectiveInterestRequestDayCount to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptEffectiveInterestRequestDayCount) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptEffectiveInterestRequestDayCount) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptEffectiveInterestRequestDayCount{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes Frequency as json.
 func (o OptFrequency) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -8310,46 +8091,6 @@ func (s *OptInt) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes InternalRateRequestDayCount as json.
-func (o OptInternalRateRequestDayCount) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes InternalRateRequestDayCount from json.
-func (o *OptInternalRateRequestDayCount) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptInternalRateRequestDayCount to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptInternalRateRequestDayCount) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptInternalRateRequestDayCount) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptInternalRateRequestDayCount{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes InventoryRequestValuesItemOpening as json.
 func (o OptInventoryRequestValuesItemOpening) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -8384,46 +8125,6 @@ func (s OptInventoryRequestValuesItemOpening) MarshalJSON() ([]byte, error) {
 func (s *OptInventoryRequestValuesItemOpening) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptInventoryRequestValuesItemOpening{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes LeaseFrequency as json.
-func (o OptLeaseFrequency) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes LeaseFrequency from json.
-func (o *OptLeaseFrequency) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptLeaseFrequency to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptLeaseFrequency) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptLeaseFrequency) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptLeaseFrequency{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -10645,7 +10346,6 @@ func (s *TimeValue) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode TimeValue to nil")
 	}
 	var requiredBitSet [1]uint8
-	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {

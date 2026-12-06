@@ -25,10 +25,11 @@ func assetOf(costS gen.Decimal, start Day, m gen.DepreciationMethod) (asset, *Fa
 	if a.cost, p = ParseDec(string(costS)); p != "" {
 		return a, &Fault{Problem: p, Field: "cost"}
 	}
-	if m.Salvage.Set {
-		if a.salvage, p = ParseDec(string(m.Salvage.Value)); p != "" {
-			return a, &Fault{Problem: p, Field: "salvage"}
-		}
+	if !m.Salvage.Set {
+		return a, missing("salvage")
+	}
+	if a.salvage, p = ParseDec(string(m.Salvage.Value)); p != "" {
+		return a, &Fault{Problem: p, Field: "salvage"}
 	}
 	if a.cost.Sign() <= 0 {
 		return a, &Fault{Problem: ProblemNonpositive, Field: "cost"}
@@ -56,6 +57,9 @@ func (a asset) yearAmounts() ([]Dec, *Fault) {
 	book := a.cost
 	switch m.Kind { //nolint:exhaustive // the other methods are not year-based; months handles them
 	case gen.DepreciationMethodKindSumOfYearsDigits:
+		if !m.Ascending.Set {
+			return nil, missing("ascending")
+		}
 		sum := Int(int64(n * (n + 1) / 2))
 		for y := 1; y <= n; y++ {
 			d := n - y + 1
@@ -104,6 +108,9 @@ func (a asset) yearAmounts() ([]Dec, *Fault) {
 		if !m.Factor.Set {
 			return nil, missing("factor")
 		}
+		if !m.SwitchToStraightLine.Set {
+			return nil, missing("switch_to_straight_line")
+		}
 		f, p := ParseDec(string(m.Factor.Value))
 		if p != "" {
 			return nil, &Fault{Problem: p, Field: "factor"}
@@ -142,10 +149,10 @@ func (a asset) months(sc int, mode gen.RoundingMode, lim Limits) ([]month, *Faul
 		return nil, &Fault{Problem: ProblemNonpositive, Field: "life_months"}
 	}
 	y, mo, d := a.start.ymd()
-	rule := gen.DepreciationMethodStartRuleNextMonth
-	if m.StartRule.Set {
-		rule = m.StartRule.Value
+	if !m.StartRule.Set {
+		return nil, missing("start_rule")
 	}
+	rule := m.StartRule.Value
 	fNum, fDen := int64(1), int64(1)
 	switch rule { //nolint:exhaustive // this_month starts in the acquisition month unchanged
 	case gen.DepreciationMethodStartRuleNextMonth:
@@ -310,13 +317,16 @@ func twoDigits(n int) string {
 func Depreciate(_ context.Context, req *gen.DepreciationRequest, lim Limits) []gen.DepreciationResult {
 	out := make([]gen.DepreciationResult, len(req.Values))
 	sc, mode := req.Rounding.Scale, req.Rounding.Mode
-	end := req.FiscalYearEndMonth.Or(12)
-	byYear := req.Group.Set && req.Group.Value == gen.DepreciationRequestGroupYear
+	end := req.FiscalYearEndMonth.Value
+	byYear := req.Group.Value == gen.DepreciationRequestGroupYear
 	for i, v := range req.Values {
 		a, f := assetOf(v.Cost, DayOf(v.Start), v.Method)
 		var ms []month
 		if f == nil {
 			ms, f = a.months(sc, mode, lim)
+		}
+		if f == nil && byYear && !req.FiscalYearEndMonth.Set {
+			f = missing("fiscal_year_end_month")
 		}
 		if f != nil {
 			out[i] = gen.DepreciationResult{Problem: f.problem(), Field: f.field()}
@@ -343,9 +353,12 @@ func Depreciate(_ context.Context, req *gen.DepreciationRequest, lim Limits) []g
 func CompareDepreciation(_ context.Context, req *gen.DepreciationDifferenceRequest, lim Limits) []gen.DepreciationDifferenceResult {
 	out := make([]gen.DepreciationDifferenceResult, len(req.Values))
 	sc, mode := req.Rounding.Scale, req.Rounding.Mode
-	end := req.FiscalYearEndMonth.Or(12)
+	end := req.FiscalYearEndMonth.Value
 	for i, v := range req.Values {
 		r, f := compare(v, sc, mode, end, lim)
+		if !req.FiscalYearEndMonth.Set {
+			r, f = gen.DepreciationDifferenceResult{}, missing("fiscal_year_end_month")
+		}
 		if f != nil {
 			r = gen.DepreciationDifferenceResult{Problem: f.problem(), Field: f.field()}
 		}

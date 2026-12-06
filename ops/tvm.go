@@ -49,9 +49,6 @@ func SolveTimeValues(_ context.Context, req *gen.TimeValueRequest) []gen.TimeVal
 
 func tvmOf(v gen.TimeValue) (tvm, *Fault) {
 	t := tvm{rate: zero, periods: zero, pv: zero, pmt: zero, fv: zero, due: zero}
-	if v.Due.Set && v.Due.Value == gen.TimeValueDueStart {
-		t.due = one
-	}
 	fields := []struct {
 		name string
 		opt  gen.OptDecimal
@@ -76,6 +73,12 @@ func tvmOf(v gen.TimeValue) (tvm, *Fault) {
 			return t, &Fault{Problem: p, Field: f.name}
 		}
 		*f.to = d
+	}
+	if !v.Due.Set && (v.Payment.Set || v.Solve == gen.TimeValueSolvePayment) {
+		return t, missing("due")
+	}
+	if v.Due.Value == gen.TimeValueDueStart {
+		t.due = one
 	}
 	if one.Add(t.rate).Sign() <= 0 && v.Solve != gen.TimeValueSolveRate {
 		return t, &Fault{Problem: ProblemNoSolution, Field: "rate"}

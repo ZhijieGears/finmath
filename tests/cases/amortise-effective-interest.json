@@ -206,6 +206,7 @@
   {
    "note": "dated flows, act_365_fixed: interest by (1 + r)^t − 1 for each interval",
    "params": {
+    "day_count": "act_365_fixed",
     "kind": "dated",
     "rate_rounding": {
      "mode": "half_even",
@@ -367,6 +368,34 @@
      },
      {
       "amount": "-10"
+     }
+    ]
+   }
+  },
+  {
+   "field": "day_count",
+   "note": "dated flows need day_count: it has no default",
+   "params": {
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "flows": [
+     {
+      "amount": "-9700",
+      "date": "2026-03-10"
+     },
+     {
+      "amount": "10250",
+      "date": "2027-03-10"
      }
     ]
    }

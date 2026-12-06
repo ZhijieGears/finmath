@@ -14,6 +14,7 @@
    },
    "result": "-1037.03",
    "value": {
+    "due": "end",
     "periods": "10",
     "present_value": "10000",
     "rate": "0.006666666666666666666666666666666667",
@@ -56,6 +57,7 @@
    },
    "result": "-59777.15",
    "value": {
+    "due": "end",
     "payment": "500",
     "periods": "240",
     "rate": "0.006666666666666666666666666666666667",
@@ -98,6 +100,7 @@
    },
    "result": "0.007701472",
    "value": {
+    "due": "end",
     "payment": "-200",
     "periods": "48",
     "present_value": "8000",
@@ -158,6 +161,7 @@
    },
    "result": "-250.00",
    "value": {
+    "due": "end",
     "periods": "4",
     "present_value": "1000",
     "rate": "0",
@@ -178,6 +182,7 @@
    },
    "result": "4.000000000",
    "value": {
+    "due": "end",
     "payment": "-250",
     "present_value": "1000",
     "rate": "0",
@@ -238,6 +243,7 @@
    },
    "problem": "no_solution",
    "value": {
+    "due": "end",
     "payment": "-5",
     "present_value": "1000",
     "rate": "0.01",
@@ -258,6 +264,7 @@
    },
    "problem": "no_solution",
    "value": {
+    "due": "end",
     "payment": "10",
     "periods": "5",
     "present_value": "100",
@@ -279,8 +286,30 @@
    },
    "problem": "missing_field",
    "value": {
+    "due": "end",
     "periods": "10",
     "present_value": "100",
+    "solve": "payment"
+   }
+  },
+  {
+   "field": "due",
+   "note": "due (end or start) has no default when there is a payment",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "periods": "10",
+    "present_value": "100",
+    "rate": "0.01",
     "solve": "payment"
    }
   },
@@ -298,6 +327,7 @@
    },
    "result": "-34.00",
    "value": {
+    "due": "end",
     "periods": "3",
     "present_value": "100",
     "rate": "0.01",

@@ -69,8 +69,7 @@ func RateOut(c map[string]any, r float64, err error) any {
 }
 
 func Act365(c map[string]any) bool {
-	dc := Str(Params(c)["day_count"])
-	return dc == "" || dc == "act_365_fixed"
+	return Str(Params(c)["day_count"]) == "act_365_fixed"
 }
 
 func AddMonths(t time.Time, m int) time.Time {
@@ -85,8 +84,8 @@ func YearlyRows(c map[string]any, amount func(y, life int, cost, salvage float64
 	m := Obj(v["method"])
 	start := Date(v["start"])
 	life := Num(m["life_months"])
-	if Str(p["group"]) != "year" || p["fiscal_year_end_month"] != nil || start.Month() != time.December ||
-		m["start_rule"] != nil || life%12 != 0 {
+	if Str(p["group"]) != "year" || Num(p["fiscal_year_end_month"]) != 12 || start.Month() != time.December ||
+		Str(m["start_rule"]) != "next_month" || m["salvage"] == nil || life%12 != 0 {
 		return Unsupported
 	}
 	r := ScaleOf(c)

@@ -17,7 +17,7 @@ def run(c):
     p, flows = c["params"], c["value"]["flows"]
     amounts = [float(f["amount"]) for f in flows]
     if p["kind"] == "dated":
-        dc = DAY_COUNTS.get(p.get("day_count", "act_365_fixed"))
+        dc = DAY_COUNTS.get(p.get("day_count"))
         if LIB != "pyxirr" or dc is None:
             return harness.UNSUPPORTED
         if any("date" not in f for f in flows):

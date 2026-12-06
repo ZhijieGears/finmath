@@ -862,7 +862,8 @@ func (s *DepreciateOK) SetResults(val []DepreciationResult) {
 
 // Ref: #/components/schemas/DepreciationDifferenceRequest
 type DepreciationDifferenceRequest struct {
-	Rounding           Rounding                                  `json:"rounding"`
+	Rounding Rounding `json:"rounding"`
+	// Required; the rows are fiscal years.
 	FiscalYearEndMonth OptInt                                    `json:"fiscal_year_end_month"`
 	Values             []DepreciationDifferenceRequestValuesItem `json:"values"`
 }
@@ -1087,15 +1088,21 @@ func (s *DepreciationDifferenceResultRowsItem) SetDeferredTax(val OptString) {
 // or y ÷ (n(n + 1) ÷ 2) with ascending. Accelerated methods need a life of whole years.
 // Ref: #/components/schemas/DepreciationMethod
 type DepreciationMethod struct {
-	Kind                 DepreciationMethodKind         `json:"kind"`
-	LifeMonths           int                            `json:"life_months"`
-	Salvage              OptDecimal                     `json:"salvage"`
-	Factor               OptDecimal                     `json:"factor"`
-	SwitchToStraightLine OptBool                        `json:"switch_to_straight_line"`
-	Ascending            OptBool                        `json:"ascending"`
-	TotalUnits           OptDecimal                     `json:"total_units"`
-	Units                []Decimal                      `json:"units"`
-	StartRule            OptDepreciationMethodStartRule `json:"start_rule"`
+	Kind       DepreciationMethodKind `json:"kind"`
+	LifeMonths int                    `json:"life_months"`
+	// The residual value, 0 when there is none; required.
+	Salvage OptDecimal `json:"salvage"`
+	Factor  OptDecimal `json:"factor"`
+	// Required with declining_balance.
+	SwitchToStraightLine OptBool `json:"switch_to_straight_line"`
+	// Required with sum_of_years_digits.
+	Ascending  OptBool    `json:"ascending"`
+	TotalUnits OptDecimal `json:"total_units"`
+	Units      []Decimal  `json:"units"`
+	// Required; next_month starts in the month after the asset is put to use (China's
+	// 当月增加的固定资产当月不计提), this_month in that month, day_pro_rata in that month
+	// for its days left.
+	StartRule OptDepreciationMethodStartRule `json:"start_rule"`
 }
 
 // GetKind returns the value of Kind.
@@ -1257,6 +1264,9 @@ func (s *DepreciationMethodKind) UnmarshalText(data []byte) error {
 	}
 }
 
+// Required; next_month starts in the month after the asset is put to use (China's
+// 当月增加的固定资产当月不计提), this_month in that month, day_pro_rata in that month
+// for its days left.
 type DepreciationMethodStartRule string
 
 const (
@@ -1307,8 +1317,10 @@ func (s *DepreciationMethodStartRule) UnmarshalText(data []byte) error {
 
 // Ref: #/components/schemas/DepreciationRequest
 type DepreciationRequest struct {
-	Rounding           Rounding                        `json:"rounding"`
-	Group              OptDepreciationRequestGroup     `json:"group"`
+	Rounding Rounding `json:"rounding"`
+	// Rows per month, or per fiscal year summing its months; the amounts are the same either way.
+	Group OptDepreciationRequestGroup `json:"group"`
+	// Required with group year.
 	FiscalYearEndMonth OptInt                          `json:"fiscal_year_end_month"`
 	Values             []DepreciationRequestValuesItem `json:"values"`
 }
@@ -1353,6 +1365,7 @@ func (s *DepreciationRequest) SetValues(val []DepreciationRequestValuesItem) {
 	s.Values = val
 }
 
+// Rows per month, or per fiscal year summing its months; the amounts are the same either way.
 type DepreciationRequestGroup string
 
 const (
@@ -1540,8 +1553,9 @@ func (s *DepreciationResultRowsItem) SetBookValue(val string) {
 
 // Ref: #/components/schemas/EffectiveInterestRequest
 type EffectiveInterestRequest struct {
-	Kind         EffectiveInterestRequestKind         `json:"kind"`
-	DayCount     OptEffectiveInterestRequestDayCount  `json:"day_count"`
+	Kind EffectiveInterestRequestKind `json:"kind"`
+	// Required with kind dated (the year fractions of the flows); missing_field when left out.
+	DayCount     OptDayCount                          `json:"day_count"`
 	Rounding     Rounding                             `json:"rounding"`
 	RateRounding RateRounding                         `json:"rate_rounding"`
 	Values       []EffectiveInterestRequestValuesItem `json:"values"`
@@ -1553,7 +1567,7 @@ func (s *EffectiveInterestRequest) GetKind() EffectiveInterestRequestKind {
 }
 
 // GetDayCount returns the value of DayCount.
-func (s *EffectiveInterestRequest) GetDayCount() OptEffectiveInterestRequestDayCount {
+func (s *EffectiveInterestRequest) GetDayCount() OptDayCount {
 	return s.DayCount
 }
 
@@ -1578,7 +1592,7 @@ func (s *EffectiveInterestRequest) SetKind(val EffectiveInterestRequestKind) {
 }
 
 // SetDayCount sets the value of DayCount.
-func (s *EffectiveInterestRequest) SetDayCount(val OptEffectiveInterestRequestDayCount) {
+func (s *EffectiveInterestRequest) SetDayCount(val OptDayCount) {
 	s.DayCount = val
 }
 
@@ -1595,125 +1609,6 @@ func (s *EffectiveInterestRequest) SetRateRounding(val RateRounding) {
 // SetValues sets the value of Values.
 func (s *EffectiveInterestRequest) SetValues(val []EffectiveInterestRequestValuesItem) {
 	s.Values = val
-}
-
-// Merged schema.
-type EffectiveInterestRequestDayCount string
-
-const (
-	EffectiveInterestRequestDayCountAct360      EffectiveInterestRequestDayCount = "act_360"
-	EffectiveInterestRequestDayCountAct365Fixed EffectiveInterestRequestDayCount = "act_365_fixed"
-	EffectiveInterestRequestDayCountAct365L     EffectiveInterestRequestDayCount = "act_365_l"
-	EffectiveInterestRequestDayCountActActIsda  EffectiveInterestRequestDayCount = "act_act_isda"
-	EffectiveInterestRequestDayCountActActIcma  EffectiveInterestRequestDayCount = "act_act_icma"
-	EffectiveInterestRequestDayCountActActAfb   EffectiveInterestRequestDayCount = "act_act_afb"
-	EffectiveInterestRequestDayCountNl365       EffectiveInterestRequestDayCount = "nl_365"
-	EffectiveInterestRequestDayCount30360       EffectiveInterestRequestDayCount = "30_360"
-	EffectiveInterestRequestDayCount30e360      EffectiveInterestRequestDayCount = "30e_360"
-	EffectiveInterestRequestDayCount30e360Isda  EffectiveInterestRequestDayCount = "30e_360_isda"
-	EffectiveInterestRequestDayCount30360Us     EffectiveInterestRequestDayCount = "30_360_us"
-	EffectiveInterestRequestDayCountBus252      EffectiveInterestRequestDayCount = "bus_252"
-	EffectiveInterestRequestDayCountOneOne      EffectiveInterestRequestDayCount = "one_one"
-)
-
-// AllValues returns all EffectiveInterestRequestDayCount values.
-func (EffectiveInterestRequestDayCount) AllValues() []EffectiveInterestRequestDayCount {
-	return []EffectiveInterestRequestDayCount{
-		EffectiveInterestRequestDayCountAct360,
-		EffectiveInterestRequestDayCountAct365Fixed,
-		EffectiveInterestRequestDayCountAct365L,
-		EffectiveInterestRequestDayCountActActIsda,
-		EffectiveInterestRequestDayCountActActIcma,
-		EffectiveInterestRequestDayCountActActAfb,
-		EffectiveInterestRequestDayCountNl365,
-		EffectiveInterestRequestDayCount30360,
-		EffectiveInterestRequestDayCount30e360,
-		EffectiveInterestRequestDayCount30e360Isda,
-		EffectiveInterestRequestDayCount30360Us,
-		EffectiveInterestRequestDayCountBus252,
-		EffectiveInterestRequestDayCountOneOne,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s EffectiveInterestRequestDayCount) MarshalText() ([]byte, error) {
-	switch s {
-	case EffectiveInterestRequestDayCountAct360:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCountAct365Fixed:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCountAct365L:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCountActActIsda:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCountActActIcma:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCountActActAfb:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCountNl365:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCount30360:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCount30e360:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCount30e360Isda:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCount30360Us:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCountBus252:
-		return []byte(s), nil
-	case EffectiveInterestRequestDayCountOneOne:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *EffectiveInterestRequestDayCount) UnmarshalText(data []byte) error {
-	switch EffectiveInterestRequestDayCount(data) {
-	case EffectiveInterestRequestDayCountAct360:
-		*s = EffectiveInterestRequestDayCountAct360
-		return nil
-	case EffectiveInterestRequestDayCountAct365Fixed:
-		*s = EffectiveInterestRequestDayCountAct365Fixed
-		return nil
-	case EffectiveInterestRequestDayCountAct365L:
-		*s = EffectiveInterestRequestDayCountAct365L
-		return nil
-	case EffectiveInterestRequestDayCountActActIsda:
-		*s = EffectiveInterestRequestDayCountActActIsda
-		return nil
-	case EffectiveInterestRequestDayCountActActIcma:
-		*s = EffectiveInterestRequestDayCountActActIcma
-		return nil
-	case EffectiveInterestRequestDayCountActActAfb:
-		*s = EffectiveInterestRequestDayCountActActAfb
-		return nil
-	case EffectiveInterestRequestDayCountNl365:
-		*s = EffectiveInterestRequestDayCountNl365
-		return nil
-	case EffectiveInterestRequestDayCount30360:
-		*s = EffectiveInterestRequestDayCount30360
-		return nil
-	case EffectiveInterestRequestDayCount30e360:
-		*s = EffectiveInterestRequestDayCount30e360
-		return nil
-	case EffectiveInterestRequestDayCount30e360Isda:
-		*s = EffectiveInterestRequestDayCount30e360Isda
-		return nil
-	case EffectiveInterestRequestDayCount30360Us:
-		*s = EffectiveInterestRequestDayCount30360Us
-		return nil
-	case EffectiveInterestRequestDayCountBus252:
-		*s = EffectiveInterestRequestDayCountBus252
-		return nil
-	case EffectiveInterestRequestDayCountOneOne:
-		*s = EffectiveInterestRequestDayCountOneOne
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
 }
 
 type EffectiveInterestRequestKind string
@@ -2017,8 +1912,9 @@ func (s *Frequency) UnmarshalText(data []byte) error {
 
 // Ref: #/components/schemas/InternalRateRequest
 type InternalRateRequest struct {
-	Kind         InternalRateRequestKind         `json:"kind"`
-	DayCount     OptInternalRateRequestDayCount  `json:"day_count"`
+	Kind InternalRateRequestKind `json:"kind"`
+	// Required with kind dated (the year fractions of the flows); missing_field when left out.
+	DayCount     OptDayCount                     `json:"day_count"`
 	RateRounding RateRounding                    `json:"rate_rounding"`
 	Values       []InternalRateRequestValuesItem `json:"values"`
 }
@@ -2029,7 +1925,7 @@ func (s *InternalRateRequest) GetKind() InternalRateRequestKind {
 }
 
 // GetDayCount returns the value of DayCount.
-func (s *InternalRateRequest) GetDayCount() OptInternalRateRequestDayCount {
+func (s *InternalRateRequest) GetDayCount() OptDayCount {
 	return s.DayCount
 }
 
@@ -2049,7 +1945,7 @@ func (s *InternalRateRequest) SetKind(val InternalRateRequestKind) {
 }
 
 // SetDayCount sets the value of DayCount.
-func (s *InternalRateRequest) SetDayCount(val OptInternalRateRequestDayCount) {
+func (s *InternalRateRequest) SetDayCount(val OptDayCount) {
 	s.DayCount = val
 }
 
@@ -2061,125 +1957,6 @@ func (s *InternalRateRequest) SetRateRounding(val RateRounding) {
 // SetValues sets the value of Values.
 func (s *InternalRateRequest) SetValues(val []InternalRateRequestValuesItem) {
 	s.Values = val
-}
-
-// Merged schema.
-type InternalRateRequestDayCount string
-
-const (
-	InternalRateRequestDayCountAct360      InternalRateRequestDayCount = "act_360"
-	InternalRateRequestDayCountAct365Fixed InternalRateRequestDayCount = "act_365_fixed"
-	InternalRateRequestDayCountAct365L     InternalRateRequestDayCount = "act_365_l"
-	InternalRateRequestDayCountActActIsda  InternalRateRequestDayCount = "act_act_isda"
-	InternalRateRequestDayCountActActIcma  InternalRateRequestDayCount = "act_act_icma"
-	InternalRateRequestDayCountActActAfb   InternalRateRequestDayCount = "act_act_afb"
-	InternalRateRequestDayCountNl365       InternalRateRequestDayCount = "nl_365"
-	InternalRateRequestDayCount30360       InternalRateRequestDayCount = "30_360"
-	InternalRateRequestDayCount30e360      InternalRateRequestDayCount = "30e_360"
-	InternalRateRequestDayCount30e360Isda  InternalRateRequestDayCount = "30e_360_isda"
-	InternalRateRequestDayCount30360Us     InternalRateRequestDayCount = "30_360_us"
-	InternalRateRequestDayCountBus252      InternalRateRequestDayCount = "bus_252"
-	InternalRateRequestDayCountOneOne      InternalRateRequestDayCount = "one_one"
-)
-
-// AllValues returns all InternalRateRequestDayCount values.
-func (InternalRateRequestDayCount) AllValues() []InternalRateRequestDayCount {
-	return []InternalRateRequestDayCount{
-		InternalRateRequestDayCountAct360,
-		InternalRateRequestDayCountAct365Fixed,
-		InternalRateRequestDayCountAct365L,
-		InternalRateRequestDayCountActActIsda,
-		InternalRateRequestDayCountActActIcma,
-		InternalRateRequestDayCountActActAfb,
-		InternalRateRequestDayCountNl365,
-		InternalRateRequestDayCount30360,
-		InternalRateRequestDayCount30e360,
-		InternalRateRequestDayCount30e360Isda,
-		InternalRateRequestDayCount30360Us,
-		InternalRateRequestDayCountBus252,
-		InternalRateRequestDayCountOneOne,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s InternalRateRequestDayCount) MarshalText() ([]byte, error) {
-	switch s {
-	case InternalRateRequestDayCountAct360:
-		return []byte(s), nil
-	case InternalRateRequestDayCountAct365Fixed:
-		return []byte(s), nil
-	case InternalRateRequestDayCountAct365L:
-		return []byte(s), nil
-	case InternalRateRequestDayCountActActIsda:
-		return []byte(s), nil
-	case InternalRateRequestDayCountActActIcma:
-		return []byte(s), nil
-	case InternalRateRequestDayCountActActAfb:
-		return []byte(s), nil
-	case InternalRateRequestDayCountNl365:
-		return []byte(s), nil
-	case InternalRateRequestDayCount30360:
-		return []byte(s), nil
-	case InternalRateRequestDayCount30e360:
-		return []byte(s), nil
-	case InternalRateRequestDayCount30e360Isda:
-		return []byte(s), nil
-	case InternalRateRequestDayCount30360Us:
-		return []byte(s), nil
-	case InternalRateRequestDayCountBus252:
-		return []byte(s), nil
-	case InternalRateRequestDayCountOneOne:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *InternalRateRequestDayCount) UnmarshalText(data []byte) error {
-	switch InternalRateRequestDayCount(data) {
-	case InternalRateRequestDayCountAct360:
-		*s = InternalRateRequestDayCountAct360
-		return nil
-	case InternalRateRequestDayCountAct365Fixed:
-		*s = InternalRateRequestDayCountAct365Fixed
-		return nil
-	case InternalRateRequestDayCountAct365L:
-		*s = InternalRateRequestDayCountAct365L
-		return nil
-	case InternalRateRequestDayCountActActIsda:
-		*s = InternalRateRequestDayCountActActIsda
-		return nil
-	case InternalRateRequestDayCountActActIcma:
-		*s = InternalRateRequestDayCountActActIcma
-		return nil
-	case InternalRateRequestDayCountActActAfb:
-		*s = InternalRateRequestDayCountActActAfb
-		return nil
-	case InternalRateRequestDayCountNl365:
-		*s = InternalRateRequestDayCountNl365
-		return nil
-	case InternalRateRequestDayCount30360:
-		*s = InternalRateRequestDayCount30360
-		return nil
-	case InternalRateRequestDayCount30e360:
-		*s = InternalRateRequestDayCount30e360
-		return nil
-	case InternalRateRequestDayCount30e360Isda:
-		*s = InternalRateRequestDayCount30e360Isda
-		return nil
-	case InternalRateRequestDayCount30360Us:
-		*s = InternalRateRequestDayCount30360Us
-		return nil
-	case InternalRateRequestDayCountBus252:
-		*s = InternalRateRequestDayCountBus252
-		return nil
-	case InternalRateRequestDayCountOneOne:
-		*s = InternalRateRequestDayCountOneOne
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
 }
 
 type InternalRateRequestKind string
@@ -2634,16 +2411,20 @@ type Lease struct {
 	// One payment per period, in order; a single one repeats for periods.
 	Payments []Decimal `json:"payments"`
 	// With a single payment.
-	Periods            OptInt            `json:"periods"`
-	Frequency          OptLeaseFrequency `json:"frequency"`
-	Timing             OptLeaseTiming    `json:"timing"`
-	Rate               Decimal           `json:"rate"`
+	Periods OptInt `json:"periods"`
+	// Required.
+	Frequency OptFrequency `json:"frequency"`
+	// Required.
+	Timing OptLeaseTiming `json:"timing"`
+	Rate   Decimal        `json:"rate"`
+	// Required; whether rate is nominal (÷ periods a year) or effective annual.
 	RateBasis          OptLeaseRateBasis `json:"rate_basis"`
 	Prepaid            OptDecimal        `json:"prepaid"`
 	InitialDirectCosts OptDecimal        `json:"initial_direct_costs"`
 	RestorationCosts   OptDecimal        `json:"restoration_costs"`
 	Incentives         OptDecimal        `json:"incentives"`
-	// Periods the right-of-use asset is depreciated over; the lease's periods by default.
+	// Periods the right-of-use asset is depreciated over (IFRS 16.31–32: the lease term, or the useful
+	// life when ownership transfers); required with ifrs16 and asc842_finance.
 	RouPeriods OptInt `json:"rou_periods"`
 }
 
@@ -2663,7 +2444,7 @@ func (s *Lease) GetPeriods() OptInt {
 }
 
 // GetFrequency returns the value of Frequency.
-func (s *Lease) GetFrequency() OptLeaseFrequency {
+func (s *Lease) GetFrequency() OptFrequency {
 	return s.Frequency
 }
 
@@ -2723,7 +2504,7 @@ func (s *Lease) SetPeriods(val OptInt) {
 }
 
 // SetFrequency sets the value of Frequency.
-func (s *Lease) SetFrequency(val OptLeaseFrequency) {
+func (s *Lease) SetFrequency(val OptFrequency) {
 	s.Frequency = val
 }
 
@@ -2767,83 +2548,7 @@ func (s *Lease) SetRouPeriods(val OptInt) {
 	s.RouPeriods = val
 }
 
-// Merged schema.
-type LeaseFrequency string
-
-const (
-	LeaseFrequencyWeekly      LeaseFrequency = "weekly"
-	LeaseFrequencyFortnightly LeaseFrequency = "fortnightly"
-	LeaseFrequencyMonthly     LeaseFrequency = "monthly"
-	LeaseFrequencyBimonthly   LeaseFrequency = "bimonthly"
-	LeaseFrequencyQuarterly   LeaseFrequency = "quarterly"
-	LeaseFrequencySemiannual  LeaseFrequency = "semiannual"
-	LeaseFrequencyAnnual      LeaseFrequency = "annual"
-)
-
-// AllValues returns all LeaseFrequency values.
-func (LeaseFrequency) AllValues() []LeaseFrequency {
-	return []LeaseFrequency{
-		LeaseFrequencyWeekly,
-		LeaseFrequencyFortnightly,
-		LeaseFrequencyMonthly,
-		LeaseFrequencyBimonthly,
-		LeaseFrequencyQuarterly,
-		LeaseFrequencySemiannual,
-		LeaseFrequencyAnnual,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s LeaseFrequency) MarshalText() ([]byte, error) {
-	switch s {
-	case LeaseFrequencyWeekly:
-		return []byte(s), nil
-	case LeaseFrequencyFortnightly:
-		return []byte(s), nil
-	case LeaseFrequencyMonthly:
-		return []byte(s), nil
-	case LeaseFrequencyBimonthly:
-		return []byte(s), nil
-	case LeaseFrequencyQuarterly:
-		return []byte(s), nil
-	case LeaseFrequencySemiannual:
-		return []byte(s), nil
-	case LeaseFrequencyAnnual:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *LeaseFrequency) UnmarshalText(data []byte) error {
-	switch LeaseFrequency(data) {
-	case LeaseFrequencyWeekly:
-		*s = LeaseFrequencyWeekly
-		return nil
-	case LeaseFrequencyFortnightly:
-		*s = LeaseFrequencyFortnightly
-		return nil
-	case LeaseFrequencyMonthly:
-		*s = LeaseFrequencyMonthly
-		return nil
-	case LeaseFrequencyBimonthly:
-		*s = LeaseFrequencyBimonthly
-		return nil
-	case LeaseFrequencyQuarterly:
-		*s = LeaseFrequencyQuarterly
-		return nil
-	case LeaseFrequencySemiannual:
-		*s = LeaseFrequencySemiannual
-		return nil
-	case LeaseFrequencyAnnual:
-		*s = LeaseFrequencyAnnual
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
+// Required; whether rate is nominal (÷ periods a year) or effective annual.
 type LeaseRateBasis string
 
 const (
@@ -3127,6 +2832,7 @@ func (s *LeaseResultRowsItem) SetLeaseCost(val OptString) {
 	s.LeaseCost = val
 }
 
+// Required.
 type LeaseTiming string
 
 const (
@@ -3820,52 +3526,6 @@ func (o OptDepreciationRequestGroup) Or(d DepreciationRequestGroup) Depreciation
 	return d
 }
 
-// NewOptEffectiveInterestRequestDayCount returns new OptEffectiveInterestRequestDayCount with value set to v.
-func NewOptEffectiveInterestRequestDayCount(v EffectiveInterestRequestDayCount) OptEffectiveInterestRequestDayCount {
-	return OptEffectiveInterestRequestDayCount{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptEffectiveInterestRequestDayCount is optional EffectiveInterestRequestDayCount.
-type OptEffectiveInterestRequestDayCount struct {
-	Value EffectiveInterestRequestDayCount
-	Set   bool
-}
-
-// IsSet returns true if OptEffectiveInterestRequestDayCount was set.
-func (o OptEffectiveInterestRequestDayCount) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptEffectiveInterestRequestDayCount) Reset() {
-	var v EffectiveInterestRequestDayCount
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptEffectiveInterestRequestDayCount) SetTo(v EffectiveInterestRequestDayCount) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptEffectiveInterestRequestDayCount) Get() (v EffectiveInterestRequestDayCount, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptEffectiveInterestRequestDayCount) Or(d EffectiveInterestRequestDayCount) EffectiveInterestRequestDayCount {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptFrequency returns new OptFrequency with value set to v.
 func NewOptFrequency(v Frequency) OptFrequency {
 	return OptFrequency{
@@ -3958,52 +3618,6 @@ func (o OptInt) Or(d int) int {
 	return d
 }
 
-// NewOptInternalRateRequestDayCount returns new OptInternalRateRequestDayCount with value set to v.
-func NewOptInternalRateRequestDayCount(v InternalRateRequestDayCount) OptInternalRateRequestDayCount {
-	return OptInternalRateRequestDayCount{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptInternalRateRequestDayCount is optional InternalRateRequestDayCount.
-type OptInternalRateRequestDayCount struct {
-	Value InternalRateRequestDayCount
-	Set   bool
-}
-
-// IsSet returns true if OptInternalRateRequestDayCount was set.
-func (o OptInternalRateRequestDayCount) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptInternalRateRequestDayCount) Reset() {
-	var v InternalRateRequestDayCount
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptInternalRateRequestDayCount) SetTo(v InternalRateRequestDayCount) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptInternalRateRequestDayCount) Get() (v InternalRateRequestDayCount, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptInternalRateRequestDayCount) Or(d InternalRateRequestDayCount) InternalRateRequestDayCount {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptInventoryRequestValuesItemOpening returns new OptInventoryRequestValuesItemOpening with value set to v.
 func NewOptInventoryRequestValuesItemOpening(v InventoryRequestValuesItemOpening) OptInventoryRequestValuesItemOpening {
 	return OptInventoryRequestValuesItemOpening{
@@ -4044,52 +3658,6 @@ func (o OptInventoryRequestValuesItemOpening) Get() (v InventoryRequestValuesIte
 
 // Or returns value if set, or given parameter if does not.
 func (o OptInventoryRequestValuesItemOpening) Or(d InventoryRequestValuesItemOpening) InventoryRequestValuesItemOpening {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptLeaseFrequency returns new OptLeaseFrequency with value set to v.
-func NewOptLeaseFrequency(v LeaseFrequency) OptLeaseFrequency {
-	return OptLeaseFrequency{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptLeaseFrequency is optional LeaseFrequency.
-type OptLeaseFrequency struct {
-	Value LeaseFrequency
-	Set   bool
-}
-
-// IsSet returns true if OptLeaseFrequency was set.
-func (o OptLeaseFrequency) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptLeaseFrequency) Reset() {
-	var v LeaseFrequency
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptLeaseFrequency) SetTo(v LeaseFrequency) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptLeaseFrequency) Get() (v LeaseFrequency, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptLeaseFrequency) Or(d LeaseFrequency) LeaseFrequency {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -5262,13 +4830,14 @@ func (s *SolveTimeValuesOK) SetResults(val []TimeValueResult) {
 
 // Ref: #/components/schemas/TimeValue
 type TimeValue struct {
-	Solve        TimeValueSolve  `json:"solve"`
-	Rate         OptDecimal      `json:"rate"`
-	Periods      OptDecimal      `json:"periods"`
-	PresentValue OptDecimal      `json:"present_value"`
-	Payment      OptDecimal      `json:"payment"`
-	FutureValue  OptDecimal      `json:"future_value"`
-	Due          OptTimeValueDue `json:"due"`
+	Solve        TimeValueSolve `json:"solve"`
+	Rate         OptDecimal     `json:"rate"`
+	Periods      OptDecimal     `json:"periods"`
+	PresentValue OptDecimal     `json:"present_value"`
+	Payment      OptDecimal     `json:"payment"`
+	FutureValue  OptDecimal     `json:"future_value"`
+	// Payments at the end or the start of each period; required when a payment is given or solved for.
+	Due OptTimeValueDue `json:"due"`
 }
 
 // GetSolve returns the value of Solve.
@@ -5341,6 +4910,7 @@ func (s *TimeValue) SetDue(val OptTimeValueDue) {
 	s.Due = val
 }
 
+// Payments at the end or the start of each period; required when a payment is given or solved for.
 type TimeValueDue string
 
 const (

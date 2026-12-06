@@ -172,7 +172,7 @@ fn rate(c: &Value) -> Option<Value> {
     let flows = c["value"]["flows"].as_array()?;
     let tolerance = Some(Decimal::new(1, 12));
     let r = if p["kind"].as_str() == Some("dated") {
-        if !matches!(p["day_count"].as_str(), None | Some("act_365_fixed")) {
+        if !matches!(p["day_count"].as_str(), Some("act_365_fixed")) {
             return Some(json!(UNSUPPORTED));
         }
         let mut ds = Vec::with_capacity(flows.len());

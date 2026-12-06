@@ -44,7 +44,9 @@ def op_internal(params, v):
     try:
         extra = {}
         if params["kind"] == "dated":
-            timeof = dc_time(params.get("day_count", "act_365_fixed"))
+            if "day_count" not in params:
+                raise Missing("day_count")
+            timeof = dc_time(params["day_count"])
             am, ts, _ = flows_dated(v["flows"], timeof)
             extra = {"times": times(v["flows"], timeof)}
         else:
@@ -155,8 +157,10 @@ def op_eir(params, v):
     sc, mode = params["rounding"]["scale"], params["rounding"]["mode"]
     rp, rmode = params["rate_rounding"]["places"], params["rate_rounding"]["mode"]
     dated = params["kind"] == "dated"
+    if dated and "day_count" not in params:
+        return {"problem": "missing_field", "field": "day_count"}
     if dated:
-        am, ts, dates = flows_dated(v["flows"], dc_time(params.get("day_count", "act_365_fixed")))
+        am, ts, dates = flows_dated(v["flows"], dc_time(params["day_count"]))
     else:
         am, ts = [D(f["amount"]) for f in v["flows"]], [Fraction(k) for k in range(len(v["flows"]))]
     if "rate" in v:

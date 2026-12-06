@@ -3,6 +3,7 @@
   {
    "note": "Microsoft Excel SLN example: SLN(30000, 7500, 10) = 2250 a year; by year from January",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -77,7 +78,8 @@
     "method": {
      "kind": "straight_line",
      "life_months": 120,
-     "salvage": "7500"
+     "salvage": "7500",
+     "start_rule": "next_month"
     },
     "start": "2025-12-10"
    }
@@ -85,6 +87,7 @@
   {
    "note": "Excel DDB example: DDB(2400, 300, 10, 1) = 480, year 2 = 384; double declining by year, the last year to salvage",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -160,7 +163,9 @@
      "factor": "2",
      "kind": "declining_balance",
      "life_months": 120,
-     "salvage": "300"
+     "salvage": "300",
+     "start_rule": "next_month",
+     "switch_to_straight_line": false
     },
     "start": "2025-12-10"
    }
@@ -168,6 +173,7 @@
   {
    "note": "Excel SYD example: SYD(30000, 7500, 10, 1) = 4090.91, year 10 = 409.09; each month is rounded to cents (340.91), so the year adds to 4090.92",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -240,9 +246,11 @@
    "value": {
     "cost": "30000",
     "method": {
+     "ascending": false,
      "kind": "sum_of_years_digits",
      "life_months": 120,
-     "salvage": "7500"
+     "salvage": "7500",
+     "start_rule": "next_month"
     },
     "start": "2025-12-10"
    }
@@ -250,6 +258,7 @@
   {
    "note": "双倍余额递减法 (企业会计准则第4号 应用指南): 原价 50000, 残值 2000, 5 年: 20000, 12000, 7200, then (10800 − 2000) ÷ 2 = 4400 twice",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -297,7 +306,8 @@
     "method": {
      "kind": "double_declining_cn",
      "life_months": 60,
-     "salvage": "2000"
+     "salvage": "2000",
+     "start_rule": "next_month"
     },
     "start": "2025-12-10"
    }
@@ -532,9 +542,11 @@
    "value": {
     "cost": "36000",
     "method": {
+     "ascending": false,
      "kind": "sum_of_years_digits",
      "life_months": 36,
-     "salvage": "1800"
+     "salvage": "1800",
+     "start_rule": "next_month"
     },
     "start": "2026-03-18"
    }
@@ -699,7 +711,8 @@
     "method": {
      "kind": "straight_line",
      "life_months": 24,
-     "salvage": "1200"
+     "salvage": "1200",
+     "start_rule": "next_month"
     },
     "start": "2026-05-06"
    }
@@ -792,6 +805,7 @@
     "method": {
      "kind": "straight_line",
      "life_months": 12,
+     "salvage": "0",
      "start_rule": "this_month"
     },
     "start": "2026-05-06"
@@ -891,6 +905,7 @@
     "method": {
      "kind": "straight_line",
      "life_months": 12,
+     "salvage": "0",
      "start_rule": "day_pro_rata"
     },
     "start": "2026-05-10"
@@ -949,7 +964,9 @@
     "cost": "100000",
     "method": {
      "kind": "straight_line",
-     "life_months": 60
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2025-09-15"
    }
@@ -957,6 +974,7 @@
   {
    "note": "porcentaje constante (Ley 27/2014 article 12.1.b): 10 years, 2.5 × 10% = 25% of the book value, the last year the rest",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -1033,7 +1051,9 @@
     "cost": "10000",
     "method": {
      "kind": "declining_balance_es",
-     "life_months": 120
+     "life_months": 120,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2025-12-01"
    }
@@ -1041,6 +1061,7 @@
   {
    "note": "porcentaje constante: 4 years, 1.5 × 25% = 37.5%",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -1081,7 +1102,9 @@
     "cost": "8000",
     "method": {
      "kind": "declining_balance_es",
-     "life_months": 48
+     "life_months": 48,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2025-12-01"
    }
@@ -1089,6 +1112,7 @@
   {
    "note": "porcentaje constante: 20 years, 2.5 × 5% = 12.5%",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -1225,7 +1249,9 @@
     "cost": "20000",
     "method": {
      "kind": "declining_balance_es",
-     "life_months": 240
+     "life_months": 240,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2025-12-01"
    }
@@ -1233,6 +1259,7 @@
   {
    "note": "porcentaje constante: 6 years, 2 ÷ 6 = 33.33%",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -1285,7 +1312,9 @@
     "cost": "6000",
     "method": {
      "kind": "declining_balance_es",
-     "life_months": 72
+     "life_months": 72,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2025-12-01"
    }
@@ -1293,6 +1322,7 @@
   {
    "note": "porcentaje constante applies from 2015 (Ley 27/2014 disposición final duodécima): an earlier start has no rules",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -1304,7 +1334,9 @@
     "cost": "6000",
     "method": {
      "kind": "declining_balance_es",
-     "life_months": 72
+     "life_months": 72,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2014-06-01"
    }
@@ -1312,6 +1344,7 @@
   {
    "note": "双倍余额递减法 under 企业会计准则第4号 (2006) applies from 2007: an earlier start has no rules",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -1323,7 +1356,9 @@
     "cost": "6000",
     "method": {
      "kind": "double_declining_cn",
-     "life_months": 60
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2006-06-01"
    }
@@ -1331,6 +1366,7 @@
   {
    "note": "números dígitos ascending (Ley 27/2014 article 12.1.c)",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -1375,7 +1411,9 @@
     "method": {
      "ascending": true,
      "kind": "sum_of_years_digits",
-     "life_months": 60
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2025-12-01"
    }
@@ -1383,6 +1421,7 @@
   {
    "note": "declining balance 1.5 switching to straight-line (the spreadsheet VDB)",
    "params": {
+    "fiscal_year_end_month": 12,
     "group": "year",
     "rounding": {
      "mode": "half_up",
@@ -1429,6 +1468,7 @@
      "kind": "declining_balance",
      "life_months": 60,
      "salvage": "1000",
+     "start_rule": "next_month",
      "switch_to_straight_line": true
     },
     "start": "2025-12-01"
@@ -1601,7 +1641,9 @@
      "factor": "2",
      "kind": "declining_balance",
      "life_months": 24,
-     "start_rule": "day_pro_rata"
+     "salvage": "0",
+     "start_rule": "day_pro_rata",
+     "switch_to_straight_line": false
     },
     "start": "2026-03-16"
    }
@@ -1653,6 +1695,7 @@
      "kind": "units_of_production",
      "life_months": 60,
      "salvage": "5000",
+     "start_rule": "next_month",
      "total_units": "100000",
      "units": [
       "1200",
@@ -1699,6 +1742,8 @@
     "method": {
      "kind": "units_of_production",
      "life_months": 12,
+     "salvage": "0",
+     "start_rule": "next_month",
      "total_units": "3",
      "units": [
       "1",
@@ -1721,8 +1766,11 @@
    "value": {
     "cost": "1000",
     "method": {
+     "ascending": false,
      "kind": "sum_of_years_digits",
-     "life_months": 30
+     "life_months": 30,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2026-01-01"
    }
@@ -1741,7 +1789,10 @@
     "cost": "1000",
     "method": {
      "kind": "declining_balance",
-     "life_months": 36
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month",
+     "switch_to_straight_line": false
     },
     "start": "2026-01-01"
    }
@@ -1761,7 +1812,8 @@
     "method": {
      "kind": "straight_line",
      "life_months": 36,
-     "salvage": "1001"
+     "salvage": "1001",
+     "start_rule": "next_month"
     },
     "start": "2026-01-01"
    }
@@ -1781,9 +1833,116 @@
     "method": {
      "kind": "units_of_production",
      "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month",
      "units": [
       "1"
      ]
+    },
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "field": "salvage",
+   "note": "salvage has no default (give 0 when there is none)",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "cost": "1000",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 36,
+     "start_rule": "next_month"
+    },
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "field": "start_rule",
+   "note": "start_rule has no default",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "cost": "1000",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 36,
+     "salvage": "0"
+    },
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "field": "ascending",
+   "note": "sum_of_years_digits needs ascending",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "cost": "1000",
+    "method": {
+     "kind": "sum_of_years_digits",
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "field": "switch_to_straight_line",
+   "note": "declining_balance needs switch_to_straight_line",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "cost": "1000",
+    "method": {
+     "factor": "2",
+     "kind": "declining_balance",
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "field": "fiscal_year_end_month",
+   "note": "rows by year need fiscal_year_end_month",
+   "params": {
+    "group": "year",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "cost": "1000",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month"
     },
     "start": "2026-01-01"
    }

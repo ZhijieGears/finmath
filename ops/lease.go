@@ -32,6 +32,16 @@ func optAmount(o gen.OptDecimal, field string) (Dec, *Fault) {
 func measure(req *gen.LeaseRequest, v gen.Lease, lim Limits) (gen.LeaseResult, *Fault) {
 	var res gen.LeaseResult
 	sc, mode := req.Rounding.Scale, req.Rounding.Mode
+	switch {
+	case !v.Frequency.Set:
+		return res, missing("frequency")
+	case !v.Timing.Set:
+		return res, missing("timing")
+	case !v.RateBasis.Set:
+		return res, missing("rate_basis")
+	case req.Standard != gen.LeaseRequestStandardAsc842Operating && !v.RouPeriods.Set:
+		return res, missing("rou_periods")
+	}
 	n := len(v.Payments)
 	if n == 1 {
 		n = v.Periods.Or(1)
@@ -48,7 +58,7 @@ func measure(req *gen.LeaseRequest, v gen.Lease, lim Limits) (gen.LeaseResult, *
 		}
 		pays[k] = d
 	}
-	freq := string(v.Frequency.Or(gen.LeaseFrequencyMonthly))
+	freq := string(v.Frequency.Value)
 	m := Int(int64(periodsPerYear(freq)))
 	annual, p := ParseDec(string(v.Rate))
 	if p != "" {
@@ -87,7 +97,7 @@ func measure(req *gen.LeaseRequest, v gen.Lease, lim Limits) (gen.LeaseResult, *
 	liability := pv.Places(sc, mode)
 	rou := liability.Add(extras["prepaid"]).Add(extras["initial_direct_costs"]).Add(extras["restoration_costs"]).Sub(extras["incentives"])
 	res.Liability, res.RightOfUse = gen.NewOptString(liability.String()), gen.NewOptString(rou.String())
-	rouPeriods := v.RouPeriods.Or(n)
+	rouPeriods := v.RouPeriods.Value
 	operating := req.Standard == gen.LeaseRequestStandardAsc842Operating
 	rows := max(n, rouPeriods)
 	if operating {
@@ -99,7 +109,10 @@ func measure(req *gen.LeaseRequest, v gen.Lease, lim Limits) (gen.LeaseResult, *
 	}
 	total = total.Add(extras["initial_direct_costs"]).Add(extras["prepaid"]).Sub(extras["incentives"])
 	cost := work.quo(total, Int(int64(n))).Places(sc, mode)
-	dep := work.quo(rou, Int(int64(rouPeriods))).Places(sc, mode)
+	dep := zero
+	if !operating {
+		dep = work.quo(rou, Int(int64(rouPeriods))).Places(sc, mode)
+	}
 	start := DayOf(v.Commencement)
 	costSoFar, depSoFar := zero, zero
 	res.Rows = make([]gen.LeaseResultRowsItem, 0, rows)

@@ -1335,39 +1335,6 @@ func (s *EffectiveInterestRequest) Validate() error {
 	return nil
 }
 
-func (s EffectiveInterestRequestDayCount) Validate() error {
-	switch s {
-	case "act_360":
-		return nil
-	case "act_365_fixed":
-		return nil
-	case "act_365_l":
-		return nil
-	case "act_act_isda":
-		return nil
-	case "act_act_icma":
-		return nil
-	case "act_act_afb":
-		return nil
-	case "nl_365":
-		return nil
-	case "30_360":
-		return nil
-	case "30e_360":
-		return nil
-	case "30e_360_isda":
-		return nil
-	case "30_360_us":
-		return nil
-	case "bus_252":
-		return nil
-	case "one_one":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s EffectiveInterestRequestKind) Validate() error {
 	switch s {
 	case "periodic":
@@ -1575,39 +1542,6 @@ func (s *InternalRateRequest) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s InternalRateRequestDayCount) Validate() error {
-	switch s {
-	case "act_360":
-		return nil
-	case "act_365_fixed":
-		return nil
-	case "act_365_l":
-		return nil
-	case "act_act_isda":
-		return nil
-	case "act_act_icma":
-		return nil
-	case "act_act_afb":
-		return nil
-	case "nl_365":
-		return nil
-	case "30_360":
-		return nil
-	case "30e_360":
-		return nil
-	case "30e_360_isda":
-		return nil
-	case "30_360_us":
-		return nil
-	case "bus_252":
-		return nil
-	case "one_one":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s InternalRateRequestKind) Validate() error {
@@ -2195,27 +2129,6 @@ func (s *Lease) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s LeaseFrequency) Validate() error {
-	switch s {
-	case "weekly":
-		return nil
-	case "fortnightly":
-		return nil
-	case "monthly":
-		return nil
-	case "bimonthly":
-		return nil
-	case "quarterly":
-		return nil
-	case "semiannual":
-		return nil
-	case "annual":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s LeaseRateBasis) Validate() error {

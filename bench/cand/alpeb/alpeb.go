@@ -49,7 +49,7 @@ func TimeValue(c map[string]any) any {
 
 func InternalRate(c map[string]any) any {
 	amounts, dates, ok := kit.Flows(c)
-	if !ok || !kit.Act365(c) {
+	if !ok || dates != nil && !kit.Act365(c) {
 		return kit.Unsupported
 	}
 	if dates == nil {
@@ -111,7 +111,7 @@ func StraightLine(c map[string]any) any {
 // DepreciationFixedDeclining is the spreadsheet DB with a rate rounded to three places, none of the contract's methods.
 func Accelerated(c map[string]any) any {
 	m := kit.Obj(kit.Value(c)["method"])
-	if kit.Str(m["kind"]) != "sum_of_years_digits" || m["ascending"] == true {
+	if kit.Str(m["kind"]) != "sum_of_years_digits" || m["ascending"] != false {
 		return kit.Unsupported
 	}
 	return kit.YearlyRows(c, func(y, life int, cost, salvage float64) (float64, error) {

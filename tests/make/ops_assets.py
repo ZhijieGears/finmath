@@ -10,7 +10,9 @@ def year_amounts(cost, salvage, m):
     kind = m["kind"]
     if kind == "sum_of_years_digits":
         s = D(n * (n + 1) // 2)
-        return [div(mul(base, D(y if m.get("ascending") else n - y + 1)), s) for y in range(1, n + 1)]
+        if "ascending" not in m:
+            raise Missing("ascending")
+        return [div(mul(base, D(y if m["ascending"] else n - y + 1)), s) for y in range(1, n + 1)]
     out, book = [], cost
     if kind == "double_declining_cn":
         if n == 1:
@@ -28,6 +30,8 @@ def year_amounts(cost, salvage, m):
     else:
         if "factor" not in m:
             raise Missing("factor")
+        if "switch_to_straight_line" not in m:
+            raise Missing("switch_to_straight_line")
         rate = div(D(m["factor"]), D(n))
     switched = False
     for y in range(1, n + 1):
@@ -48,13 +52,17 @@ def year_amounts(cost, salvage, m):
 
 def months(cost, start, m, sc, mode):
     """[(year, month, amount)] per the contract's depreciate."""
-    salvage = D(m.get("salvage", "0"))
+    if "salvage" not in m:
+        raise Missing("salvage")
+    salvage = D(m["salvage"])
     if cost <= 0:
         raise Problem("nonpositive", "cost")
     if salvage < 0 or salvage > cost:
         raise Problem("nonpositive", "salvage")
     y, mo, d = start.year, start.month, start.day
-    rule = m.get("start_rule", "next_month")
+    if "start_rule" not in m:
+        raise Missing("start_rule")
+    rule = m["start_rule"]
     f = Fraction(1)
     if rule == "next_month":
         mo += 1
@@ -156,8 +164,11 @@ def op_depreciate(params, v):
         return {"problem": "missing_field", "field": m.field}
     except Problem as p:
         return {"problem": p.problem, **({"field": p.field} if p.field else {})}
+    by_year = params.get("group") == "year"
+    if by_year and "fiscal_year_end_month" not in params:
+        return {"problem": "missing_field", "field": "fiscal_year_end_month"}
     rows, acc = [], ZERO
-    for label, a in grouped(ms, params.get("group") == "year", params.get("fiscal_year_end_month", 12)):
+    for label, a in grouped(ms, by_year, params.get("fiscal_year_end_month")):
         acc += a
         rows.append({"period": label, "depreciation": fixed(a, sc, mode), "accumulated": fixed(acc, sc, mode),
                      "book_value": fixed(cost - acc, sc, mode)})
@@ -169,7 +180,9 @@ def op_depreciate(params, v):
 
 def op_compare(params, v):
     sc, mode = params["rounding"]["scale"], params["rounding"]["mode"]
-    end = params.get("fiscal_year_end_month", 12)
+    if "fiscal_year_end_month" not in params:
+        return {"problem": "missing_field", "field": "fiscal_year_end_month"}
+    end = params["fiscal_year_end_month"]
     cost = D(v["cost"])
     years, rules = [], []
     for which in ("book", "tax"):
@@ -268,15 +281,20 @@ def op_inventory(params, v):
 
 def op_lease(params, v):
     sc, mode = params["rounding"]["scale"], params["rounding"]["mode"]
+    for k in ("frequency", "timing", "rate_basis"):
+        if k not in v:
+            return {"problem": "missing_field", "field": k}
+    if params["standard"] != "asc842_operating" and "rou_periods" not in v:
+        return {"problem": "missing_field", "field": "rou_periods"}
     pays = [D(p) for p in v["payments"]]
     n = len(pays) if len(pays) > 1 else v.get("periods", 1)
     if len(pays) == 1:
         pays = pays * n
-    freq = v.get("frequency", "monthly")
+    freq = v["frequency"]
     m = D(PPY[freq])
     annual = D(v["rate"])
-    i = sub(power(add(ONE, annual), div(ONE, m)), ONE) if v.get("rate_basis") == "effective" else div(annual, m)
-    adv = v.get("timing") == "advance"
+    i = sub(power(add(ONE, annual), div(ONE, m)), ONE) if v["rate_basis"] == "effective" else div(annual, m)
+    adv = v["timing"] == "advance"
     ex = {k: D(v.get(k, "0")) for k in ("prepaid", "initial_direct_costs", "restoration_costs", "incentives")}
     v1 = div(ONE, add(ONE, i))
     pv, factor = ZERO, ONE if adv else v1
@@ -286,12 +304,12 @@ def op_lease(params, v):
     liab = rnd(pv, sc, mode)
     rou = liab + ex["prepaid"] + ex["initial_direct_costs"] + ex["restoration_costs"] - ex["incentives"]
     out = {"liability": format(liab, "f"), "right_of_use": format(rou, "f"), "rows": []}
-    rp = v.get("rou_periods", n)
+    rp = None if params["standard"] == "asc842_operating" else v["rou_periods"]
     op = params["standard"] == "asc842_operating"
     rows = n if op else max(n, rp)
     total = sum(pays) + ex["initial_direct_costs"] + ex["prepaid"] - ex["incentives"]
     cost = rnd(div(total, D(n)), sc, mode)
-    dep = rnd(div(rou, D(rp)), sc, mode)
+    dep = ZERO if rp is None else rnd(div(rou, D(rp)), sc, mode)
     cost_so_far = dep_so_far = ZERO
     start = day(v["commencement"])
     for k in range(rows):

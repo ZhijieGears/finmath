@@ -199,6 +199,8 @@ def op_time_value(params, v):
             return {"problem": "missing_field", "field": k}
         else:
             vals[k] = ZERO
+    if "due" not in v and ("payment" in v or solve == "payment"):
+        return {"problem": "missing_field", "field": "due"}
     due = ONE if v.get("due") == "start" else ZERO
     i, n, pv, pmt, fv = (vals[k] for k in ("rate", "periods", "present_value", "payment", "future_value"))
     if solve != "rate" and 1 + i <= 0:

@@ -113,6 +113,8 @@
     ],
     "periods": 10,
     "rate": "0.05",
+    "rate_basis": "nominal",
+    "rou_periods": 10,
     "timing": "advance"
    }
   },
@@ -455,11 +457,15 @@
    ],
    "value": {
     "commencement": "2026-04-01",
+    "frequency": "monthly",
     "payments": [
      "1000"
     ],
     "periods": 36,
-    "rate": "0.042"
+    "rate": "0.042",
+    "rate_basis": "nominal",
+    "rou_periods": 36,
+    "timing": "arrears"
    }
   },
   {
@@ -564,6 +570,7 @@
     "rate": "0.05",
     "rate_basis": "effective",
     "restoration_costs": "1200",
+    "rou_periods": 8,
     "timing": "advance"
    }
   },
@@ -633,7 +640,9 @@
     ],
     "periods": 3,
     "rate": "0.06",
-    "rou_periods": 5
+    "rate_basis": "nominal",
+    "rou_periods": 5,
+    "timing": "arrears"
    }
   },
   {
@@ -688,7 +697,101 @@
      "10500",
      "11000"
     ],
-    "rate": "0.06"
+    "rate": "0.06",
+    "rate_basis": "nominal",
+    "timing": "arrears"
+   }
+  },
+  {
+   "field": "frequency",
+   "note": "frequency has no default",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "ifrs16"
+   },
+   "problem": "missing_field",
+   "value": {
+    "commencement": "2026-01-01",
+    "payments": [
+     "1000"
+    ],
+    "periods": 3,
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "rou_periods": 3,
+    "timing": "arrears"
+   }
+  },
+  {
+   "field": "timing",
+   "note": "timing (advance or arrears) has no default",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "ifrs16"
+   },
+   "problem": "missing_field",
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "payments": [
+     "1000"
+    ],
+    "periods": 3,
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "rou_periods": 3
+   }
+  },
+  {
+   "field": "rate_basis",
+   "note": "rate_basis (nominal or effective) has no default",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "ifrs16"
+   },
+   "problem": "missing_field",
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "payments": [
+     "1000"
+    ],
+    "periods": 3,
+    "rate": "0.05",
+    "rou_periods": 3,
+    "timing": "arrears"
+   }
+  },
+  {
+   "field": "rou_periods",
+   "note": "rou_periods has no default under IFRS 16: the lease term or the useful life is the lessee's judgement",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "ifrs16"
+   },
+   "problem": "missing_field",
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "payments": [
+     "1000"
+    ],
+    "periods": 3,
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "timing": "arrears"
    }
   }
  ],
