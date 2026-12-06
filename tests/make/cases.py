@@ -349,6 +349,7 @@ convert_cases = [
      "note": "Excel NOMINAL example: NOMINAL(5.3543%, 4) = 0.0525", "check": {"rate": "0.052500"}},
     {"params": {"rate_rounding": {"places": 10, "mode": "half_even"}}, "value": {"rate": "0.05", "from": {"kind": "continuous"}, "to": {"kind": "effective"}}, "note": "e^0.05 − 1"},
     {"params": {"rate_rounding": {"places": 10, "mode": "half_even"}}, "value": {"rate": "0.05", "from": {"kind": "effective"}, "to": {"kind": "continuous"}}, "note": "ln 1.05"},
+    {"params": {"rate_rounding": {"places": 30, "mode": "half_even"}}, "value": {"rate": "-0.05", "from": {"kind": "effective"}, "to": {"kind": "continuous"}}, "note": "ln 0.95 to 30 places: below 1, so the logarithm uses ln 10"},
     {"params": {"rate_rounding": {"places": 10, "mode": "half_even"}}, "value": {"rate": "0.06", "from": {"kind": "effective"}, "to": {"kind": "periodic", "periods": 12}}, "note": "the monthly rate equivalent to 6% effective"},
     {"params": {"rate_rounding": {"places": 10, "mode": "half_even"}}, "value": {"rate": "0.004", "from": {"kind": "periodic", "periods": 12}, "to": {"kind": "nominal", "periods": 12}}, "note": "a periodic rate of 0.4% a month is 4.8% nominal monthly"},
     {"params": {"rate_rounding": {"places": 8, "mode": "half_even"}}, "value": {"rate": "0.02", "from": {"kind": "term", "years": "0.25"}, "to": {"kind": "effective"}}, "note": "2% over three months annualised by compounding"},

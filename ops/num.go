@@ -5,6 +5,7 @@ import (
 	"math/big"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/ZhijieGears/finmath/gen"
 )
@@ -130,7 +131,7 @@ func (k ctx) quo(x, y Dec) Dec {
 }
 
 func (k ctx) round(x Dec) Dec {
-	if digits(x.c) <= k.p {
+	if x.c.CmpAbs(pow10(k.p)) < 0 {
 		return x
 	}
 	return roundSig(x.c, x.e, k.p, gen.RoundingModeHalfEven, false)
@@ -141,17 +142,32 @@ func digits(c *big.Int) int {
 		return 1
 	}
 	n := int(float64(c.BitLen())*0.30102999566398120) + 1
-	a := new(big.Int).Abs(c)
-	if a.Cmp(pow10(n-1)) < 0 {
+	if c.CmpAbs(pow10(n-1)) < 0 {
 		n--
 	}
-	if a.Cmp(pow10(n)) >= 0 {
+	if c.CmpAbs(pow10(n)) >= 0 {
 		n++
 	}
 	return n
 }
 
+// powers holds 10^0 … 10^(len-1), filled on first use; callers never change the values pow10 returns.
+var (
+	powers     [128]big.Int
+	powersOnce sync.Once
+)
+
 func pow10(n int) *big.Int {
+	if n < len(powers) {
+		powersOnce.Do(func() {
+			powers[0].SetInt64(1)
+			ten := big.NewInt(10)
+			for i := 1; i < len(powers); i++ {
+				powers[i].Mul(&powers[i-1], ten)
+			}
+		})
+		return &powers[n]
+	}
 	return new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(n)), nil)
 }
 
@@ -170,19 +186,18 @@ func roundSig(c *big.Int, e, p int, mode gen.RoundingMode, sticky bool) Dec {
 
 func roundDrop(c *big.Int, e, drop int, mode gen.RoundingMode, sticky bool) Dec {
 	neg := c.Sign() < 0
-	a := new(big.Int).Abs(c)
-	q, r := new(big.Int).QuoRem(a, pow10(drop), new(big.Int))
-	half := new(big.Int).Mul(big.NewInt(5), pow10(drop-1))
-	cmp := r.Cmp(half)
+	q, r := new(big.Int).QuoRem(c, pow10(drop), new(big.Int))
+	cmp := r.Lsh(r, 1).CmpAbs(pow10(drop))
 	if cmp == 0 && sticky {
 		cmp = 1
 	}
 	exact := r.Sign() == 0 && !sticky
 	if away(mode, neg, exact, cmp, q.Bit(0) == 1) {
-		q.Add(q, big.NewInt(1))
-	}
-	if neg {
-		q.Neg(q)
+		if neg {
+			q.Sub(q, big.NewInt(1))
+		} else {
+			q.Add(q, big.NewInt(1))
+		}
 	}
 	return Dec{c: q, e: e + drop}
 }
@@ -292,40 +307,69 @@ func fromFloat(f float64) Dec {
 	return d
 }
 
+// exp sums the Taylor series of e^(x/2^m), |x/2^m| < 1e-3, then squares m times; the sum and the squares run on
+// integers scaled by 10^g, with g digits beyond the precision for the squarings' growth of the error.
 func (k ctx) exp(x Dec) Dec {
 	if x.IsZero() {
 		return one
+	}
+	if x.Sign() < 0 {
+		// The scaled integers keep digits after the point, not significant digits: e^x for x < 0 is 1/e^−x.
+		g := ctx{k.p + 4}
+		return k.round(g.quo(one, g.exp(x.Neg())))
 	}
 	m := 0
 	if a := math.Abs(x.float()); a > 1e-3 {
 		m = int(math.Ceil(math.Log2(a/1e-3))) + 1
 	}
-	g := ctx{k.p + 8 + m/3}
-	r := g.quo(x, g.powInt(Int(2), m))
-	sum, term := one, one
+	g := k.p + 8 + m/3
+	scale := pow10(g)
+	r := new(big.Int)
+	if sh := x.e + g; sh >= 0 {
+		r.Mul(x.c, pow10(sh))
+	} else {
+		r.Quo(x.c, pow10(-sh))
+	}
+	r.Quo(r, new(big.Int).Lsh(big.NewInt(1), uint(m)))
+	sum := new(big.Int).Set(scale)
+	term := new(big.Int).Set(scale)
+	den := new(big.Int)
 	for i := int64(1); ; i++ {
-		term = g.quo(g.mul(term, r), Int(i))
-		if term.IsZero() || digits(term.c)+term.e < digits(sum.c)+sum.e-g.p-2 {
+		term.Mul(term, r)
+		term.Quo(term, den.Mul(scale, big.NewInt(i)))
+		if term.Sign() == 0 {
 			break
 		}
-		sum = g.add(sum, term)
+		sum.Add(sum, term)
 	}
 	for range m {
-		sum = g.mul(sum, sum)
+		sum.Mul(sum, sum)
+		sum.Quo(sum, scale)
 	}
-	return k.round(sum)
+	return k.round(Dec{c: sum, e: -g})
 }
 
 func (k ctx) ln(x Dec) Dec {
 	if x.Cmp(one) == 0 {
 		return zero
 	}
-	g := ctx{k.p + 8}
-	// x = m × 10^n with m near 1 keeps the iteration's exp small.
-	n := digits(x.c) + x.e - 1
-	m := Dec{c: x.c, e: x.e - n}
-	y := fromFloat(math.Log(m.float()))
-	for range 4 {
+	g, m, n := ctx{k.p + 8}, x, 0
+	var y Dec
+	if d := x.Sub(one); d.Abs().Less(half) {
+		// Near 1 the logarithm is about x − 1: as many more digits as x − 1 has zeros after the point keep m − e^y
+		// below significant.
+		if lead := -(digits(d.c) + d.e); lead > 0 {
+			g = ctx{g.p + lead}
+		}
+		y = fromFloat(math.Log1p(d.float()))
+	} else {
+		// x = m × 10^n with m in [1, 10) keeps the iteration's exp small.
+		n = digits(x.c) + x.e - 1
+		m = Dec{c: x.c, e: x.e - n}
+		y = fromFloat(math.Log(m.float()))
+	}
+	// The step is third order (Halley's method on exp(y) = m): float64's 16 digits become about 48 after one.
+	for range 2 {
 		ey := g.exp(y)
 		y = g.add(y, g.quo(g.mul(Int(2), g.sub(m, ey)), g.add(m, ey)))
 	}
@@ -336,7 +380,7 @@ func (k ctx) ln(x Dec) Dec {
 	return k.round(y)
 }
 
-const ln10Digits = "2.302585092994045684017960468071497013218"
+const ln10Digits = "2.302585092994045684017991454684364207601101"
 
 func (k ctx) pow(x, y Dec) Dec {
 	if n, ok := y.int(); ok && n > -1e6 && n < 1e6 {

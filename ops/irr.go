@@ -92,15 +92,44 @@ func (cf cashFlows) npv(k ctx, r Dec) Dec {
 		g := ctx{k.p + 4}
 		w = g.exp(g.quo(g.ln(base), Int(-cf.den)))
 	}
-	sum, factor, at := zero, one, int64(0)
-	for i, a := range cf.amounts {
-		if d := cf.num[i] - at; d > 0 {
-			factor = k.mul(factor, k.powInt(w, int(d)))
-			at = cf.num[i]
+	// Horner's scheme from the last flow: one product per flow, and w^d for each distinct gap d once (monthly
+	// dates have only a few gaps, periodic flows one).
+	var gaps gapPowers
+	sum := zero
+	for i := len(cf.amounts) - 1; i >= 0; i-- {
+		if i < len(cf.amounts)-1 {
+			sum = k.mul(sum, gaps.of(k, w, cf.num[i+1]-cf.num[i]))
 		}
-		sum = k.add(sum, k.mul(a, factor))
+		sum = k.add(sum, cf.amounts[i])
+	}
+	if cf.num[0] > 0 {
+		sum = k.mul(sum, k.powInt(w, int(cf.num[0])))
 	}
 	return sum
+}
+
+// gapPowers remembers the last few w^d of one evaluation.
+type gapPowers struct {
+	d [8]int64
+	p [8]Dec
+	n int
+}
+
+func (g *gapPowers) of(k ctx, w Dec, d int64) Dec {
+	if d == 0 {
+		return one
+	}
+	for i := range g.n {
+		if g.d[i] == d {
+			return g.p[i]
+		}
+	}
+	p := k.powInt(w, int(d))
+	if g.n < len(g.d) {
+		g.d[g.n], g.p[g.n] = d, p
+		g.n++
+	}
+	return p
 }
 
 func (cf cashFlows) rates(places int, mode gen.RoundingMode) []Dec {

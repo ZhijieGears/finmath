@@ -79,6 +79,25 @@
    }
   },
   {
+   "note": "ln 0.95 to 30 places: below 1, so the logarithm uses ln 10",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 30
+    }
+   },
+   "rate": "-0.051293294387550533426196144255",
+   "value": {
+    "from": {
+     "kind": "effective"
+    },
+    "rate": "-0.05",
+    "to": {
+     "kind": "continuous"
+    }
+   }
+  },
+  {
    "note": "the monthly rate equivalent to 6% effective",
    "params": {
     "rate_rounding": {

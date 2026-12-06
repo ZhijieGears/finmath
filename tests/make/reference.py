@@ -35,7 +35,7 @@ def rnd(x, places, mode):
     with localcontext() as c:
         c.prec = 200
         r = D(x).quantize(D(1).scaleb(-places), rounding=MODES[mode])
-    return r + 0 if r != 0 else abs(r)
+    return r if r != 0 else r.copy_abs()
 
 
 def fixed(x, places, mode="half_even"):
