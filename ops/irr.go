@@ -92,8 +92,6 @@ func (cf cashFlows) npv(k ctx, r Dec) Dec {
 		g := ctx{k.p + 4}
 		w = g.exp(g.quo(g.ln(base), Int(-cf.den)))
 	}
-	// Horner's scheme from the last flow: one product per flow, and w^d for each distinct gap d once (monthly
-	// dates have only a few gaps, periodic flows one).
 	var gaps gapPowers
 	sum := zero
 	for i := len(cf.amounts) - 1; i >= 0; i-- {
@@ -108,7 +106,6 @@ func (cf cashFlows) npv(k ctx, r Dec) Dec {
 	return sum
 }
 
-// gapPowers remembers the last few w^d of one evaluation.
 type gapPowers struct {
 	d [8]int64
 	p [8]Dec

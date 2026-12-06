@@ -15,7 +15,6 @@ var (
 	half     = Dec{c: big.NewInt(5), e: -1}
 )
 
-// bracket holds two rates and f at them in the scanning precision, of opposite signs; lo == hi when f(lo) is zero.
 type bracket struct{ lo, hi, flo, fhi Dec }
 
 func Roots(f fn, single bool, places int, mode gen.RoundingMode) []Dec {
@@ -37,8 +36,6 @@ func Roots(f fn, single bool, places int, mode gen.RoundingMode) []Dec {
 	return out
 }
 
-// upRates step by ten from 0.01, so a bracket found on them is at most ten times wider than its low end and the
-// iteration starts near the root instead of across [0, 1000].
 var upRates = [...]Dec{{c: one.c, e: -2}, {c: one.c, e: -1}, {c: one.c}, {c: one.c, e: 1}, {c: one.c, e: 2}}
 
 var lowRates = []string{"-0.5", "-0.9", "-0.99", "-0.9999", "-0.999999", "-0.99999999", "-0.9999999999"}
@@ -127,13 +124,8 @@ func scanBrackets(f fn) []bracket {
 	return out
 }
 
-// narrowWidth is where the scanning precision hands over: 1e-14, well above its 18 digits' error.
 var narrowWidth = Dec{c: one.c, e: -14}
 
-// refine finds the root in b rounded to places: first in the scanning precision down to narrowWidth, then, once the
-// working precision confirms that the narrowed ends (widened by narrowWidth) still have opposite signs, in the
-// working precision until both ends round alike, so the result is the root correctly rounded. Should the working
-// precision not confirm them, it starts again from b's ends.
 func refine(f fn, b bracket, places int, mode gen.RoundingMode) Dec {
 	if b.lo.Cmp(b.hi) == 0 {
 		return b.lo.Places(places, mode)
@@ -209,8 +201,6 @@ func iterate(k ctx, f fn, lo, hi, fl, fh Dec, done func(lo, hi Dec) bool) (Dec, 
 	return lo, hi, fl, fh, nil
 }
 
-// andersonBjorck is the factor for the kept end's value when the same end moved twice: 1 − f(new)/f(old), or ½
-// when that is not positive.
 func andersonBjorck(k ctx, fNew, fOld Dec) Dec {
 	g := k.sub(one, k.quo(fNew, fOld))
 	if g.Sign() <= 0 {

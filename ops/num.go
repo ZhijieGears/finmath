@@ -151,7 +151,6 @@ func digits(c *big.Int) int {
 	return n
 }
 
-// powers holds 10^0 … 10^(len-1), filled on first use; callers never change the values pow10 returns.
 var (
 	powers     [128]big.Int
 	powersOnce sync.Once
@@ -307,14 +306,11 @@ func fromFloat(f float64) Dec {
 	return d
 }
 
-// exp sums the Taylor series of e^(x/2^m), |x/2^m| < 1e-3, then squares m times; the sum and the squares run on
-// integers scaled by 10^g, with g digits beyond the precision for the squarings' growth of the error.
 func (k ctx) exp(x Dec) Dec {
 	if x.IsZero() {
 		return one
 	}
 	if x.Sign() < 0 {
-		// The scaled integers keep digits after the point, not significant digits: e^x for x < 0 is 1/e^−x.
 		g := ctx{k.p + 4}
 		return k.round(g.quo(one, g.exp(x.Neg())))
 	}
@@ -356,8 +352,6 @@ func (k ctx) ln(x Dec) Dec {
 	g, m, n := ctx{k.p + 8}, x, 0
 	var y Dec
 	if d := x.Sub(one); d.Abs().Less(half) {
-		// Near 1 the logarithm is about x − 1: as many more digits as x − 1 has zeros after the point keep m − e^y
-		// below significant.
 		if lead := -(digits(d.c) + d.e); lead > 0 {
 			g = ctx{g.p + lead}
 		}
@@ -368,7 +362,6 @@ func (k ctx) ln(x Dec) Dec {
 		m = Dec{c: x.c, e: x.e - n}
 		y = fromFloat(math.Log(m.float()))
 	}
-	// The step is third order (Halley's method on exp(y) = m): float64's 16 digits become about 48 after one.
 	for range 2 {
 		ey := g.exp(y)
 		y = g.add(y, g.quo(g.mul(Int(2), g.sub(m, ey)), g.add(m, ey)))
