@@ -82,7 +82,9 @@ FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/qua
 
 对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖），照 devkit 的约定：`bench/compare/finmath.go` 列出十六个部分，每个部分取一个操作的用例文件（`bench/cases` 按方法或利率个数筛选）；`bench/adapt/<候选>` 的 `Prepare` 在计时之外读用例，`Run` 计时，把库的输出写成契约的结果，库没有的方法或参数算作不对。别的语言按原生方式跑，列在 `bench/native.yaml`：numpy-financial、pyxirr 与 QuantLib（Python 绑定）走 `bench/native/harness.py`，rust_finprim（rust_decimal）在 `bench/finprim/`。
 
-只有利率换算有不止一个候选通过适配（自己写的、cockroachdb/apd、shopspring/decimal，用例全过），由 gearbench 计时后定；别的十五个部分只有自己写的用例全过，适配已定，不测（launchpad `docs/platform/gears.md` 2.3 节），各候选没通过的原因写在 `candidates.yaml`。
+税会差异（`compareDepreciation`）还在进行中、不随 v0.1.0 发布：权威的外部例子只有 IAS 12 IE 例 1 与例 2，还差一个（用例里的中级会计实务讲义出版方不明，不算）。
+
+只有利率换算有不止一个候选通过适配（自己写的、cockroachdb/apd、shopspring/decimal，用例全过），由 gearbench 计时后定；别的部分只有自己写的用例全过，适配已定，不测（launchpad `docs/platform/gears.md` 2.3 节），各候选没通过的原因写在 `candidates.yaml`。
 
 自己写的部分跟随的上游与对照的频率：
 

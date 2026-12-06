@@ -325,8 +325,8 @@ functions:
     - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
     - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
   - part: 税会差异
-    status: 已选定
-    note: compareDepreciation：同一资产按会计与税法两种方法按会计年度比，给出差额、累计暂时性差异与递延税（税率由请求给）。比较：tests/cases/compare-depreciation.json（IAS 12 IE 例 1、例 2 的车辆与中级会计实务讲义的例子）。
+    status: 进行中
+    note: compareDepreciation：同一资产按会计与税法两种方法按会计年度比，给出差额、累计暂时性差异与递延税（税率由请求给）。比较：tests/cases/compare-depreciation.json（IAS 12 IE 例 1、例 2 的车辆与中级会计实务讲义的例子）。权威的外部例子只有 IAS 12 的两个（讲义出版方不明，不算），还差一个才能发布。
     refs:
     - {title: 企业会计准则第18号—所得税, url: 'https://www.mof.gov.cn/'}
     - {title: 'Real Decreto 1514/2007 Plan General de Contabilidad, norma 13ª', url: 'https://www.boe.es/eli/es/rd/2007/11/16/1514/con'}
@@ -342,7 +342,7 @@ functions:
     no_reference: 没有找到计算折旧税会差异的库或可单独运行的项目（ERP 里是报表功能）；正确性由两种方法各自的用例与手算的差额守住
     rewrite: {condition: cheap, why: 没有候选；在两份折旧计划上按年相减、累加，代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 8/8, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 8/8, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
   存货计价：先进先出、加权平均:
   - part: 先进先出
     status: 已选定
