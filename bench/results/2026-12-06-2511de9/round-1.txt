@@ -1,0 +1,317 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 2511de9; 2026-12-06T00:05:37Z
+# parts: 等额本息, 等额本金、先息后本与到期一次还本, 浮动利率, 复利与货币时间价值, 罚息与计息, 计息天数, IRR 与 XIRR, APR 与年化利率, 利率换算, 直线法与工作量法, 加速折旧, 税会差异, 先进先出, 加权平均, 实际利率法摊余成本, 租赁计量; load: false; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/finmath/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/等额本息/c0-12              	     616	    112559 B/value	      3634 allocs/value	    162948 cpu-ns/value	    123734 ns/value
+BenchmarkParts/等额本息/c0-12              	     588	    112559 B/value	      3634 allocs/value	    164546 cpu-ns/value	    124043 ns/value
+BenchmarkParts/等额本息/c0-12              	     567	    112559 B/value	      3634 allocs/value	    164329 cpu-ns/value	    123725 ns/value
+BenchmarkParts/等额本息/c0-12              	     594	    112559 B/value	      3634 allocs/value	    165616 cpu-ns/value	    125692 ns/value
+BenchmarkParts/等额本息/c0-12              	     586	    112559 B/value	      3634 allocs/value	    165606 cpu-ns/value	    125788 ns/value
+BenchmarkParts/等额本息/c1-12              	       1	  74593482 B/value	     69171 allocs/value	 179385625 cpu-ns/value	 146634402 ns/value
+BenchmarkParts/等额本息/c1-12              	       1	  74572984 B/value	     69170 allocs/value	 174151375 cpu-ns/value	 141337750 ns/value
+BenchmarkParts/等额本息/c1-12              	       1	  74612927 B/value	     69174 allocs/value	 170960938 cpu-ns/value	 137805404 ns/value
+BenchmarkParts/等额本息/c1-12              	       1	  74600294 B/value	     69172 allocs/value	 175800562 cpu-ns/value	 141605360 ns/value
+BenchmarkParts/等额本息/c1-12              	       1	  74730504 B/value	     69185 allocs/value	 170966125 cpu-ns/value	 137495417 ns/value
+BenchmarkParts/等额本息/c0on1-12           	   54427	     21224 B/value	       638.0 allocs/value	     31107 cpu-ns/value	     23031 ns/value
+BenchmarkParts/等额本息/c0on1-12           	   52831	     21224 B/value	       638.0 allocs/value	     31204 cpu-ns/value	     23214 ns/value
+BenchmarkParts/等额本息/c0on1-12           	   52126	     21224 B/value	       638.0 allocs/value	     30814 cpu-ns/value	     22945 ns/value
+BenchmarkParts/等额本息/c0on1-12           	   49965	     21224 B/value	       638.0 allocs/value	     31150 cpu-ns/value	     23171 ns/value
+BenchmarkParts/等额本息/c0on1-12           	   51280	     21224 B/value	       638.0 allocs/value	     31139 cpu-ns/value	     22883 ns/value
+BenchmarkParts/等额本息/c1on1-12           	   29138	     36936 B/value	      1006 allocs/value	     57179 cpu-ns/value	     41419 ns/value
+BenchmarkParts/等额本息/c1on1-12           	   33994	     36936 B/value	      1006 allocs/value	     51618 cpu-ns/value	     36601 ns/value
+BenchmarkParts/等额本息/c1on1-12           	   32168	     36936 B/value	      1006 allocs/value	     50767 cpu-ns/value	     35979 ns/value
+BenchmarkParts/等额本息/c1on1-12           	   34448	     36936 B/value	      1006 allocs/value	     49791 cpu-ns/value	     35323 ns/value
+BenchmarkParts/等额本息/c1on1-12           	   32798	     36936 B/value	      1006 allocs/value	     51332 cpu-ns/value	     36468 ns/value
+BenchmarkParts/等额本金、先息后本与到期一次还本/c0-12                                      	   10000	     22061 B/value	       708.0 allocs/value	     33611 cpu-ns/value	     24694 ns/value
+BenchmarkParts/等额本金、先息后本与到期一次还本/c0-12                                      	    9994	     22061 B/value	       708.0 allocs/value	     33349 cpu-ns/value	     24211 ns/value
+BenchmarkParts/等额本金、先息后本与到期一次还本/c0-12                                      	   10000	     22061 B/value	       708.0 allocs/value	     33241 cpu-ns/value	     24450 ns/value
+BenchmarkParts/等额本金、先息后本与到期一次还本/c0-12                                      	   10000	     22061 B/value	       708.0 allocs/value	     32980 cpu-ns/value	     24050 ns/value
+BenchmarkParts/等额本金、先息后本与到期一次还本/c0-12                                      	    9661	     22061 B/value	       708.0 allocs/value	     33480 cpu-ns/value	     24682 ns/value
+BenchmarkParts/浮动利率/c0-12                                                  	    5274	     36682 B/value	      1109 allocs/value	     54100 cpu-ns/value	     38940 ns/value
+BenchmarkParts/浮动利率/c0-12                                                  	    5661	     36682 B/value	      1109 allocs/value	     55005 cpu-ns/value	     39673 ns/value
+BenchmarkParts/浮动利率/c0-12                                                  	    5356	     36682 B/value	      1109 allocs/value	     54377 cpu-ns/value	     38925 ns/value
+BenchmarkParts/浮动利率/c0-12                                                  	    5932	     36682 B/value	      1109 allocs/value	     54805 cpu-ns/value	     39685 ns/value
+BenchmarkParts/浮动利率/c0-12                                                  	    6345	     36682 B/value	      1109 allocs/value	     54215 cpu-ns/value	     39240 ns/value
+BenchmarkParts/复利与货币时间价值/c0-12                                             	     301	    254761 B/value	      6613 allocs/value	    385707 cpu-ns/value	    274185 ns/value
+BenchmarkParts/复利与货币时间价值/c0-12                                             	     295	    254762 B/value	      6613 allocs/value	    389615 cpu-ns/value	    271366 ns/value
+BenchmarkParts/复利与货币时间价值/c0-12                                             	     300	    254761 B/value	      6613 allocs/value	    387282 cpu-ns/value	    270222 ns/value
+BenchmarkParts/复利与货币时间价值/c0-12                                             	     292	    254761 B/value	      6613 allocs/value	    396476 cpu-ns/value	    277920 ns/value
+BenchmarkParts/复利与货币时间价值/c0-12                                             	     290	    254761 B/value	      6613 allocs/value	    393216 cpu-ns/value	    274461 ns/value
+BenchmarkParts/复利与货币时间价值/c1-12                                             	    1080	     71385 B/value	       727.9 allocs/value	    107654 cpu-ns/value	     69113 ns/value
+BenchmarkParts/复利与货币时间价值/c1-12                                             	    1162	     71358 B/value	       727.9 allocs/value	    107865 cpu-ns/value	     69509 ns/value
+BenchmarkParts/复利与货币时间价值/c1-12                                             	    1184	     71416 B/value	       727.9 allocs/value	    107773 cpu-ns/value	     69037 ns/value
+BenchmarkParts/复利与货币时间价值/c1-12                                             	     985	     71375 B/value	       727.9 allocs/value	    108783 cpu-ns/value	     69843 ns/value
+BenchmarkParts/复利与货币时间价值/c1-12                                             	    1118	     71388 B/value	       727.9 allocs/value	    106778 cpu-ns/value	     68028 ns/value
+BenchmarkParts/复利与货币时间价值/c2-12                                             	   62505	       690.1 B/value	        18.73 allocs/value	      1609 cpu-ns/value	      1295 ns/value
+BenchmarkParts/复利与货币时间价值/c2-12                                             	   63822	       690.1 B/value	        18.73 allocs/value	      1594 cpu-ns/value	      1285 ns/value
+BenchmarkParts/复利与货币时间价值/c2-12                                             	   59511	       690.1 B/value	        18.73 allocs/value	      1639 cpu-ns/value	      1326 ns/value
+BenchmarkParts/复利与货币时间价值/c2-12                                             	   60470	       690.1 B/value	        18.73 allocs/value	      1655 cpu-ns/value	      1338 ns/value
+BenchmarkParts/复利与货币时间价值/c2-12                                             	   57322	       690.1 B/value	        18.73 allocs/value	      1684 cpu-ns/value	      1357 ns/value
+BenchmarkParts/复利与货币时间价值/c0on1-12                                          	     298	    304857 B/value	      7962 allocs/value	    543875 cpu-ns/value	    375278 ns/value
+BenchmarkParts/复利与货币时间价值/c0on1-12                                          	     270	    304855 B/value	      7962 allocs/value	    601008 cpu-ns/value	    422033 ns/value
+BenchmarkParts/复利与货币时间价值/c0on1-12                                          	     260	    304853 B/value	      7962 allocs/value	    564098 cpu-ns/value	    394730 ns/value
+BenchmarkParts/复利与货币时间价值/c0on1-12                                          	     283	    304856 B/value	      7962 allocs/value	    545078 cpu-ns/value	    379684 ns/value
+BenchmarkParts/复利与货币时间价值/c0on1-12                                          	     300	    304856 B/value	      7962 allocs/value	    534209 cpu-ns/value	    365070 ns/value
+BenchmarkParts/复利与货币时间价值/c1on1-12                                          	    1006	     89037 B/value	       809.0 allocs/value	    152386 cpu-ns/value	     96333 ns/value
+BenchmarkParts/复利与货币时间价值/c1on1-12                                          	    1353	     89016 B/value	       809.0 allocs/value	    130992 cpu-ns/value	     82459 ns/value
+BenchmarkParts/复利与货币时间价值/c1on1-12                                          	    1360	     89052 B/value	       809.0 allocs/value	    147590 cpu-ns/value	     95437 ns/value
+BenchmarkParts/复利与货币时间价值/c1on1-12                                          	     862	     89042 B/value	       809.0 allocs/value	    172741 cpu-ns/value	    113247 ns/value
+BenchmarkParts/复利与货币时间价值/c1on1-12                                          	    1280	     89000 B/value	       809.0 allocs/value	    145352 cpu-ns/value	     91396 ns/value
+BenchmarkParts/复利与货币时间价值/c0on2-12                                          	     322	    279666 B/value	      7305 allocs/value	    454105 cpu-ns/value	    316566 ns/value
+BenchmarkParts/复利与货币时间价值/c0on2-12                                          	     320	    279668 B/value	      7305 allocs/value	    483357 cpu-ns/value	    331677 ns/value
+BenchmarkParts/复利与货币时间价值/c0on2-12                                          	     248	    279666 B/value	      7305 allocs/value	    549550 cpu-ns/value	    382695 ns/value
+BenchmarkParts/复利与货币时间价值/c0on2-12                                          	     237	    279669 B/value	      7305 allocs/value	    569066 cpu-ns/value	    394129 ns/value
+BenchmarkParts/复利与货币时间价值/c0on2-12                                          	     276	    279664 B/value	      7305 allocs/value	    502052 cpu-ns/value	    344713 ns/value
+BenchmarkParts/复利与货币时间价值/c2on2-12                                          	   64222	       750.7 B/value	        20.25 allocs/value	      1949 cpu-ns/value	      1543 ns/value
+BenchmarkParts/复利与货币时间价值/c2on2-12                                          	   63056	       750.7 B/value	        20.25 allocs/value	      1935 cpu-ns/value	      1525 ns/value
+BenchmarkParts/复利与货币时间价值/c2on2-12                                          	   62262	       750.7 B/value	        20.25 allocs/value	      2275 cpu-ns/value	      1871 ns/value
+BenchmarkParts/复利与货币时间价值/c2on2-12                                          	   67760	       750.7 B/value	        20.25 allocs/value	      1979 cpu-ns/value	      1564 ns/value
+BenchmarkParts/复利与货币时间价值/c2on2-12                                          	   56994	       750.7 B/value	        20.25 allocs/value	      2143 cpu-ns/value	      1716 ns/value
+BenchmarkParts/罚息与计息/c0-12                                                 	    7290	      7539 B/value	       233.5 allocs/value	     14632 cpu-ns/value	     10088 ns/value
+BenchmarkParts/罚息与计息/c0-12                                                 	    7256	      7539 B/value	       233.5 allocs/value	     15166 cpu-ns/value	     10473 ns/value
+BenchmarkParts/罚息与计息/c0-12                                                 	    7382	      7539 B/value	       233.5 allocs/value	     14883 cpu-ns/value	     10229 ns/value
+BenchmarkParts/罚息与计息/c0-12                                                 	    8180	      7539 B/value	       233.5 allocs/value	     13301 cpu-ns/value	      9094 ns/value
+BenchmarkParts/罚息与计息/c0-12                                                 	    8754	      7539 B/value	       233.5 allocs/value	     13231 cpu-ns/value	      9201 ns/value
+BenchmarkParts/计息天数/c0-12                                                  	   13626	      1819 B/value	        49.30 allocs/value	      3045 cpu-ns/value	      2029 ns/value
+BenchmarkParts/计息天数/c0-12                                                  	   13138	      1819 B/value	        49.30 allocs/value	      3077 cpu-ns/value	      2049 ns/value
+BenchmarkParts/计息天数/c0-12                                                  	   13489	      1819 B/value	        49.30 allocs/value	      3045 cpu-ns/value	      2033 ns/value
+BenchmarkParts/计息天数/c0-12                                                  	   13309	      1819 B/value	        49.30 allocs/value	      3179 cpu-ns/value	      2115 ns/value
+BenchmarkParts/计息天数/c0-12                                                  	   12909	      1819 B/value	        49.30 allocs/value	      3114 cpu-ns/value	      2092 ns/value
+BenchmarkParts/计息天数/c1-12                                                  	   40575	       290.5 B/value	         4.477 allocs/value	       847.6 cpu-ns/value	       672.7 ns/value
+BenchmarkParts/计息天数/c1-12                                                  	   40670	       290.5 B/value	         4.477 allocs/value	       833.3 cpu-ns/value	       667.3 ns/value
+BenchmarkParts/计息天数/c1-12                                                  	   41804	       290.5 B/value	         4.477 allocs/value	       789.4 cpu-ns/value	       626.7 ns/value
+BenchmarkParts/计息天数/c1-12                                                  	   43886	       290.5 B/value	         4.477 allocs/value	       814.7 cpu-ns/value	       645.1 ns/value
+BenchmarkParts/计息天数/c1-12                                                  	   43966	       290.5 B/value	         4.477 allocs/value	       788.4 cpu-ns/value	       629.4 ns/value
+BenchmarkParts/计息天数/c0on1-12                                               	  128880	      1489 B/value	        40.17 allocs/value	      2823 cpu-ns/value	      1878 ns/value
+BenchmarkParts/计息天数/c0on1-12                                               	  119974	      1489 B/value	        40.17 allocs/value	      2441 cpu-ns/value	      1594 ns/value
+BenchmarkParts/计息天数/c0on1-12                                               	  115622	      1489 B/value	        40.17 allocs/value	      2566 cpu-ns/value	      1655 ns/value
+BenchmarkParts/计息天数/c0on1-12                                               	  119482	      1489 B/value	        40.17 allocs/value	      2627 cpu-ns/value	      1706 ns/value
+BenchmarkParts/计息天数/c0on1-12                                               	  116178	      1489 B/value	        40.17 allocs/value	      2668 cpu-ns/value	      1742 ns/value
+BenchmarkParts/计息天数/c1on1-12                                               	   90393	      1123 B/value	        16.83 allocs/value	      2916 cpu-ns/value	      2289 ns/value
+BenchmarkParts/计息天数/c1on1-12                                               	   95667	      1123 B/value	        16.83 allocs/value	      2961 cpu-ns/value	      2320 ns/value
+BenchmarkParts/计息天数/c1on1-12                                               	   84018	      1123 B/value	        16.83 allocs/value	      3719 cpu-ns/value	      3673 ns/value
+BenchmarkParts/计息天数/c1on1-12                                               	   26034	      1123 B/value	        16.83 allocs/value	      6060 cpu-ns/value	      7875 ns/value
+BenchmarkParts/计息天数/c1on1-12                                               	   25158	      1123 B/value	        16.83 allocs/value	      5584 cpu-ns/value	      8458 ns/value
+BenchmarkParts/IRR_与_XIRR/c0-12                                            	      25	   2738308 B/value	     71663 allocs/value	   5684364 cpu-ns/value	   3881854 ns/value
+BenchmarkParts/IRR_与_XIRR/c0-12                                            	      33	   2738306 B/value	     71663 allocs/value	   5107273 cpu-ns/value	   3210987 ns/value
+BenchmarkParts/IRR_与_XIRR/c0-12                                            	      38	   2738292 B/value	     71663 allocs/value	   4811859 cpu-ns/value	   3062537 ns/value
+BenchmarkParts/IRR_与_XIRR/c0-12                                            	      37	   2738323 B/value	     71663 allocs/value	   5000555 cpu-ns/value	   3173770 ns/value
+BenchmarkParts/IRR_与_XIRR/c0-12                                            	      33	   2738287 B/value	     71663 allocs/value	   4876410 cpu-ns/value	   3088008 ns/value
+BenchmarkParts/IRR_与_XIRR/c1-12                                            	   24933	      1577 B/value	        33.09 allocs/value	      5398 cpu-ns/value	      4378 ns/value
+BenchmarkParts/IRR_与_XIRR/c1-12                                            	   24742	      1577 B/value	        33.09 allocs/value	      5373 cpu-ns/value	      4327 ns/value
+BenchmarkParts/IRR_与_XIRR/c1-12                                            	   24933	      1577 B/value	        33.09 allocs/value	      5305 cpu-ns/value	      4323 ns/value
+BenchmarkParts/IRR_与_XIRR/c1-12                                            	   26078	      1577 B/value	        33.09 allocs/value	      5292 cpu-ns/value	      4270 ns/value
+BenchmarkParts/IRR_与_XIRR/c1-12                                            	   25083	      1577 B/value	        33.09 allocs/value	      5388 cpu-ns/value	      4350 ns/value
+BenchmarkParts/IRR_与_XIRR/c2-12                                            	   67218	       569.5 B/value	        15.36 allocs/value	      2338 cpu-ns/value	      1924 ns/value
+BenchmarkParts/IRR_与_XIRR/c2-12                                            	   52461	       569.5 B/value	        15.36 allocs/value	      2429 cpu-ns/value	      2008 ns/value
+BenchmarkParts/IRR_与_XIRR/c2-12                                            	   55674	       569.5 B/value	        15.36 allocs/value	      2307 cpu-ns/value	      1911 ns/value
+BenchmarkParts/IRR_与_XIRR/c2-12                                            	   57607	       569.5 B/value	        15.36 allocs/value	      2392 cpu-ns/value	      1973 ns/value
+BenchmarkParts/IRR_与_XIRR/c2-12                                            	   54420	       569.5 B/value	        15.36 allocs/value	      2384 cpu-ns/value	      1976 ns/value
+BenchmarkParts/IRR_与_XIRR/c3-12                                            	   29185	      1364 B/value	        28.36 allocs/value	      4859 cpu-ns/value	      3861 ns/value
+BenchmarkParts/IRR_与_XIRR/c3-12                                            	   28964	      1364 B/value	        28.36 allocs/value	      4755 cpu-ns/value	      3761 ns/value
+BenchmarkParts/IRR_与_XIRR/c3-12                                            	   28255	      1364 B/value	        28.36 allocs/value	      4954 cpu-ns/value	      3915 ns/value
+BenchmarkParts/IRR_与_XIRR/c3-12                                            	   27486	      1364 B/value	        28.36 allocs/value	      4825 cpu-ns/value	      3830 ns/value
+BenchmarkParts/IRR_与_XIRR/c3-12                                            	   27578	      1364 B/value	        28.36 allocs/value	      4915 cpu-ns/value	      3915 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on1-12                                         	      49	   2819944 B/value	     73305 allocs/value	   5598507 cpu-ns/value	   3594101 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on1-12                                         	      45	   2819959 B/value	     73305 allocs/value	   5760549 cpu-ns/value	   3729251 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on1-12                                         	      45	   2819943 B/value	     73305 allocs/value	   5446537 cpu-ns/value	   3486952 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on1-12                                         	      46	   2819948 B/value	     73305 allocs/value	   5471783 cpu-ns/value	   3497608 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on1-12                                         	      50	   2819941 B/value	     73305 allocs/value	   5493654 cpu-ns/value	   3509318 ns/value
+BenchmarkParts/IRR_与_XIRR/c1on1-12                                         	   24958	      2265 B/value	        46.29 allocs/value	      8289 cpu-ns/value	      6637 ns/value
+BenchmarkParts/IRR_与_XIRR/c1on1-12                                         	   27238	      2265 B/value	        46.29 allocs/value	      8008 cpu-ns/value	      6419 ns/value
+BenchmarkParts/IRR_与_XIRR/c1on1-12                                         	   25156	      2265 B/value	        46.29 allocs/value	      8279 cpu-ns/value	      6637 ns/value
+BenchmarkParts/IRR_与_XIRR/c1on1-12                                         	   25813	      2265 B/value	        46.29 allocs/value	      8457 cpu-ns/value	      6836 ns/value
+BenchmarkParts/IRR_与_XIRR/c1on1-12                                         	   23398	      2265 B/value	        46.29 allocs/value	      8765 cpu-ns/value	      7138 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on2-12                                         	    1554	    227353 B/value	      6272 allocs/value	    411049 cpu-ns/value	    254415 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on2-12                                         	    1590	    227353 B/value	      6272 allocs/value	    413949 cpu-ns/value	    255935 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on2-12                                         	    1546	    227353 B/value	      6272 allocs/value	    427711 cpu-ns/value	    279146 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on2-12                                         	    1590	    227353 B/value	      6272 allocs/value	    429510 cpu-ns/value	    260483 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on2-12                                         	    1503	    227354 B/value	      6272 allocs/value	    441304 cpu-ns/value	    273832 ns/value
+BenchmarkParts/IRR_与_XIRR/c2on2-12                                         	  120163	       730.7 B/value	        21.00 allocs/value	      3657 cpu-ns/value	      3137 ns/value
+BenchmarkParts/IRR_与_XIRR/c2on2-12                                         	  121470	       730.7 B/value	        21.00 allocs/value	      3717 cpu-ns/value	      3204 ns/value
+BenchmarkParts/IRR_与_XIRR/c2on2-12                                         	  122587	       730.7 B/value	        21.00 allocs/value	      3602 cpu-ns/value	      3082 ns/value
+BenchmarkParts/IRR_与_XIRR/c2on2-12                                         	  138643	       730.7 B/value	        21.00 allocs/value	      3775 cpu-ns/value	      3230 ns/value
+BenchmarkParts/IRR_与_XIRR/c2on2-12                                         	  123285	       730.7 B/value	        21.00 allocs/value	      3660 cpu-ns/value	      3130 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on3-12                                         	      57	   8515684 B/value	    213959 allocs/value	  17208088 cpu-ns/value	  10852326 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on3-12                                         	      55	   8515770 B/value	    213959 allocs/value	  18087518 cpu-ns/value	  11400599 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on3-12                                         	      48	   8515689 B/value	    213959 allocs/value	  17195562 cpu-ns/value	  11049512 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on3-12                                         	      57	   8515711 B/value	    213959 allocs/value	  17798535 cpu-ns/value	  11430125 ns/value
+BenchmarkParts/IRR_与_XIRR/c0on3-12                                         	      54	   8515717 B/value	    213959 allocs/value	  17296019 cpu-ns/value	  11002498 ns/value
+BenchmarkParts/IRR_与_XIRR/c3on3-12                                         	   30464	      6672 B/value	       120.0 allocs/value	     24174 cpu-ns/value	     19054 ns/value
+BenchmarkParts/IRR_与_XIRR/c3on3-12                                         	   32691	      6672 B/value	       120.0 allocs/value	     23231 cpu-ns/value	     18272 ns/value
+BenchmarkParts/IRR_与_XIRR/c3on3-12                                         	   34522	      6672 B/value	       120.0 allocs/value	     21796 cpu-ns/value	     17158 ns/value
+BenchmarkParts/IRR_与_XIRR/c3on3-12                                         	   35416	      6672 B/value	       120.0 allocs/value	     21323 cpu-ns/value	     16794 ns/value
+BenchmarkParts/IRR_与_XIRR/c3on3-12                                         	   35407	      6672 B/value	       120.0 allocs/value	     21515 cpu-ns/value	     16992 ns/value
+BenchmarkParts/APR_与年化利率/c0-12                                             	       7	  10051017 B/value	    245945 allocs/value	  20072857 cpu-ns/value	  11031432 ns/value
+BenchmarkParts/APR_与年化利率/c0-12                                             	       7	  10051158 B/value	    245946 allocs/value	  20675971 cpu-ns/value	  11112492 ns/value
+BenchmarkParts/APR_与年化利率/c0-12                                             	       6	  10050926 B/value	    245945 allocs/value	  22774322 cpu-ns/value	  12154370 ns/value
+BenchmarkParts/APR_与年化利率/c0-12                                             	       6	  10051011 B/value	    245946 allocs/value	  21412222 cpu-ns/value	  11401865 ns/value
+BenchmarkParts/APR_与年化利率/c0-12                                             	       7	  10051111 B/value	    245946 allocs/value	  20936190 cpu-ns/value	  11014782 ns/value
+BenchmarkParts/利率换算/c0-12                                                  	     351	    249170 B/value	      5875 allocs/value	    562346 cpu-ns/value	    303526 ns/value
+BenchmarkParts/利率换算/c0-12                                                  	     360	    249170 B/value	      5875 allocs/value	    553041 cpu-ns/value	    296113 ns/value
+BenchmarkParts/利率换算/c0-12                                                  	     364	    249170 B/value	      5875 allocs/value	    572237 cpu-ns/value	    304440 ns/value
+BenchmarkParts/利率换算/c0-12                                                  	     332	    249171 B/value	      5875 allocs/value	    607150 cpu-ns/value	    327271 ns/value
+BenchmarkParts/利率换算/c0-12                                                  	     349	    249168 B/value	      5875 allocs/value	    647284 cpu-ns/value	    362395 ns/value
+BenchmarkParts/利率换算/c1-12                                                  	  298422	       170.9 B/value	         4.727 allocs/value	       523.7 cpu-ns/value	       337.6 ns/value
+BenchmarkParts/利率换算/c1-12                                                  	  359760	       170.9 B/value	         4.727 allocs/value	       473.8 cpu-ns/value	       306.0 ns/value
+BenchmarkParts/利率换算/c1-12                                                  	  328856	       170.9 B/value	         4.727 allocs/value	       526.0 cpu-ns/value	       338.5 ns/value
+BenchmarkParts/利率换算/c1-12                                                  	  358414	       170.9 B/value	         4.727 allocs/value	       501.2 cpu-ns/value	       322.7 ns/value
+BenchmarkParts/利率换算/c1-12                                                  	  326540	       170.9 B/value	         4.727 allocs/value	       497.0 cpu-ns/value	       320.9 ns/value
+BenchmarkParts/利率换算/c0on1-12                                               	    1692	    282529 B/value	      6611 allocs/value	    646723 cpu-ns/value	    341627 ns/value
+BenchmarkParts/利率换算/c0on1-12                                               	    1864	    282529 B/value	      6611 allocs/value	    673968 cpu-ns/value	    358038 ns/value
+BenchmarkParts/利率换算/c0on1-12                                               	    1788	    282535 B/value	      6611 allocs/value	    649075 cpu-ns/value	    343401 ns/value
+BenchmarkParts/利率换算/c0on1-12                                               	    1753	    282533 B/value	      6611 allocs/value	    646772 cpu-ns/value	    342065 ns/value
+BenchmarkParts/利率换算/c0on1-12                                               	    1602	    282532 B/value	      6611 allocs/value	    639207 cpu-ns/value	    338064 ns/value
+BenchmarkParts/利率换算/c1on1-12                                               	  712411	       584.0 B/value	        15.50 allocs/value	      1466 cpu-ns/value	       863.1 ns/value
+BenchmarkParts/利率换算/c1on1-12                                               	  701252	       584.0 B/value	        15.50 allocs/value	      1482 cpu-ns/value	       872.8 ns/value
+BenchmarkParts/利率换算/c1on1-12                                               	  649208	       584.0 B/value	        15.50 allocs/value	      1512 cpu-ns/value	       888.9 ns/value
+BenchmarkParts/利率换算/c1on1-12                                               	  661892	       584.0 B/value	        15.50 allocs/value	      1435 cpu-ns/value	       851.8 ns/value
+BenchmarkParts/利率换算/c1on1-12                                               	  693609	       584.0 B/value	        15.50 allocs/value	      1601 cpu-ns/value	       940.8 ns/value
+BenchmarkParts/直线法与工作量法/c0-12                                              	    1144	    103395 B/value	      3109 allocs/value	    240644 cpu-ns/value	    114005 ns/value
+BenchmarkParts/直线法与工作量法/c0-12                                              	    1201	    103395 B/value	      3109 allocs/value	    229030 cpu-ns/value	    109169 ns/value
+BenchmarkParts/直线法与工作量法/c0-12                                              	    1225	    103395 B/value	      3109 allocs/value	    227218 cpu-ns/value	    109990 ns/value
+BenchmarkParts/直线法与工作量法/c0-12                                              	    1177	    103395 B/value	      3109 allocs/value	    231115 cpu-ns/value	    111129 ns/value
+BenchmarkParts/直线法与工作量法/c0-12                                              	    1204	    103395 B/value	      3109 allocs/value	    233858 cpu-ns/value	    112965 ns/value
+BenchmarkParts/直线法与工作量法/c1-12                                              	   70810	      1004 B/value	        32.33 allocs/value	      2959 cpu-ns/value	      1856 ns/value
+BenchmarkParts/直线法与工作量法/c1-12                                              	   74901	      1004 B/value	        32.33 allocs/value	      2902 cpu-ns/value	      1816 ns/value
+BenchmarkParts/直线法与工作量法/c1-12                                              	   74010	      1004 B/value	        32.33 allocs/value	      2975 cpu-ns/value	      1863 ns/value
+BenchmarkParts/直线法与工作量法/c1-12                                              	   72084	      1004 B/value	        32.33 allocs/value	      2879 cpu-ns/value	      1792 ns/value
+BenchmarkParts/直线法与工作量法/c1-12                                              	   71689	      1004 B/value	        32.33 allocs/value	      3000 cpu-ns/value	      1899 ns/value
+BenchmarkParts/直线法与工作量法/c0on1-12                                           	    2336	    460515 B/value	     13568 allocs/value	   1019323 cpu-ns/value	    482003 ns/value
+BenchmarkParts/直线法与工作量法/c0on1-12                                           	    2517	    460515 B/value	     13568 allocs/value	   1023643 cpu-ns/value	    485149 ns/value
+BenchmarkParts/直线法与工作量法/c0on1-12                                           	    2440	    460516 B/value	     13568 allocs/value	   1145098 cpu-ns/value	    597509 ns/value
+BenchmarkParts/直线法与工作量法/c0on1-12                                           	    1855	    460516 B/value	     13568 allocs/value	   1191410 cpu-ns/value	    577989 ns/value
+BenchmarkParts/直线法与工作量法/c0on1-12                                           	    2358	    460515 B/value	     13568 allocs/value	    999368 cpu-ns/value	    469999 ns/value
+BenchmarkParts/直线法与工作量法/c1on1-12                                           	   78202	      9032 B/value	       291.0 allocs/value	     25033 cpu-ns/value	     15199 ns/value
+BenchmarkParts/直线法与工作量法/c1on1-12                                           	   73600	      9032 B/value	       291.0 allocs/value	     25640 cpu-ns/value	     15654 ns/value
+BenchmarkParts/直线法与工作量法/c1on1-12                                           	   77463	      9032 B/value	       291.0 allocs/value	     25140 cpu-ns/value	     15196 ns/value
+BenchmarkParts/直线法与工作量法/c1on1-12                                           	   76644	      9032 B/value	       291.0 allocs/value	     27321 cpu-ns/value	     16582 ns/value
+BenchmarkParts/直线法与工作量法/c1on1-12                                           	   77481	      9032 B/value	       291.0 allocs/value	     25923 cpu-ns/value	     15580 ns/value
+BenchmarkParts/加速折旧/c0-12                                                  	     230	    298348 B/value	      8651 allocs/value	    764197 cpu-ns/value	    356750 ns/value
+BenchmarkParts/加速折旧/c0-12                                                  	     232	    298349 B/value	      8651 allocs/value	    745985 cpu-ns/value	    344279 ns/value
+BenchmarkParts/加速折旧/c0-12                                                  	     240	    298348 B/value	      8651 allocs/value	    733218 cpu-ns/value	    337436 ns/value
+BenchmarkParts/加速折旧/c0-12                                                  	     232	    298348 B/value	      8651 allocs/value	    738452 cpu-ns/value	    341088 ns/value
+BenchmarkParts/加速折旧/c0-12                                                  	     249	    298349 B/value	      8651 allocs/value	    718300 cpu-ns/value	    332072 ns/value
+BenchmarkParts/加速折旧/c1-12                                                  	   71078	       610.1 B/value	        20.73 allocs/value	      1835 cpu-ns/value	      1111 ns/value
+BenchmarkParts/加速折旧/c1-12                                                  	   72049	       610.1 B/value	        20.73 allocs/value	      1922 cpu-ns/value	      1165 ns/value
+BenchmarkParts/加速折旧/c1-12                                                  	   67686	       610.1 B/value	        20.73 allocs/value	      1910 cpu-ns/value	      1157 ns/value
+BenchmarkParts/加速折旧/c1-12                                                  	   72343	       610.1 B/value	        20.73 allocs/value	      1883 cpu-ns/value	      1136 ns/value
+BenchmarkParts/加速折旧/c1-12                                                  	   67252	       610.1 B/value	        20.73 allocs/value	      1873 cpu-ns/value	      1139 ns/value
+BenchmarkParts/加速折旧/c0on1-12                                               	    2041	    558562 B/value	     16343 allocs/value	   1309994 cpu-ns/value	    603088 ns/value
+BenchmarkParts/加速折旧/c0on1-12                                               	    1795	    558562 B/value	     16343 allocs/value	   1277564 cpu-ns/value	    585594 ns/value
+BenchmarkParts/加速折旧/c0on1-12                                               	    1928	    558563 B/value	     16343 allocs/value	   1314324 cpu-ns/value	    598932 ns/value
+BenchmarkParts/加速折旧/c0on1-12                                               	    2222	    558563 B/value	     16343 allocs/value	   1358186 cpu-ns/value	    622296 ns/value
+BenchmarkParts/加速折旧/c0on1-12                                               	    2024	    558563 B/value	     16343 allocs/value	   1334030 cpu-ns/value	    615531 ns/value
+BenchmarkParts/加速折旧/c1on1-12                                               	   78688	      9152 B/value	       311.0 allocs/value	     26055 cpu-ns/value	     15312 ns/value
+BenchmarkParts/加速折旧/c1on1-12                                               	   79970	      9152 B/value	       311.0 allocs/value	     26337 cpu-ns/value	     15365 ns/value
+BenchmarkParts/加速折旧/c1on1-12                                               	   77148	      9152 B/value	       311.0 allocs/value	     27112 cpu-ns/value	     16296 ns/value
+BenchmarkParts/加速折旧/c1on1-12                                               	   75961	      9152 B/value	       311.0 allocs/value	     26177 cpu-ns/value	     15213 ns/value
+BenchmarkParts/加速折旧/c1on1-12                                               	   77733	      9152 B/value	       311.0 allocs/value	     25955 cpu-ns/value	     15055 ns/value
+BenchmarkParts/税会差异/c0-12                                                  	     856	    328798 B/value	      9748 allocs/value	    802558 cpu-ns/value	    355834 ns/value
+BenchmarkParts/税会差异/c0-12                                                  	     850	    328798 B/value	      9748 allocs/value	    801372 cpu-ns/value	    359568 ns/value
+BenchmarkParts/税会差异/c0-12                                                  	     868	    328798 B/value	      9748 allocs/value	    798706 cpu-ns/value	    361339 ns/value
+BenchmarkParts/税会差异/c0-12                                                  	     806	    328799 B/value	      9748 allocs/value	    817990 cpu-ns/value	    369751 ns/value
+BenchmarkParts/税会差异/c0-12                                                  	     826	    328798 B/value	      9748 allocs/value	    788535 cpu-ns/value	    357194 ns/value
+BenchmarkParts/先进先出/c0-12                                                  	   47776	      6632 B/value	       231.0 allocs/value	     17022 cpu-ns/value	      8480 ns/value
+BenchmarkParts/先进先出/c0-12                                                  	   45644	      6632 B/value	       231.0 allocs/value	     17537 cpu-ns/value	      8831 ns/value
+BenchmarkParts/先进先出/c0-12                                                  	   44698	      6632 B/value	       231.0 allocs/value	     18876 cpu-ns/value	      9510 ns/value
+BenchmarkParts/先进先出/c0-12                                                  	   33139	      6632 B/value	       231.0 allocs/value	     21076 cpu-ns/value	     11607 ns/value
+BenchmarkParts/先进先出/c0-12                                                  	   36777	      6632 B/value	       231.0 allocs/value	     19524 cpu-ns/value	      9817 ns/value
+BenchmarkParts/加权平均/c0-12                                                  	   24495	      6915 B/value	       233.2 allocs/value	     19249 cpu-ns/value	      9687 ns/value
+BenchmarkParts/加权平均/c0-12                                                  	   24506	      6915 B/value	       233.2 allocs/value	     19033 cpu-ns/value	      9482 ns/value
+BenchmarkParts/加权平均/c0-12                                                  	   25064	      6915 B/value	       233.2 allocs/value	     19522 cpu-ns/value	      9728 ns/value
+BenchmarkParts/加权平均/c0-12                                                  	   24829	      6915 B/value	       233.2 allocs/value	     19476 cpu-ns/value	      9626 ns/value
+BenchmarkParts/加权平均/c0-12                                                  	   25016	      6915 B/value	       233.2 allocs/value	     19403 cpu-ns/value	      9721 ns/value
+BenchmarkParts/实际利率法摊余成本/c0-12                                             	      40	   3523392 B/value	     90984 allocs/value	   9693079 cpu-ns/value	   4587109 ns/value
+BenchmarkParts/实际利率法摊余成本/c0-12                                             	      36	   3523413 B/value	     90984 allocs/value	   9498750 cpu-ns/value	   4446166 ns/value
+BenchmarkParts/实际利率法摊余成本/c0-12                                             	      39	   3523427 B/value	     90984 allocs/value	   9849249 cpu-ns/value	   4587070 ns/value
+BenchmarkParts/实际利率法摊余成本/c0-12                                             	      38	   3523400 B/value	     90984 allocs/value	   9856932 cpu-ns/value	   4603860 ns/value
+BenchmarkParts/实际利率法摊余成本/c0-12                                             	      39	   3523390 B/value	     90984 allocs/value	   9924597 cpu-ns/value	   4528072 ns/value
+BenchmarkParts/租赁计量/c0-12                                                  	    1054	    185322 B/value	      5033 allocs/value	    522537 cpu-ns/value	    232767 ns/value
+BenchmarkParts/租赁计量/c0-12                                                  	     981	    185322 B/value	      5033 allocs/value	    566760 cpu-ns/value	    255247 ns/value
+BenchmarkParts/租赁计量/c0-12                                                  	     976	    185322 B/value	      5033 allocs/value	    556474 cpu-ns/value	    248139 ns/value
+BenchmarkParts/租赁计量/c0-12                                                  	     912	    185322 B/value	      5033 allocs/value	    583790 cpu-ns/value	    266547 ns/value
+BenchmarkParts/租赁计量/c0-12                                                  	     877	    185323 B/value	      5033 allocs/value	    566300 cpu-ns/value	    250587 ns/value
+PASS
+ok  	github.com/ZhijieGears/finmath/bench/compare	298.059s
+native	复利与货币时间价值	numpy-financial	mem 8099
+native	复利与货币时间价值	numpy-financial	cases 13/15
+native	复利与货币时间价值	numpy-financial	value 29861 29838 4654
+native	复利与货币时间价值	numpy-financial	value 28910 28888 4654
+native	复利与货币时间价值	numpy-financial	value 28440 28422 4654
+native	复利与货币时间价值	numpy-financial	value 28410 28373 4654
+native	复利与货币时间价值	numpy-financial	value 28417 28380 4654
+native	复利与货币时间价值	pyxirr	mem 2818
+native	复利与货币时间价值	pyxirr	cases 13/15
+native	复利与货币时间价值	pyxirr	value 2467 2466 659
+native	复利与货币时间价值	pyxirr	value 2935 2899 659
+native	复利与货币时间价值	pyxirr	value 7552 6494 659
+native	复利与货币时间价值	pyxirr	value 7871 6097 659
+native	复利与货币时间价值	pyxirr	value 5288 4553 659
+native	IRR 与 XIRR	numpy-financial	mem 3534
+native	IRR 与 XIRR	numpy-financial	cases 6/11
+native	IRR 与 XIRR	numpy-financial	value 47564 38208 3743
+native	IRR 与 XIRR	numpy-financial	value 53926 34495 3743
+native	IRR 与 XIRR	numpy-financial	value 45785 32912 3743
+native	IRR 与 XIRR	numpy-financial	value 30988 30528 3743
+native	IRR 与 XIRR	numpy-financial	value 42753 41825 3743
+native	IRR 与 XIRR	pyxirr	mem 3110
+native	IRR 与 XIRR	pyxirr	cases 8/11
+native	IRR 与 XIRR	pyxirr	value 7642 6192 613
+native	IRR 与 XIRR	pyxirr	value 6036 5579 613
+native	IRR 与 XIRR	pyxirr	value 5148 4890 613
+native	IRR 与 XIRR	pyxirr	value 8077 8015 613
+native	IRR 与 XIRR	pyxirr	value 7901 7892 613
+native	计息天数	QuantLib	mem 3117
+native	计息天数	QuantLib	cases 32/44
+native	计息天数	QuantLib	value 10031 10016 617
+native	计息天数	QuantLib	value 15863 15858 617
+native	计息天数	QuantLib	value 14978 14975 617
+native	计息天数	QuantLib	value 11154 11148 617
+native	计息天数	QuantLib	value 6676 6676 617
+native	利率换算	QuantLib	mem 13213
+native	利率换算	QuantLib	cases 7/11
+native	利率换算	QuantLib	value 3777 3776 343
+native	利率换算	QuantLib	value 3724 3724 343
+native	利率换算	QuantLib	value 3754 3751 343
+native	利率换算	QuantLib	value 3546 3541 343
+native	利率换算	QuantLib	value 3658 3655 343
+native	复利与货币时间价值	rust_finprim	mem 0
+native	复利与货币时间价值	rust_finprim	cases 7/15
+native	复利与货币时间价值	rust_finprim	value 1225 1225 358
+native	复利与货币时间价值	rust_finprim	value 1184 1184 358
+native	复利与货币时间价值	rust_finprim	value 1180 1180 358
+native	复利与货币时间价值	rust_finprim	value 1174 1174 358
+native	复利与货币时间价值	rust_finprim	value 1180 1180 358
+native	IRR 与 XIRR	rust_finprim	mem 0
+native	IRR 与 XIRR	rust_finprim	cases 9/11
+native	IRR 与 XIRR	rust_finprim	value 135911 135820 917
+native	IRR 与 XIRR	rust_finprim	value 135731 135682 917
+native	IRR 与 XIRR	rust_finprim	value 136275 136104 917
+native	IRR 与 XIRR	rust_finprim	value 133637 133636 917
+native	IRR 与 XIRR	rust_finprim	value 135040 135031 917
+native	利率换算	rust_finprim	mem 0
+native	利率换算	rust_finprim	cases 2/11
+native	利率换算	rust_finprim	value 1083 1082 128
+native	利率换算	rust_finprim	value 1077 1077 128
+native	利率换算	rust_finprim	value 1091 1091 128
+native	利率换算	rust_finprim	value 1086 1085 128
+native	利率换算	rust_finprim	value 1079 1078 128
+native	等额本息	rust_finprim	mem 0
+native	等额本息	rust_finprim	cases 4/16
+native	等额本息	rust_finprim	value 250795 250741 170227
+native	等额本息	rust_finprim	value 236265 236254 170227
+native	等额本息	rust_finprim	value 237500 237488 170227
+native	等额本息	rust_finprim	value 233390 233378 170227
+native	等额本息	rust_finprim	value 236476 236464 170227
+footprint baseline heap_bytes 513912
+footprint own heap_bytes 559568
+footprint go-financial heap_bytes 345872
+footprint go-finance heap_bytes 310912
+footprint goinvest-fin heap_bytes 293264
+footprint go-xirr heap_bytes 292944
+# other programs used 2.87 cores during the round
