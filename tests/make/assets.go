@@ -141,7 +141,7 @@ func months(cost D, start date, m obj, sc int, mode string) []monthAmount {
 		sum := zero
 		var units []D
 		for _, u := range list(m, "units") {
-			x := dec(u.(string))
+			x := dec(asStr(u))
 			if x.Sign() < 0 {
 				panic(problem{"nonpositive", "units"})
 			}
@@ -301,8 +301,10 @@ func opDepreciate(params, v obj) obj {
 	acc := zero
 	for _, g := range grouped(ms, byYear, end) {
 		acc = add(acc, g.amount)
-		rows = append(rows, obj{"period": g.label, "depreciation": fixed(g.amount, sc, mode), "accumulated": fixed(acc, sc, mode),
-			"book_value": fixed(sub(cost, acc), sc, mode)})
+		rows = append(rows, obj{
+			"period": g.label, "depreciation": fixed(g.amount, sc, mode), "accumulated": fixed(acc, sc, mode),
+			"book_value": fixed(sub(cost, acc), sc, mode),
+		})
 	}
 	out := obj{"rows": rows, "total": fixed(acc, sc, mode)}
 	if rule != "" {
@@ -359,8 +361,10 @@ func opCompare(params, v obj) obj {
 			t = zero
 		}
 		temp = add(temp, sub(t, b))
-		row := obj{"period": l, "book": fixed(b, sc, mode), "tax": fixed(t, sc, mode), "difference": fixed(sub(t, b), sc, mode),
-			"temporary_difference": fixed(temp, sc, mode)}
+		row := obj{
+			"period": l, "book": fixed(b, sc, mode), "tax": fixed(t, sc, mode), "difference": fixed(sub(t, b), sc, mode),
+			"temporary_difference": fixed(temp, sc, mode),
+		}
 		if has(v, "tax_rate") {
 			row["deferred_tax"] = fixed(mul(temp, decOf(v, "tax_rate")), sc, mode)
 		}
@@ -396,13 +400,13 @@ func opInventory(params, v obj) obj {
 	oq, oc := optDec(opening, "quantity", "0"), optDec(opening, "cost", "0")
 	var mv []movement
 	for _, x := range list(v, "movements") {
-		m := x.(obj)
+		m := asObj(x)
 		if str(m, "kind") == "receipt" && !has(m, "cost") {
 			return obj{"problem": "missing_field", "field": "cost"}
 		}
 	}
 	for _, x := range list(v, "movements") {
-		m := x.(obj)
+		m := asObj(x)
 		mv = append(mv, movement{str(m, "kind") == "issue", decOf(m, "quantity"), optDec(m, "cost", "0")})
 	}
 	var layers []layer
@@ -471,7 +475,7 @@ func opInventory(params, v obj) obj {
 	if method == "periodic_average" && bq.IsZero() && !bc.IsZero() {
 		for i := len(mv) - 1; i >= 0; i-- {
 			if mv[i].issue {
-				rows[i]["cost"] = fixed(add(dec(rows[i]["cost"].(string)), bc), sc, mode)
+				rows[i]["cost"] = fixed(add(dec(asStr(rows[i]["cost"])), bc), sc, mode)
 				rows[i]["balance_cost"] = fixed(zero, sc, mode)
 				ic = add(ic, bc)
 				bc = zero
@@ -483,8 +487,10 @@ func opInventory(params, v obj) obj {
 	for _, r := range rows {
 		all = append(all, r)
 	}
-	out := obj{"movements": all, "issued_quantity": trim(iq), "issued_cost": fixed(ic, sc, mode), "closing_quantity": trim(bq),
-		"closing_cost": fixed(bc, sc, mode)}
+	out := obj{
+		"movements": all, "issued_quantity": trim(iq), "issued_cost": fixed(ic, sc, mode), "closing_quantity": trim(bq),
+		"closing_cost": fixed(bc, sc, mode),
+	}
 	if unit != nil {
 		out["unit_cost"] = trim(unit)
 	}
@@ -505,7 +511,7 @@ func opLease(params, v obj) obj {
 	}
 	var pays []D
 	for _, p := range list(v, "payments") {
-		pays = append(pays, dec(p.(string)))
+		pays = append(pays, dec(asStr(p)))
 	}
 	n := len(pays)
 	if n == 1 {

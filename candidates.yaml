@@ -3,12 +3,13 @@ lang: go
 functions:
   利息与还款计划：等额本息、等额本金、复利、罚息、随基准利率浮动:
   - part: 等额本息
-    status: 进行中
+    status: 已选定
     note: buildSchedules 的 annuity，一个利率：每期利息按期初余额 × 期利率按 rounding 舍入，月供按 PMT 公式舍入，末期还清余额；按日计息与首期不规则时按 day_count。比较：tests/cases/build-schedules.json 里 annuity 且一个利率的用例（中国人民银行公告〔2021〕第3号示例 2 等），候选按各自的摊还表写成契约的行。
     refs:
-    - {title: 中国人民银行公告〔2021〕第3号（年化利率与还款示例）, url: 'https://www.pbc.gov.cn/'}
+    - {title: 中国人民银行公告〔2021〕第3号（年化利率与还款示例）, url: 'https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm'}
     - {title: 'OpenDocument OpenFormula 1.2 part 2, 6.12（PMT、IPMT、PPMT）', url: 'https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part4-formula/OpenDocument-v1.3-os-part4-formula.html'}
     - {title: Orden EHA/2899/2011 anexo II（sistema francés）, url: 'https://www.boe.es/eli/es/o/2011/10/28/eha2899'}
+    - {title: Microsoft Excel PMT、IPMT, url: 'https://support.microsoft.com/office/ipmt-function-5cce0ad6-8402-4a41-8d29-61a0b054cb6f'}
     search:
       standard: none
       complete: [Apache Fineract]
@@ -24,17 +25,17 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: go-financial 按未舍入的 PPMT 逐期舍入、利息 = 月供 − 本金，与人民银行公告的算法（利息按舍入后的余额算）不同，16 个用例只过 1 个；rust_finprim 的算法与公告相同但只支持整期、无按日计息与不规则首期；numpy-financial 只给单期 IPMT/PPMT 公式，不出带舍入的计划}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 16/16, ns: [124043, 141154], cpu: [164546, 185881], alloc: [112559, 112559], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
-    - {name: razorpay/go-financial, project: 'https://github.com/razorpay/go-financial', version: v1.1.0, lang: go, license: MIT, fit: {extras: flat 利率的摊还表；按日计息频率, released: '2021-12-27', commits: 0, license_use: project, deploy: 进程内，纯 Go；依赖 shopspring/decimal v1.6.0 与 go-echarts（画图）, vulns: none}, roles: [measured], cases: 1/16, ns: [141337750, 166049991], cpu: [174151375, 204019500], alloc: [74600294, 74655293], mem: [0], same: {ns: [36468, 40803], cpu: [51332, 57047], alloc: [36936, 36936], own: {ns: [23031, 26507], cpu: [31139, 35328], alloc: [21224, 21224]}}}
-    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [measured, reference], cases: 4/16, ns: [236476, 223403], cpu: [236464, 223370], alloc: [170227, 170227], mem: [0]}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 21/21, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {name: razorpay/go-financial, project: 'https://github.com/razorpay/go-financial', version: v1.1.0, lang: go, license: MIT, fit: {extras: flat 利率的摊还表；按日计息频率, released: '2021-12-27', commits: 0, license_use: project, deploy: 进程内，纯 Go；依赖 shopspring/decimal v1.6.0 与 go-echarts（画图）, vulns: none}, cases: 2/21, why: 用例过 2/21，没通过适配，不计时：按未舍入的 PPMT 逐期舍入、利息 = 月供 − 本金，与人民银行公告的算法（利息按舍入后的余额算）不同}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [reference], cases: 7/21, why: 用例过 7/21，没通过适配，不计时：算法与人民银行公告相同，但只有整期的月、季、年，没有按日计息、不规则首期与周供，按 down 舍入时本金与利息各自舍入（tests/sources 的差异说明）；作差分参照}
     - {name: numpy-financial, project: 'https://github.com/numpy/numpy-financial', version: 1.1.0, lang: python, license: BSD-3-Clause, fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}, why: 只有 float64 的单期 ipmt、ppmt 公式，不出舍入后的还款计划；复利与货币时间价值部分测它}
     - {name: Apache Fineract, project: 'https://github.com/apache/fineract', version: 1.16.1, lang: java, license: Apache-2.0, fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}, why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库}
     - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
   - part: 等额本金、先息后本与到期一次还本
-    status: 进行中
+    status: 已选定
     note: buildSchedules 的 equal_principal（每期本金 = 本金 ÷ 期数按 rounding 舍入，末期还清）、interest_only（先息后本）与 bullet（到期一次还本付息，各期利息不复利、加总后舍入一次）。比较：build-schedules.json 里这三种方法、一个利率的用例。
     refs:
-    - {title: 中国人民银行公告〔2021〕第3号（年化利率与还款示例）, url: 'https://www.pbc.gov.cn/'}
+    - {title: 中国人民银行公告〔2021〕第3号（年化利率与还款示例）, url: 'https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm'}
     - {title: 'OpenDocument OpenFormula 1.2 part 2, 6.12（PMT、IPMT、PPMT）', url: 'https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part4-formula/OpenDocument-v1.3-os-part4-formula.html'}
     - {title: Orden EHA/2899/2011 anexo II（sistema francés）, url: 'https://www.boe.es/eli/es/o/2011/10/28/eha2899'}
     search:
@@ -53,13 +54,13 @@ functions:
     no_reference: 能出等额本金、先息后本计划的只有 Apache Fineract（Java 核心银行服务端，要 JVM 与数据库），Go、Rust、Python、JavaScript 的库都只有等额本息；正确性由按人民银行公告与 Orden EHA/2899/2011 手算的用例守住
     rewrite: {condition: cheap, why: 没有可调用的库；公式是本金均分与逐期计息，代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 5/5, ns: [24450, 26179], cpu: [33349, 35627], alloc: [22061, 22061], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 6/6, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
     - {name: Apache Fineract, project: 'https://github.com/apache/fineract', version: 1.16.1, lang: java, license: Apache-2.0, fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}, why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库}
   - part: 浮动利率
-    status: 进行中
+    status: 已选定
     note: buildSchedules 的多段利率（rates 按生效日）：利率变动后从当期起按剩余期数重算月供（等额本息）或只改利息（等额本金）；rate_change split_days 时变动所在期按天数拆开。比较：build-schedules.json 里多个利率的用例。
     refs:
-    - {title: 中国人民银行公告〔2021〕第3号（年化利率与还款示例）, url: 'https://www.pbc.gov.cn/'}
+    - {title: 中国人民银行公告〔2021〕第3号（年化利率与还款示例）, url: 'https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm'}
     - {title: 'OpenDocument OpenFormula 1.2 part 2, 6.12（PMT、IPMT、PPMT）', url: 'https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part4-formula/OpenDocument-v1.3-os-part4-formula.html'}
     - {title: Orden EHA/2899/2011 anexo II（sistema francés）, url: 'https://www.boe.es/eli/es/o/2011/10/28/eha2899'}
     - {title: 中国人民银行公告〔2019〕第16号（LPR 定价基准转换）, url: 'https://www.pbc.gov.cn/'}
@@ -79,14 +80,16 @@ functions:
     no_reference: 按生效日分段换利率、重算月供的只有 Apache Fineract（Java 服务端）；各语言的库只接受一个利率；正确性由手算用例守住
     rewrite: {condition: cheap, why: 没有可调用的库；在等额本息的逐期计算上按日期换利率，代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 5/5, ns: [39240, 45151], cpu: [54377, 61960], alloc: [36682, 36682], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 12/12, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
     - {name: Apache Fineract, project: 'https://github.com/apache/fineract', version: 1.16.1, lang: java, license: Apache-2.0, fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}, why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库}
   - part: 复利与货币时间价值
-    status: 进行中
+    status: 已选定
     note: solveTimeValues：FV、PV、PMT、NPER、RATE 的同一方程（OpenFormula 1.2 第 2 部分 6.12 的符号约定），期数可为小数，RATE 有多解时报 several_rates。比较：tests/cases/solve-time-values.json（Excel 文档的示例与边界）。
     refs:
     - {title: 'OpenDocument OpenFormula 1.2 part 2, 6.12（PMT、IPMT、PPMT）', url: 'https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part4-formula/OpenDocument-v1.3-os-part4-formula.html'}
     - {title: Microsoft Excel PMT、FV、PV、NPER、RATE, url: 'https://support.microsoft.com/office/pmt-function-0214da64-9a63-4996-bc20-214433fa6441'}
+    - {title: Microsoft Excel FV, url: 'https://support.microsoft.com/office/fv-function-2eef9f44-a084-4c61-bdd8-4fe4bb1b71b3'}
+    - {title: Microsoft Excel NPER, url: 'https://support.microsoft.com/office/nper-function-240535b5-6653-4d2d-bfcf-b6a38151d815'}
     search:
       standard: [LibreOffice Calc]
       complete: [numpy-financial]
@@ -102,12 +105,12 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: 库都要整数期数（go-financial、go-finance、rust_finprim）或用 float64，RATE 不报多解与无解（同号现金流时 go-financial 与 go-finance 给出 −1.58 之类的数），契约要的精确小数与问题报告都没有}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 15/15, ns: [274185, 318798], cpu: [389615, 445278], alloc: [254761, 254761], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；求根要括出根、求到区间两端舍入后相同为止，结果是真值的正确舍入，多个根都报出。求根原来从 [0, 1000] 在 34 位上用 Illinois 法，现在先按 0.01、0.1、1、10、100 括出根，在 18 位上用 Anderson–Björck 法收窄到 1e-14，34 位确认两端异号后再求到舍入相同（n = 7 的 RATE 例子：12 次 18 位求值加 2 次 34 位）；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同'}
-    - {name: razorpay/go-financial, project: 'https://github.com/razorpay/go-financial', version: v1.1.0, lang: go, license: MIT, fit: {extras: flat 利率的摊还表；按日计息频率, released: '2021-12-27', commits: 0, license_use: project, deploy: 进程内，纯 Go；依赖 shopspring/decimal v1.6.0 与 go-echarts（画图）, vulns: none}, roles: [measured], cases: 11/15, ns: [69113, 79274], cpu: [107773, 119920], alloc: [71385, 71387], mem: [0], same: {ns: [95437, 83256], cpu: [147590, 130827], alloc: [89037, 88992], own: {ns: [379684, 324923], cpu: [545078, 469227], alloc: [304856, 304856]}}}
-    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured], cases: 12/15, ns: [1326, 1518], cpu: [1639, 1866], alloc: [690, 690], mem: [0], same: {ns: [1564, 1352], cpu: [1979, 1704], alloc: [751, 751], own: {ns: [344713, 293466], cpu: [502052, 427018], alloc: [279666, 279668]}}}
-    - {name: numpy-financial, project: 'https://github.com/numpy/numpy-financial', version: 1.1.0, lang: python, license: BSD-3-Clause, fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}, roles: [measured, reference], cases: 13/15, ns: [28440, 30339], cpu: [28422, 30295], alloc: [4654, 4619], mem: [8099]}
-    - {name: pyxirr, project: 'https://github.com/Anexen/pyxirr', version: 0.10.8, lang: python, license: Unlicense, fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}, roles: [measured], cases: 13/15, ns: [5288, 2392], cpu: [4553, 2392], alloc: [659, 659], mem: [2818]}
-    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [measured], cases: 7/15, ns: [1180, 1165], cpu: [1180, 1165], alloc: [358, 358], mem: [0]}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 23/23, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；求根要括出根、求到区间两端舍入后相同为止，结果是真值的正确舍入，多个根都报出。求根原来从 [0, 1000] 在 34 位上用 Illinois 法，现在先按 0.01、0.1、1、10、100 括出根，在 18 位上用 Anderson–Björck 法收窄到 1e-14，34 位确认两端异号后再求到舍入相同（n = 7 的 RATE 例子：12 次 18 位求值加 2 次 34 位）；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同'}
+    - {name: razorpay/go-financial, project: 'https://github.com/razorpay/go-financial', version: v1.1.0, lang: go, license: MIT, fit: {extras: flat 利率的摊还表；按日计息频率, released: '2021-12-27', commits: 0, license_use: project, deploy: 进程内，纯 Go；依赖 shopspring/decimal v1.6.0 与 go-echarts（画图）, vulns: none}, cases: 18/23, why: 用例过 18/23，没通过适配，不计时：要整数期数（rust_finprim、go-financial）或是 float64；RATE 在同号现金流时给出 −1.58 之类的数而不报无解，也不查必填字段（rate、due）}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, cases: 19/23, why: 用例过 19/23，没通过适配，不计时：要整数期数（rust_finprim、go-financial）或是 float64；RATE 在同号现金流时给出 −1.58 之类的数而不报无解，也不查必填字段（rate、due）}
+    - {name: numpy-financial, project: 'https://github.com/numpy/numpy-financial', version: 1.1.0, lang: python, license: BSD-3-Clause, fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}, roles: [reference], cases: 20/23, why: 用例过 20/23，没通过适配，不计时：要整数期数（rust_finprim、go-financial）或是 float64；RATE 在同号现金流时给出 −1.58 之类的数而不报无解，也不查必填字段（rate、due）；作差分参照}
+    - {name: pyxirr, project: 'https://github.com/Anexen/pyxirr', version: 0.10.8, lang: python, license: Unlicense, fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}, cases: 20/23, why: 用例过 20/23，没通过适配，不计时：要整数期数（rust_finprim、go-financial）或是 float64；RATE 在同号现金流时给出 −1.58 之类的数而不报无解，也不查必填字段（rate、due）}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, cases: 12/23, why: 用例过 12/23，没通过适配，不计时：要整数期数（rust_finprim、go-financial）或是 float64；RATE 在同号现金流时给出 −1.58 之类的数而不报无解，也不查必填字段（rate、due）}
     - {name: financial, project: 'https://github.com/raymon1/financial', version: 1.1.5, lang: rust, license: MIT OR Apache-2.0, fit: {extras: none, released: '2023-02-17', commits: 0, license_use: project, deploy: Rust crate；float64, vulns: none}, why: 2023-02 以后没有发布与提交；float64 的 numpy-financial 函数移植（fv、pv、pmt、nper、rate、irr、xirr、npv），函数集合在已测的 numpy-financial 与 rust_finprim 之内}
     - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
     - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
@@ -115,11 +118,13 @@ functions:
     - {name: orcaman/financial, project: 'https://github.com/orcaman/financial', lang: go, license: MIT, version: v0.0.0-20170609140216-df2314868660, fit: {extras: none, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, why: 2017-06 以后没有提交；float64 的 numpy financial 函数子集（fv、pv、pmt、nper、irr、npv），覆盖不出已测的 go-financial 与 numpy-financial}
     - {name: hyperjiang/finance, project: 'https://github.com/hyperjiang/finance', lang: go, license: MIT, version: v1.1.0, fit: {extras: none, released: '2020-08-01', commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, why: 0 star，2020-08 以后没有提交；只有 float64 的 PMT、IPMT、PPMT、FV、PV，覆盖不出已测的 go-financial}
   - part: 罚息与计息
-    status: 进行中
+    status: 已选定
     note: accrueInterest：在余额、利率与复利日处分段，每段 余额 × 利率 × 计息天数，按段、按日或总额舍入；罚息上浮是请求里的利率（银发〔2003〕251号第三条允许 30%–50%），复利（结息日并入本金）按 capitalise。比较：tests/cases/accrue-interest.json。
     refs:
     - {title: 中国人民银行关于人民币贷款利率有关问题的通知（银发〔2003〕251号）, url: 'https://www.pbc.gov.cn/'}
     - {title: 'Ley 3/2004 de medidas de lucha contra la morosidad, artículo 7', url: 'https://www.boe.es/eli/es/l/2004/12/29/3/con'}
+    - {title: 'GOV.UK Late commercial payments: charging interest', url: 'https://www.gov.uk/late-commercial-payments-interest-debt-recovery/charging-interest-commercial-debt'}
+    - {title: 'Agencia Tributaria, Manual práctico de Renta 2023, cálculo de intereses de demora', url: 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2023/c18-cuota-liquida-resultante-autoliquidacion/incremento-cuotas-liquidas-estatal-autonomica/calculo-intereses-demora/ejemplo-calculo-intereses-demora-deducciones-indebidas.html'}
     search:
       standard: none
       complete: [Apache Fineract]
@@ -136,17 +141,18 @@ functions:
     no_reference: 分段罚息与复利只有 Apache Fineract（Java 服务端）实现；QuantLib 只给单张息票的应计利息，不按余额与利率变动分段、不并本金；计息天数部分已用 QuantLib 1.44 对照，这里的正确性由手算用例守住
     rewrite: {condition: cheap, why: 没有可调用的库；分段乘加与计息天数（复用计息天数部分），代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 15/15, ns: [10088, 8681], cpu: [14632, 12594], alloc: [7539, 7539], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 18/18, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
     - {name: Apache Fineract, project: 'https://github.com/apache/fineract', version: 1.16.1, lang: java, license: Apache-2.0, fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}, why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库}
     - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, why: 只有单张息票的应计（accruedAmount），不能按余额、利率与复利日分段；它的计息天数在计息天数部分作参照}
   计息天数规则（ACT/360 等）:
   - part: 计息天数
-    status: 进行中
-    note: yearFractions：ACT/360、ACT/365F、ACT/365L、ACT/ACT ISDA、ICMA、AFB、NL/365、30/360（Bond basis）、30E/360、30E/360 ISDA、30/360 US、Bus/252、1/1，返回天数与精确年数（34 位有效数字）。比较：tests/cases/year-fractions.json（ISDA 1998 示例与闰年、月末边界）；年数按 1e-15 相对误差比，float64 的候选也能比。
+    status: 已选定
+    note: yearFractions：ACT/360、ACT/365F、ACT/365L、ACT/ACT ISDA、ICMA、AFB、NL/365、30/360（Bond basis）、30E/360、30E/360 ISDA、30/360 US、Bus/252、1/1，返回天数与精确年数（34 位有效数字）。比较：tests/cases/year-fractions.json（ISDA 1998 与 SIX 的示例、闰年与月末边界）；年数按 1e-15 相对误差比，float64 的候选也能比。
     refs:
     - {title: ISDA 2006 Definitions section 4.16, url: 'https://www.isda.org/book/2006-isda-definitions/'}
     - {title: 'ISDA, EMU and Market Conventions: Recent Developments (1998)', url: 'https://www.isda.org/a/AIJEE/Actual-Actual-ICMA-ISDA-Paper.pdf'}
     - {title: ICMA Rule 251, url: 'https://www.icmagroup.org/'}
+    - {title: 'SIX Swiss Exchange, Guide to the Calculation of Accrued Interest on SWXess', url: 'https://www.six-group.com/dam/download/the-swiss-stock-exchange/trading/trading-provisions/clearing-and-settlement/guide-to-calculation-of-accrued-interest-on-swxess.pdf'}
     search:
       standard: [QuantLib]
       complete: [QuantLib, OpenGamma Strata]
@@ -162,16 +168,16 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: Go 只有 go-finance 的电子表格五种基础（44 个用例过 6 个，没有 ISDA、ICMA、AFB、ACT/365L、Bus/252）；QuantLib 全但只能子进程跑 C++，且没有 ACT/365L，年数是 float64}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 44/44, ns: [2049, 1994], cpu: [3077, 2976], alloc: [1819, 1819], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
-    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured], cases: 6/44, ns: [645, 624], cpu: [815, 780], alloc: [290, 290], mem: [0], same: {ns: [3673, 2225], cpu: [3719, 2834], alloc: [1123, 1123], own: {ns: [1706, 1606], cpu: [2627, 2456], alloc: [1489, 1489]}}}
-    - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, roles: [measured, reference], cases: 32/44, ns: [11154, 5647], cpu: [11148, 5641], alloc: [617, 709], mem: [3117]}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 46/46, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, cases: 6/46, why: 用例过 6/46，没通过适配，不计时：只有电子表格的五种基础，没有 ISDA、ICMA、AFB、ACT/365L、Bus/252}
+    - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, roles: [reference], cases: 34/46, why: 用例过 34/46，没通过适配，不计时：没有 ACT/365L，1/1 的天数记 1 天，不报结束早于开始、超出参考期这类问题；年数是 float64；只能子进程跑 C++；作差分参照}
     - {name: OpenGamma Strata, project: 'https://github.com/tradingtechnologies/Strata', version: 2.12.78, lang: java, license: Apache-2.0, fit: {extras: 日历、利率曲线与衍生品定价, released: '2026-10-21', commits: 56, license_use: project, deploy: 要 JVM（Java 25），只能服务；Gear 不运行 JVM, vulns: none}, why: 只作对照：计息天数规则全（含 ACT/365L、ACT/ACT ICMA 与 AFB、30E/360 ISDA、Bus/252），但要 JVM；同样全的 QuantLib 1.44 已作参照并测量}
     - {name: FinancePy, project: 'https://github.com/FinancePy-Org/FinancePy', version: 1.1.2, lang: python, license: GPL-3.0-or-later, fit: {extras: 债券、利率与衍生品定价, released: '2026-08-21', commits: 609, license_use: none, deploy: CPython 与 NumPy、Numba, vulns: none}, why: GPL-3.0，不能放进项目也不能当蓝本；计息天数与 QuantLib 1.44 同一组且 QuantLib 已测}
     - {name: isda_daycounters, project: 'https://github.com/miradulo/isda_daycounters', version: b2789c5f78f7（git）, lang: python, license: none, fit: {extras: none, released: none, commits: 0, license_use: none, deploy: CPython, vulns: none}, why: 没有许可证，2018-10 以后没有提交；只有几种计息天数，QuantLib 全覆盖}
     - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 只有 YEARFRAC 的五种电子表格基础与 DAYS360，与已测的 go-finance 同一组}
   利率换算：IRR、APR、年化:
   - part: IRR 与 XIRR
-    status: 进行中
+    status: 已选定
     note: internalRates：定期与带日期的现金流的内部收益率；先按笛卡尔符号法则判断根的个数，单根括出、多根网格扫描，再在两端舍入相同为止（结果正确舍入）；无解报 no_rate，多解报 several_rates 并列出；带日期时按 day_count（默认 ACT/365F，即电子表格 XIRR）并返回每笔的年数。比较：tests/cases/internal-rates.json。
     refs:
     - {title: Microsoft Excel IRR、XIRR, url: 'https://support.microsoft.com/office/xirr-function-de1242ec-6477-445b-b11b-a303ad9adc9d'}
@@ -191,13 +197,13 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: 所有候选都是从一个猜测值起的牛顿法：多根时只给一个、无根时给出发散值或 NaN，不报几个根；float64 只能保证约 15 位；契约要正确舍入与多解报告}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 11/11, ns: [3173770, 3083536], cpu: [5000555, 4841199], alloc: [2738306, 2738274], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；求根要括出根、求到区间两端舍入后相同为止，结果是真值的正确舍入，多个根都报出。求根原来从 [0, 1000] 在 34 位上用 Illinois 法，现在先按 0.01、0.1、1、10、100 括出根，在 18 位上用 Anderson–Björck 法收窄到 1e-14，34 位确认两端异号后再求到舍入相同（n = 7 的 RATE 例子：12 次 18 位求值加 2 次 34 位）；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同；现金流的现值改用 Horner 法，每笔一个乘法，相同的日期间隔 w^d 一次求值只算一次；有几次变号时在 −0.9999999999 到 1000 的 296 个点上找出全部的根，这一项是多根时的主要开销'}
-    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured], cases: 7/11, ns: [4327, 4333], cpu: [5373, 5346], alloc: [1577, 1577], mem: [0], same: {ns: [6637, 6127], cpu: [8289, 7635], alloc: [2265, 2265], own: {ns: [3509318, 3166572], cpu: [5493654, 4986183], alloc: [2819944, 2819955]}}}
-    - {name: goinvest/fin, project: 'https://github.com/goinvest/fin', version: v0.9.0, lang: go, license: MIT, fit: {extras: MIRR、回收期、财务比率, released: '2023-02-22', commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, roles: [measured], cases: 3/11, ns: [1973, 1766], cpu: [2384, 2141], alloc: [570, 570], mem: [0], same: {ns: [3137, 2806], cpu: [3660, 3286], alloc: [731, 731], own: {ns: [260483, 230807], cpu: [427711, 380989], alloc: [227353, 227353]}}}
-    - {name: cskr/go-xirr, project: 'https://github.com/cskr/go-xirr', version: v1.0.2, lang: go, license: ISC, fit: {extras: none, released: '2021-11-14', commits: 0, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured], cases: 2/11, ns: [3861, 3424], cpu: [4859, 4284], alloc: [1364, 1364], mem: [0], same: {ns: [17158, 16690], cpu: [21796, 21255], alloc: [6672, 6672], own: {ns: [11049512, 9802319], cpu: [17296019, 15496435], alloc: [8515711, 8515723]}}}
-    - {name: numpy-financial, project: 'https://github.com/numpy/numpy-financial', version: 1.1.0, lang: python, license: BSD-3-Clause, fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}, roles: [measured], cases: 6/11, ns: [45785, 15887], cpu: [34495, 15864], alloc: [3743, 3743], mem: [3534]}
-    - {name: pyxirr, project: 'https://github.com/Anexen/pyxirr', version: 0.10.8, lang: python, license: Unlicense, fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}, roles: [measured, reference], cases: 8/11, ns: [7642, 2874], cpu: [6192, 2870], alloc: [613, 663], mem: [3110]}
-    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [measured], cases: 9/11, ns: [135731, 128992], cpu: [135682, 128986], alloc: [917, 917], mem: [0]}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 14/14, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；求根要括出根、求到区间两端舍入后相同为止，结果是真值的正确舍入，多个根都报出。求根原来从 [0, 1000] 在 34 位上用 Illinois 法，现在先按 0.01、0.1、1、10、100 括出根，在 18 位上用 Anderson–Björck 法收窄到 1e-14，34 位确认两端异号后再求到舍入相同（n = 7 的 RATE 例子：12 次 18 位求值加 2 次 34 位）；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同；现金流的现值改用 Horner 法，每笔一个乘法，相同的日期间隔 w^d 一次求值只算一次；有几次变号时在 −0.9999999999 到 1000 的 296 个点上找出全部的根，这一项是多根时的主要开销'}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, cases: 8/14, why: 用例过 8/14，没通过适配，不计时：从一个猜测值起的牛顿法：多根时只给一个（−100、230、−132 只给 20%），无根时给发散值或 NaN，不报几个根}
+    - {name: goinvest/fin, project: 'https://github.com/goinvest/fin', version: v0.9.0, lang: go, license: MIT, fit: {extras: MIRR、回收期、财务比率, released: '2023-02-22', commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, cases: 3/14, why: 用例过 3/14，没通过适配，不计时：从一个猜测值起的牛顿法：多根时只给一个（−100、230、−132 只给 20%），无根时给发散值或 NaN，不报几个根}
+    - {name: cskr/go-xirr, project: 'https://github.com/cskr/go-xirr', version: v1.0.2, lang: go, license: ISC, fit: {extras: none, released: '2021-11-14', commits: 0, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, cases: 3/14, why: 用例过 3/14，没通过适配，不计时：从一个猜测值起的牛顿法：多根时只给一个（−100、230、−132 只给 20%），无根时给发散值或 NaN，不报几个根}
+    - {name: numpy-financial, project: 'https://github.com/numpy/numpy-financial', version: 1.1.0, lang: python, license: BSD-3-Clause, fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}, cases: 7/14, why: 用例过 7/14，没通过适配，不计时：从一个猜测值起的牛顿法：多根时只给一个（−100、230、−132 只给 20%），无根时给发散值或 NaN，不报几个根；没有 XIRR}
+    - {name: pyxirr, project: 'https://github.com/Anexen/pyxirr', version: 0.10.8, lang: python, license: Unlicense, fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}, roles: [reference], cases: 10/14, why: 用例过 10/14，没通过适配，不计时：从一个猜测值起的牛顿法：多根时只给一个（−100、230、−132 只给 20%），无根时给发散值或 NaN，不报几个根；作差分参照}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, cases: 11/14, why: 用例过 11/14，没通过适配，不计时：从一个猜测值起的牛顿法：多根时只给一个（−100、230、−132 只给 20%），无根时给发散值或 NaN，不报几个根}
     - {name: ChizhovVadim/xirr, project: 'https://github.com/ChizhovVadim/xirr', version: v0.0.0-20240813085045-33e4a07db0c9, lang: go, license: MIT, fit: {extras: Arsagera 收益率, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, why: rate.go 的 YearsBetween 用 天数 ÷ 365.25 算年，不是电子表格 XIRR 的 ÷ 365，也不是契约里的任何一种计息天数规则，结果与用例对不上}
     - {name: xirr, project: 'https://github.com/cskr/xirr', version: 0.4.0, lang: rust, license: Apache-2.0, fit: {extras: none, released: '2026-11-22', commits: 1, license_use: project, deploy: Rust crate；float64, vulns: none}, why: 与已测的 cskr/go-xirr v1.0.2 同一作者、同一算法（先从 0.1 起牛顿法，失败再从 −0.99 到 0.99 逐个试），只有 ACT/365；Rust 的 XIRR 已测 rust_finprim}
     - {name: financial, project: 'https://github.com/raymon1/financial', version: 1.1.5, lang: rust, license: MIT OR Apache-2.0, fit: {extras: none, released: '2023-02-17', commits: 0, license_use: project, deploy: Rust crate；float64, vulns: none}, why: 2023-02 以后没有发布与提交；float64 的 numpy-financial 函数移植（fv、pv、pmt、nper、rate、irr、xirr、npv），函数集合在已测的 numpy-financial 与 rust_finprim 之内}
@@ -205,12 +211,12 @@ functions:
     - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
     - {name: ExcelFinancialFunctions, project: 'https://github.com/fsprojects/ExcelFinancialFunctions', version: 3.2.0, lang: f#, license: Apache-2.0, fit: {extras: Excel 的全部财务函数（含 ACCRINT、COUP*、ODD*）, released: '2022-05-11', commits: 0, license_use: project, deploy: 要 .NET 运行时, vulns: none}, why: 只作对照：要 .NET 运行时，2022-05 以后没有发布与提交；与 Excel 逐个对照的函数集合与已测的 numpy-financial、pyxirr 相同}
   - part: APR 与年化利率
-    status: 进行中
+    status: 已选定
     note: annualPercentageRates：eu_ccd（Directive 2008/48/EC annex I，2026-11-20 起 Directive (EU) 2023/2225 annex III，按 applicable_on 选版本，结果写明版本；时间单位按 time_unit）与 irr_compound、irr_simple（中国人民银行公告〔2021〕第3号的年化利率）。比较：tests/cases/annual-percentage-rates.json（公告附件的示例）。
     refs:
     - {title: Directive 2008/48/EC annex I, url: 'https://eur-lex.europa.eu/eli/dir/2008/48/oj'}
     - {title: Directive (EU) 2023/2225 annex III, url: 'https://eur-lex.europa.eu/eli/dir/2023/2225/oj'}
-    - {title: 中国人民银行公告〔2021〕第3号（年化利率与还款示例）, url: 'https://www.pbc.gov.cn/'}
+    - {title: 中国人民银行公告〔2021〕第3号（年化利率与还款示例）, url: 'https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm'}
     search:
       standard: none
       complete: [pyxirr]
@@ -227,21 +233,22 @@ functions:
     no_reference: 没有库实现消费信贷指令的 APR 时间单位（月按 30.41666 天、周按 1/52 年）或人民银行公告的年化方法；pyxirr、go-finance 只有 ACT/365 的 XIRR，已在 IRR 与 XIRR 部分作参照；这里的正确性由公告与指令示例手算的用例守住
     rewrite: {condition: flawed, why: 没有候选实现指令规定的时间单位与版本选择；方程求解复用 IRR 部分}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 15/15, ns: [11112492, 10661886], cpu: [20936190, 19860733], alloc: [10051017, 10051092], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；求根要括出根、求到区间两端舍入后相同为止，结果是真值的正确舍入，多个根都报出。求根原来从 [0, 1000] 在 34 位上用 Illinois 法，现在先按 0.01、0.1、1、10、100 括出根，在 18 位上用 Anderson–Björck 法收窄到 1e-14，34 位确认两端异号后再求到舍入相同（n = 7 的 RATE 例子：12 次 18 位求值加 2 次 34 位）；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同；现金流的现值改用 Horner 法，每笔一个乘法，相同的日期间隔 w^d 一次求值只算一次；年化利率与期利率各求一次根，按月的现金流最多 360 笔'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 15/15, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；求根要括出根、求到区间两端舍入后相同为止，结果是真值的正确舍入，多个根都报出。求根原来从 [0, 1000] 在 34 位上用 Illinois 法，现在先按 0.01、0.1、1、10、100 括出根，在 18 位上用 Anderson–Björck 法收窄到 1e-14，34 位确认两端异号后再求到舍入相同（n = 7 的 RATE 例子：12 次 18 位求值加 2 次 34 位）；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同；现金流的现值改用 Horner 法，每笔一个乘法，相同的日期间隔 w^d 一次求值只算一次；年化利率与期利率各求一次根，按月的现金流最多 360 笔'}
     - {name: pyxirr, project: 'https://github.com/Anexen/pyxirr', version: 0.10.8, lang: python, license: Unlicense, fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}, why: 只有 ACT/365F 等日计数的 XIRR，没有指令的月、周时间单位与版本；已在 IRR 与 XIRR 部分测量}
     - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, why: 只有 ACT/365 的 XIRR；已在 IRR 与 XIRR 部分测量}
     - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, why: 只有 APR 与 EAR 的名义—实际换算与 ACT/365 的 XIRR；已在 IRR 与 XIRR、利率换算部分测量}
   - part: 利率换算
     status: 进行中
-    note: convertRates：实际、名义（每年 m 次）、期利率、连续复利、单利（按年数）与一段期间的利率之间按增长倍数换算。比较：tests/cases/convert-rates.json（Excel EFFECT、NOMINAL 示例）。
+    note: convertRates：实际、名义（每年 m 次）、期利率、连续复利、单利（按年数）与一段期间的利率之间按增长倍数换算。比较：tests/cases/convert-rates.json（Excel EFFECT、NOMINAL 与 LibreOffice EFFECT 示例）。
     refs:
     - {title: Microsoft Excel EFFECT、NOMINAL, url: 'https://support.microsoft.com/office/effect-function-910d4e4c-79e2-4009-95e6-507e04f11bc4'}
+    - {title: LibreOffice Calc EFFECT, url: 'https://help.libreoffice.org/latest/en-US/text/scalc/01/04060103.html'}
     search:
       standard: [LibreOffice Calc]
       complete: [QuantLib]
-      used: [QuantLib]
+      used: [QuantLib, shopspring/decimal]
       best:
-        go: [alpeb/go-finance]
+        go: [cockroachdb/apd, shopspring/decimal, alpeb/go-finance]
         rust: [rust_finprim]
         c_cpp: [QuantLib]
         python: [QuantLib]
@@ -249,17 +256,21 @@ functions:
         javascript: ['@formulajs/formulajs']
       new: none
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
-    rewrite: {condition: flawed, why: go-finance 与 rust_finprim 只有名义—实际（11 个用例过 2 个）；QuantLib 的 InterestRate 覆盖较全但只能子进程跑 C++、float64}
+    rewrite: {condition: cheap, why: 换算是增长倍数的乘方、指数与对数，公式由契约写清；自己写的在 math/big 上，cockroachdb/apd 与 shopspring/decimal 换算的是同一组公式，三者用例全过，计时后定}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 11/11, ns: [304440, 298415], cpu: [572237, 553343], alloc: [249170, 249172], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同'}
-    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured], cases: 2/11, ns: [323, 298], cpu: [501, 463], alloc: [171, 171], mem: [0], same: {ns: [873, 856], cpu: [1482, 1420], alloc: [584, 584], own: {ns: [342065, 329857], cpu: [646772, 622134], alloc: [282532, 282532]}}}
-    - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, roles: [measured, reference], cases: 7/11, ns: [3724, 3443], cpu: [3724, 3442], alloc: [343, 329], mem: [13213]}
-    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [measured], cases: 2/11, ns: [1083, 1026], cpu: [1082, 1025], alloc: [128, 128], mem: [0]}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 13/13, why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同'}
+    - {name: cockroachdb/apd, project: 'https://github.com/cockroachdb/apd', version: v3.2.3, lang: go, license: Apache-2.0, fit: {extras: 通用十进制算术规范的全部运算与按有效位数、舍入方式的上下文, released: '2026-03-23', commits: 26, license_use: project, deploy: 进程内，纯 Go，无依赖, vulns: none}, cases: 13/13, note: 'bench/adapt/apd：同一组公式在 34 位有效数字、四舍六入五成双的上下文里用 apd 的 Exp、Ln、Pow 算'}
+    - {name: shopspring/decimal, project: 'https://github.com/shopspring/decimal', version: v1.6.0, lang: go, license: MIT, fit: {extras: 现金舍入（RoundCash）、数据库与 JSON 的编解码, released: '2026-10-18', commits: 51, license_use: project, deploy: 进程内，纯 Go，无依赖, vulns: none}, cases: 13/13, note: 'bench/adapt/shopspring：Exp、Ln 与分数次幂按小数位数取精度，每一步取 40 位小数；没有 half_down、half_ceiling、half_floor 舍入'}
+    - {name: govalues/decimal, project: 'https://github.com/govalues/decimal', version: v0.1.36, lang: go, license: MIT, fit: {extras: none, released: '2025-01-18', commits: 0, license_use: project, deploy: 进程内，纯 Go，无依赖, vulns: none}, why: 最多 19 位有效数字（README 写明的设计），契约要 34 位，用例里有 30 位小数的结果（ln 0.95）}
+    - {name: ericlagergren/decimal, project: 'https://github.com/ericlagergren/decimal', version: v0.0.0-20240411145413-00de7ca16731, lang: go, license: BSD-3-Clause, fit: {extras: 三角与双曲函数, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go, vulns: none}, why: 从没发布过版本，2024-04 以后没有提交；按上下文计算的同类库 cockroachdb/apd 在维护并已测}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, why: 只有名义—实际两种换算（EffectiveRate、NominalRate），没有连续复利、期利率、单利与一段期间的利率，float64}
+    - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, roles: [reference], cases: 8/13, why: 用例过 8/13，没通过适配，不计时：InterestRate 有实际、名义、连续与单利，但年数是 float64，给不出 30 位小数的结果，不报缺字段，只能子进程跑 C++；作差分参照}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, why: 只有 APR 与 EAR 的名义—实际换算，没有连续复利、期利率与单利}
     - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
     - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
   折旧与摊销：直线、加速、税会差异:
   - part: 直线法与工作量法
-    status: 进行中
+    status: 已选定
     note: depreciate 的 straight_line 与 units_of_production：按月计提，起始规则 next_month（企业所得税法实施条例第五十九条）、this_month 或 day_pro_rata（Ley 27/2014 artículo 12.1），每月 = 舍入后的累计 − 上月累计，可按会计年度汇总。比较：tests/cases/depreciate.json 里这两种方法的用例。
     refs:
     - {title: 中华人民共和国企业所得税法实施条例 第五十九条, url: 'https://www.gov.cn/zwgk/2007-12/11/content_830645.htm'}
@@ -280,18 +291,19 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: 库只给整年金额（go-finance 9 个用例过 1 个），没有按月、按日起始与会计年度}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 9/9, ns: [111129, 110730], cpu: [231115, 228471], alloc: [103395, 103395], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
-    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured, reference], cases: 1/9, ns: [1856, 1781], cpu: [2959, 2837], alloc: [1004, 1004], mem: [0], same: {ns: [15580, 14937], cpu: [25640, 24849], alloc: [9032, 9032], own: {ns: [485149, 481582], cpu: [1023643, 1009962], alloc: [460515, 460515]}}}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 12/12, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [reference], cases: 1/12, why: 用例过 1/12，没通过适配，不计时：只有整年的 SLN 与 SYD，没有按月计提、起始规则、会计年度汇总与工作量法；作差分参照}
     - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, why: sln 只出整年的计划，没有按月、按日起始与工作量法；等额本息与 IRR 部分测它}
     - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
     - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
   - part: 加速折旧
-    status: 进行中
+    status: 已选定
     note: depreciate 的 double_declining_cn（企业会计准则第4号应用指南，最后两年平均）、declining_balance_es（Ley 27/2014 artículo 12.1.b 的系数与 11% 下限）、declining_balance（可切换直线，电子表格 VDB）、sum_of_years_digits（可递增，números dígitos）；有规则的方法按资产开始日选版本并在结果里写明。比较：depreciate.json 里这些方法的用例（Excel DDB、SYD 示例与准则示例）。
     refs:
     - {title: 企业会计准则第4号—固定资产 应用指南, url: 'https://www.mof.gov.cn/'}
     - {title: 'Ley 27/2014, artículo 12.1.b y 12.1.c', url: 'https://www.boe.es/eli/es/l/2014/11/27/27/con'}
     - {title: Microsoft Excel DDB、SYD、VDB, url: 'https://support.microsoft.com/office/ddb-function-519a7a37-8772-4c96-85c0-ed2c209717a5'}
+    - {title: Microsoft Excel SYD, url: 'https://support.microsoft.com/office/syd-function-069f8106-b60b-4ca2-98e0-2a0f206bdb27'}
     search:
       standard: [LibreOffice Calc]
       complete: [rust_finprim]
@@ -307,17 +319,18 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: 没有候选有中国的最后两年平均或西班牙的系数与 11% 下限；go-finance 只有递减的年数总和（13 个用例过 1 个），没有按月拆分}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 15/15, ns: [341088, 325037], cpu: [738452, 696809], alloc: [298348, 298348], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
-    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured, reference], cases: 1/15, ns: [1139, 1089], cpu: [1883, 1795], alloc: [610, 610], mem: [0], same: {ns: [15312, 15557], cpu: [26177, 26006], alloc: [9152, 9152], own: {ns: [603088, 597423], cpu: [1314324, 1295305], alloc: [558563, 558562]}}}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 18/18, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [reference], cases: 1/18, why: 用例过 1/18，没通过适配，不计时：只有递减的年数总和（SYD）按整年，没有余额递减、中国的最后两年平均、西班牙的系数与 11% 下限与按月拆分；作差分参照}
     - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, why: db 与 syd 只出整年计划，没有中国与西班牙的规则、没有按月拆分}
     - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
     - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
   - part: 税会差异
-    status: 进行中
+    status: 已选定
     note: compareDepreciation：同一资产按会计与税法两种方法按会计年度比，给出差额、累计暂时性差异与递延税（税率由请求给）。比较：tests/cases/compare-depreciation.json。
     refs:
     - {title: 企业会计准则第18号—所得税, url: 'https://www.mof.gov.cn/'}
     - {title: 'Real Decreto 1514/2007 Plan General de Contabilidad, norma 13ª', url: 'https://www.boe.es/eli/es/rd/2007/11/16/1514/con'}
+    - {title: 'IAS 12 Income Taxes, illustrative examples, example 1', url: 'https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias12-ie.html'}
     search:
       standard: none
       complete: none
@@ -328,14 +341,15 @@ functions:
     no_reference: 没有找到计算折旧税会差异的库或可单独运行的项目（ERP 里是报表功能）；正确性由两种方法各自的用例与手算的差额守住
     rewrite: {condition: cheap, why: 没有候选；在两份折旧计划上按年相减、累加，代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 4/4, ns: [359568, 361130], cpu: [801372, 799364], alloc: [328798, 328798], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 6/6, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
   存货计价：先进先出、加权平均:
   - part: 先进先出
-    status: 进行中
+    status: 已选定
     note: costInventory 的 fifo：按批次先进先出，发出数量超过结存报 insufficient_quantity 并指出哪一笔。比较：tests/cases/cost-inventory.json 里 fifo 的用例（企业会计准则第1号—存货 应用指南的示例）。
     refs:
     - {title: 企业会计准则第1号—存货 第十四条, url: 'https://www.mof.gov.cn/'}
     - {title: 'Real Decreto 1514/2007 PGC, norma 10ª', url: 'https://www.boe.es/eli/es/rd/2007/11/16/1514/con'}
+    - {title: 'Financial Accounting (Lumen), 7.2 Inventory methods', url: 'https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/07%3A_Inventory_Valuation_Methods/7.02%3A_Inventory_Methods_for_Ending_Inventory_and_Cost_of_Goods_Sold'}
     search:
       standard: none
       complete: [ERPNext, Odoo stock_account]
@@ -352,16 +366,17 @@ functions:
     no_reference: 先进先出只在 ERP 与记账软件里（ERPNext、Odoo、beancount），都依赖各自的框架、数据库或整本账，不能对单笔流水单独调用；正确性由准则示例与手算用例守住
     rewrite: {condition: cheap, why: 没有可单独调用的库；按批次队列冲减，代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 3/3, ns: [9510, 8911], cpu: [18876, 17871], alloc: [6632, 6632], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 4/4, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
     - {name: ERPNext, project: 'https://github.com/frappe/erpnext', version: v16.62.0, lang: python, license: GPL-3.0, fit: {extras: 库存、批次与序列号、多仓库, released: '2026-12-02', commits: 15893, license_use: none, deploy: Frappe 框架与 MariaDB 的整套应用, vulns: none}, why: GPL-3.0，库存计价（stock_ledger 的先进先出与移动平均）是 Frappe 应用里依赖数据库的一部分，不能单独调用}
     - {name: Odoo stock_account, project: 'https://github.com/odoo/odoo', version: '20.0', lang: python, license: LGPL-3.0, fit: {extras: 库存会计、落地成本, released: '2026-12-05', commits: 17223, license_use: blueprint, deploy: Odoo 服务端与 PostgreSQL 的整套应用, vulns: none}, why: 先进先出与平均成本（AVCO）是 Odoo 服务端里依赖 ORM 与 PostgreSQL 的模块，不能单独调用}
     - {name: beancount, project: 'https://github.com/beancount/beancount', version: 3.2.3, lang: python, license: GPL-2.0, fit: {extras: 复式记账、批次（lot）与多币种, released: '2026-05-05', commits: 46, license_use: none, deploy: CPython；先解析整本账, vulns: none}, why: GPL-2.0；booking 方法只在解析好的整本账上按批次冲减，有 FIFO、LIFO、HIFO，没有平均成本（AVERAGE 在 v3 未实现）}
   - part: 加权平均
-    status: 进行中
+    status: 已选定
     note: costInventory 的 moving_average（每次收货后重算单价）与 periodic_average（月末一次加权，发出按平均单价、期末倒挤），unit_cost_rounding 可选单价舍入。比较：cost-inventory.json 里这两种方法的用例。
     refs:
     - {title: 企业会计准则第1号—存货 第十四条, url: 'https://www.mof.gov.cn/'}
     - {title: 'Real Decreto 1514/2007 PGC, norma 10ª（precio medio ponderado）', url: 'https://www.boe.es/eli/es/rd/2007/11/16/1514/con'}
+    - {title: 'Financial Accounting (Lumen), 7.3 Periodic inventory system', url: 'https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/07%3A_Inventory_Valuation_Methods/7.03%3A_Methods_Under_a_Periodic_Inventory_System'}
     search:
       standard: none
       complete: [ERPNext, Odoo stock_account]
@@ -378,17 +393,18 @@ functions:
     no_reference: 加权平均只在 ERP 里（ERPNext 的 moving average、Odoo 的 AVCO），依赖框架与数据库；beancount 没有平均成本；正确性由手算用例守住
     rewrite: {condition: cheap, why: 没有可单独调用的库；累计数量与金额相除，代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 5/5, ns: [9687, 9519], cpu: [19403, 18829], alloc: [6915, 6915], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 7/7, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配'}
     - {name: ERPNext, project: 'https://github.com/frappe/erpnext', version: v16.62.0, lang: python, license: GPL-3.0, fit: {extras: 库存、批次与序列号、多仓库, released: '2026-12-02', commits: 15893, license_use: none, deploy: Frappe 框架与 MariaDB 的整套应用, vulns: none}, why: GPL-3.0，库存计价（stock_ledger 的先进先出与移动平均）是 Frappe 应用里依赖数据库的一部分，不能单独调用}
     - {name: Odoo stock_account, project: 'https://github.com/odoo/odoo', version: '20.0', lang: python, license: LGPL-3.0, fit: {extras: 库存会计、落地成本, released: '2026-12-05', commits: 17223, license_use: blueprint, deploy: Odoo 服务端与 PostgreSQL 的整套应用, vulns: none}, why: 先进先出与平均成本（AVCO）是 Odoo 服务端里依赖 ORM 与 PostgreSQL 的模块，不能单独调用}
     - {name: beancount, project: 'https://github.com/beancount/beancount', version: 3.2.3, lang: python, license: GPL-2.0, fit: {extras: 复式记账、批次（lot）与多币种, released: '2026-05-05', commits: 46, license_use: none, deploy: CPython；先解析整本账, vulns: none}, why: 没有平均成本的 booking 方法（AVERAGE 在 v3 未实现），GPL-2.0}
   实际利率法与租赁计量:
   - part: 实际利率法摊余成本
-    status: 进行中
-    note: amortiseEffectiveInterest：由初始金额与合同现金流求实际利率（或用给定利率），逐期 期初摊余成本 × 实际利率 = 利息，与票面现金流之差摊销，末期轧平。比较：tests/cases/amortise-effective-interest.json（IAS 39 IG B.26 / IFRS 9 B5.4 的例子：9.9953%）。
+    status: 已选定
+    note: amortiseEffectiveInterest：由初始金额与合同现金流求实际利率（或用给定利率），逐期 期初摊余成本 × 实际利率 = 利息，与票面现金流之差摊销，末期轧平。比较：tests/cases/amortise-effective-interest.json（IFRS 9 IG B.26 的 9.9953%、B.27 的递增利息与 HMRC CFM21650 的例子）。
     refs:
-    - {title: IFRS 9 B5.4 与 IAS 39 implementation guidance B.26, url: 'https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/'}
+    - {title: IFRS 9 implementation guidance B.26 与 B.27（AASB 的副本）, url: 'https://aasb.gov.au/admin/file/content105/c9/IFRS9_IG_1-22.pdf'}
     - {title: 企业会计准则第22号—金融工具确认和计量 第三十八条, url: 'https://www.mof.gov.cn/'}
+    - {title: HMRC Corporate Finance Manual CFM21650, url: 'https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm21650'}
     search:
       standard: none
       complete: [QuantLib]
@@ -405,14 +421,14 @@ functions:
     no_reference: 没有库出实际利率法的摊余成本表；QuantLib 与 Strata 只给债券收益率与价格，不出逐期摊销；实际利率的求解复用 IRR 部分（已有参照），表由 IFRS 示例守住
     rewrite: {condition: cheap, why: 求出利率后逐期乘加，代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 7/7, ns: [4587070, 4359384], cpu: [9849249, 9168290], alloc: [3523400, 3523410], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；求根要括出根、求到区间两端舍入后相同为止，结果是真值的正确舍入，多个根都报出。求根原来从 [0, 1000] 在 34 位上用 Illinois 法，现在先按 0.01、0.1、1、10、100 括出根，在 18 位上用 Anderson–Björck 法收窄到 1e-14，34 位确认两端异号后再求到舍入相同（n = 7 的 RATE 例子：12 次 18 位求值加 2 次 34 位）；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同；现金流的现值改用 Horner 法，每笔一个乘法，相同的日期间隔 w^d 一次求值只算一次'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 11/11, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；求根要括出根、求到区间两端舍入后相同为止，结果是真值的正确舍入，多个根都报出。求根原来从 [0, 1000] 在 34 位上用 Illinois 法，现在先按 0.01、0.1、1、10、100 括出根，在 18 位上用 Anderson–Björck 法收窄到 1e-14，34 位确认两端异号后再求到舍入相同（n = 7 的 RATE 例子：12 次 18 位求值加 2 次 34 位）；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同；现金流的现值改用 Horner 法，每笔一个乘法，相同的日期间隔 w^d 一次求值只算一次'}
     - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, why: 只有债券的收益率与净价、全价，不出按实际利率的逐期摊余成本表}
     - {name: OpenGamma Strata, project: 'https://github.com/tradingtechnologies/Strata', version: 2.12.78, lang: java, license: Apache-2.0, fit: {extras: 日历、利率曲线与衍生品定价, released: '2026-10-21', commits: 56, license_use: project, deploy: 要 JVM（Java 25），只能服务；Gear 不运行 JVM, vulns: none}, why: 只作对照：要 JVM；同样只有收益率与定价，不出摊余成本表}
   - part: 租赁计量
-    status: 进行中
-    note: measureLeases：租赁付款额按（名义或实际）折现率折现为租赁负债，使用权资产 = 负债 + 初始直接费用 + 预付 − 激励，ifrs16 与 asc842_finance 按期计息与直线折旧，asc842_operating 给单一租赁成本。比较：tests/cases/measure-leases.json（IFRS 16 IE13）。
+    status: 已选定
+    note: measureLeases：租赁付款额按（名义或实际）折现率折现为租赁负债，使用权资产 = 负债 + 初始直接费用 + 预付 − 激励，ifrs16 与 asc842_finance 按期计息与直线折旧，asc842_operating 给单一租赁成本。比较：tests/cases/measure-leases.json（IFRS 16 IE13、IE14A、IE16）。
     refs:
-    - {title: 'IFRS 16 Leases, illustrative example 13', url: 'https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/'}
+    - {title: 'IFRS 16 Leases, illustrative examples 13, 14A and 16', url: 'https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16-ie.html'}
     - {title: 企业会计准则第21号—租赁（2018）, url: 'https://www.mof.gov.cn/'}
     - {title: ASC 842-20, url: 'https://asc.fasb.org/842'}
     search:
@@ -422,7 +438,7 @@ functions:
       best: {go: none, rust: none, c_cpp: none, python: none, java: none, javascript: none}
       new: none
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
-    no_reference: 没有找到计算 IFRS 16、ASC 842 租赁的开源库（只有商业软件与 ERP 的模块）；正确性由 IFRS 16 IE13 的数字守住
+    no_reference: 没有找到计算 IFRS 16、ASC 842 租赁的开源库（只有商业软件与 ERP 的模块）；正确性由 IFRS 16 IE13、IE14A、IE16 的数字守住
     rewrite: {condition: cheap, why: 没有候选；折现与逐期计息、直线折旧，代价很低}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 5/5, ns: [250587, 239181], cpu: [566300, 530319], alloc: [185322, 185322], mem: [45656], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 11/11, chosen: true, why: '适配已定，不测：只有自己写的通过适配（别的候选用例过不全或跑不了）。代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同'}

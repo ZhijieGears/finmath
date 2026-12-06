@@ -14,7 +14,7 @@ type flow struct {
 func flowsOf(v obj) []flow {
 	var out []flow
 	for _, f := range list(v, "flows") {
-		m := f.(obj)
+		m := asObj(f)
 		out = append(out, flow{str(m, "date"), decOf(m, "amount")})
 	}
 	return out
@@ -22,7 +22,6 @@ func flowsOf(v obj) []flow {
 
 type timeOf func(a, b date) *big.Rat
 
-// flowsDated sorts dated flows by date (stable, as Python's sorted) and gives each its time from the first date.
 func flowsDated(fs []flow, t timeOf) ([]D, []*big.Rat, []string) {
 	for _, f := range fs {
 		if f.date == "" {
@@ -51,7 +50,6 @@ func flowsDated(fs []flow, t timeOf) ([]D, []*big.Rat, []string) {
 	return am, ts, ds
 }
 
-// times is each flow's time from the earliest date in years, in the order given (contract RateResult.times).
 func times(fs []flow, t timeOf) []any {
 	first := day(fs[0].date)
 	for _, f := range fs {

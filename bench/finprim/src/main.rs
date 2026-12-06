@@ -1,5 +1,5 @@
 //! Native benchmark of rust_finprim 0.5.1 (on rust_decimal) for devkit v0.13.0 gearbench (bench/native.yaml):
-//! `finprim tvm|irr|convert|annuity` runs one part's cases and prints "value <ns> <cpu-ns> <B>" per sample,
+//! `finprim tvm|irr|annuity` runs one part's cases and prints "value <ns> <cpu-ns> <B>" per sample,
 //! "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>"; with FINMATH_VECTORS=1 it prints its output
 //! for each case that has a result (not a problem) and that it computes, the vectors of
 //! tests/sources/rust_finprim-<case file>. Allocations come from a counting global allocator; mem is the live heap
@@ -15,7 +15,7 @@ use std::time::Instant;
 use rust_decimal::{Decimal, RoundingStrategy};
 use rust_finprim::RoundingMode;
 use rust_finprim::amort_dep_tax::amort_schedule;
-use rust_finprim::rate::{apr, ear, irr, xirr};
+use rust_finprim::rate::{irr, xirr};
 use rust_finprim::tvm::{fv, pmt, pv};
 use serde_json::{Map, Value, json};
 
@@ -206,17 +206,6 @@ fn rate(c: &Value) -> Option<Value> {
     })
 }
 
-fn convert(c: &Value) -> Option<Value> {
-    let v = &c["value"];
-    let r = dec(&v["rate"])?;
-    let out = match (v["from"]["kind"].as_str()?, v["to"]["kind"].as_str()?) {
-        ("nominal", "effective") => ear(r, Decimal::from(v["from"]["periods"].as_u64()?)),
-        ("effective", "nominal") => apr(r, Decimal::from(v["to"]["periods"].as_u64()?)),
-        _ => return Some(json!(UNSUPPORTED)),
-    };
-    Some(json!({"rate": fixed(out, &c["params"]["rate_rounding"], "places")}))
-}
-
 fn add_months(day: &str, k: i64, step: i64) -> Option<String> {
     let mut it = day.split('-').map(|x| x.parse::<i64>().ok());
     let (y, m, d) = (it.next()??, it.next()??, it.next()??);
@@ -283,9 +272,8 @@ fn main() {
     let (file, run): (&str, fn(&Value) -> Option<Value>) = match part.as_str() {
         "tvm" => ("solve-time-values.json", tvm),
         "irr" => ("internal-rates.json", rate),
-        "convert" => ("convert-rates.json", convert),
         "annuity" => ("build-schedules.json", annuity),
-        _ => panic!("part: tvm, irr, convert or annuity"),
+        _ => panic!("part: tvm, irr or annuity"),
     };
     let annuity_case = |c: &Value| {
         c["value"]["method"].as_str() == Some("annuity") && c["value"]["rates"].as_array().is_some_and(|r| r.len() == 1)

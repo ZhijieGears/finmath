@@ -3,8 +3,6 @@
 - {part: IRR 与 XIRR, candidate: numpy-financial, run: [uv, run, --no-project, --with, numpy-financial==1.1.0, python, -I, native/irr.py, numpy_financial]}
 - {part: IRR 与 XIRR, candidate: pyxirr, run: [uv, run, --no-project, --with, pyxirr==0.10.8, python, -I, native/irr.py, pyxirr]}
 - {part: 计息天数, candidate: QuantLib, run: [uv, run, --no-project, --with, QuantLib==1.44, python, -I, native/quantlib.py, daycount]}
-- {part: 利率换算, candidate: QuantLib, run: [uv, run, --no-project, --with, QuantLib==1.44, python, -I, native/quantlib.py, convert]}
 - {part: 复利与货币时间价值, candidate: rust_finprim, dir: finprim, run: [cargo, run, --release, --quiet, --, tvm]}
 - {part: IRR 与 XIRR, candidate: rust_finprim, dir: finprim, run: [cargo, run, --release, --quiet, --, irr]}
-- {part: 利率换算, candidate: rust_finprim, dir: finprim, run: [cargo, run, --release, --quiet, --, convert]}
 - {part: 等额本息, candidate: rust_finprim, dir: finprim, run: [cargo, run, --release, --quiet, --, annuity]}

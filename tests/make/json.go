@@ -13,6 +13,10 @@ func str(m obj, k string) string { s, _ := m[k].(string); return s }
 
 func object(m obj, k string) obj { o, _ := m[k].(obj); return o }
 
+func asStr(v any) string { s, _ := v.(string); return s }
+
+func asObj(v any) obj { o, _ := v.(obj); return o }
+
 func list(m obj, k string) []any { l, _ := m[k].([]any); return l }
 
 func integer(m obj, k string) int {
@@ -36,13 +40,11 @@ func optDec(m obj, k, def string) D {
 	return dec(def)
 }
 
-// rounding is the request's Rounding (scale, mode) or RateRounding (places, mode).
 func rounding(p obj, k, places string) (int, string) {
 	r := object(p, k)
 	return integer(r, places), str(r, "mode")
 }
 
-// run calls a reference function, turning the problems it stops with into the contract's result.
 func run(f func() obj) (out obj) {
 	defer func() {
 		switch e := recover().(type) {

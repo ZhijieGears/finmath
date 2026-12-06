@@ -29,7 +29,6 @@ func daysBetween(a, b date) int { return int(b.Sub(a).Hours() / 24) }
 
 func addDays(d date, n int) date { return d.AddDate(0, 0, n) }
 
-// addMonths moves n months keeping the day of the month, or the month's last day where it is shorter.
 func addMonths(d date, n int) date {
 	t := d.Year()*12 + int(d.Month()) - 1 + n
 	y, m := t/12, t%12
@@ -64,7 +63,6 @@ func feb29s(a, b date) int {
 	return n
 }
 
-// missing and problem are the contract's problems a reference function stops with; op recovers them.
 type missing struct{ field string }
 
 type problem struct{ problem, field string }
@@ -73,7 +71,7 @@ func rat(a, b int) *big.Rat { return big.NewRat(int64(a), int64(b)) }
 
 type refPeriod struct{ start, end date }
 
-// yearFraction is the contract's DayCount (contract/openapi.yaml): the days counted and the exact year fraction.
+// yearFraction counts the days and the exact year fraction by ISDA 2006 Definitions section 4.16 and ICMA Rule 251.
 func yearFraction(conv string, a, b date, freq string, maturity *date, ref *refPeriod, holidays map[date]bool) (int, *big.Rat) {
 	if b.Before(a) {
 		panic(problem{problem: "end_before_start"})

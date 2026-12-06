@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"math/big"
 	"strings"
 
@@ -11,7 +12,7 @@ import (
 // even, the decimal128 context of IEEE 754-2008 and of Python's decimal module (Context(prec=34)).
 var c34 = apd.Context{Precision: 34, Rounding: apd.RoundHalfEven, MaxExponent: 1_000_000, MinExponent: -1_000_000, Traps: apd.InvalidOperation | apd.DivisionByZero}
 
-// exp, ln and powers are computed with 10 guard digits and then rounded to 34, so that they are the correctly
+// exp, ln and powers are computed by apd v3.2.3 with 10 guard digits and then rounded to 34, so that they are the correctly
 // rounded results except within 10^-10 units of the last place of a halfway point.
 var wide = func() apd.Context { c := c34; c.Precision = 44; return c }()
 
@@ -48,7 +49,7 @@ func neg(a D) D    { d := new(apd.Decimal); d.Neg(a); return d }
 
 func round34(d D) D { out := new(apd.Decimal); check(c34.Round(out, d)); return out }
 
-// power is x^y: integral exponents by apd's repeated multiplication, others as e^(y ln x), both on 44 digits.
+// power is x^y: integral exponents by apd v3.2.3's repeated multiplication, others as e^(y ln x), both on 44 digits.
 func power(x, y D) D { d := new(apd.Decimal); check(wide.Pow(d, x, y)); return round34(d) }
 func expD(x D) D     { d := new(apd.Decimal); check(wide.Exp(d, x)); return round34(d) }
 func lnD(x D) D      { d := new(apd.Decimal); check(wide.Ln(d, x)); return round34(d) }
@@ -58,7 +59,6 @@ func wideMul(a, b D) D { d := new(apd.Decimal); check(wide.Mul(d, a, b)); return
 func wideDiv(a, b D) D { d := new(apd.Decimal); check(wide.Quo(d, a, b)); return d }
 func widePow(x, y D) D { d := new(apd.Decimal); check(wide.Pow(d, x, y)); return d }
 
-// wideIntPow is x^n for n ≥ 0 by squaring, on the wide context.
 func wideIntPow(x D, n *big.Int) D {
 	r, p := one, x
 	for i := range n.BitLen() {
@@ -72,12 +72,11 @@ func wideIntPow(x D, n *big.Int) D {
 	return r
 }
 
-func cmp(a, b D) int  { return a.Cmp(b) }
-func isZero(a D) bool { return a.IsZero() }
+func cmp(a, b D) int { return a.Cmp(b) }
 
 func ratD(r *big.Rat) D { return div(dec(r.Num().String()), dec(r.Denom().String())) }
 
-// rnd rounds x to places decimal places by the contract's RoundingMode; half_ceiling and half_floor are half_up and
+// rnd rounds x to places decimal places with apd v3.2.3's rounders, named as the contract's modes; half_ceiling and half_floor are half_up and
 // half_down on the side of zero they round towards.
 func rnd(x D, places int, mode string) D {
 	m := apd.Rounder(mode)
@@ -92,6 +91,9 @@ func rnd(x D, places int, mode string) D {
 		if x.Sign() >= 0 {
 			m = apd.RoundHalfDown
 		}
+	}
+	if places < -1_000_000 || places > 1_000_000 {
+		panic(fmt.Sprintf("places %d is out of range", places))
 	}
 	c := apd.Context{Precision: 400, Rounding: m, MaxExponent: 1_000_000, MinExponent: -1_000_000}
 	d := new(apd.Decimal)
@@ -128,7 +130,6 @@ func sig(x D) string { return trim(round34(x)) }
 
 var exact = apd.Context{Precision: 400, Rounding: apd.RoundHalfEven, MaxExponent: 1_000_000, MinExponent: -1_000_000, Traps: apd.Inexact}
 
-// fracTimes is x × f with one rounding, as x × numerator (exact) ÷ denominator.
 func fracTimes(f *big.Rat, x D) D {
 	p := new(apd.Decimal)
 	check(exact.Mul(p, x, dec(f.Num().String())))

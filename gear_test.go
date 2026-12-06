@@ -487,7 +487,7 @@ func TestRejectedRequests(t *testing.T) {
 }
 
 // differs are the vectors of tests/sources whose reference gives other results than the case, with the reason; every
-// other vector must agree with its case.
+// other vector must agree with its case (launchpad docs/platform/gears.md section 2.4).
 var differs = map[string]map[string]string{
 	"QuantLib-year-fractions.json": {
 		"ISDA 4.16(a): 1": "QuantLib's OneDayCounter counts 1 day for any period; 1/1 counts the actual days and only fixes the fraction at 1 (ISDA 2006 section 4.16(a))",

@@ -5,10 +5,12 @@ import (
 	"math/big"
 
 	"github.com/ZhijieGears/finmath/bench/adapt/alpeb"
+	"github.com/ZhijieGears/finmath/bench/adapt/apd"
 	"github.com/ZhijieGears/finmath/bench/adapt/gofinancial"
 	"github.com/ZhijieGears/finmath/bench/adapt/goinvest"
 	"github.com/ZhijieGears/finmath/bench/adapt/goxirr"
 	"github.com/ZhijieGears/finmath/bench/adapt/own"
+	"github.com/ZhijieGears/finmath/bench/adapt/shopspring"
 	"github.com/ZhijieGears/finmath/internal/casejson"
 )
 
@@ -40,7 +42,8 @@ var Parts = []Part{
 	{Name: "APR 与年化利率", Input: input, Candidates: []Candidate{{Name: Own, Prepare: own.PrepareAPR, Run: own.APR}}},
 	{Name: "利率换算", Input: input, Candidates: []Candidate{
 		{Name: Own, Footprint: "own-convert", Prepare: own.PrepareConvert, Run: own.Convert},
-		{Name: "alpeb/go-finance", Run: alpeb.Convert},
+		{Name: "cockroachdb/apd", Footprint: "apd-convert", Prepare: apd.Prepare, Run: apd.Run},
+		{Name: "shopspring/decimal", Footprint: "shopspring-convert", Prepare: shopspring.Prepare, Run: shopspring.Run},
 	}},
 	{Name: "直线法与工作量法", Input: input, Candidates: []Candidate{
 		{Name: Own, Prepare: own.PrepareDepreciate, Run: own.Depreciate},

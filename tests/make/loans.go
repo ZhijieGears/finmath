@@ -21,7 +21,7 @@ func opYearFraction(params, v obj) obj {
 		}
 		holidays := map[date]bool{}
 		for _, h := range list(v, "holidays") {
-			holidays[day(h.(string))] = true
+			holidays[day(asStr(h))] = true
 		}
 		n, f := yearFraction(str(params, "convention"), day(str(v, "start")), day(str(v, "end")), str(v, "frequency"), maturity, ref, holidays)
 		return obj{"days": n, "year_fraction": sig(ratD(f))}
@@ -36,7 +36,7 @@ type dated struct {
 func ratesOf(rs []any, first date) []dated {
 	var out []dated
 	for _, r := range rs {
-		m := r.(obj)
+		m := asObj(r)
 		out = append(out, dated{day(str(m, "from")), decOf(m, "rate")})
 	}
 	for i := 1; i < len(out); i++ {
@@ -96,7 +96,7 @@ func schedule(params, v obj, limit int) obj {
 	n := 0
 	if has(v, "dates") {
 		for _, x := range list(v, "dates") {
-			dates = append(dates, day(x.(string)))
+			dates = append(dates, day(asStr(x)))
 		}
 		if len(dates) > limit {
 			panic(problem{problem: "over_limit"})
@@ -175,7 +175,7 @@ func schedule(params, v obj, limit int) obj {
 		b := dates[k]
 		ri := rateIndex(rs, a)
 		raw := interest(bal, k, a, b)
-		last := k == n-1 && !(keep && changed)
+		last := k == n-1 && (!keep || !changed)
 		if method == "bullet" {
 			bullet = add(bullet, raw)
 			if !last {
@@ -244,8 +244,10 @@ func schedule(params, v obj, limit int) obj {
 		bal = sub(bal, pr)
 		totPay = add(totPay, pay)
 		totInt = add(totInt, it)
-		rows = append(rows, obj{"period": len(rows) + 1, "date": iso(b), "rate": trim(rs[ri].x), "payment": fixed(pay, sc, mode),
-			"principal": fixed(pr, sc, mode), "interest": fixed(it, sc, mode), "balance": fixed(bal, sc, mode)})
+		rows = append(rows, obj{
+			"period": len(rows) + 1, "date": iso(b), "rate": trim(rs[ri].x), "payment": fixed(pay, sc, mode),
+			"principal": fixed(pr, sc, mode), "interest": fixed(it, sc, mode), "balance": fixed(bal, sc, mode),
+		})
 		if last {
 			break
 		}
@@ -378,7 +380,7 @@ func opAccrue(params, v obj) obj {
 	}
 	var bals []dated
 	for _, x := range list(v, "balances") {
-		m := x.(obj)
+		m := asObj(x)
 		bals = append(bals, dated{day(str(m, "from")), decOf(m, "amount")})
 	}
 	if bals[0].from.After(a0) {
@@ -408,7 +410,7 @@ func opAccrue(params, v obj) obj {
 	caps := map[date]bool{}
 	prev := a0
 	for _, c := range list(v, "capitalise") {
-		d := day(c.(string))
+		d := day(asStr(c))
 		if !d.After(prev) || d.After(b0) {
 			return obj{"problem": "dates_out_of_order", "field": "capitalise"}
 		}

@@ -11,7 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"path/filepath"
+	"path"
 	"strconv"
 	"strings"
 
@@ -59,12 +59,21 @@ func main() {
 	}
 }
 
-func write(dir string) error {
+func write(dir string) (err error) {
 	files, err := inputs.ReadDir("inputs")
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Join(dir, "cases"), 0o755); err != nil {
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if e := root.Close(); err == nil {
+			err = e
+		}
+	}()
+	if err := root.MkdirAll("cases", 0o750); err != nil {
 		return err
 	}
 	for _, f := range files {
@@ -105,15 +114,15 @@ func write(dir string) error {
 		if err := enc.Encode(obj{"operation": in.Operation, "note": in.Note, "cases": cases}); err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(dir, "cases", f.Name()), buf.Bytes(), 0o644); err != nil {
+		if err := root.WriteFile(path.Join("cases", f.Name()), buf.Bytes(), 0o600); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// checkPublished compares the figures a published example gives (path → value, the path through objects and list
-// indexes separated by dots) with the reference's result.
+// checkPublished compares the figures a published example gives (launchpad docs/platform/gears.md section 2.4; path
+// → value, the path through objects and list indexes separated by dots) with the reference's result.
 func checkPublished(res obj, published map[string]any) error {
 	for path, want := range published {
 		var got any = res

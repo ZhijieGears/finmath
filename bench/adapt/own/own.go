@@ -1,4 +1,4 @@
-// Package own runs the Gear's own operations (ops) on the cases: Prepare decodes a case into the operation's
+// Package own runs the Gear's own operations (ops) on the cases for devkit v0.13.0's gearbench: Prepare decodes a case into the operation's
 // request outside the timing, Run computes it.
 package own
 

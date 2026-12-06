@@ -47,7 +47,6 @@ func main() {
 	}
 }
 
-// Make runs the candidate on the parts' cases of the repository at root and returns the vector file.
 func Make(root string) ([]byte, error) {
 	ps, err := compare.Find(parts)
 	if err != nil {

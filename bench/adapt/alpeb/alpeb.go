@@ -62,27 +62,6 @@ func InternalRate(in any) any {
 	return kit.RateOut(c, r, err)
 }
 
-func Convert(in any) any {
-	c := kit.Case(in)
-	v := kit.Value(c)
-	from, to := kit.Obj(v["from"]), kit.Obj(v["to"])
-	r := kit.Dec(v["rate"]).InexactFloat64()
-	var out float64
-	var err error
-	switch {
-	case kit.Str(from["kind"]) == "nominal" && kit.Str(to["kind"]) == "effective":
-		out, err = fin.EffectiveRate(r, kit.Num(from["periods"]))
-	case kit.Str(from["kind"]) == "effective" && kit.Str(to["kind"]) == "nominal":
-		out, err = fin.NominalRate(r, kit.Num(to["periods"]))
-	default:
-		return kit.Unsupported
-	}
-	if err != nil {
-		return kit.Problem("no_solution")
-	}
-	return map[string]any{"rate": kit.PlacesOf(c).Float(out)}
-}
-
 // The bases of go-finance v0.0.0-20261001223842-f58acb7292b7 DaysDifference and DaysPerYear: 0 US 30/360, 2
 // actual/360, 3 actual/365, 4 European 30/360; basis 1 is the spreadsheet actual/actual, none of the contract's.
 var bases = map[string]int{"30_360_us": 0, "act_360": 2, "act_365_fixed": 3, "30e_360": 4}

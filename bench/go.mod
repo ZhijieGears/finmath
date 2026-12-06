@@ -9,6 +9,7 @@ require (
 	github.com/ZhijieGears/finmath v0.0.0
 	github.com/ZhijieGears/gearkit/go v0.4.5
 	github.com/alpeb/go-finance v0.0.0-20261001223842-f58acb7292b7
+	github.com/cockroachdb/apd/v3 v3.2.3
 	github.com/cskr/go-xirr v1.0.2
 	github.com/goinvest/fin v0.9.0
 	github.com/razorpay/go-financial v1.1.0

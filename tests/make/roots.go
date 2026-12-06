@@ -8,8 +8,6 @@ import (
 
 type bracket struct{ a, b D }
 
-// rootGrid is where roots looks for sign changes in (−1, 1000]: just above −1, every 0.001 from −0.99 to 3, then
-// coarser to 1000.
 var rootGrid = func() []D {
 	var g []D
 	for _, k := range []int32{10, 8, 6, 4, 3, 2} {
@@ -25,7 +23,7 @@ var rootGrid = func() []D {
 }()
 
 // estimate is f in float64 with the size of the terms it adds up: where |value| is above 1e-9 of the size, its sign
-// is f's (float64 keeps about 16 digits); closer to zero the sign comes from f in decimals.
+// is f's (IEEE 754 binary64 keeps about 16 digits); closer to zero the sign comes from f in decimals.
 type estimate func(r float64) (value, size float64)
 
 func sign(f func(D) D, est estimate, r D) int {
@@ -39,8 +37,6 @@ func sign(f func(D) D, est estimate, r D) int {
 	return f(r).Sign()
 }
 
-// roots returns every root of f found from the sign changes on rootGrid, each narrowed by bisection until both ends
-// of its bracket round alike at places by mode.
 func roots(f func(D) D, est estimate, places int, mode string) []D {
 	var brackets []bracket
 	var prevX D
@@ -68,7 +64,7 @@ func roots(f func(D) D, est estimate, places int, mode string) []D {
 				m := div(add(a, b), two)
 				fm := f(m)
 				if fm.IsZero() {
-					a, b = m, m
+					a = m
 					break
 				}
 				if (fm.Sign() > 0) == (fa.Sign() > 0) {
@@ -86,8 +82,6 @@ func roots(f func(D) D, est estimate, places int, mode string) []D {
 	return out
 }
 
-// npvDated is r ↦ Σ a × (1 + r)^−t (0 where 1 + r ≤ 0), with an estimate. The times are exact fractions with a
-// common denominator q, so each term is w^(t × q) for w = (1 + r)^(−1/q), raised from the term before it.
 func npvDated(amounts []D, times []*big.Rat) (func(D) D, estimate) {
 	q := big.NewInt(1)
 	for _, t := range times {
