@@ -59,25 +59,42 @@
 
 ## 用例
 
-`tests/cases/` 由 [`tests/make/`](tests/make/) 生成：一份独立的 Python 实现（标准库的 `decimal` 与 `fractions`，不复用 Go 的代码）按契约算出每个用例的结果，公开的例子另在 `check` 里写明出处给的数字并断言（人民银行公告〔2021〕第3号附件、Excel 与 OpenFormula 的函数示例、ISDA 1998 的计息天数示例、IAS 39 IG B.26、IFRS 16 IE13）。改了契约或用例后重新生成：
+`tests/cases/` 由 [`tests/make/`](tests/make/) 生成：一个独立的 Go 程序（在 cockroachdb/apd 的十进制上，不引用 Gear 自己的代码）按契约算出每个用例的结果；用例的 `source` 是出处的网址，或 `reference`（结果来自这个程序）。公开的例子另在 `check` 里写明出处给的数字并断言，除 `compareDepreciation`（只找到 IAS 12 的一个）外每个操作至少三个：人民银行公告〔2021〕第3号附件，Excel 与 LibreOffice 的函数示例，ISDA 1998 与 SIX 的计息天数示例，GOV.UK 与西班牙税务局的迟付利息示例，IFRS 9 IG B.26、B.27 与 HMRC CFM21650，IFRS 16 IE13、IE14A、IE16，IAS 12 IE 例 1，Lumen《Financial Accounting》的存货例子。改了契约或用例后重新生成（测试比对生成的结果与提交的文件）：
 
 ```sh
-python3 -I tests/make/cases.py
+go run ./tests/make tests
 ```
 
-计息天数另与 QuantLib 1.44 逐个对照（年数差在 1e-14 以内，天数相同）：
+各部分的差分参照（`candidates.yaml` 里 `roles: [reference]` 的候选）对用例的输出存在 `tests/sources/<候选>-<用例文件>`，`TestReferencesAgree` 逐条比，已知的差异与原因写在测试的 `differs` 里。参照更新版本后重新生成（在 `bench/` 里）：
 
 ```sh
-uv run --no-project --with QuantLib==1.44 python -I tests/make/quantlib_check.py
+go run ./vectors                                                     # alpeb/go-finance
+FINMATH_VECTORS=1 uv run --no-project --with numpy-financial==1.1.0 python -I native/tvm.py numpy_financial > ../tests/sources/numpy-financial-solve-time-values.json
+FINMATH_VECTORS=1 uv run --no-project --with pyxirr==0.10.8 python -I native/irr.py pyxirr > ../tests/sources/pyxirr-internal-rates.json
+FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/quantlib.py daycount > ../tests/sources/QuantLib-year-fractions.json
+FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/quantlib.py convert > ../tests/sources/QuantLib-convert-rates.json
+(cd finprim && FINMATH_VECTORS=1 cargo run --release --quiet -- annuity) > ../tests/sources/rust_finprim-build-schedules.json
 ```
 
 ## 候选与选择
 
 服务的需求：launchpad 在同一进程里调，用在贷款、计息、折旧、存货与租赁的单据与报表上，一次请求最多 1000 个值；结果要逐分钱可复核，所以只用精确十进制，舍入由请求定。
 
-用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖）：`bench/compare/finmath.go` 列出十六个部分，每个部分取一个操作的用例文件（按方法或利率个数筛选）；Go 的候选在 `bench/cand/`，每个把用例的输入交给库、把库的输出写成契约的结果，库没有的方法或参数直接返回、算作不对；`bench/footprint/` 每个候选一个常驻内存程序。别的语言按原生方式量，列在 `bench/native.yaml`：numpy-financial、pyxirr 与 QuantLib（Python 绑定）走 `bench/native/harness.py`，rust_finprim（rust_decimal）在 `bench/finprim/`。计息天数的年数按 1e-15 相对误差比，float64 的候选也能比。
+对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖），照 devkit 的约定：`bench/compare/finmath.go` 列出十六个部分，每个部分取一个操作的用例文件（`bench/cases` 按方法或利率个数筛选）；`bench/adapt/<候选>` 的 `Prepare` 在计时之外读用例，`Run` 计时，把库的输出写成契约的结果，库没有的方法或参数算作不对。别的语言按原生方式跑，列在 `bench/native.yaml`：numpy-financial、pyxirr 与 QuantLib（Python 绑定）走 `bench/native/harness.py`，rust_finprim（rust_decimal）在 `bench/finprim/`。
 
-还没有量；读数与结论量过以后写在这里与 `candidates.yaml`。
+只有利率换算有不止一个候选通过适配（自己写的、cockroachdb/apd、shopspring/decimal，用例全过），由 gearbench 计时后定；别的十五个部分只有自己写的用例全过，适配已定，不测（launchpad `docs/platform/gears.md` 2.3 节），各候选没通过的原因写在 `candidates.yaml`。
+
+自己写的部分跟随的上游与对照的频率：
+
+| 部分 | 跟随的上游 | 什么时候对照 |
+| --- | --- | --- |
+| 等额本息、等额本金…、浮动利率、APR 与年化利率 | 中国人民银行公告〔2021〕第3号、Orden EHA/2899/2011、Directive 2008/48/EC 与 (EU) 2023/2225；参照 rust_finprim | 法规改版时；rust_finprim 每年看一次发布说明，有新版就重新生成向量 |
+| 复利与货币时间价值、IRR 与 XIRR | OpenFormula 1.2 第 2 部分 6.12 与 Excel 的函数文档；参照 numpy-financial、pyxirr | 每年看一次两个库的发布说明与测试集，有新版就重新生成向量 |
+| 计息天数、利率换算 | ISDA 2006 Definitions 4.16、ICMA Rule 251；参照 QuantLib | QuantLib 每次发布（约一季度一次）看计息天数的改动，有就重新生成向量 |
+| 罚息与计息 | 银发〔2003〕251号、Ley 3/2004 artículo 7 | 法规改版时 |
+| 直线法与工作量法、加速折旧、税会差异 | 企业所得税法实施条例第五十九条、企业会计准则第4号与第18号、Ley 27/2014 artículo 12、IAS 12；参照 alpeb/go-finance | 法规与准则改版时；go-finance 有新提交时重新生成向量 |
+| 先进先出、加权平均 | 企业会计准则第1号、Real Decreto 1514/2007 norma 10ª | 准则改版时 |
+| 实际利率法摊余成本、租赁计量 | IFRS 9、IFRS 16、企业会计准则第21号与第22号、ASC 842 | 准则改版时 |
 
 ## 版本
 
