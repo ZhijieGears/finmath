@@ -1,7 +1,10 @@
-//! Native benchmark of rust_finprim 0.5.1 (on rust_decimal) for devkit v0.12.2 gearbench (bench/native.yaml):
+//! Native benchmark of rust_finprim 0.5.1 (on rust_decimal) for devkit v0.12.5 gearbench (bench/native.yaml):
 //! `finprim tvm|irr|convert|annuity` runs one part's cases and prints "value <ns> <cpu-ns> <B>" per sample,
 //! "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>". Allocations come from a counting global
-//! allocator.
+//! allocator; mem is the live heap after the cases ran 100 times and were dropped, less the live heap before
+//! they were loaded. rust_finprim 0.5.1 keeps nothing between calls (no statics, caches or thread-locals in its
+//! source), and Rust has no runtime heap of its own, so mem reads 0 because nothing stays, not because nothing is
+//! counted: the same allocator counts 170 kB per value for the annuity schedules.
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::str::FromStr;
 use std::sync::atomic::{AtomicUsize, Ordering};

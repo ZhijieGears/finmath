@@ -1,4 +1,4 @@
-"""Native benchmark loop for devkit v0.12.2 gearbench (bench/native.yaml): prints "value <ns> <cpu-ns> <B>" per
+"""Native benchmark loop for devkit v0.12.5 gearbench (bench/native.yaml): prints "value <ns> <cpu-ns> <B>" per
 sample, "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>". Allocations come from tracemalloc. Run in
 bench/ with a case file of tests/cases; the candidate's run(case) returns the result as the cases hold it."""
 import datetime as dt
