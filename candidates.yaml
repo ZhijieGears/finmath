@@ -326,11 +326,12 @@ functions:
     - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
   - part: 税会差异
     status: 已选定
-    note: compareDepreciation：同一资产按会计与税法两种方法按会计年度比，给出差额、累计暂时性差异与递延税（税率由请求给）。比较：tests/cases/compare-depreciation.json。
+    note: compareDepreciation：同一资产按会计与税法两种方法按会计年度比，给出差额、累计暂时性差异与递延税（税率由请求给）。比较：tests/cases/compare-depreciation.json（IAS 12 IE 例 1、例 2 的车辆与中级会计实务讲义的例子）。
     refs:
     - {title: 企业会计准则第18号—所得税, url: 'https://www.mof.gov.cn/'}
     - {title: 'Real Decreto 1514/2007 Plan General de Contabilidad, norma 13ª', url: 'https://www.boe.es/eli/es/rd/2007/11/16/1514/con'}
-    - {title: 'IAS 12 Income Taxes, illustrative examples, example 1', url: 'https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias12-ie.html'}
+    - {title: 中级会计实务 第十六章 所得税（课程讲义）, url: 'https://img.kjjl100.com/courseware/2023/7/12/202371291643770287305.pdf'}
+    - {title: 'IAS 12 Income Taxes, illustrative examples 1 and 2', url: 'https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias12-ie.html'}
     search:
       standard: none
       complete: none

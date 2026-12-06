@@ -344,6 +344,130 @@
     },
     "tax_rate": "0.4"
    }
+  },
+  {
+   "note": "IAS 12 illustrative examples, example 2 (deferred tax assets and liabilities), motor vehicles: 20% a year straight-line in the books and 25% for tax, a full year in the year of acquisition; the vehicles of 31/12/X4 (carrying amount 6000, tax base 5000) cost 10000 at the start of X3: temporary difference 1000 at the end of X4 and 1500 (4000 − 2500) at the end of X5, tax rate 40%",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "book": "2000.00",
+     "deferred_tax": "200.00",
+     "difference": "500.00",
+     "period": "2023",
+     "tax": "2500.00",
+     "temporary_difference": "500.00"
+    },
+    {
+     "book": "2000.00",
+     "deferred_tax": "400.00",
+     "difference": "500.00",
+     "period": "2024",
+     "tax": "2500.00",
+     "temporary_difference": "1000.00"
+    },
+    {
+     "book": "2000.00",
+     "deferred_tax": "600.00",
+     "difference": "500.00",
+     "period": "2025",
+     "tax": "2500.00",
+     "temporary_difference": "1500.00"
+    },
+    {
+     "book": "2000.00",
+     "deferred_tax": "800.00",
+     "difference": "500.00",
+     "period": "2026",
+     "tax": "2500.00",
+     "temporary_difference": "2000.00"
+    },
+    {
+     "book": "2000.00",
+     "deferred_tax": "0.00",
+     "difference": "-2000.00",
+     "period": "2027",
+     "tax": "0.00",
+     "temporary_difference": "0.00"
+    }
+   ],
+   "source": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias12-ie.html",
+   "value": {
+    "book": {
+     "kind": "straight_line",
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "this_month"
+    },
+    "cost": "10000",
+    "start": "2023-01-01",
+    "tax": {
+     "kind": "straight_line",
+     "life_months": 48,
+     "salvage": "0",
+     "start_rule": "this_month"
+    },
+    "tax_rate": "0.4"
+   }
+  },
+  {
+   "note": "中级会计实务课程讲义（kjjl100.com）第十六章 所得税 案例：固定资产原价 30 万元、无残值，会计 2 年期直线法、税法 3 年期直线法，税率 25%，2021 年年初开始计提：会计折旧 15、15、0，税法折旧 10、10、10，递延所得税资产 1.25、2.5、0",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "book": "150000.00",
+     "deferred_tax": "-12500.00",
+     "difference": "-50000.00",
+     "period": "2021",
+     "tax": "100000.00",
+     "temporary_difference": "-50000.00"
+    },
+    {
+     "book": "150000.00",
+     "deferred_tax": "-25000.00",
+     "difference": "-50000.00",
+     "period": "2022",
+     "tax": "100000.00",
+     "temporary_difference": "-100000.00"
+    },
+    {
+     "book": "0.00",
+     "deferred_tax": "0.00",
+     "difference": "100000.00",
+     "period": "2023",
+     "tax": "100000.00",
+     "temporary_difference": "0.00"
+    }
+   ],
+   "source": "https://img.kjjl100.com/courseware/2023/7/12/202371291643770287305.pdf",
+   "value": {
+    "book": {
+     "kind": "straight_line",
+     "life_months": 24,
+     "salvage": "0",
+     "start_rule": "this_month"
+    },
+    "cost": "300000",
+    "start": "2021-01-01",
+    "tax": {
+     "kind": "straight_line",
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "this_month"
+    },
+    "tax_rate": "0.25"
+   }
   }
  ],
  "note": "Expected results from tests/make.",

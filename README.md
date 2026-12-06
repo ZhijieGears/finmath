@@ -59,7 +59,7 @@
 
 ## 用例
 
-`tests/cases/` 由 [`tests/make/`](tests/make/) 生成：一个独立的 Go 程序（在 cockroachdb/apd 的十进制上，不引用 Gear 自己的代码）按契约算出每个用例的结果；用例的 `source` 是出处的网址，或 `reference`（结果来自这个程序）。公开的例子另在 `check` 里写明出处给的数字并断言，除 `compareDepreciation`（只找到 IAS 12 的一个）外每个操作至少三个：人民银行公告〔2021〕第3号附件，Excel 与 LibreOffice 的函数示例，ISDA 1998 与 SIX 的计息天数示例，GOV.UK 与西班牙税务局的迟付利息示例，IFRS 9 IG B.26、B.27 与 HMRC CFM21650，IFRS 16 IE13、IE14A、IE16，IAS 12 IE 例 1，Lumen《Financial Accounting》的存货例子。改了契约或用例后重新生成（测试比对生成的结果与提交的文件）：
+`tests/cases/` 由 [`tests/make/`](tests/make/) 生成：一个独立的 Go 程序（在 cockroachdb/apd 的十进制上，不引用 Gear 自己的代码）按契约算出每个用例的结果；用例的 `source` 是出处的网址，或 `reference`（结果来自这个程序）。公开的例子另在 `check` 里写明出处给的数字并断言，每个操作至少三个：人民银行公告〔2021〕第3号附件，Excel 与 LibreOffice 的函数示例，ISDA 1998 与 SIX 的计息天数示例，GOV.UK 与西班牙税务局的迟付利息示例，IFRS 9 IG B.26、B.27 与 HMRC CFM21650，IFRS 16 IE13、IE14A、IE16，IAS 12 IE 例 1 与例 2、中级会计实务讲义的所得税例子，Lumen《Financial Accounting》的存货例子。改了契约或用例后重新生成（测试比对生成的结果与提交的文件）：
 
 ```sh
 go run ./tests/make tests
