@@ -304,7 +304,7 @@ fn main() {
             }
         }
         drop(cases);
-        println!("mem {}", LIVE.load(Ordering::Relaxed).saturating_sub(before));
+        println!("mem {}", LIVE.load(Ordering::Relaxed) as i64 - before as i64);
     }
     let cases = load();
     let passed = cases.iter().filter(|c| run(c).is_some_and(|g| g == want(c))).count();

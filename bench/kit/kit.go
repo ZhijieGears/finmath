@@ -2,15 +2,11 @@ package kit
 
 import (
 	"encoding/json"
-	"fmt"
 	"math/big"
-	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
 
-	"github.com/ZhijieGears/devkit/go/bench"
 	"github.com/shopspring/decimal"
 )
 
@@ -36,8 +32,14 @@ func Value(c map[string]any) map[string]any { return Obj(c["value"]) }
 func Params(c map[string]any) map[string]any { return Obj(c["params"]) }
 
 func Num(v any) int {
-	f, _ := v.(float64)
-	return int(f)
+	n, _ := v.(json.Number)
+	i, _ := strconv.Atoi(string(n))
+	return i
+}
+
+func Case(in any) map[string]any {
+	c, _ := in.(map[string]any)
+	return c
 }
 
 func Dec(v any) decimal.Decimal {
@@ -125,49 +127,3 @@ func Ratio(n, d int64) string {
 }
 
 func Problem(p string) map[string]any { return map[string]any{"problem": p} }
-
-func AsJSON(v any) map[string]any {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return nil
-	}
-	var m map[string]any
-	if json.Unmarshal(b, &m) != nil {
-		return nil
-	}
-	return m
-}
-
-func Cases(root, file string) ([]map[string]any, error) {
-	b, err := os.ReadFile(filepath.Join(root, "tests", "cases", file))
-	if err != nil {
-		return nil, err
-	}
-	var f struct {
-		Cases []map[string]any `json:"cases"`
-	}
-	if err := json.Unmarshal(b, &f); err != nil {
-		return nil, fmt.Errorf("%s: %w", file, err)
-	}
-	return f.Cases, nil
-}
-
-func Footprint(runs map[string]func(map[string]any) any) {
-	type job struct {
-		run func(map[string]any) any
-		c   map[string]any
-	}
-	bench.Footprint(func() []job {
-		var all []job
-		for f, run := range runs {
-			cs, err := Cases("..", f)
-			if err != nil {
-				panic(err)
-			}
-			for _, c := range cs {
-				all = append(all, job{run, c})
-			}
-		}
-		return all
-	}, func(j job) { j.run(j.c) })
-}

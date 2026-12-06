@@ -1,7 +1,7 @@
-github.com/ZhijieGears/devkit/go v0.12.5 h1:2ZrUoms4lKHxE9CG8vuvdxn/pgSUyi6hI71jW5tzmUE=
-github.com/ZhijieGears/devkit/go v0.12.5/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
-github.com/ZhijieGears/gearkit/go v0.4.2 h1:X60igJEn8zMf2D8qJlvJ6wFFo5dyc3cPW/wVtUquf9E=
-github.com/ZhijieGears/gearkit/go v0.4.2/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
+github.com/ZhijieGears/devkit/go v0.13.0 h1:vLqOIFKnpYTGJMsWS4T6GWHzSLoXD85zvmBxcDNJl9Q=
+github.com/ZhijieGears/devkit/go v0.13.0/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
+github.com/ZhijieGears/gearkit/go v0.4.5 h1:Qgbqe8qqG3KNLU0vRYYnber6nUfRzNoyzfJqjBgQsNY=
+github.com/ZhijieGears/gearkit/go v0.4.5/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/alpeb/go-finance v0.0.0-20261001223842-f58acb7292b7 h1:rAakypuI27Z8Qe+Uq2v1BT5+23c2AiGQGybhGKoxd7g=
 github.com/alpeb/go-finance v0.0.0-20261001223842-f58acb7292b7/go.mod h1:ayCyM8poYTCxdqmF3hfMbZCXlIEQe1HSNULeK9RAuf0=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=

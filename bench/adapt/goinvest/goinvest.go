@@ -7,7 +7,8 @@ import (
 	"github.com/ZhijieGears/finmath/bench/kit"
 )
 
-func InternalRate(c map[string]any) any {
+func InternalRate(in any) any {
+	c := kit.Case(in)
 	amounts, dates, ok := kit.Flows(c)
 	if !ok || dates != nil {
 		return kit.Unsupported

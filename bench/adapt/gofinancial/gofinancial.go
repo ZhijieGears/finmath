@@ -13,7 +13,8 @@ import (
 	"github.com/ZhijieGears/finmath/bench/kit"
 )
 
-func TimeValue(c map[string]any) any {
+func TimeValue(in any) any {
+	c := kit.Case(in)
 	t := kit.TimeValueOf(c)
 	when := paymentperiod.ENDING
 	if t.Due {
@@ -44,7 +45,8 @@ func TimeValue(c map[string]any) any {
 	return kit.Result(t.Places.Fixed(r))
 }
 
-func Schedule(c map[string]any) any {
+func Schedule(in any) any {
+	c := kit.Case(in)
 	v := kit.Value(c)
 	r := kit.ScaleOf(c)
 	rates := kit.List(v["rates"])

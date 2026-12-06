@@ -10,7 +10,8 @@ import (
 	"github.com/ZhijieGears/finmath/bench/kit"
 )
 
-func TimeValue(c map[string]any) any {
+func TimeValue(in any) any {
+	c := kit.Case(in)
 	t := kit.TimeValueOf(c)
 	when := fin.PayEnd
 	if t.Due {
@@ -47,7 +48,8 @@ func TimeValue(c map[string]any) any {
 	return kit.Result(t.Places.Float(out))
 }
 
-func InternalRate(c map[string]any) any {
+func InternalRate(in any) any {
+	c := kit.Case(in)
 	amounts, dates, ok := kit.Flows(c)
 	if !ok || dates != nil && !kit.Act365(c) {
 		return kit.Unsupported
@@ -60,7 +62,8 @@ func InternalRate(c map[string]any) any {
 	return kit.RateOut(c, r, err)
 }
 
-func Convert(c map[string]any) any {
+func Convert(in any) any {
+	c := kit.Case(in)
 	v := kit.Value(c)
 	from, to := kit.Obj(v["from"]), kit.Obj(v["to"])
 	r := kit.Dec(v["rate"]).InexactFloat64()
@@ -84,7 +87,8 @@ func Convert(c map[string]any) any {
 // actual/360, 3 actual/365, 4 European 30/360; basis 1 is the spreadsheet actual/actual, none of the contract's.
 var bases = map[string]int{"30_360_us": 0, "act_360": 2, "act_365_fixed": 3, "30e_360": 4}
 
-func YearFraction(c map[string]any) any {
+func YearFraction(in any) any {
+	c := kit.Case(in)
 	basis, ok := bases[kit.Str(kit.Params(c)["convention"])]
 	if !ok {
 		return kit.Unsupported
@@ -98,7 +102,8 @@ func YearFraction(c map[string]any) any {
 	return map[string]any{"days": float64(days), "year_fraction": kit.Ratio(int64(days), int64(fin.DaysPerYear(a.Year(), basis)))}
 }
 
-func StraightLine(c map[string]any) any {
+func StraightLine(in any) any {
+	c := kit.Case(in)
 	if kit.Str(kit.Obj(kit.Value(c)["method"])["kind"]) != "straight_line" {
 		return kit.Unsupported
 	}
@@ -109,7 +114,8 @@ func StraightLine(c map[string]any) any {
 
 // go-finance v0.0.0-20261001223842-f58acb7292b7 has descending sum-of-the-years'-digits; its
 // DepreciationFixedDeclining is the spreadsheet DB with a rate rounded to three places, none of the contract's methods.
-func Accelerated(c map[string]any) any {
+func Accelerated(in any) any {
+	c := kit.Case(in)
 	m := kit.Obj(kit.Value(c)["method"])
 	if kit.Str(m["kind"]) != "sum_of_years_digits" || m["ascending"] != false {
 		return kit.Unsupported
