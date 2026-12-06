@@ -274,6 +274,76 @@
      "start_rule": "next_month"
     }
    }
+  },
+  {
+   "note": "IAS 12 illustrative examples, example 1 (depreciable assets): equipment of 10000 depreciated over 5 years in the books and at 25% a year for tax, tax rate 40%: temporary differences 500, 1000, 1500, 2000, 0 and deferred tax 200, 400, 600, 800, 0",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "book": "2000.00",
+     "deferred_tax": "200.00",
+     "difference": "500.00",
+     "period": "2026",
+     "tax": "2500.00",
+     "temporary_difference": "500.00"
+    },
+    {
+     "book": "2000.00",
+     "deferred_tax": "400.00",
+     "difference": "500.00",
+     "period": "2027",
+     "tax": "2500.00",
+     "temporary_difference": "1000.00"
+    },
+    {
+     "book": "2000.00",
+     "deferred_tax": "600.00",
+     "difference": "500.00",
+     "period": "2028",
+     "tax": "2500.00",
+     "temporary_difference": "1500.00"
+    },
+    {
+     "book": "2000.00",
+     "deferred_tax": "800.00",
+     "difference": "500.00",
+     "period": "2029",
+     "tax": "2500.00",
+     "temporary_difference": "2000.00"
+    },
+    {
+     "book": "2000.00",
+     "deferred_tax": "0.00",
+     "difference": "-2000.00",
+     "period": "2030",
+     "tax": "0.00",
+     "temporary_difference": "0.00"
+    }
+   ],
+   "source": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias12-ie.html",
+   "value": {
+    "book": {
+     "kind": "straight_line",
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "cost": "10000",
+    "start": "2025-12-15",
+    "tax": {
+     "kind": "straight_line",
+     "life_months": 48,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "tax_rate": "0.4"
+   }
   }
  ],
  "note": "Expected results from tests/make.",

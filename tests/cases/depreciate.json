@@ -72,7 +72,7 @@
      "period": "2035"
     }
    ],
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/sln-function-cdb666e5-c1c6-40a7-806a-e695edc2f1c8",
    "total": "22500.00",
    "value": {
     "cost": "30000",
@@ -157,7 +157,7 @@
      "period": "2035"
     }
    ],
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/ddb-function-519a7a37-8772-4c96-85c0-ed2c209717a5",
    "total": "2100.00",
    "value": {
     "cost": "2400",
@@ -173,7 +173,7 @@
    }
   },
   {
-   "note": "Excel SYD example: SYD(30000, 7500, 10, 1) = 4090.91, year 10 = 409.09; each month is rounded to cents (340.91), so the year adds to 4090.92",
+   "note": "Excel SYD example: SYD(30000, 7500, 10, 1) = 4090.91, year 10 = 409.09; by year from January",
    "params": {
     "fiscal_year_end_month": 12,
     "group": "year",
@@ -244,7 +244,7 @@
      "period": "2035"
     }
    ],
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/syd-function-069f8106-b60b-4ca2-98e0-2a0f206bdb27",
    "total": "22500.00",
    "value": {
     "cost": "30000",
@@ -1974,6 +1974,93 @@
      "start_rule": "next_month"
     },
     "start": "2026-01-01"
+   }
+  },
+  {
+   "note": "Excel DDB example: DDB(2400, 300, 10, 2, 1.5) = 306, the second year at a factor of 1.5",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "group": "year",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "accumulated": "360.00",
+     "book_value": "2040.00",
+     "depreciation": "360.00",
+     "period": "2026"
+    },
+    {
+     "accumulated": "666.00",
+     "book_value": "1734.00",
+     "depreciation": "306.00",
+     "period": "2027"
+    },
+    {
+     "accumulated": "926.10",
+     "book_value": "1473.90",
+     "depreciation": "260.10",
+     "period": "2028"
+    },
+    {
+     "accumulated": "1147.19",
+     "book_value": "1252.81",
+     "depreciation": "221.09",
+     "period": "2029"
+    },
+    {
+     "accumulated": "1335.11",
+     "book_value": "1064.89",
+     "depreciation": "187.92",
+     "period": "2030"
+    },
+    {
+     "accumulated": "1494.84",
+     "book_value": "905.16",
+     "depreciation": "159.73",
+     "period": "2031"
+    },
+    {
+     "accumulated": "1630.61",
+     "book_value": "769.39",
+     "depreciation": "135.77",
+     "period": "2032"
+    },
+    {
+     "accumulated": "1746.02",
+     "book_value": "653.98",
+     "depreciation": "115.41",
+     "period": "2033"
+    },
+    {
+     "accumulated": "1844.12",
+     "book_value": "555.88",
+     "depreciation": "98.10",
+     "period": "2034"
+    },
+    {
+     "accumulated": "2100.00",
+     "book_value": "300.00",
+     "depreciation": "255.88",
+     "period": "2035"
+    }
+   ],
+   "source": "https://support.microsoft.com/office/ddb-function-519a7a37-8772-4c96-85c0-ed2c209717a5",
+   "total": "2100.00",
+   "value": {
+    "cost": "2400",
+    "method": {
+     "factor": "1.5",
+     "kind": "declining_balance",
+     "life_months": 120,
+     "salvage": "300",
+     "start_rule": "next_month",
+     "switch_to_straight_line": false
+    },
+    "start": "2025-12-10"
    }
   }
  ],

@@ -3,8 +3,8 @@
  "note": "Expected results from tests/make; IFRS 16 illustrative example 13 asserts its figures.",
  "cases": [
   {
-   "note": "IFRS 16 illustrative example 13: 10 years, 50000 a year in advance, 5%, initial direct costs 20000, incentive 5000: liability after the first payment 355391, right-of-use asset 420391, first year's interest 17770 and depreciation 42039",
-   "source": "reference",
+   "note": "IFRS 16 illustrative example 13: 10 years, 50000 a year in advance, 5%, initial direct costs 20000, incentive 5000: liability after the first payment 355391, right-of-use asset 420391, first year's interest 17770 and depreciation 42039; later interest 16158, 14466 and 8865 (the example rounds only for display, so year 5's 10823 differs from per-year rounding by 1)",
+   "source": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16-ie.html",
    "params": {
     "standard": "ifrs16",
     "rounding": {
@@ -29,7 +29,11 @@
    "check": {
     "right_of_use": "420391",
     "rows.0.interest": "17770",
-    "rows.0.depreciation": "42039"
+    "rows.0.depreciation": "42039",
+    "rows.1.interest": "16158",
+    "rows.2.interest": "14466",
+    "rows.5.interest": "8865",
+    "rows.5.right_of_use": "168157"
    }
   },
   {
@@ -219,6 +223,59 @@
     "timing": "arrears",
     "rate": "0.05",
     "rate_basis": "nominal"
+   }
+  },
+  {
+   "note": "IFRS 16 illustrative example 14A: the same 10-year lease, 50000 a year in advance at 5%, without initial direct costs or incentives: liability 355391 after the first payment (interest 17770), right-of-use asset 405391",
+   "source": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16-ie.html",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 0,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "commencement": "2026-01-01",
+    "payments": [
+     "50000"
+    ],
+    "periods": 10,
+    "frequency": "annual",
+    "timing": "advance",
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "rou_periods": 10
+   },
+   "check": {
+    "right_of_use": "405391",
+    "rows.0.interest": "17770"
+   }
+  },
+  {
+   "note": "IFRS 16 illustrative example 16: 10 years at 100000 a year in arrears, 6%: the liability is 346511 at the start of year 7",
+   "source": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16-ie.html",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "scale": 0,
+     "mode": "half_up"
+    }
+   },
+   "value": {
+    "commencement": "2026-01-01",
+    "payments": [
+     "100000"
+    ],
+    "periods": 10,
+    "frequency": "annual",
+    "timing": "arrears",
+    "rate": "0.06",
+    "rate_basis": "nominal",
+    "rou_periods": 10
+   },
+   "check": {
+    "rows.5.liability": "346511"
    }
   }
  ]

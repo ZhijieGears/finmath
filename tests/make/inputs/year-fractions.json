@@ -4,7 +4,7 @@
  "cases": [
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1: 61/365 + 121/366 = 0.497724380567",
-   "source": "reference",
+   "source": "https://www.isda.org/c_and_a/pdf/mktc1198.pdf",
    "params": {
     "convention": "act_act_isda"
    },
@@ -18,7 +18,7 @@
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1, ICMA: 182 / (2 × 182) = 0.5",
-   "source": "reference",
+   "source": "https://www.isda.org/c_and_a/pdf/mktc1198.pdf",
    "params": {
     "convention": "act_act_icma"
    },
@@ -35,7 +35,7 @@
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1, AFB: 182/366 = 0.497267759563",
-   "source": "reference",
+   "source": "https://www.isda.org/c_and_a/pdf/mktc1198.pdf",
    "params": {
     "convention": "act_act_afb"
    },
@@ -46,7 +46,7 @@
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2 (short first period): 150/365",
-   "source": "reference",
+   "source": "https://www.isda.org/c_and_a/pdf/mktc1198.pdf",
    "params": {
     "convention": "act_act_isda"
    },
@@ -60,7 +60,7 @@
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2, ICMA with the notional period 1998-07-01 to 1999-07-01: 150/365",
-   "source": "reference",
+   "source": "https://www.isda.org/c_and_a/pdf/mktc1198.pdf",
    "params": {
     "convention": "act_act_icma"
    },
@@ -77,7 +77,7 @@
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2, AFB: 150/365",
-   "source": "reference",
+   "source": "https://www.isda.org/c_and_a/pdf/mktc1198.pdf",
    "params": {
     "convention": "act_act_afb"
    },
@@ -88,7 +88,7 @@
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 3 (long first period, first part): 334/365",
-   "source": "reference",
+   "source": "https://www.isda.org/c_and_a/pdf/mktc1198.pdf",
    "params": {
     "convention": "act_act_isda"
    },
@@ -518,6 +518,40 @@
     "frequency": "semiannual",
     "reference_start": "2026-01-01",
     "reference_end": "2026-07-01"
+   }
+  },
+  {
+   "note": "SIX Swiss Exchange, Guide to the Calculation of Accrued Interest on SWXess (version 5.0.1), figure 2: a regular semi-annual period 22.10.2024 to 22.04.2025, settlement 15.01.2025: 85/182 of a half year",
+   "source": "https://www.six-group.com/dam/download/the-swiss-stock-exchange/trading/trading-provisions/clearing-and-settlement/guide-to-calculation-of-accrued-interest-on-swxess.pdf",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "value": {
+    "start": "2024-10-22",
+    "end": "2025-01-15",
+    "frequency": "semiannual",
+    "reference_start": "2024-10-22",
+    "reference_end": "2025-04-22"
+   },
+   "check": {
+    "days": 85
+   }
+  },
+  {
+   "note": "SIX guide figure 4: a short first period of annual coupons from 01.02.2023, notional period 01.07.2022 to 01.07.2023, settlement 05.05.2023: 93/365",
+   "source": "https://www.six-group.com/dam/download/the-swiss-stock-exchange/trading/trading-provisions/clearing-and-settlement/guide-to-calculation-of-accrued-interest-on-swxess.pdf",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "value": {
+    "start": "2023-02-01",
+    "end": "2023-05-05",
+    "frequency": "annual",
+    "reference_start": "2022-07-01",
+    "reference_end": "2023-07-01"
+   },
+   "check": {
+    "days": 93
    }
   }
  ]

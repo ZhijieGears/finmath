@@ -420,6 +420,250 @@
      }
     ]
    }
+  },
+  {
+   "closing_cost": "6850.00",
+   "closing_quantity": "350",
+   "issued_cost": "6850.00",
+   "issued_quantity": "550",
+   "movements": [
+    {
+     "balance_cost": "6000.00",
+     "balance_quantity": "500",
+     "cost": "3000",
+     "quantity": "200"
+    },
+    {
+     "balance_cost": "3000.00",
+     "balance_quantity": "200",
+     "cost": "3000.00",
+     "quantity": "300"
+    },
+    {
+     "balance_cost": "4700.00",
+     "balance_quantity": "300",
+     "cost": "1700",
+     "quantity": "100"
+    },
+    {
+     "balance_cost": "850.00",
+     "balance_quantity": "50",
+     "cost": "3850.00",
+     "quantity": "250"
+    },
+    {
+     "balance_cost": "6850.00",
+     "balance_quantity": "350",
+     "cost": "6000",
+     "quantity": "300"
+    }
+   ],
+   "note": "Financial Accounting (Lumen) 7.2, perpetual FIFO: 300 at 10, then 200 at 15, 100 at 17, 300 at 20 received and 300 and 250 issued: cost of goods sold 3000 + 3850 = 6850, ending inventory 6850",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/07%3A_Inventory_Valuation_Methods/7.02%3A_Inventory_Methods_for_Ending_Inventory_and_Cost_of_Goods_Sold",
+   "value": {
+    "movements": [
+     {
+      "cost": "3000",
+      "kind": "receipt",
+      "quantity": "200"
+     },
+     {
+      "kind": "issue",
+      "quantity": "300"
+     },
+     {
+      "cost": "1700",
+      "kind": "receipt",
+      "quantity": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "250"
+     },
+     {
+      "cost": "6000",
+      "kind": "receipt",
+      "quantity": "300"
+     }
+    ],
+    "opening": {
+     "cost": "3000",
+     "quantity": "300"
+    }
+   }
+  },
+  {
+   "closing_cost": "6682.50",
+   "closing_quantity": "350",
+   "issued_cost": "7017.50",
+   "issued_quantity": "550",
+   "movements": [
+    {
+     "balance_cost": "6000.00",
+     "balance_quantity": "500",
+     "cost": "3000",
+     "quantity": "200"
+    },
+    {
+     "balance_cost": "2400.00",
+     "balance_quantity": "200",
+     "cost": "3600.00",
+     "quantity": "300"
+    },
+    {
+     "balance_cost": "4100.00",
+     "balance_quantity": "300",
+     "cost": "1700",
+     "quantity": "100"
+    },
+    {
+     "balance_cost": "682.50",
+     "balance_quantity": "50",
+     "cost": "3417.50",
+     "quantity": "250"
+    },
+    {
+     "balance_cost": "6682.50",
+     "balance_quantity": "350",
+     "cost": "6000",
+     "quantity": "300"
+    }
+   ],
+   "note": "Financial Accounting (Lumen) 7.2, moving average with the unit cost in cents: 12.00, then 13.67 (250 issued at 3417.50), then 19.09; cost of goods sold 7017.50, ending inventory 6682.50",
+   "params": {
+    "method": "moving_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "unit_cost_rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/07%3A_Inventory_Valuation_Methods/7.02%3A_Inventory_Methods_for_Ending_Inventory_and_Cost_of_Goods_Sold",
+   "unit_cost": "19.09",
+   "value": {
+    "movements": [
+     {
+      "cost": "3000",
+      "kind": "receipt",
+      "quantity": "200"
+     },
+     {
+      "kind": "issue",
+      "quantity": "300"
+     },
+     {
+      "cost": "1700",
+      "kind": "receipt",
+      "quantity": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "250"
+     },
+     {
+      "cost": "6000",
+      "kind": "receipt",
+      "quantity": "300"
+     }
+    ],
+    "opening": {
+     "cost": "3000",
+     "quantity": "300"
+    }
+   }
+  },
+  {
+   "closing_cost": "5329.00",
+   "closing_quantity": "350",
+   "issued_cost": "8371.00",
+   "issued_quantity": "550",
+   "movements": [
+    {
+     "balance_cost": "6000.00",
+     "balance_quantity": "500",
+     "cost": "3000",
+     "quantity": "200"
+    },
+    {
+     "balance_cost": "1434.00",
+     "balance_quantity": "200",
+     "cost": "4566.00",
+     "quantity": "300"
+    },
+    {
+     "balance_cost": "3134.00",
+     "balance_quantity": "300",
+     "cost": "1700",
+     "quantity": "100"
+    },
+    {
+     "balance_cost": "-671.00",
+     "balance_quantity": "50",
+     "cost": "3805.00",
+     "quantity": "250"
+    },
+    {
+     "balance_cost": "5329.00",
+     "balance_quantity": "350",
+     "cost": "6000",
+     "quantity": "300"
+    }
+   ],
+   "note": "Financial Accounting (Lumen) 7.3, periodic weighted average: 13700 ÷ 900 = 15.22 a unit, 550 issued cost 8371",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "unit_cost_rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/07%3A_Inventory_Valuation_Methods/7.03%3A_Methods_Under_a_Periodic_Inventory_System",
+   "unit_cost": "15.22",
+   "value": {
+    "movements": [
+     {
+      "cost": "3000",
+      "kind": "receipt",
+      "quantity": "200"
+     },
+     {
+      "kind": "issue",
+      "quantity": "300"
+     },
+     {
+      "cost": "1700",
+      "kind": "receipt",
+      "quantity": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "250"
+     },
+     {
+      "cost": "6000",
+      "kind": "receipt",
+      "quantity": "300"
+     }
+    ],
+    "opening": {
+     "cost": "3000",
+     "quantity": "300"
+    }
+   }
   }
  ],
  "note": "Expected results from tests/make.",

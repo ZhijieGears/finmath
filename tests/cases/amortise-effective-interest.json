@@ -1,7 +1,7 @@
 {
  "cases": [
   {
-   "note": "IAS 39 implementation guidance B.26 (as IFRS 9 B5.4): bought for 1000, principal 1250, coupon 4.7% (59): the effective rate the example rounds to 10% is 9.9953%; its table rounds unrounded amounts to units (100, 104, 109, 113, 119), these are rounded to cents each year",
+   "note": "IFRS 9 implementation guidance B.26 (formerly IAS 39 IG B.26): bought for 1000, principal 1250, coupon 4.7% (59): the effective rate the example rounds to 10% is 9.9953%; its table rounds unrounded amounts to units (100, 104, 109, 113, 119), these are rounded to cents each year",
    "params": {
     "kind": "periodic",
     "rate_rounding": {
@@ -51,7 +51,7 @@
      "period": 5
     }
    ],
-   "source": "reference",
+   "source": "https://aasb.gov.au/admin/file/content105/c9/IFRS9_IG_1-22.pdf",
    "value": {
     "flows": [
      {
@@ -404,6 +404,202 @@
      {
       "amount": "10250",
       "date": "2027-03-10"
+     }
+    ]
+   }
+  },
+  {
+   "note": "IFRS 9 implementation guidance B.27, stepped interest: 1250 at 6%, 8%, 10%, 12% and 16.4% of par (75, 100, 125, 150, 205): the effective rate is 10% (published rounded to whole per cent; 10.01% to four places), interest 125, 130, 133, 134, 133",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 4
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 0
+    }
+   },
+   "rate": "0.1001",
+   "rows": [
+    {
+     "closing": "1300",
+     "flow": "75",
+     "interest": "125",
+     "opening": "1250",
+     "period": 1
+    },
+    {
+     "closing": "1330",
+     "flow": "100",
+     "interest": "130",
+     "opening": "1300",
+     "period": 2
+    },
+    {
+     "closing": "1338",
+     "flow": "125",
+     "interest": "133",
+     "opening": "1330",
+     "period": 3
+    },
+    {
+     "closing": "1322",
+     "flow": "150",
+     "interest": "134",
+     "opening": "1338",
+     "period": 4
+    },
+    {
+     "closing": "0",
+     "flow": "1455",
+     "interest": "133",
+     "opening": "1322",
+     "period": 5
+    }
+   ],
+   "source": "https://aasb.gov.au/admin/file/content105/c9/IFRS9_IG_1-22.pdf",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1250"
+     },
+     {
+      "amount": "75"
+     },
+     {
+      "amount": "100"
+     },
+     {
+      "amount": "125"
+     },
+     {
+      "amount": "150"
+     },
+     {
+      "amount": "1455"
+     }
+    ]
+   }
+  },
+  {
+   "note": "HMRC Corporate Finance Manual CFM21650 example 2: a 5-year 5% bond of 100000 bought for 95788 yields 6%: interest 5747, 5792, 5840, 5890, 5943",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 4
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 0
+    }
+   },
+   "rate": "0.0600",
+   "rows": [
+    {
+     "closing": "96535",
+     "flow": "5000",
+     "interest": "5747",
+     "opening": "95788",
+     "period": 1
+    },
+    {
+     "closing": "97327",
+     "flow": "5000",
+     "interest": "5792",
+     "opening": "96535",
+     "period": 2
+    },
+    {
+     "closing": "98167",
+     "flow": "5000",
+     "interest": "5840",
+     "opening": "97327",
+     "period": 3
+    },
+    {
+     "closing": "99057",
+     "flow": "5000",
+     "interest": "5890",
+     "opening": "98167",
+     "period": 4
+    },
+    {
+     "closing": "0",
+     "flow": "105000",
+     "interest": "5943",
+     "opening": "99057",
+     "period": 5
+    }
+   ],
+   "source": "https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm21650",
+   "value": {
+    "flows": [
+     {
+      "amount": "-95788"
+     },
+     {
+      "amount": "5000"
+     },
+     {
+      "amount": "5000"
+     },
+     {
+      "amount": "5000"
+     },
+     {
+      "amount": "5000"
+     },
+     {
+      "amount": "105000"
+     }
+    ],
+    "rate": "0.06"
+   }
+  },
+  {
+   "note": "HMRC CFM21650 example 1: a zero-coupon bond bought for 100000 and redeemed for 121000 after two years: 10%, carrying 110000 after the first year",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 4
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 0
+    }
+   },
+   "rate": "0.1000",
+   "rows": [
+    {
+     "closing": "110000",
+     "flow": "0",
+     "interest": "10000",
+     "opening": "100000",
+     "period": 1
+    },
+    {
+     "closing": "0",
+     "flow": "121000",
+     "interest": "11000",
+     "opening": "110000",
+     "period": 2
+    }
+   ],
+   "source": "https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm21650",
+   "value": {
+    "flows": [
+     {
+      "amount": "-100000"
+     },
+     {
+      "amount": "0"
+     },
+     {
+      "amount": "121000"
      }
     ]
    }

@@ -4,7 +4,7 @@
  "cases": [
   {
    "note": "中国人民银行公告〔2021〕第3号 annex, example 1: 100000 repaid with 110000 after 2 years: about 4.88%",
-   "source": "reference",
+   "source": "https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm",
    "params": {
     "method": "irr_compound",
     "frequency": "annual",
@@ -32,7 +32,7 @@
   },
   {
    "note": "example 2: 1,000,000, 240 monthly 6599.6: IRR method about 5.12%",
-   "source": "reference",
+   "source": "https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm",
    "params": {
     "method": "irr_compound",
     "frequency": "monthly",
@@ -774,7 +774,7 @@
   },
   {
    "note": "example 2, simple: about 5%",
-   "source": "reference",
+   "source": "https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm",
    "params": {
     "method": "irr_simple",
     "frequency": "monthly",
@@ -1516,7 +1516,7 @@
   },
   {
    "note": "example 3: 100000 less a 1000 service fee, 12 monthly 8833.3: IRR method about 13.58%",
-   "source": "reference",
+   "source": "https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm",
    "params": {
     "method": "irr_compound",
     "frequency": "monthly",
@@ -1574,7 +1574,7 @@
   },
   {
    "note": "example 3, simple: about 12.80%",
-   "source": "reference",
+   "source": "https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm",
    "params": {
     "method": "irr_simple",
     "frequency": "monthly",

@@ -13,7 +13,7 @@
     }
    },
    "result": "-1037.03",
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/pmt-function-0214da64-9a63-4996-bc20-214433fa6441",
    "value": {
     "due": "end",
     "periods": "10",
@@ -35,7 +35,7 @@
     }
    },
    "result": "2581.40",
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/fv-function-2eef9f44-a084-4c61-bdd8-4fe4bb1b71b3",
    "value": {
     "due": "start",
     "payment": "-200",
@@ -58,7 +58,7 @@
     }
    },
    "result": "-59777.15",
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/pv-function-23879d31-0e02-4321-be01-da16e8168cbd",
    "value": {
     "due": "end",
     "payment": "500",
@@ -80,7 +80,7 @@
     }
    },
    "result": "59.673865674",
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/nper-function-240535b5-6653-4d2d-bfcf-b6a38151d815",
    "value": {
     "due": "start",
     "future_value": "10000",
@@ -91,19 +91,19 @@
    }
   },
   {
-   "note": "Excel RATE example: RATE(4*12, -200, 8000) = 0.77% a month",
+   "note": "Excel RATE example: RATE(4*12, -200, 8000) × 12 = 9.24% a year, so 0.0077 a month",
    "params": {
     "rate_rounding": {
      "mode": "half_even",
-     "places": 9
+     "places": 4
     },
     "rounding": {
      "mode": "half_up",
      "scale": 2
     }
    },
-   "result": "0.007701472",
-   "source": "reference",
+   "result": "0.0077",
+   "source": "https://support.microsoft.com/office/rate-function-9f665657-4a7e-4bb7-a030-83fc59e748ce",
    "value": {
     "due": "end",
     "payment": "-200",
@@ -348,6 +348,162 @@
     "present_value": "100",
     "rate": "0.01",
     "solve": "payment"
+   }
+  },
+  {
+   "note": "Excel PMT example: PMT(8%/12, 10, 10000, , 1) = -1030.16, payments at the start",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "-1030.16",
+   "source": "https://support.microsoft.com/office/pmt-function-0214da64-9a63-4996-bc20-214433fa6441",
+   "value": {
+    "due": "start",
+    "periods": "10",
+    "present_value": "10000",
+    "rate": "0.006666666666666666666666666666666667",
+    "solve": "payment"
+   }
+  },
+  {
+   "note": "Excel PMT example: PMT(6%/12, 18*12, 0, 50000) = -129.08 a month to save 50000",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "-129.08",
+   "source": "https://support.microsoft.com/office/pmt-function-0214da64-9a63-4996-bc20-214433fa6441",
+   "value": {
+    "due": "end",
+    "future_value": "50000",
+    "periods": "216",
+    "rate": "0.005",
+    "solve": "payment"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(12%/12, 12, -1000) = 12682.50",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "12682.50",
+   "source": "https://support.microsoft.com/office/fv-function-2eef9f44-a084-4c61-bdd8-4fe4bb1b71b3",
+   "value": {
+    "due": "end",
+    "payment": "-1000",
+    "periods": "12",
+    "rate": "0.01",
+    "solve": "future_value"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(11%/12, 35, -2000, , 1) = 82846.25",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "82846.25",
+   "source": "https://support.microsoft.com/office/fv-function-2eef9f44-a084-4c61-bdd8-4fe4bb1b71b3",
+   "value": {
+    "due": "start",
+    "payment": "-2000",
+    "periods": "35",
+    "rate": "0.009166666666666666666666666666666667",
+    "solve": "future_value"
+   }
+  },
+  {
+   "note": "Excel FV example: FV(6%/12, 12, -100, -1000, 1) = 2301.40",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "2301.40",
+   "source": "https://support.microsoft.com/office/fv-function-2eef9f44-a084-4c61-bdd8-4fe4bb1b71b3",
+   "value": {
+    "due": "start",
+    "payment": "-100",
+    "periods": "12",
+    "present_value": "-1000",
+    "rate": "0.005",
+    "solve": "future_value"
+   }
+  },
+  {
+   "note": "Excel NPER example: NPER(12%/12, -100, -1000, 10000) = 60.0821229, payments at the end",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 7
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "60.0821229",
+   "source": "https://support.microsoft.com/office/nper-function-240535b5-6653-4d2d-bfcf-b6a38151d815",
+   "value": {
+    "due": "end",
+    "future_value": "10000",
+    "payment": "-100",
+    "present_value": "-1000",
+    "rate": "0.01",
+    "solve": "periods"
+   }
+  },
+  {
+   "note": "Excel NPER example: NPER(12%/12, -100, -1000) = -9.57859404",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "-9.57859404",
+   "source": "https://support.microsoft.com/office/nper-function-240535b5-6653-4d2d-bfcf-b6a38151d815",
+   "value": {
+    "due": "end",
+    "payment": "-100",
+    "present_value": "-1000",
+    "rate": "0.01",
+    "solve": "periods"
    }
   }
  ],

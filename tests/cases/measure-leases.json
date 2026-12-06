@@ -2,7 +2,7 @@
  "cases": [
   {
    "liability": "405391",
-   "note": "IFRS 16 illustrative example 13: 10 years, 50000 a year in advance, 5%, initial direct costs 20000, incentive 5000: liability after the first payment 355391, right-of-use asset 420391, first year's interest 17770 and depreciation 42039",
+   "note": "IFRS 16 illustrative example 13: 10 years, 50000 a year in advance, 5%, initial direct costs 20000, incentive 5000: liability after the first payment 355391, right-of-use asset 420391, first year's interest 17770 and depreciation 42039; later interest 16158, 14466 and 8865 (the example rounds only for display, so year 5's 10823 differs from per-year rounding by 1)",
    "params": {
     "rounding": {
      "mode": "half_up",
@@ -103,7 +103,7 @@
      "right_of_use": "0"
     }
    ],
-   "source": "reference",
+   "source": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16-ie.html",
    "value": {
     "commencement": "2026-01-01",
     "frequency": "annual",
@@ -800,6 +800,240 @@
     "periods": 3,
     "rate": "0.05",
     "rate_basis": "nominal",
+    "timing": "arrears"
+   }
+  },
+  {
+   "liability": "405391",
+   "note": "IFRS 16 illustrative example 14A: the same 10-year lease, 50000 a year in advance at 5%, without initial direct costs or incentives: liability 355391 after the first payment (interest 17770), right-of-use asset 405391",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 0
+    },
+    "standard": "ifrs16"
+   },
+   "right_of_use": "405391",
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "depreciation": "40539",
+     "interest": "17770",
+     "liability": "373161",
+     "payment": "50000",
+     "period": 1,
+     "right_of_use": "364852"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "40539",
+     "interest": "16158",
+     "liability": "339319",
+     "payment": "50000",
+     "period": 2,
+     "right_of_use": "324313"
+    },
+    {
+     "date": "2028-01-01",
+     "depreciation": "40539",
+     "interest": "14466",
+     "liability": "303785",
+     "payment": "50000",
+     "period": 3,
+     "right_of_use": "283774"
+    },
+    {
+     "date": "2029-01-01",
+     "depreciation": "40539",
+     "interest": "12689",
+     "liability": "266474",
+     "payment": "50000",
+     "period": 4,
+     "right_of_use": "243235"
+    },
+    {
+     "date": "2030-01-01",
+     "depreciation": "40539",
+     "interest": "10824",
+     "liability": "227298",
+     "payment": "50000",
+     "period": 5,
+     "right_of_use": "202696"
+    },
+    {
+     "date": "2031-01-01",
+     "depreciation": "40539",
+     "interest": "8865",
+     "liability": "186163",
+     "payment": "50000",
+     "period": 6,
+     "right_of_use": "162157"
+    },
+    {
+     "date": "2032-01-01",
+     "depreciation": "40539",
+     "interest": "6808",
+     "liability": "142971",
+     "payment": "50000",
+     "period": 7,
+     "right_of_use": "121618"
+    },
+    {
+     "date": "2033-01-01",
+     "depreciation": "40539",
+     "interest": "4649",
+     "liability": "97620",
+     "payment": "50000",
+     "period": 8,
+     "right_of_use": "81079"
+    },
+    {
+     "date": "2034-01-01",
+     "depreciation": "40539",
+     "interest": "2381",
+     "liability": "50001",
+     "payment": "50000",
+     "period": 9,
+     "right_of_use": "40540"
+    },
+    {
+     "date": "2035-01-01",
+     "depreciation": "40540",
+     "interest": "-1",
+     "liability": "0",
+     "payment": "50000",
+     "period": 10,
+     "right_of_use": "0"
+    }
+   ],
+   "source": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16-ie.html",
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "payments": [
+     "50000"
+    ],
+    "periods": 10,
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "rou_periods": 10,
+    "timing": "advance"
+   }
+  },
+  {
+   "liability": "736009",
+   "note": "IFRS 16 illustrative example 16: 10 years at 100000 a year in arrears, 6%: the liability is 346511 at the start of year 7",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 0
+    },
+    "standard": "ifrs16"
+   },
+   "right_of_use": "736009",
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "depreciation": "73601",
+     "interest": "44161",
+     "liability": "680170",
+     "payment": "100000",
+     "period": 1,
+     "right_of_use": "662408"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "73601",
+     "interest": "40810",
+     "liability": "620980",
+     "payment": "100000",
+     "period": 2,
+     "right_of_use": "588807"
+    },
+    {
+     "date": "2028-01-01",
+     "depreciation": "73601",
+     "interest": "37259",
+     "liability": "558239",
+     "payment": "100000",
+     "period": 3,
+     "right_of_use": "515206"
+    },
+    {
+     "date": "2029-01-01",
+     "depreciation": "73601",
+     "interest": "33494",
+     "liability": "491733",
+     "payment": "100000",
+     "period": 4,
+     "right_of_use": "441605"
+    },
+    {
+     "date": "2030-01-01",
+     "depreciation": "73601",
+     "interest": "29504",
+     "liability": "421237",
+     "payment": "100000",
+     "period": 5,
+     "right_of_use": "368004"
+    },
+    {
+     "date": "2031-01-01",
+     "depreciation": "73601",
+     "interest": "25274",
+     "liability": "346511",
+     "payment": "100000",
+     "period": 6,
+     "right_of_use": "294403"
+    },
+    {
+     "date": "2032-01-01",
+     "depreciation": "73601",
+     "interest": "20791",
+     "liability": "267302",
+     "payment": "100000",
+     "period": 7,
+     "right_of_use": "220802"
+    },
+    {
+     "date": "2033-01-01",
+     "depreciation": "73601",
+     "interest": "16038",
+     "liability": "183340",
+     "payment": "100000",
+     "period": 8,
+     "right_of_use": "147201"
+    },
+    {
+     "date": "2034-01-01",
+     "depreciation": "73601",
+     "interest": "11000",
+     "liability": "94340",
+     "payment": "100000",
+     "period": 9,
+     "right_of_use": "73600"
+    },
+    {
+     "date": "2035-01-01",
+     "depreciation": "73600",
+     "interest": "5660",
+     "liability": "0",
+     "payment": "100000",
+     "period": 10,
+     "right_of_use": "0"
+    }
+   ],
+   "source": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs16-ie.html",
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "payments": [
+     "100000"
+    ],
+    "periods": 10,
+    "rate": "0.06",
+    "rate_basis": "nominal",
+    "rou_periods": 10,
     "timing": "arrears"
    }
   }

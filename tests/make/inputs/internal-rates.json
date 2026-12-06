@@ -4,7 +4,7 @@
  "cases": [
   {
    "note": "Microsoft Excel IRR example: -70000 then 12000, 15000, 18000, 21000: -2.1%",
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/irr-function-64925eaa-9988-495b-b290-3ad0c163c1bc",
    "params": {
     "kind": "periodic",
     "rate_rounding": {
@@ -37,7 +37,7 @@
   },
   {
    "note": "Excel IRR example with a fifth year of 26000: 8.7%",
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/irr-function-64925eaa-9988-495b-b290-3ad0c163c1bc",
    "params": {
     "kind": "periodic",
     "rate_rounding": {
@@ -335,6 +335,72 @@
       "amount": "2"
      }
     ]
+   }
+  },
+  {
+   "note": "Excel IRR example: IRR(-70000, 12000, 15000) = -44.4% after two years",
+   "source": "https://support.microsoft.com/office/irr-function-64925eaa-9988-495b-b290-3ad0c163c1bc",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "places": 3,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-70000"
+     },
+     {
+      "amount": "12000"
+     },
+     {
+      "amount": "15000"
+     }
+    ]
+   },
+   "check": {
+    "rate": "-0.444"
+   }
+  },
+  {
+   "note": "Excel XIRR example to the published 37.34%",
+   "source": "https://support.microsoft.com/office/xirr-function-de1242ec-6477-445b-b11b-a303ad9adc9d",
+   "params": {
+    "kind": "dated",
+    "day_count": "act_365_fixed",
+    "rate_rounding": {
+     "places": 4,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "date": "2008-01-01",
+      "amount": "-10000"
+     },
+     {
+      "date": "2008-03-01",
+      "amount": "2750"
+     },
+     {
+      "date": "2008-10-30",
+      "amount": "4250"
+     },
+     {
+      "date": "2009-02-15",
+      "amount": "3250"
+     },
+     {
+      "date": "2009-04-01",
+      "amount": "2750"
+     }
+    ]
+   },
+   "check": {
+    "rate": "0.3734"
    }
   }
  ]

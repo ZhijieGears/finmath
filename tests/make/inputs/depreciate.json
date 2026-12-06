@@ -4,7 +4,7 @@
  "cases": [
   {
    "note": "Microsoft Excel SLN example: SLN(30000, 7500, 10) = 2250 a year; by year from January",
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/sln-function-cdb666e5-c1c6-40a7-806a-e695edc2f1c8",
    "params": {
     "rounding": {
      "scale": 2,
@@ -29,7 +29,7 @@
   },
   {
    "note": "Excel DDB example: DDB(2400, 300, 10, 1) = 480, year 2 = 384; double declining by year, the last year to salvage",
-   "source": "reference",
+   "source": "https://support.microsoft.com/office/ddb-function-519a7a37-8772-4c96-85c0-ed2c209717a5",
    "params": {
     "rounding": {
      "scale": 2,
@@ -56,8 +56,8 @@
    }
   },
   {
-   "note": "Excel SYD example: SYD(30000, 7500, 10, 1) = 4090.91, year 10 = 409.09; each month is rounded to cents (340.91), so the year adds to 4090.92",
-   "source": "reference",
+   "note": "Excel SYD example: SYD(30000, 7500, 10, 1) = 4090.91, year 10 = 409.09; by year from January",
+   "source": "https://support.microsoft.com/office/syd-function-069f8106-b60b-4ca2-98e0-2a0f206bdb27",
    "params": {
     "rounding": {
      "scale": 2,
@@ -76,6 +76,10 @@
      "kind": "sum_of_years_digits",
      "life_months": 120
     }
+   },
+   "check": {
+    "rows.0.depreciation": "4090.91",
+    "rows.9.depreciation": "409.09"
    }
   },
   {
@@ -648,6 +652,34 @@
      "salvage": "0",
      "start_rule": "next_month"
     }
+   }
+  },
+  {
+   "note": "Excel DDB example: DDB(2400, 300, 10, 2, 1.5) = 306, the second year at a factor of 1.5",
+   "source": "https://support.microsoft.com/office/ddb-function-519a7a37-8772-4c96-85c0-ed2c209717a5",
+   "params": {
+    "rounding": {
+     "scale": 2,
+     "mode": "half_up"
+    },
+    "group": "year",
+    "fiscal_year_end_month": 12
+   },
+   "value": {
+    "cost": "2400",
+    "start": "2025-12-10",
+    "method": {
+     "kind": "declining_balance",
+     "life_months": 120,
+     "salvage": "300",
+     "factor": "1.5",
+     "switch_to_straight_line": false,
+     "start_rule": "next_month"
+    }
+   },
+   "check": {
+    "rows.0.depreciation": "360.00",
+    "rows.1.depreciation": "306.00"
    }
   }
  ]

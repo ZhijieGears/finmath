@@ -711,6 +711,214 @@
     ],
     "to": "2026-04-30"
    }
+  },
+  {
+   "capitalised": [],
+   "interest": "11.50",
+   "note": "gov.uk statutory interest on a commercial debt: 1000 at 8.5% (8% + a 0.5% base rate) is 85 a year, 85 ÷ 365 = 0.23 a day, 11.50 after 50 days",
+   "params": {
+    "day_count": "act_365_fixed",
+    "round": "day",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "segments": [
+    {
+     "balance": "1000",
+     "days": 50,
+     "from": "2026-03-01",
+     "interest": "11.50",
+     "rate": "0.085",
+     "to": "2026-04-20"
+    }
+   ],
+   "source": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/charging-interest-commercial-debt",
+   "value": {
+    "balances": [
+     {
+      "amount": "1000",
+      "from": "2026-03-01"
+     }
+    ],
+    "from": "2026-03-01",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.085"
+     }
+    ],
+    "to": "2026-04-20"
+   }
+  },
+  {
+   "capitalised": [],
+   "interest": "55.31",
+   "note": "Agencia Tributaria, Manual práctico de Renta 2023, interés de demora on the 2022 deduction of 1356: 01-07-2023 to 31-12-2023 (184 days ÷ 365) and 01-01-2024 to 01-07-2024 (183 days ÷ 366, both ends counted) at 4.0625%: 27.77 + 27.54 = 55.31",
+   "params": {
+    "day_count": "act_act_isda",
+    "round": "segment",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "segments": [
+    {
+     "balance": "1356",
+     "days": 184,
+     "from": "2023-07-01",
+     "interest": "27.77",
+     "rate": "0.040625",
+     "to": "2024-01-01"
+    },
+    {
+     "balance": "1356",
+     "days": 183,
+     "from": "2024-01-01",
+     "interest": "27.54",
+     "rate": "0.040625",
+     "to": "2024-07-02"
+    }
+   ],
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2023/c18-cuota-liquida-resultante-autoliquidacion/incremento-cuotas-liquidas-estatal-autonomica/calculo-intereses-demora/ejemplo-calculo-intereses-demora-deducciones-indebidas.html",
+   "value": {
+    "balances": [
+     {
+      "amount": "1356",
+      "from": "2023-07-01"
+     }
+    ],
+    "from": "2023-07-01",
+    "rates": [
+     {
+      "from": "2023-01-01",
+      "rate": "0.040625"
+     }
+    ],
+    "to": "2024-07-02"
+   }
+  },
+  {
+   "capitalised": [],
+   "interest": "310.94",
+   "note": "Agencia Tributaria, Manual práctico de Renta 2023, interés de demora on the 2014 deduction of 900 from 01-07-2015 to 01-07-2024, each year's rate (4.375% in 2015, 3.75% 2016–2022, 4.0625% from 2023) on its days ÷ the days of that year: 310.94",
+   "params": {
+    "day_count": "act_act_isda",
+    "round": "segment",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "segments": [
+    {
+     "balance": "900",
+     "days": 184,
+     "from": "2015-07-01",
+     "interest": "19.85",
+     "rate": "0.04375",
+     "to": "2016-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 366,
+     "from": "2016-01-01",
+     "interest": "33.75",
+     "rate": "0.0375",
+     "to": "2017-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 365,
+     "from": "2017-01-01",
+     "interest": "33.75",
+     "rate": "0.0375",
+     "to": "2018-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 365,
+     "from": "2018-01-01",
+     "interest": "33.75",
+     "rate": "0.0375",
+     "to": "2019-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 365,
+     "from": "2019-01-01",
+     "interest": "33.75",
+     "rate": "0.0375",
+     "to": "2020-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 366,
+     "from": "2020-01-01",
+     "interest": "33.75",
+     "rate": "0.0375",
+     "to": "2021-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 365,
+     "from": "2021-01-01",
+     "interest": "33.75",
+     "rate": "0.0375",
+     "to": "2022-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 365,
+     "from": "2022-01-01",
+     "interest": "33.75",
+     "rate": "0.0375",
+     "to": "2023-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 365,
+     "from": "2023-01-01",
+     "interest": "36.56",
+     "rate": "0.040625",
+     "to": "2024-01-01"
+    },
+    {
+     "balance": "900",
+     "days": 183,
+     "from": "2024-01-01",
+     "interest": "18.28",
+     "rate": "0.040625",
+     "to": "2024-07-02"
+    }
+   ],
+   "source": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2023/c18-cuota-liquida-resultante-autoliquidacion/incremento-cuotas-liquidas-estatal-autonomica/calculo-intereses-demora/ejemplo-calculo-intereses-demora-deducciones-indebidas.html",
+   "value": {
+    "balances": [
+     {
+      "amount": "900",
+      "from": "2015-07-01"
+     }
+    ],
+    "from": "2015-07-01",
+    "rates": [
+     {
+      "from": "2015-01-01",
+      "rate": "0.04375"
+     },
+     {
+      "from": "2016-01-01",
+      "rate": "0.0375"
+     },
+     {
+      "from": "2023-01-01",
+      "rate": "0.040625"
+     }
+    ],
+    "to": "2024-07-02"
+   }
   }
  ],
  "note": "Expected results from tests/make; penalty uplifts and capitalisation are the cases' parameters, as the contract leaves them to the caller.",

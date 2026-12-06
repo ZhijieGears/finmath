@@ -1,15 +1,15 @@
 {
  "cases": [
   {
-   "note": "Microsoft Excel EFFECT example: EFFECT(5.25%, 4) = 0.053543",
+   "note": "Microsoft Excel EFFECT example: EFFECT(5.25%, 4) = 0.0535427",
    "params": {
     "rate_rounding": {
      "mode": "half_even",
-     "places": 6
+     "places": 7
     }
    },
-   "rate": "0.053543",
-   "source": "reference",
+   "rate": "0.0535427",
+   "source": "https://support.microsoft.com/office/effect-function-910d4e4c-79e2-4009-95e6-507e04f11bc4",
    "value": {
     "from": {
      "kind": "nominal",
@@ -22,15 +22,15 @@
    }
   },
   {
-   "note": "Excel NOMINAL example: NOMINAL(5.3543%, 4) = 0.0525",
+   "note": "Excel NOMINAL example: NOMINAL(5.3543%, 4) = 0.05250032",
    "params": {
     "rate_rounding": {
      "mode": "half_even",
-     "places": 6
+     "places": 8
     }
    },
-   "rate": "0.052500",
-   "source": "reference",
+   "rate": "0.05250032",
+   "source": "https://support.microsoft.com/office/nominal-function-7f1ae29b-6b92-435e-b950-ad8b190ddd2b",
    "value": {
     "from": {
      "kind": "effective"
@@ -248,6 +248,27 @@
     "rate": "0.05",
     "to": {
      "kind": "term"
+    }
+   }
+  },
+  {
+   "note": "LibreOffice Calc help, financial functions part three: EFFECT(9.75%; 4) = 10.11%",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 4
+    }
+   },
+   "rate": "0.1011",
+   "source": "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060103.html",
+   "value": {
+    "from": {
+     "kind": "nominal",
+     "periods": 4
+    },
+    "rate": "0.0975",
+    "to": {
+     "kind": "effective"
     }
    }
   }

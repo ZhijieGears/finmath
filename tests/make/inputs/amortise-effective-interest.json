@@ -3,8 +3,8 @@
  "note": "Expected results from tests/make; IAS 39 IG B.26 asserts its table.",
  "cases": [
   {
-   "note": "IAS 39 implementation guidance B.26 (as IFRS 9 B5.4): bought for 1000, principal 1250, coupon 4.7% (59): the effective rate the example rounds to 10% is 9.9953%; its table rounds unrounded amounts to units (100, 104, 109, 113, 119), these are rounded to cents each year",
-   "source": "reference",
+   "note": "IFRS 9 implementation guidance B.26 (formerly IAS 39 IG B.26): bought for 1000, principal 1250, coupon 4.7% (59): the effective rate the example rounds to 10% is 9.9953%; its table rounds unrounded amounts to units (100, 104, 109, 113, 119), these are rounded to cents each year",
+   "source": "https://aasb.gov.au/admin/file/content105/c9/IFRS9_IG_1-22.pdf",
    "params": {
     "kind": "periodic",
     "rounding": {
@@ -257,6 +257,130 @@
       "amount": "10250"
      }
     ]
+   }
+  },
+  {
+   "note": "IFRS 9 implementation guidance B.27, stepped interest: 1250 at 6%, 8%, 10%, 12% and 16.4% of par (75, 100, 125, 150, 205): the effective rate is 10% (published rounded to whole per cent; 10.01% to four places), interest 125, 130, 133, 134, 133",
+   "source": "https://aasb.gov.au/admin/file/content105/c9/IFRS9_IG_1-22.pdf",
+   "params": {
+    "kind": "periodic",
+    "rounding": {
+     "scale": 0,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 4,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-1250"
+     },
+     {
+      "amount": "75"
+     },
+     {
+      "amount": "100"
+     },
+     {
+      "amount": "125"
+     },
+     {
+      "amount": "150"
+     },
+     {
+      "amount": "1455"
+     }
+    ]
+   },
+   "check": {
+    "rows.0.interest": "125",
+    "rows.1.interest": "130",
+    "rows.2.interest": "133",
+    "rows.3.interest": "134",
+    "rows.4.interest": "133",
+    "rows.3.closing": "1322"
+   }
+  },
+  {
+   "note": "HMRC Corporate Finance Manual CFM21650 example 2: a 5-year 5% bond of 100000 bought for 95788 yields 6%: interest 5747, 5792, 5840, 5890, 5943",
+   "source": "https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm21650",
+   "params": {
+    "kind": "periodic",
+    "rounding": {
+     "scale": 0,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 4,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-95788"
+     },
+     {
+      "amount": "5000"
+     },
+     {
+      "amount": "5000"
+     },
+     {
+      "amount": "5000"
+     },
+     {
+      "amount": "5000"
+     },
+     {
+      "amount": "105000"
+     }
+    ],
+    "rate": "0.06"
+   },
+   "check": {
+    "rows.0.interest": "5747",
+    "rows.1.interest": "5792",
+    "rows.2.interest": "5840",
+    "rows.3.interest": "5890",
+    "rows.4.interest": "5943",
+    "rows.0.closing": "96535"
+   }
+  },
+  {
+   "note": "HMRC CFM21650 example 1: a zero-coupon bond bought for 100000 and redeemed for 121000 after two years: 10%, carrying 110000 after the first year",
+   "source": "https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm21650",
+   "params": {
+    "kind": "periodic",
+    "rounding": {
+     "scale": 0,
+     "mode": "half_up"
+    },
+    "rate_rounding": {
+     "places": 4,
+     "mode": "half_even"
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-100000"
+     },
+     {
+      "amount": "0"
+     },
+     {
+      "amount": "121000"
+     }
+    ]
+   },
+   "check": {
+    "rate": "0.1000",
+    "rows.0.interest": "10000",
+    "rows.0.closing": "110000"
    }
   }
  ]

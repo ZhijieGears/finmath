@@ -2171,7 +2171,7 @@
      "rate": "0.05"
     }
    ],
-   "source": "reference",
+   "source": "https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm",
    "total_interest": "583885.9",
    "total_payment": "1583885.9",
    "value": {
@@ -6600,6 +6600,571 @@
      }
     ],
     "start": "2026-02-01"
+   }
+  },
+  {
+   "note": "中国人民银行公告〔2021〕第3号 annex, example 1: 100000 for 2 years repaid with 110000 at maturity (5% a year, interest not compounded)",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "0.00",
+     "date": "2028-01-01",
+     "interest": "10000.00",
+     "payment": "110000.00",
+     "period": 1,
+     "principal": "100000.00",
+     "rate": "0.05"
+    }
+   ],
+   "source": "https://www.gov.cn/zhengce/zhengceku/2021-03/31/content_5597156.htm",
+   "total_interest": "10000.00",
+   "total_payment": "110000.00",
+   "value": {
+    "frequency": "annual",
+    "interest": "periodic",
+    "method": "bullet",
+    "periods": 2,
+    "principal": "100000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "instalment": "1037.03",
+   "note": "Microsoft Excel PMT example: PMT(8%/12, 10, 10000) = -1037.03 as a 10-month schedule",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "9029.64",
+     "date": "2026-02-15",
+     "interest": "66.67",
+     "payment": "1037.03",
+     "period": 1,
+     "principal": "970.36",
+     "rate": "0.08"
+    },
+    {
+     "balance": "8052.81",
+     "date": "2026-03-15",
+     "interest": "60.20",
+     "payment": "1037.03",
+     "period": 2,
+     "principal": "976.83",
+     "rate": "0.08"
+    },
+    {
+     "balance": "7069.47",
+     "date": "2026-04-15",
+     "interest": "53.69",
+     "payment": "1037.03",
+     "period": 3,
+     "principal": "983.34",
+     "rate": "0.08"
+    },
+    {
+     "balance": "6079.57",
+     "date": "2026-05-15",
+     "interest": "47.13",
+     "payment": "1037.03",
+     "period": 4,
+     "principal": "989.90",
+     "rate": "0.08"
+    },
+    {
+     "balance": "5083.07",
+     "date": "2026-06-15",
+     "interest": "40.53",
+     "payment": "1037.03",
+     "period": 5,
+     "principal": "996.50",
+     "rate": "0.08"
+    },
+    {
+     "balance": "4079.93",
+     "date": "2026-07-15",
+     "interest": "33.89",
+     "payment": "1037.03",
+     "period": 6,
+     "principal": "1003.14",
+     "rate": "0.08"
+    },
+    {
+     "balance": "3070.10",
+     "date": "2026-08-15",
+     "interest": "27.20",
+     "payment": "1037.03",
+     "period": 7,
+     "principal": "1009.83",
+     "rate": "0.08"
+    },
+    {
+     "balance": "2053.54",
+     "date": "2026-09-15",
+     "interest": "20.47",
+     "payment": "1037.03",
+     "period": 8,
+     "principal": "1016.56",
+     "rate": "0.08"
+    },
+    {
+     "balance": "1030.20",
+     "date": "2026-10-15",
+     "interest": "13.69",
+     "payment": "1037.03",
+     "period": 9,
+     "principal": "1023.34",
+     "rate": "0.08"
+    },
+    {
+     "balance": "0.00",
+     "date": "2026-11-15",
+     "interest": "6.87",
+     "payment": "1037.07",
+     "period": 10,
+     "principal": "1030.20",
+     "rate": "0.08"
+    }
+   ],
+   "source": "https://support.microsoft.com/office/pmt-function-0214da64-9a63-4996-bc20-214433fa6441",
+   "total_interest": "370.34",
+   "total_payment": "10370.34",
+   "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
+    "method": "annuity",
+    "periods": 10,
+    "principal": "10000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.08"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "instalment": "258.14",
+   "note": "Microsoft Excel IPMT example: IPMT(10%/12, 1, 3*12, 8000) = -66.67, the first month's interest of a 3-year monthly loan",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "7808.53",
+     "date": "2026-02-15",
+     "interest": "66.67",
+     "payment": "258.14",
+     "period": 1,
+     "principal": "191.47",
+     "rate": "0.1"
+    },
+    {
+     "balance": "7615.46",
+     "date": "2026-03-15",
+     "interest": "65.07",
+     "payment": "258.14",
+     "period": 2,
+     "principal": "193.07",
+     "rate": "0.1"
+    },
+    {
+     "balance": "7420.78",
+     "date": "2026-04-15",
+     "interest": "63.46",
+     "payment": "258.14",
+     "period": 3,
+     "principal": "194.68",
+     "rate": "0.1"
+    },
+    {
+     "balance": "7224.48",
+     "date": "2026-05-15",
+     "interest": "61.84",
+     "payment": "258.14",
+     "period": 4,
+     "principal": "196.30",
+     "rate": "0.1"
+    },
+    {
+     "balance": "7026.54",
+     "date": "2026-06-15",
+     "interest": "60.20",
+     "payment": "258.14",
+     "period": 5,
+     "principal": "197.94",
+     "rate": "0.1"
+    },
+    {
+     "balance": "6826.95",
+     "date": "2026-07-15",
+     "interest": "58.55",
+     "payment": "258.14",
+     "period": 6,
+     "principal": "199.59",
+     "rate": "0.1"
+    },
+    {
+     "balance": "6625.70",
+     "date": "2026-08-15",
+     "interest": "56.89",
+     "payment": "258.14",
+     "period": 7,
+     "principal": "201.25",
+     "rate": "0.1"
+    },
+    {
+     "balance": "6422.77",
+     "date": "2026-09-15",
+     "interest": "55.21",
+     "payment": "258.14",
+     "period": 8,
+     "principal": "202.93",
+     "rate": "0.1"
+    },
+    {
+     "balance": "6218.15",
+     "date": "2026-10-15",
+     "interest": "53.52",
+     "payment": "258.14",
+     "period": 9,
+     "principal": "204.62",
+     "rate": "0.1"
+    },
+    {
+     "balance": "6011.83",
+     "date": "2026-11-15",
+     "interest": "51.82",
+     "payment": "258.14",
+     "period": 10,
+     "principal": "206.32",
+     "rate": "0.1"
+    },
+    {
+     "balance": "5803.79",
+     "date": "2026-12-15",
+     "interest": "50.10",
+     "payment": "258.14",
+     "period": 11,
+     "principal": "208.04",
+     "rate": "0.1"
+    },
+    {
+     "balance": "5594.01",
+     "date": "2027-01-15",
+     "interest": "48.36",
+     "payment": "258.14",
+     "period": 12,
+     "principal": "209.78",
+     "rate": "0.1"
+    },
+    {
+     "balance": "5382.49",
+     "date": "2027-02-15",
+     "interest": "46.62",
+     "payment": "258.14",
+     "period": 13,
+     "principal": "211.52",
+     "rate": "0.1"
+    },
+    {
+     "balance": "5169.20",
+     "date": "2027-03-15",
+     "interest": "44.85",
+     "payment": "258.14",
+     "period": 14,
+     "principal": "213.29",
+     "rate": "0.1"
+    },
+    {
+     "balance": "4954.14",
+     "date": "2027-04-15",
+     "interest": "43.08",
+     "payment": "258.14",
+     "period": 15,
+     "principal": "215.06",
+     "rate": "0.1"
+    },
+    {
+     "balance": "4737.28",
+     "date": "2027-05-15",
+     "interest": "41.28",
+     "payment": "258.14",
+     "period": 16,
+     "principal": "216.86",
+     "rate": "0.1"
+    },
+    {
+     "balance": "4518.62",
+     "date": "2027-06-15",
+     "interest": "39.48",
+     "payment": "258.14",
+     "period": 17,
+     "principal": "218.66",
+     "rate": "0.1"
+    },
+    {
+     "balance": "4298.14",
+     "date": "2027-07-15",
+     "interest": "37.66",
+     "payment": "258.14",
+     "period": 18,
+     "principal": "220.48",
+     "rate": "0.1"
+    },
+    {
+     "balance": "4075.82",
+     "date": "2027-08-15",
+     "interest": "35.82",
+     "payment": "258.14",
+     "period": 19,
+     "principal": "222.32",
+     "rate": "0.1"
+    },
+    {
+     "balance": "3851.65",
+     "date": "2027-09-15",
+     "interest": "33.97",
+     "payment": "258.14",
+     "period": 20,
+     "principal": "224.17",
+     "rate": "0.1"
+    },
+    {
+     "balance": "3625.61",
+     "date": "2027-10-15",
+     "interest": "32.10",
+     "payment": "258.14",
+     "period": 21,
+     "principal": "226.04",
+     "rate": "0.1"
+    },
+    {
+     "balance": "3397.68",
+     "date": "2027-11-15",
+     "interest": "30.21",
+     "payment": "258.14",
+     "period": 22,
+     "principal": "227.93",
+     "rate": "0.1"
+    },
+    {
+     "balance": "3167.85",
+     "date": "2027-12-15",
+     "interest": "28.31",
+     "payment": "258.14",
+     "period": 23,
+     "principal": "229.83",
+     "rate": "0.1"
+    },
+    {
+     "balance": "2936.11",
+     "date": "2028-01-15",
+     "interest": "26.40",
+     "payment": "258.14",
+     "period": 24,
+     "principal": "231.74",
+     "rate": "0.1"
+    },
+    {
+     "balance": "2702.44",
+     "date": "2028-02-15",
+     "interest": "24.47",
+     "payment": "258.14",
+     "period": 25,
+     "principal": "233.67",
+     "rate": "0.1"
+    },
+    {
+     "balance": "2466.82",
+     "date": "2028-03-15",
+     "interest": "22.52",
+     "payment": "258.14",
+     "period": 26,
+     "principal": "235.62",
+     "rate": "0.1"
+    },
+    {
+     "balance": "2229.24",
+     "date": "2028-04-15",
+     "interest": "20.56",
+     "payment": "258.14",
+     "period": 27,
+     "principal": "237.58",
+     "rate": "0.1"
+    },
+    {
+     "balance": "1989.68",
+     "date": "2028-05-15",
+     "interest": "18.58",
+     "payment": "258.14",
+     "period": 28,
+     "principal": "239.56",
+     "rate": "0.1"
+    },
+    {
+     "balance": "1748.12",
+     "date": "2028-06-15",
+     "interest": "16.58",
+     "payment": "258.14",
+     "period": 29,
+     "principal": "241.56",
+     "rate": "0.1"
+    },
+    {
+     "balance": "1504.55",
+     "date": "2028-07-15",
+     "interest": "14.57",
+     "payment": "258.14",
+     "period": 30,
+     "principal": "243.57",
+     "rate": "0.1"
+    },
+    {
+     "balance": "1258.95",
+     "date": "2028-08-15",
+     "interest": "12.54",
+     "payment": "258.14",
+     "period": 31,
+     "principal": "245.60",
+     "rate": "0.1"
+    },
+    {
+     "balance": "1011.30",
+     "date": "2028-09-15",
+     "interest": "10.49",
+     "payment": "258.14",
+     "period": 32,
+     "principal": "247.65",
+     "rate": "0.1"
+    },
+    {
+     "balance": "761.59",
+     "date": "2028-10-15",
+     "interest": "8.43",
+     "payment": "258.14",
+     "period": 33,
+     "principal": "249.71",
+     "rate": "0.1"
+    },
+    {
+     "balance": "509.80",
+     "date": "2028-11-15",
+     "interest": "6.35",
+     "payment": "258.14",
+     "period": 34,
+     "principal": "251.79",
+     "rate": "0.1"
+    },
+    {
+     "balance": "255.91",
+     "date": "2028-12-15",
+     "interest": "4.25",
+     "payment": "258.14",
+     "period": 35,
+     "principal": "253.89",
+     "rate": "0.1"
+    },
+    {
+     "balance": "0.00",
+     "date": "2029-01-15",
+     "interest": "2.13",
+     "payment": "258.04",
+     "period": 36,
+     "principal": "255.91",
+     "rate": "0.1"
+    }
+   ],
+   "source": "https://support.microsoft.com/office/ipmt-function-5cce0ad6-8402-4a41-8d29-61a0b054cb6f",
+   "total_interest": "1292.94",
+   "total_payment": "9292.94",
+   "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
+    "method": "annuity",
+    "periods": 36,
+    "principal": "8000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.10"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "instalment": "3216.92",
+   "note": "Microsoft Excel IPMT example: IPMT(10%, 3, 3, 8000) = -292.45, the last year's interest of a 3-year yearly loan",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "balance": "5583.08",
+     "date": "2027-01-15",
+     "interest": "800.00",
+     "payment": "3216.92",
+     "period": 1,
+     "principal": "2416.92",
+     "rate": "0.1"
+    },
+    {
+     "balance": "2924.47",
+     "date": "2028-01-15",
+     "interest": "558.31",
+     "payment": "3216.92",
+     "period": 2,
+     "principal": "2658.61",
+     "rate": "0.1"
+    },
+    {
+     "balance": "0.00",
+     "date": "2029-01-15",
+     "interest": "292.45",
+     "payment": "3216.92",
+     "period": 3,
+     "principal": "2924.47",
+     "rate": "0.1"
+    }
+   ],
+   "source": "https://support.microsoft.com/office/ipmt-function-5cce0ad6-8402-4a41-8d29-61a0b054cb6f",
+   "total_interest": "1650.76",
+   "total_payment": "9650.76",
+   "value": {
+    "frequency": "annual",
+    "interest": "periodic",
+    "method": "annuity",
+    "periods": 3,
+    "principal": "8000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.10"
+     }
+    ],
+    "start": "2026-01-15"
    }
   }
  ],
