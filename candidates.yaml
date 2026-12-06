@@ -24,44 +24,12 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: go-financial 按未舍入的 PPMT 逐期舍入、利息 = 月供 − 本金，与人民银行公告的算法（利息按舍入后的余额算）不同，16 个用例只过 1 个；rust_finprim 的算法与公告相同但只支持整期、无按日计息与不规则首期；numpy-financial 只给单期 IPMT/PPMT 公式，不出带舍入的计划}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: razorpay/go-financial
-      project: https://github.com/razorpay/go-financial
-      version: v1.1.0
-      lang: go
-      license: MIT
-      fit: {extras: flat 利率的摊还表；按日计息频率, released: '2021-12-27', commits: 0, license_use: project, deploy: 进程内，纯 Go；依赖 shopspring/decimal v1.6.0 与 go-echarts（画图）, vulns: none}
-      roles: [measured]
-    - name: rust_finprim
-      project: https://github.com/daneski13/rust-finprim
-      version: 0.5.1
-      lang: rust
-      license: MIT
-      fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}
-      roles: [measured, reference]
-    - name: numpy-financial
-      project: https://github.com/numpy/numpy-financial
-      version: 1.1.0
-      lang: python
-      license: BSD-3-Clause
-      fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}
-      why: 只有 float64 的单期 ipmt、ppmt 公式，不出舍入后的还款计划；复利与货币时间价值部分测它
-    - name: Apache Fineract
-      project: https://github.com/apache/fineract
-      version: 1.16.1
-      lang: java
-      license: Apache-2.0
-      fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}
-      why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库
-    - name: '@formulajs/formulajs'
-      project: https://github.com/formulajs/formulajs
-      version: 4.6.1
-      lang: javascript
-      license: MIT
-      fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}
-      why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: razorpay/go-financial, project: 'https://github.com/razorpay/go-financial', version: v1.1.0, lang: go, license: MIT, fit: {extras: flat 利率的摊还表；按日计息频率, released: '2021-12-27', commits: 0, license_use: project, deploy: 进程内，纯 Go；依赖 shopspring/decimal v1.6.0 与 go-echarts（画图）, vulns: none}, roles: [measured]}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [measured, reference]}
+    - {name: numpy-financial, project: 'https://github.com/numpy/numpy-financial', version: 1.1.0, lang: python, license: BSD-3-Clause, fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}, why: 只有 float64 的单期 ipmt、ppmt 公式，不出舍入后的还款计划；复利与货币时间价值部分测它}
+    - {name: Apache Fineract, project: 'https://github.com/apache/fineract', version: 1.16.1, lang: java, license: Apache-2.0, fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}, why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库}
+    - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
   - part: 等额本金、先息后本与到期一次还本
     status: 进行中
     note: buildSchedules 的 equal_principal（每期本金 = 本金 ÷ 期数按 rounding 舍入，末期还清）、interest_only（先息后本）与 bullet（到期一次还本付息，各期利息不复利、加总后舍入一次）。比较：build-schedules.json 里这三种方法、一个利率的用例。
@@ -85,16 +53,8 @@ functions:
     no_reference: 能出等额本金、先息后本计划的只有 Apache Fineract（Java 核心银行服务端，要 JVM 与数据库），Go、Rust、Python、JavaScript 的库都只有等额本息；正确性由按人民银行公告与 Orden EHA/2899/2011 手算的用例守住
     rewrite: {condition: cheap, why: 没有可调用的库；公式是本金均分与逐期计息，代价很低}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: Apache Fineract
-      project: https://github.com/apache/fineract
-      version: 1.16.1
-      lang: java
-      license: Apache-2.0
-      fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}
-      why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: Apache Fineract, project: 'https://github.com/apache/fineract', version: 1.16.1, lang: java, license: Apache-2.0, fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}, why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库}
   - part: 浮动利率
     status: 进行中
     note: buildSchedules 的多段利率（rates 按生效日）：利率变动后从当期起按剩余期数重算月供（等额本息）或只改利息（等额本金）；rate_change split_days 时变动所在期按天数拆开。比较：build-schedules.json 里多个利率的用例。
@@ -119,16 +79,8 @@ functions:
     no_reference: 按生效日分段换利率、重算月供的只有 Apache Fineract（Java 服务端）；各语言的库只接受一个利率；正确性由手算用例守住
     rewrite: {condition: cheap, why: 没有可调用的库；在等额本息的逐期计算上按日期换利率，代价很低}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: Apache Fineract
-      project: https://github.com/apache/fineract
-      version: 1.16.1
-      lang: java
-      license: Apache-2.0
-      fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}
-      why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: Apache Fineract, project: 'https://github.com/apache/fineract', version: 1.16.1, lang: java, license: Apache-2.0, fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}, why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库}
   - part: 复利与货币时间价值
     status: 进行中
     note: solveTimeValues：FV、PV、PMT、NPER、RATE 的同一方程（OpenFormula 1.2 第 2 部分 6.12 的符号约定），期数可为小数，RATE 有多解时报 several_rates。比较：tests/cases/solve-time-values.json（Excel 文档的示例与边界）。
@@ -150,86 +102,18 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: 库都要整数期数（go-financial、go-finance、rust_finprim）或用 float64，RATE 不报多解与无解（同号现金流时 go-financial 与 go-finance 给出 −1.58 之类的数），契约要的精确小数与问题报告都没有}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: razorpay/go-financial
-      project: https://github.com/razorpay/go-financial
-      version: v1.1.0
-      lang: go
-      license: MIT
-      fit: {extras: flat 利率的摊还表；按日计息频率, released: '2021-12-27', commits: 0, license_use: project, deploy: 进程内，纯 Go；依赖 shopspring/decimal v1.6.0 与 go-echarts（画图）, vulns: none}
-      roles: [measured]
-    - name: alpeb/go-finance
-      project: https://github.com/alpeb/go-finance
-      version: v0.0.0-20261001223842-f58acb7292b7
-      lang: go
-      license: MPL-2.0
-      fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}
-      roles: [measured]
-    - name: numpy-financial
-      project: https://github.com/numpy/numpy-financial
-      version: 1.1.0
-      lang: python
-      license: BSD-3-Clause
-      fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}
-      roles: [measured, reference]
-    - name: pyxirr
-      project: https://github.com/Anexen/pyxirr
-      version: 0.10.8
-      lang: python
-      license: Unlicense
-      fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}
-      roles: [measured]
-    - name: rust_finprim
-      project: https://github.com/daneski13/rust-finprim
-      version: 0.5.1
-      lang: rust
-      license: MIT
-      fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}
-      roles: [measured]
-    - name: financial
-      project: https://github.com/raymon1/financial
-      version: 1.1.5
-      lang: rust
-      license: MIT OR Apache-2.0
-      fit: {extras: none, released: '2023-02-17', commits: 0, license_use: project, deploy: Rust crate；float64, vulns: none}
-      why: 2023-02 以后没有发布与提交；float64 的 numpy-financial 函数移植（fv、pv、pmt、nper、rate、irr、xirr、npv），函数集合在已测的 numpy-financial 与 rust_finprim 之内
-    - name: '@formulajs/formulajs'
-      project: https://github.com/formulajs/formulajs
-      version: 4.6.1
-      lang: javascript
-      license: MIT
-      fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}
-      why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js
-    - name: LibreOffice Calc
-      project: https://github.com/LibreOffice/core
-      version: 26.8.3
-      lang: c++
-      license: MPL-2.0
-      fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}
-      why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算
-    - name: ExcelFinancialFunctions
-      project: https://github.com/fsprojects/ExcelFinancialFunctions
-      version: 3.2.0
-      lang: f#
-      license: Apache-2.0
-      fit: {extras: Excel 的全部财务函数（含 ACCRINT、COUP*、ODD*）, released: '2022-05-11', commits: 0, license_use: project, deploy: 要 .NET 运行时, vulns: none}
-      why: 只作对照：要 .NET 运行时，2022-05 以后没有发布与提交；与 Excel 逐个对照的函数集合与已测的 numpy-financial、pyxirr 相同
-    - name: orcaman/financial
-      project: https://github.com/orcaman/financial
-      lang: go
-      license: MIT
-      version: v0.0.0-20170609140216-df2314868660
-      fit: {extras: none, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}
-      why: 2017-06 以后没有提交；float64 的 numpy financial 函数子集（fv、pv、pmt、nper、irr、npv），覆盖不出已测的 go-financial 与 numpy-financial
-    - name: hyperjiang/finance
-      project: https://github.com/hyperjiang/finance
-      lang: go
-      license: MIT
-      version: v1.1.0
-      fit: {extras: none, released: '2020-08-01', commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}
-      why: 0 star，2020-08 以后没有提交；只有 float64 的 PMT、IPMT、PPMT、FV、PV，覆盖不出已测的 go-financial
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: razorpay/go-financial, project: 'https://github.com/razorpay/go-financial', version: v1.1.0, lang: go, license: MIT, fit: {extras: flat 利率的摊还表；按日计息频率, released: '2021-12-27', commits: 0, license_use: project, deploy: 进程内，纯 Go；依赖 shopspring/decimal v1.6.0 与 go-echarts（画图）, vulns: none}, roles: [measured]}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured]}
+    - {name: numpy-financial, project: 'https://github.com/numpy/numpy-financial', version: 1.1.0, lang: python, license: BSD-3-Clause, fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}, roles: [measured, reference]}
+    - {name: pyxirr, project: 'https://github.com/Anexen/pyxirr', version: 0.10.8, lang: python, license: Unlicense, fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}, roles: [measured]}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [measured]}
+    - {name: financial, project: 'https://github.com/raymon1/financial', version: 1.1.5, lang: rust, license: MIT OR Apache-2.0, fit: {extras: none, released: '2023-02-17', commits: 0, license_use: project, deploy: Rust crate；float64, vulns: none}, why: 2023-02 以后没有发布与提交；float64 的 numpy-financial 函数移植（fv、pv、pmt、nper、rate、irr、xirr、npv），函数集合在已测的 numpy-financial 与 rust_finprim 之内}
+    - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
+    - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
+    - {name: ExcelFinancialFunctions, project: 'https://github.com/fsprojects/ExcelFinancialFunctions', version: 3.2.0, lang: f#, license: Apache-2.0, fit: {extras: Excel 的全部财务函数（含 ACCRINT、COUP*、ODD*）, released: '2022-05-11', commits: 0, license_use: project, deploy: 要 .NET 运行时, vulns: none}, why: 只作对照：要 .NET 运行时，2022-05 以后没有发布与提交；与 Excel 逐个对照的函数集合与已测的 numpy-financial、pyxirr 相同}
+    - {name: orcaman/financial, project: 'https://github.com/orcaman/financial', lang: go, license: MIT, version: v0.0.0-20170609140216-df2314868660, fit: {extras: none, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, why: 2017-06 以后没有提交；float64 的 numpy financial 函数子集（fv、pv、pmt、nper、irr、npv），覆盖不出已测的 go-financial 与 numpy-financial}
+    - {name: hyperjiang/finance, project: 'https://github.com/hyperjiang/finance', lang: go, license: MIT, version: v1.1.0, fit: {extras: none, released: '2020-08-01', commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, why: 0 star，2020-08 以后没有提交；只有 float64 的 PMT、IPMT、PPMT、FV、PV，覆盖不出已测的 go-financial}
   - part: 罚息与计息
     status: 进行中
     note: accrueInterest：在余额、利率与复利日处分段，每段 余额 × 利率 × 计息天数，按段、按日或总额舍入；罚息上浮是请求里的利率（银发〔2003〕251号第三条允许 30%–50%），复利（结息日并入本金）按 capitalise。比较：tests/cases/accrue-interest.json。
@@ -252,23 +136,9 @@ functions:
     no_reference: 分段罚息与复利只有 Apache Fineract（Java 服务端）实现；QuantLib 只给单张息票的应计利息，不按余额与利率变动分段、不并本金；计息天数部分已用 QuantLib 1.44 对照，这里的正确性由手算用例守住
     rewrite: {condition: cheap, why: 没有可调用的库；分段乘加与计息天数（复用计息天数部分），代价很低}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: Apache Fineract
-      project: https://github.com/apache/fineract
-      version: 1.16.1
-      lang: java
-      license: Apache-2.0
-      fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}
-      why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库
-    - name: QuantLib
-      project: https://github.com/lballabio/QuantLib
-      version: '1.44'
-      lang: c++
-      license: BSD-3-Clause
-      fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}
-      why: 只有单张息票的应计（accruedAmount），不能按余额、利率与复利日分段；它的计息天数在计息天数部分作参照
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: Apache Fineract, project: 'https://github.com/apache/fineract', version: 1.16.1, lang: java, license: Apache-2.0, fit: {extras: 贷款产品、逾期罚息费用、利息重算、提前还款, released: '2026-10-26', commits: 3666, license_use: project, deploy: Java 核心银行服务端，要 JVM 与数据库, vulns: none}, why: 只作对照：还款计划与罚息是一整套核心银行服务端（贷款产品、数据库、JVM）的一部分，不是能单独调用的库}
+    - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, why: 只有单张息票的应计（accruedAmount），不能按余额、利率与复利日分段；它的计息天数在计息天数部分作参照}
   计息天数规则（ACT/360 等）:
   - part: 计息天数
     status: 进行中
@@ -292,51 +162,13 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: Go 只有 go-finance 的电子表格五种基础（44 个用例过 6 个，没有 ISDA、ICMA、AFB、ACT/365L、Bus/252）；QuantLib 全但只能子进程跑 C++，且没有 ACT/365L，年数是 float64}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: alpeb/go-finance
-      project: https://github.com/alpeb/go-finance
-      version: v0.0.0-20261001223842-f58acb7292b7
-      lang: go
-      license: MPL-2.0
-      fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}
-      roles: [measured]
-    - name: QuantLib
-      project: https://github.com/lballabio/QuantLib
-      version: '1.44'
-      lang: c++
-      license: BSD-3-Clause
-      fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}
-      roles: [measured, reference]
-    - name: OpenGamma Strata
-      project: https://github.com/tradingtechnologies/Strata
-      version: 2.12.78
-      lang: java
-      license: Apache-2.0
-      fit: {extras: 日历、利率曲线与衍生品定价, released: '2026-10-21', commits: 56, license_use: project, deploy: 要 JVM（Java 25），只能服务；Gear 不运行 JVM, vulns: none}
-      why: 只作对照：计息天数规则全（含 ACT/365L、ACT/ACT ICMA 与 AFB、30E/360 ISDA、Bus/252），但要 JVM；同样全的 QuantLib 1.44 已作参照并测量
-    - name: FinancePy
-      project: https://github.com/FinancePy-Org/FinancePy
-      version: 1.1.2
-      lang: python
-      license: GPL-3.0-or-later
-      fit: {extras: 债券、利率与衍生品定价, released: '2026-08-21', commits: 609, license_use: none, deploy: CPython 与 NumPy、Numba, vulns: none}
-      why: GPL-3.0，不能放进项目也不能当蓝本；计息天数与 QuantLib 1.44 同一组且 QuantLib 已测
-    - name: isda_daycounters
-      project: https://github.com/miradulo/isda_daycounters
-      version: b2789c5f78f7（git）
-      lang: python
-      license: none
-      fit: {extras: none, released: none, commits: 0, license_use: none, deploy: CPython, vulns: none}
-      why: 没有许可证，2018-10 以后没有提交；只有几种计息天数，QuantLib 全覆盖
-    - name: '@formulajs/formulajs'
-      project: https://github.com/formulajs/formulajs
-      version: 4.6.1
-      lang: javascript
-      license: MIT
-      fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}
-      why: 只有 YEARFRAC 的五种电子表格基础与 DAYS360，与已测的 go-finance 同一组
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured]}
+    - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, roles: [measured, reference]}
+    - {name: OpenGamma Strata, project: 'https://github.com/tradingtechnologies/Strata', version: 2.12.78, lang: java, license: Apache-2.0, fit: {extras: 日历、利率曲线与衍生品定价, released: '2026-10-21', commits: 56, license_use: project, deploy: 要 JVM（Java 25），只能服务；Gear 不运行 JVM, vulns: none}, why: 只作对照：计息天数规则全（含 ACT/365L、ACT/ACT ICMA 与 AFB、30E/360 ISDA、Bus/252），但要 JVM；同样全的 QuantLib 1.44 已作参照并测量}
+    - {name: FinancePy, project: 'https://github.com/FinancePy-Org/FinancePy', version: 1.1.2, lang: python, license: GPL-3.0-or-later, fit: {extras: 债券、利率与衍生品定价, released: '2026-08-21', commits: 609, license_use: none, deploy: CPython 与 NumPy、Numba, vulns: none}, why: GPL-3.0，不能放进项目也不能当蓝本；计息天数与 QuantLib 1.44 同一组且 QuantLib 已测}
+    - {name: isda_daycounters, project: 'https://github.com/miradulo/isda_daycounters', version: b2789c5f78f7（git）, lang: python, license: none, fit: {extras: none, released: none, commits: 0, license_use: none, deploy: CPython, vulns: none}, why: 没有许可证，2018-10 以后没有提交；只有几种计息天数，QuantLib 全覆盖}
+    - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 只有 YEARFRAC 的五种电子表格基础与 DAYS360，与已测的 go-finance 同一组}
   利率换算：IRR、APR、年化:
   - part: IRR 与 XIRR
     status: 进行中
@@ -359,93 +191,19 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: 所有候选都是从一个猜测值起的牛顿法：多根时只给一个、无根时给出发散值或 NaN，不报几个根；float64 只能保证约 15 位；契约要正确舍入与多解报告}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: alpeb/go-finance
-      project: https://github.com/alpeb/go-finance
-      version: v0.0.0-20261001223842-f58acb7292b7
-      lang: go
-      license: MPL-2.0
-      fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}
-      roles: [measured]
-    - name: goinvest/fin
-      project: https://github.com/goinvest/fin
-      version: v0.9.0
-      lang: go
-      license: MIT
-      fit: {extras: MIRR、回收期、财务比率, released: '2023-02-22', commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}
-      roles: [measured]
-    - name: cskr/go-xirr
-      project: https://github.com/cskr/go-xirr
-      version: v1.0.2
-      lang: go
-      license: ISC
-      fit: {extras: none, released: '2021-11-14', commits: 0, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}
-      roles: [measured]
-    - name: numpy-financial
-      project: https://github.com/numpy/numpy-financial
-      version: 1.1.0
-      lang: python
-      license: BSD-3-Clause
-      fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}
-      roles: [measured]
-    - name: pyxirr
-      project: https://github.com/Anexen/pyxirr
-      version: 0.10.8
-      lang: python
-      license: Unlicense
-      fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}
-      roles: [measured, reference]
-    - name: rust_finprim
-      project: https://github.com/daneski13/rust-finprim
-      version: 0.5.1
-      lang: rust
-      license: MIT
-      fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}
-      roles: [measured]
-    - name: ChizhovVadim/xirr
-      project: https://github.com/ChizhovVadim/xirr
-      version: v0.0.0-20240813085045-33e4a07db0c9
-      lang: go
-      license: MIT
-      fit: {extras: Arsagera 收益率, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}
-      why: rate.go 的 YearsBetween 用 天数 ÷ 365.25 算年，不是电子表格 XIRR 的 ÷ 365，也不是契约里的任何一种计息天数规则，结果与用例对不上
-    - name: xirr
-      project: https://github.com/cskr/xirr
-      version: 0.4.0
-      lang: rust
-      license: Apache-2.0
-      fit: {extras: none, released: '2026-11-22', commits: 1, license_use: project, deploy: Rust crate；float64, vulns: none}
-      why: 与已测的 cskr/go-xirr v1.0.2 同一作者、同一算法（先从 0.1 起牛顿法，失败再从 −0.99 到 0.99 逐个试），只有 ACT/365；Rust 的 XIRR 已测 rust_finprim
-    - name: financial
-      project: https://github.com/raymon1/financial
-      version: 1.1.5
-      lang: rust
-      license: MIT OR Apache-2.0
-      fit: {extras: none, released: '2023-02-17', commits: 0, license_use: project, deploy: Rust crate；float64, vulns: none}
-      why: 2023-02 以后没有发布与提交；float64 的 numpy-financial 函数移植（fv、pv、pmt、nper、rate、irr、xirr、npv），函数集合在已测的 numpy-financial 与 rust_finprim 之内
-    - name: '@formulajs/formulajs'
-      project: https://github.com/formulajs/formulajs
-      version: 4.6.1
-      lang: javascript
-      license: MIT
-      fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}
-      why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js
-    - name: LibreOffice Calc
-      project: https://github.com/LibreOffice/core
-      version: 26.8.3
-      lang: c++
-      license: MPL-2.0
-      fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}
-      why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算
-    - name: ExcelFinancialFunctions
-      project: https://github.com/fsprojects/ExcelFinancialFunctions
-      version: 3.2.0
-      lang: f#
-      license: Apache-2.0
-      fit: {extras: Excel 的全部财务函数（含 ACCRINT、COUP*、ODD*）, released: '2022-05-11', commits: 0, license_use: project, deploy: 要 .NET 运行时, vulns: none}
-      why: 只作对照：要 .NET 运行时，2022-05 以后没有发布与提交；与 Excel 逐个对照的函数集合与已测的 numpy-financial、pyxirr 相同
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured]}
+    - {name: goinvest/fin, project: 'https://github.com/goinvest/fin', version: v0.9.0, lang: go, license: MIT, fit: {extras: MIRR、回收期、财务比率, released: '2023-02-22', commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, roles: [measured]}
+    - {name: cskr/go-xirr, project: 'https://github.com/cskr/go-xirr', version: v1.0.2, lang: go, license: ISC, fit: {extras: none, released: '2021-11-14', commits: 0, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured]}
+    - {name: numpy-financial, project: 'https://github.com/numpy/numpy-financial', version: 1.1.0, lang: python, license: BSD-3-Clause, fit: {extras: mirr、npv；数组批量计算, released: '2026-09-15', commits: 32, license_use: project, deploy: 子进程或服务：CPython 与 NumPy；float64, vulns: none}, roles: [measured]}
+    - {name: pyxirr, project: 'https://github.com/Anexen/pyxirr', version: 0.10.8, lang: python, license: Unlicense, fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}, roles: [measured, reference]}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [measured]}
+    - {name: ChizhovVadim/xirr, project: 'https://github.com/ChizhovVadim/xirr', version: v0.0.0-20240813085045-33e4a07db0c9, lang: go, license: MIT, fit: {extras: Arsagera 收益率, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go；float64, vulns: none}, why: rate.go 的 YearsBetween 用 天数 ÷ 365.25 算年，不是电子表格 XIRR 的 ÷ 365，也不是契约里的任何一种计息天数规则，结果与用例对不上}
+    - {name: xirr, project: 'https://github.com/cskr/xirr', version: 0.4.0, lang: rust, license: Apache-2.0, fit: {extras: none, released: '2026-11-22', commits: 1, license_use: project, deploy: Rust crate；float64, vulns: none}, why: 与已测的 cskr/go-xirr v1.0.2 同一作者、同一算法（先从 0.1 起牛顿法，失败再从 −0.99 到 0.99 逐个试），只有 ACT/365；Rust 的 XIRR 已测 rust_finprim}
+    - {name: financial, project: 'https://github.com/raymon1/financial', version: 1.1.5, lang: rust, license: MIT OR Apache-2.0, fit: {extras: none, released: '2023-02-17', commits: 0, license_use: project, deploy: Rust crate；float64, vulns: none}, why: 2023-02 以后没有发布与提交；float64 的 numpy-financial 函数移植（fv、pv、pmt、nper、rate、irr、xirr、npv），函数集合在已测的 numpy-financial 与 rust_finprim 之内}
+    - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
+    - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
+    - {name: ExcelFinancialFunctions, project: 'https://github.com/fsprojects/ExcelFinancialFunctions', version: 3.2.0, lang: f#, license: Apache-2.0, fit: {extras: Excel 的全部财务函数（含 ACCRINT、COUP*、ODD*）, released: '2022-05-11', commits: 0, license_use: project, deploy: 要 .NET 运行时, vulns: none}, why: 只作对照：要 .NET 运行时，2022-05 以后没有发布与提交；与 Excel 逐个对照的函数集合与已测的 numpy-financial、pyxirr 相同}
   - part: APR 与年化利率
     status: 进行中
     note: annualPercentageRates：eu_ccd（Directive 2008/48/EC annex I，2026-11-20 起 Directive (EU) 2023/2225 annex III，按 applicable_on 选版本，结果写明版本；时间单位按 time_unit）与 irr_compound、irr_simple（中国人民银行公告〔2021〕第3号的年化利率）。比较：tests/cases/annual-percentage-rates.json（公告附件的示例）。
@@ -469,30 +227,10 @@ functions:
     no_reference: 没有库实现消费信贷指令的 APR 时间单位（月按 30.41666 天、周按 1/52 年）或人民银行公告的年化方法；pyxirr、go-finance 只有 ACT/365 的 XIRR，已在 IRR 与 XIRR 部分作参照；这里的正确性由公告与指令示例手算的用例守住
     rewrite: {condition: flawed, why: 没有候选实现指令规定的时间单位与版本选择；方程求解复用 IRR 部分}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: pyxirr
-      project: https://github.com/Anexen/pyxirr
-      version: 0.10.8
-      lang: python
-      license: Unlicense
-      fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}
-      why: 只有 ACT/365F 等日计数的 XIRR，没有指令的月、周时间单位与版本；已在 IRR 与 XIRR 部分测量
-    - name: alpeb/go-finance
-      project: https://github.com/alpeb/go-finance
-      version: v0.0.0-20261001223842-f58acb7292b7
-      lang: go
-      license: MPL-2.0
-      fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}
-      why: 只有 ACT/365 的 XIRR；已在 IRR 与 XIRR 部分测量
-    - name: rust_finprim
-      project: https://github.com/daneski13/rust-finprim
-      version: 0.5.1
-      lang: rust
-      license: MIT
-      fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}
-      why: 只有 APR 与 EAR 的名义—实际换算与 ACT/365 的 XIRR；已在 IRR 与 XIRR、利率换算部分测量
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: pyxirr, project: 'https://github.com/Anexen/pyxirr', version: 0.10.8, lang: python, license: Unlicense, fit: {extras: xnpv、mirr、多种 XIRR 计息天数（ACT/360、ACT/ACT ISDA、NL/365 等）、pandas 输入, released: '2025-11-03', commits: 0, license_use: project, deploy: 子进程或服务：CPython 与 Rust 写的扩展模块（wheel）；float64, vulns: none}, why: 只有 ACT/365F 等日计数的 XIRR，没有指令的月、周时间单位与版本；已在 IRR 与 XIRR 部分测量}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, why: 只有 ACT/365 的 XIRR；已在 IRR 与 XIRR 部分测量}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, why: 只有 APR 与 EAR 的名义—实际换算与 ACT/365 的 XIRR；已在 IRR 与 XIRR、利率换算部分测量}
   - part: 利率换算
     status: 进行中
     note: convertRates：实际、名义（每年 m 次）、期利率、连续复利、单利（按年数）与一段期间的利率之间按增长倍数换算。比较：tests/cases/convert-rates.json（Excel EFFECT、NOMINAL 示例）。
@@ -513,44 +251,12 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: go-finance 与 rust_finprim 只有名义—实际（11 个用例过 2 个）；QuantLib 的 InterestRate 覆盖较全但只能子进程跑 C++、float64}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: alpeb/go-finance
-      project: https://github.com/alpeb/go-finance
-      version: v0.0.0-20261001223842-f58acb7292b7
-      lang: go
-      license: MPL-2.0
-      fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}
-      roles: [measured]
-    - name: QuantLib
-      project: https://github.com/lballabio/QuantLib
-      version: '1.44'
-      lang: c++
-      license: BSD-3-Clause
-      fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}
-      roles: [measured, reference]
-    - name: rust_finprim
-      project: https://github.com/daneski13/rust-finprim
-      version: 0.5.1
-      lang: rust
-      license: MIT
-      fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}
-      roles: [measured]
-    - name: '@formulajs/formulajs'
-      project: https://github.com/formulajs/formulajs
-      version: 4.6.1
-      lang: javascript
-      license: MIT
-      fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}
-      why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js
-    - name: LibreOffice Calc
-      project: https://github.com/LibreOffice/core
-      version: 26.8.3
-      lang: c++
-      license: MPL-2.0
-      fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}
-      why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured]}
+    - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, roles: [measured, reference]}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, roles: [measured]}
+    - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
+    - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
   折旧与摊销：直线、加速、税会差异:
   - part: 直线法与工作量法
     status: 进行中
@@ -574,37 +280,11 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: 库只给整年金额（go-finance 9 个用例过 1 个），没有按月、按日起始与会计年度}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: alpeb/go-finance
-      project: https://github.com/alpeb/go-finance
-      version: v0.0.0-20261001223842-f58acb7292b7
-      lang: go
-      license: MPL-2.0
-      fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}
-      roles: [measured, reference]
-    - name: rust_finprim
-      project: https://github.com/daneski13/rust-finprim
-      version: 0.5.1
-      lang: rust
-      license: MIT
-      fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}
-      why: sln 只出整年的计划，没有按月、按日起始与工作量法；等额本息与 IRR 部分测它
-    - name: '@formulajs/formulajs'
-      project: https://github.com/formulajs/formulajs
-      version: 4.6.1
-      lang: javascript
-      license: MIT
-      fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}
-      why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js
-    - name: LibreOffice Calc
-      project: https://github.com/LibreOffice/core
-      version: 26.8.3
-      lang: c++
-      license: MPL-2.0
-      fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}
-      why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured, reference]}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, why: sln 只出整年的计划，没有按月、按日起始与工作量法；等额本息与 IRR 部分测它}
+    - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
+    - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
   - part: 加速折旧
     status: 进行中
     note: depreciate 的 double_declining_cn（企业会计准则第4号应用指南，最后两年平均）、declining_balance_es（Ley 27/2014 artículo 12.1.b 的系数与 11% 下限）、declining_balance（可切换直线，电子表格 VDB）、sum_of_years_digits（可递增，números dígitos）；有规则的方法按资产开始日选版本并在结果里写明。比较：depreciate.json 里这些方法的用例（Excel DDB、SYD 示例与准则示例）。
@@ -627,37 +307,11 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: flawed, why: 没有候选有中国的最后两年平均或西班牙的系数与 11% 下限；go-finance 只有递减的年数总和（13 个用例过 1 个），没有按月拆分}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: alpeb/go-finance
-      project: https://github.com/alpeb/go-finance
-      version: v0.0.0-20261001223842-f58acb7292b7
-      lang: go
-      license: MPL-2.0
-      fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}
-      roles: [measured, reference]
-    - name: rust_finprim
-      project: https://github.com/daneski13/rust-finprim
-      version: 0.5.1
-      lang: rust
-      license: MIT
-      fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}
-      why: db 与 syd 只出整年计划，没有中国与西班牙的规则、没有按月拆分
-    - name: '@formulajs/formulajs'
-      project: https://github.com/formulajs/formulajs
-      version: 4.6.1
-      lang: javascript
-      license: MIT
-      fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}
-      why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js
-    - name: LibreOffice Calc
-      project: https://github.com/LibreOffice/core
-      version: 26.8.3
-      lang: c++
-      license: MPL-2.0
-      fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}
-      why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, roles: [measured, reference]}
+    - {name: rust_finprim, project: 'https://github.com/daneski13/rust-finprim', version: 0.5.1, lang: rust, license: MIT, fit: {extras: MIRR、XMIRR、MACRS、累进税、现值导数, released: '2026-07-30', commits: 0, license_use: project, deploy: Rust crate，可选 rust_decimal；Gear 里要 wasm 或子进程, vulns: none}, why: db 与 syd 只出整年计划，没有中国与西班牙的规则、没有按月拆分}
+    - {name: '@formulajs/formulajs', project: 'https://github.com/formulajs/formulajs', version: 4.6.1, lang: javascript, license: MIT, fit: {extras: 电子表格的其余函数（统计、文本、日期）, released: '2026-07-28', commits: 24, license_use: project, deploy: 要 Node.js 运行时，只能子进程或服务；float64, vulns: none}, why: 同一套电子表格公式（PMT、FV、PV、NPER、RATE、IRR、XIRR、NOMINAL、EFFECT、SLN、DDB、SYD、YEARFRAC），float64；已测的 numpy-financial、pyxirr 实现同一组公式，它没有它们之外的覆盖，Gear 里又只能子进程跑 Node.js}
+    - {name: LibreOffice Calc, project: 'https://github.com/LibreOffice/core', version: 26.8.3, lang: c++, license: MPL-2.0, fit: {extras: 整套电子表格, released: '2026-11-11', commits: 10666, license_use: project, deploy: 整套办公软件，只能子进程（headless）, vulns: none}, why: 只作对照：OpenFormula 1.2 第 2 部分的函数行为与 Microsoft Excel 的函数文档是用例的出处；要启动整套办公软件才能算}
   - part: 税会差异
     status: 进行中
     note: compareDepreciation：同一资产按会计与税法两种方法按会计年度比，给出差额、累计暂时性差异与递延税（税率由请求给）。比较：tests/cases/compare-depreciation.json。
@@ -674,9 +328,7 @@ functions:
     no_reference: 没有找到计算折旧税会差异的库或可单独运行的项目（ERP 里是报表功能）；正确性由两种方法各自的用例与手算的差额守住
     rewrite: {condition: cheap, why: 没有候选；在两份折旧计划上按年相减、累加，代价很低}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
   存货计价：先进先出、加权平均:
   - part: 先进先出
     status: 进行中
@@ -700,30 +352,10 @@ functions:
     no_reference: 先进先出只在 ERP 与记账软件里（ERPNext、Odoo、beancount），都依赖各自的框架、数据库或整本账，不能对单笔流水单独调用；正确性由准则示例与手算用例守住
     rewrite: {condition: cheap, why: 没有可单独调用的库；按批次队列冲减，代价很低}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: ERPNext
-      project: https://github.com/frappe/erpnext
-      version: v16.62.0
-      lang: python
-      license: GPL-3.0
-      fit: {extras: 库存、批次与序列号、多仓库, released: '2026-12-02', commits: 15893, license_use: none, deploy: Frappe 框架与 MariaDB 的整套应用, vulns: none}
-      why: GPL-3.0，库存计价（stock_ledger 的先进先出与移动平均）是 Frappe 应用里依赖数据库的一部分，不能单独调用
-    - name: Odoo stock_account
-      project: https://github.com/odoo/odoo
-      version: '20.0'
-      lang: python
-      license: LGPL-3.0
-      fit: {extras: 库存会计、落地成本, released: '2026-12-05', commits: 17223, license_use: blueprint, deploy: Odoo 服务端与 PostgreSQL 的整套应用, vulns: none}
-      why: 先进先出与平均成本（AVCO）是 Odoo 服务端里依赖 ORM 与 PostgreSQL 的模块，不能单独调用
-    - name: beancount
-      project: https://github.com/beancount/beancount
-      version: 3.2.3
-      lang: python
-      license: GPL-2.0
-      fit: {extras: 复式记账、批次（lot）与多币种, released: '2026-05-05', commits: 46, license_use: none, deploy: CPython；先解析整本账, vulns: none}
-      why: GPL-2.0；booking 方法只在解析好的整本账上按批次冲减，有 FIFO、LIFO、HIFO，没有平均成本（AVERAGE 在 v3 未实现）
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: ERPNext, project: 'https://github.com/frappe/erpnext', version: v16.62.0, lang: python, license: GPL-3.0, fit: {extras: 库存、批次与序列号、多仓库, released: '2026-12-02', commits: 15893, license_use: none, deploy: Frappe 框架与 MariaDB 的整套应用, vulns: none}, why: GPL-3.0，库存计价（stock_ledger 的先进先出与移动平均）是 Frappe 应用里依赖数据库的一部分，不能单独调用}
+    - {name: Odoo stock_account, project: 'https://github.com/odoo/odoo', version: '20.0', lang: python, license: LGPL-3.0, fit: {extras: 库存会计、落地成本, released: '2026-12-05', commits: 17223, license_use: blueprint, deploy: Odoo 服务端与 PostgreSQL 的整套应用, vulns: none}, why: 先进先出与平均成本（AVCO）是 Odoo 服务端里依赖 ORM 与 PostgreSQL 的模块，不能单独调用}
+    - {name: beancount, project: 'https://github.com/beancount/beancount', version: 3.2.3, lang: python, license: GPL-2.0, fit: {extras: 复式记账、批次（lot）与多币种, released: '2026-05-05', commits: 46, license_use: none, deploy: CPython；先解析整本账, vulns: none}, why: GPL-2.0；booking 方法只在解析好的整本账上按批次冲减，有 FIFO、LIFO、HIFO，没有平均成本（AVERAGE 在 v3 未实现）}
   - part: 加权平均
     status: 进行中
     note: costInventory 的 moving_average（每次收货后重算单价）与 periodic_average（月末一次加权，发出按平均单价、期末倒挤），unit_cost_rounding 可选单价舍入。比较：cost-inventory.json 里这两种方法的用例。
@@ -746,30 +378,10 @@ functions:
     no_reference: 加权平均只在 ERP 里（ERPNext 的 moving average、Odoo 的 AVCO），依赖框架与数据库；beancount 没有平均成本；正确性由手算用例守住
     rewrite: {condition: cheap, why: 没有可单独调用的库；累计数量与金额相除，代价很低}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: ERPNext
-      project: https://github.com/frappe/erpnext
-      version: v16.62.0
-      lang: python
-      license: GPL-3.0
-      fit: {extras: 库存、批次与序列号、多仓库, released: '2026-12-02', commits: 15893, license_use: none, deploy: Frappe 框架与 MariaDB 的整套应用, vulns: none}
-      why: GPL-3.0，库存计价（stock_ledger 的先进先出与移动平均）是 Frappe 应用里依赖数据库的一部分，不能单独调用
-    - name: Odoo stock_account
-      project: https://github.com/odoo/odoo
-      version: '20.0'
-      lang: python
-      license: LGPL-3.0
-      fit: {extras: 库存会计、落地成本, released: '2026-12-05', commits: 17223, license_use: blueprint, deploy: Odoo 服务端与 PostgreSQL 的整套应用, vulns: none}
-      why: 先进先出与平均成本（AVCO）是 Odoo 服务端里依赖 ORM 与 PostgreSQL 的模块，不能单独调用
-    - name: beancount
-      project: https://github.com/beancount/beancount
-      version: 3.2.3
-      lang: python
-      license: GPL-2.0
-      fit: {extras: 复式记账、批次（lot）与多币种, released: '2026-05-05', commits: 46, license_use: none, deploy: CPython；先解析整本账, vulns: none}
-      why: 没有平均成本的 booking 方法（AVERAGE 在 v3 未实现），GPL-2.0
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: ERPNext, project: 'https://github.com/frappe/erpnext', version: v16.62.0, lang: python, license: GPL-3.0, fit: {extras: 库存、批次与序列号、多仓库, released: '2026-12-02', commits: 15893, license_use: none, deploy: Frappe 框架与 MariaDB 的整套应用, vulns: none}, why: GPL-3.0，库存计价（stock_ledger 的先进先出与移动平均）是 Frappe 应用里依赖数据库的一部分，不能单独调用}
+    - {name: Odoo stock_account, project: 'https://github.com/odoo/odoo', version: '20.0', lang: python, license: LGPL-3.0, fit: {extras: 库存会计、落地成本, released: '2026-12-05', commits: 17223, license_use: blueprint, deploy: Odoo 服务端与 PostgreSQL 的整套应用, vulns: none}, why: 先进先出与平均成本（AVCO）是 Odoo 服务端里依赖 ORM 与 PostgreSQL 的模块，不能单独调用}
+    - {name: beancount, project: 'https://github.com/beancount/beancount', version: 3.2.3, lang: python, license: GPL-2.0, fit: {extras: 复式记账、批次（lot）与多币种, released: '2026-05-05', commits: 46, license_use: none, deploy: CPython；先解析整本账, vulns: none}, why: 没有平均成本的 booking 方法（AVERAGE 在 v3 未实现），GPL-2.0}
   实际利率法与租赁计量:
   - part: 实际利率法摊余成本
     status: 进行中
@@ -793,23 +405,9 @@ functions:
     no_reference: 没有库出实际利率法的摊余成本表；QuantLib 与 Strata 只给债券收益率与价格，不出逐期摊销；实际利率的求解复用 IRR 部分（已有参照），表由 IFRS 示例守住
     rewrite: {condition: cheap, why: 求出利率后逐期乘加，代价很低}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
-    - name: QuantLib
-      project: https://github.com/lballabio/QuantLib
-      version: '1.44'
-      lang: c++
-      license: BSD-3-Clause
-      fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}
-      why: 只有债券的收益率与净价、全价，不出按实际利率的逐期摊余成本表
-    - name: OpenGamma Strata
-      project: https://github.com/tradingtechnologies/Strata
-      version: 2.12.78
-      lang: java
-      license: Apache-2.0
-      fit: {extras: 日历、利率曲线与衍生品定价, released: '2026-10-21', commits: 56, license_use: project, deploy: 要 JVM（Java 25），只能服务；Gear 不运行 JVM, vulns: none}
-      why: 只作对照：要 JVM；同样只有收益率与定价，不出摊余成本表
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
+    - {name: QuantLib, project: 'https://github.com/lballabio/QuantLib', version: '1.44', lang: c++, license: BSD-3-Clause, fit: {extras: 全部 ISDA 计息天数、日历与营业日调整、债券与利率衍生品定价, released: '2026-10-13', commits: 1965, license_use: project, deploy: C++ 库；Gear 不开 cgo，只能子进程或服务（这里用它的 Python 绑定 QuantLib 1.44 测）；float64, vulns: none}, why: 只有债券的收益率与净价、全价，不出按实际利率的逐期摊余成本表}
+    - {name: OpenGamma Strata, project: 'https://github.com/tradingtechnologies/Strata', version: 2.12.78, lang: java, license: Apache-2.0, fit: {extras: 日历、利率曲线与衍生品定价, released: '2026-10-21', commits: 56, license_use: project, deploy: 要 JVM（Java 25），只能服务；Gear 不运行 JVM, vulns: none}, why: 只作对照：要 JVM；同样只有收益率与定价，不出摊余成本表}
   - part: 租赁计量
     status: 进行中
     note: measureLeases：租赁付款额按（名义或实际）折现率折现为租赁负债，使用权资产 = 负债 + 初始直接费用 + 预付 − 激励，ifrs16 与 asc842_finance 按期计息与直线折旧，asc842_operating 给单一租赁成本。比较：tests/cases/measure-leases.json（IFRS 16 IE13）。
@@ -827,6 +425,4 @@ functions:
     no_reference: 没有找到计算 IFRS 16、ASC 842 租赁的开源库（只有商业软件与 ERP 的模块）；正确性由 IFRS 16 IE13 的数字守住
     rewrite: {condition: cheap, why: 没有候选；折现与逐期计息、直线折旧，代价很低}
     candidates:
-    - own: true
-      lang: go
-      uses: [math/big（Go 1.27.4）]
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）]}
