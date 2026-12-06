@@ -1,5 +1,7 @@
 # The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
 lang: go
+load:
+  all: {ns: [119782], mem: [5720]}
 functions:
   利息与还款计划：等额本息、等额本金、复利、罚息、随基准利率浮动:
   - part: 等额本息
@@ -258,9 +260,9 @@ functions:
       sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
     rewrite: {condition: cheap, why: 换算是增长倍数的乘方、指数与对数，公式由契约写清；自己写的在 math/big 上，cockroachdb/apd 与 shopspring/decimal 换算的是同一组公式，三者用例全过，计时后定}
     candidates:
-    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 13/13, why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同'}
-    - {name: cockroachdb/apd, project: 'https://github.com/cockroachdb/apd', version: v3.2.3, lang: go, license: Apache-2.0, fit: {extras: 通用十进制算术规范的全部运算与按有效位数、舍入方式的上下文, released: '2026-03-23', commits: 26, license_use: project, deploy: 进程内，纯 Go，无依赖, vulns: none}, cases: 13/13, note: 'bench/adapt/apd：同一组公式在 34 位有效数字、四舍六入五成双的上下文里用 apd 的 Exp、Ln、Pow 算'}
-    - {name: shopspring/decimal, project: 'https://github.com/shopspring/decimal', version: v1.6.0, lang: go, license: MIT, fit: {extras: 现金舍入（RoundCash）、数据库与 JSON 的编解码, released: '2026-10-18', commits: 51, license_use: project, deploy: 进程内，纯 Go，无依赖, vulns: none}, cases: 13/13, note: 'bench/adapt/shopspring：Exp、Ln 与分数次幂按小数位数取精度，每一步取 40 位小数；没有 half_down、half_ceiling、half_floor 舍入'}
+    - {own: true, lang: go, uses: [math/big（Go 1.27.4）], cases: 13/13, ns: [10107, 10004], cpu: [11880, 11775], alloc: [9544, 9544], mem: [47232], why: '代价换来的是：金额与利率全程是 34 位十进制（四舍六入五成双），舍入步骤与方式由请求定，结果带每一步的细节，可以逐分钱复核；库是 float64 或不按契约舍入，用例过不全。剖析过（pprof 的 CPU 与分配，bench/compare）：每次舍入都用 big.Int.Exp 重算 10 的幂，约占 CPU 的 17%，改成首次用到时建一张 10^0…10^127 的表，舍入也少了几次分配；e^x 改在按 10^g 放大的整数上求和与平方（原来每一项都做一次十进制舍入），ln 的 Halley 迭代由 4 步减为 2 步（float64 的 16 位一步后约 48 位），826 个自变量（800 个随机）对照 Python decimal 90 位的结果，34 位全部相同'}
+    - {name: cockroachdb/apd, project: 'https://github.com/cockroachdb/apd', version: v3.2.3, lang: go, license: Apache-2.0, fit: {extras: 通用十进制算术规范的全部运算与按有效位数、舍入方式的上下文, released: '2026-03-23', commits: 26, license_use: project, deploy: 进程内，纯 Go，无依赖, vulns: none}, cases: 13/13, ns: [24566, 24803], cpu: [28358, 28629], alloc: [20351, 20351], mem: [97664], note: 'bench/adapt/apd：同一组公式在 34 位有效数字、四舍六入五成双的上下文里用 apd 的 Exp、Ln、Pow 算'}
+    - {name: shopspring/decimal, project: 'https://github.com/shopspring/decimal', version: v1.6.0, lang: go, license: MIT, fit: {extras: 现金舍入（RoundCash）、数据库与 JSON 的编解码, released: '2026-10-18', commits: 51, license_use: project, deploy: 进程内，纯 Go，无依赖, vulns: none}, cases: 13/13, ns: [4035, 4033], cpu: [4949, 4952], alloc: [4574, 4574], mem: [36488], note: 'bench/adapt/shopspring：Exp、Ln 与分数次幂按小数位数取精度，每一步取 40 位小数；没有 half_down、half_ceiling、half_floor 舍入'}
     - {name: govalues/decimal, project: 'https://github.com/govalues/decimal', version: v0.1.36, lang: go, license: MIT, fit: {extras: none, released: '2025-01-18', commits: 0, license_use: project, deploy: 进程内，纯 Go，无依赖, vulns: none}, why: 最多 19 位有效数字（README 写明的设计），契约要 34 位，用例里有 30 位小数的结果（ln 0.95）}
     - {name: ericlagergren/decimal, project: 'https://github.com/ericlagergren/decimal', version: v0.0.0-20240411145413-00de7ca16731, lang: go, license: BSD-3-Clause, fit: {extras: 三角与双曲函数, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go, vulns: none}, why: 从没发布过版本，2024-04 以后没有提交；按上下文计算的同类库 cockroachdb/apd 在维护并已测}
     - {name: alpeb/go-finance, project: 'https://github.com/alpeb/go-finance', version: v0.0.0-20261001223842-f58acb7292b7, lang: go, license: MPL-2.0, fit: {extras: MIRR、债券与国库券收益率；电子表格的五种计息基础, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go，无依赖；float64, vulns: none}, why: 只有名义—实际两种换算（EffectiveRate、NominalRate），没有连续复利、期利率、单利与一段期间的利率，float64}

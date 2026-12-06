@@ -1,0 +1,35 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit e6957c6; 2026-12-06T08:38:19Z
+# parts: 利率换算; load: true; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/finmath/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/利率换算/c0-12              	    9144	      9544 B/value	       177.6 allocs/value	     11792 cpu-ns/value	     10033 ns/value
+BenchmarkParts/利率换算/c0-12              	    9955	      9544 B/value	       177.6 allocs/value	     11880 cpu-ns/value	     10107 ns/value
+BenchmarkParts/利率换算/c0-12              	    8626	      9544 B/value	       177.6 allocs/value	     12062 cpu-ns/value	     10217 ns/value
+BenchmarkParts/利率换算/c0-12              	    9056	      9544 B/value	       177.6 allocs/value	     11444 cpu-ns/value	      9622 ns/value
+BenchmarkParts/利率换算/c0-12              	    9418	      9544 B/value	       177.6 allocs/value	     12300 cpu-ns/value	     10373 ns/value
+BenchmarkParts/利率换算/c1-12              	    3454	     20351 B/value	       422.8 allocs/value	     28471 cpu-ns/value	     24709 ns/value
+BenchmarkParts/利率换算/c1-12              	    3778	     20351 B/value	       422.8 allocs/value	     28314 cpu-ns/value	     24548 ns/value
+BenchmarkParts/利率换算/c1-12              	    3757	     20351 B/value	       422.8 allocs/value	     28355 cpu-ns/value	     24508 ns/value
+BenchmarkParts/利率换算/c1-12              	    3828	     20351 B/value	       422.8 allocs/value	     28358 cpu-ns/value	     24566 ns/value
+BenchmarkParts/利率换算/c1-12              	    3460	     20351 B/value	       422.8 allocs/value	     29324 cpu-ns/value	     25420 ns/value
+BenchmarkParts/利率换算/c2-12              	   23082	      4574 B/value	        88.39 allocs/value	      4895 cpu-ns/value	      3993 ns/value
+BenchmarkParts/利率换算/c2-12              	   22726	      4574 B/value	        88.39 allocs/value	      4971 cpu-ns/value	      4074 ns/value
+BenchmarkParts/利率换算/c2-12              	   22551	      4574 B/value	        88.39 allocs/value	      4965 cpu-ns/value	      4072 ns/value
+BenchmarkParts/利率换算/c2-12              	   22737	      4574 B/value	        88.39 allocs/value	      4949 cpu-ns/value	      4032 ns/value
+BenchmarkParts/利率换算/c2-12              	   23132	      4574 B/value	        88.39 allocs/value	      4929 cpu-ns/value	      4035 ns/value
+PASS
+ok  	github.com/ZhijieGears/finmath/bench/compare	17.953s
+footprint baseline heap_bytes 487416
+footprint own-convert heap_bytes 534648
+footprint apd-convert heap_bytes 585080
+footprint shopspring-convert heap_bytes 523904
+load-all ns 108659 cpu 128000 heap_bytes 5720
+load-all ns 106629 cpu 129000 heap_bytes 5720
+load-all ns 161051 cpu 188000 heap_bytes 5720
+load-all ns 146403 cpu 170000 heap_bytes 5768
+load-all ns 119782 cpu 141000 heap_bytes 160
+# other programs used 0.16 cores during the round
