@@ -79,22 +79,6 @@ func (s *Lease) setDefaults() {
 }
 
 // setDefaults set default value of fields.
-func (s *Loan) setDefaults() {
-	{
-		val := LoanInterest("periodic")
-		s.Interest.SetTo(val)
-	}
-	{
-		val := LoanRateChange("next_period")
-		s.RateChange.SetTo(val)
-	}
-	{
-		val := LoanFrequency("monthly")
-		s.Frequency.SetTo(val)
-	}
-}
-
-// setDefaults set default value of fields.
 func (s *TimeValue) setDefaults() {
 	{
 		val := TimeValueDue("end")

@@ -229,11 +229,11 @@ fn annuity(c: &Value) -> Option<Value> {
     let v = &c["value"];
     let r = &c["params"]["rounding"];
     let rates = v["rates"].as_array()?;
-    if v.get("dates").is_some() || v.get("first_payment").is_some() || v.get("interest").is_some() {
+    if v.get("dates").is_some() || v.get("first_payment").is_some() || v["interest"].as_str() != Some("periodic") {
         return Some(json!(UNSUPPORTED));
     }
     let step = match v["frequency"].as_str() {
-        None | Some("monthly") => 1,
+        Some("monthly") => 1,
         Some("quarterly") => 3,
         Some("annual") => 12,
         _ => return Some(json!(UNSUPPORTED)),

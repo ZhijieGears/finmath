@@ -48,13 +48,13 @@ func Schedule(c map[string]any) any {
 	v := kit.Value(c)
 	r := kit.ScaleOf(c)
 	rates := kit.List(v["rates"])
-	if len(rates) != 1 || v["dates"] != nil || v["first_payment"] != nil || v["interest"] != nil || v["periods"] == nil {
+	if len(rates) != 1 || v["dates"] != nil || v["first_payment"] != nil || kit.Str(v["interest"]) != "periodic" || v["periods"] == nil {
 		return kit.Unsupported
 	}
 	freq, step := frequency.MONTHLY, kit.AddMonths
 	end := func(t time.Time, n int) time.Time { return t.AddDate(0, n, -1) }
 	switch kit.Str(v["frequency"]) {
-	case "", "monthly":
+	case "monthly":
 	case "weekly":
 		freq, step = frequency.WEEKLY, func(t time.Time, k int) time.Time { return t.AddDate(0, 0, 7*k) }
 		end = func(t time.Time, n int) time.Time { return t.AddDate(0, 0, 7*n-1) }

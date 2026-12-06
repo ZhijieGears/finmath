@@ -2512,27 +2512,6 @@ func (s *Loan) Validate() error {
 	return nil
 }
 
-func (s LoanFrequency) Validate() error {
-	switch s {
-	case "weekly":
-		return nil
-	case "fortnightly":
-		return nil
-	case "monthly":
-		return nil
-	case "bimonthly":
-		return nil
-	case "quarterly":
-		return nil
-	case "semiannual":
-		return nil
-	case "annual":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s LoanInstalmentOnRateChange) Validate() error {
 	switch s {
 	case "recompute":

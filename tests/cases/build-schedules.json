@@ -2174,6 +2174,8 @@
    "total_interest": "583885.9",
    "total_payment": "1583885.9",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 240,
     "principal": "1000000",
@@ -4360,6 +4362,8 @@
    "total_interest": "583893.38",
    "total_payment": "1583893.38",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 240,
     "principal": "1000000",
@@ -4494,6 +4498,8 @@
    "total_interest": "1991.71",
    "total_payment": "121991.71",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 12,
     "principal": "120000",
@@ -4628,6 +4634,8 @@
    "total_interest": "1982.50",
    "total_payment": "121982.50",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "equal_principal",
     "periods": 12,
     "principal": "120000",
@@ -4681,6 +4689,8 @@
    "total_interest": "833.34",
    "total_payment": "100833.34",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "equal_principal",
     "periods": 3,
     "principal": "100000",
@@ -4743,6 +4753,7 @@
    "total_payment": "525000.00",
    "value": {
     "frequency": "quarterly",
+    "interest": "periodic",
     "method": "interest_only",
     "periods": 4,
     "principal": "500000",
@@ -4777,6 +4788,8 @@
    "total_interest": "4350.00",
    "total_payment": "104350.00",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "bullet",
     "periods": 12,
     "principal": "100000",
@@ -4815,6 +4828,7 @@
     "dates": [
      "2026-10-20"
     ],
+    "frequency": "monthly",
     "interest": "actual_days",
     "method": "bullet",
     "principal": "100000",
@@ -4896,6 +4910,7 @@
    "total_interest": "1398.56",
    "total_payment": "151398.56",
    "value": {
+    "frequency": "monthly",
     "interest": "actual_days",
     "method": "annuity",
     "periods": 6,
@@ -4979,6 +4994,8 @@
    "total_payment": "61014.17",
    "value": {
     "first_payment": "2026-04-20",
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 6,
     "principal": "60000",
@@ -5003,6 +5020,8 @@
    "problem": "missing_field",
    "value": {
     "first_payment": "2026-04-20",
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 6,
     "principal": "60000",
@@ -5137,10 +5156,13 @@
    "total_interest": "5388.28",
    "total_payment": "245388.28",
    "value": {
+    "frequency": "monthly",
     "instalment_on_rate_change": "recompute",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 12,
     "principal": "240000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -5222,10 +5244,13 @@
    "total_interest": "2807.52",
    "total_payment": "242807.52",
    "value": {
+    "frequency": "monthly",
     "instalment_on_rate_change": "recompute",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 6,
     "principal": "240000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2025-01-01",
@@ -5308,7 +5333,9 @@
    "total_interest": "2782.41",
    "total_payment": "242782.41",
    "value": {
+    "frequency": "monthly",
     "instalment_on_rate_change": "recompute",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 6,
     "principal": "240000",
@@ -5655,10 +5682,13 @@
    "total_interest": "5958.58",
    "total_payment": "245958.58",
    "value": {
+    "frequency": "monthly",
     "instalment_on_rate_change": "keep",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 36,
     "principal": "240000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -5803,10 +5833,13 @@
    "total_interest": "7253.61",
    "total_payment": "247253.61",
    "value": {
+    "frequency": "monthly",
     "instalment_on_rate_change": "keep",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 12,
     "principal": "240000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -5876,9 +5909,12 @@
      "2026-03-30",
      "2026-04-30"
     ],
+    "frequency": "monthly",
     "instalment_on_rate_change": "keep",
+    "interest": "periodic",
     "method": "annuity",
     "principal": "30000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -5902,10 +5938,13 @@
    },
    "problem": "payment_below_interest",
    "value": {
+    "frequency": "monthly",
     "instalment_on_rate_change": "keep",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 12,
     "principal": "240000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -5929,10 +5968,13 @@
    },
    "problem": "over_limit",
    "value": {
+    "frequency": "monthly",
     "instalment_on_rate_change": "keep",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 1199,
     "principal": "1000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -5941,6 +5983,83 @@
      {
       "from": "2026-02-15",
       "rate": "0.012"
+     }
+    ],
+    "start": "2026-01-15"
+   }
+  },
+  {
+   "field": "interest",
+   "note": "interest (periodic or actual_days) has no default",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "frequency": "monthly",
+    "method": "annuity",
+    "periods": 2,
+    "principal": "1000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-02-01"
+   }
+  },
+  {
+   "field": "frequency",
+   "note": "frequency has no default",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "interest": "periodic",
+    "method": "annuity",
+    "periods": 2,
+    "principal": "1000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "start": "2026-02-01"
+   }
+  },
+  {
+   "field": "rate_change",
+   "note": "with more than one rate, rate_change (next_period or split_days) has no default",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "missing_field",
+   "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
+    "method": "equal_principal",
+    "periods": 6,
+    "principal": "120000",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.0420"
+     },
+     {
+      "from": "2026-04-15",
+      "rate": "0.0360"
      }
     ],
     "start": "2026-01-15"
@@ -5957,9 +6076,12 @@
    },
    "problem": "missing_field",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 12,
     "principal": "240000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -6041,9 +6163,12 @@
    "total_interest": "1410.00",
    "total_payment": "121410.00",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "equal_principal",
     "periods": 6,
     "principal": "120000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -6098,6 +6223,8 @@
    "total_interest": "0.00",
    "total_payment": "90000.00",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 3,
     "principal": "90000",
@@ -6161,6 +6288,7 @@
    "total_payment": "5230.03",
    "value": {
     "frequency": "weekly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 4,
     "principal": "5200",
@@ -6189,6 +6317,8 @@
      "2026-03-30",
      "2026-04-30"
     ],
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "principal": "30000",
     "rates": [
@@ -6241,6 +6371,8 @@
    "total_interest": "833",
    "total_payment": "100833",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 3,
     "principal": "100000",
@@ -6265,6 +6397,8 @@
    "problem": "payment_below_interest",
    "value": {
     "first_payment": "2027-12-01",
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 24,
     "principal": "100000",
@@ -6287,6 +6421,8 @@
    },
    "problem": "rates_start_late",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 2,
     "principal": "1000",
@@ -6310,10 +6446,13 @@
    },
    "problem": "dates_out_of_order",
    "value": {
+    "frequency": "monthly",
     "instalment_on_rate_change": "recompute",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 2,
     "principal": "1000",
+    "rate_change": "next_period",
     "rates": [
      {
       "from": "2026-01-01",
@@ -6338,6 +6477,8 @@
    },
    "problem": "missing_field",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "principal": "1000",
     "rates": [
@@ -6359,6 +6500,8 @@
    },
    "problem": "over_limit",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 1201,
     "principal": "1000",
@@ -6382,6 +6525,8 @@
    },
    "problem": "nonpositive",
    "value": {
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "periods": 2,
     "principal": "0",
@@ -6409,6 +6554,8 @@
      "2026-03-01",
      "2026-03-01"
     ],
+    "frequency": "monthly",
+    "interest": "periodic",
     "method": "annuity",
     "principal": "1000",
     "rates": [

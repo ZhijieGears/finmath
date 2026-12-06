@@ -56,7 +56,7 @@ type loanTerms struct {
 }
 
 func loanOf(v gen.Loan, dc gen.OptDayCount, lim Limits) (loanTerms, *Fault) {
-	t := loanTerms{start: DayOf(v.Start), method: v.Method, freq: "monthly", dayCount: dc.Value, hasDC: dc.Set, limit: lim.Periods}
+	t := loanTerms{start: DayOf(v.Start), method: v.Method, dayCount: dc.Value, hasDC: dc.Set, limit: lim.Periods}
 	var p gen.ValueProblem
 	if t.principal, p = ParseDec(string(v.Principal)); p != "" {
 		return t, &Fault{Problem: p, Field: "principal"}
@@ -64,10 +64,16 @@ func loanOf(v gen.Loan, dc gen.OptDayCount, lim Limits) (loanTerms, *Fault) {
 	if t.principal.Sign() <= 0 {
 		return t, &Fault{Problem: ProblemNonpositive, Field: "principal"}
 	}
-	if v.Frequency.Set {
-		t.freq = string(v.Frequency.Value)
+	switch {
+	case !v.Interest.Set:
+		return t, missing("interest")
+	case !v.Frequency.Set:
+		return t, missing("frequency")
+	case len(v.Rates) > 1 && !v.RateChange.Set:
+		return t, missing("rate_change")
 	}
-	t.actual = v.Interest.Set && v.Interest.Value == gen.LoanInterestActualDays
+	t.freq = string(v.Frequency.Value)
+	t.actual = v.Interest.Value == gen.LoanInterestActualDays
 	t.split = v.RateChange.Set && v.RateChange.Value == gen.LoanRateChangeSplitDays
 	if v.Method == gen.LoanMethodAnnuity && len(v.Rates) > 1 {
 		if !v.InstalmentOnRateChange.Set {

@@ -100,7 +100,12 @@ year_fraction_cases = [
 
 
 
-def loan(note, value, rounding=None, day_count=None, check=None):
+def loan(note, value, rounding=None, day_count=None, check=None, terms=True):
+    """terms fills the loan's terms the case leaves out with the usual ones (they have no defaults in the contract)."""
+    if terms:
+        value = {"interest": "periodic", "frequency": "monthly", **value}
+        if len(value.get("rates", [])) > 1:
+            value = {"rate_change": "next_period", **value}
     params = {"rounding": rounding or {"scale": 2, "mode": "half_up"}}
     if day_count:
         params["day_count"] = day_count
@@ -165,6 +170,13 @@ schedule_cases = [
     loan("floating, keep: the term would pass the configured limit (1200 periods)",
          {"principal": "1000", "start": "2026-01-15", "method": "annuity", "periods": 1199, "instalment_on_rate_change": "keep",
           "rates": [{"from": "2026-01-01", "rate": "0.01"}, {"from": "2026-02-15", "rate": "0.012"}]}),
+    loan("interest (periodic or actual_days) has no default",
+         {"principal": "1000", "start": "2026-02-01", "method": "annuity", "rates": R5, "periods": 2, "frequency": "monthly"}, terms=False),
+    loan("frequency has no default",
+         {"principal": "1000", "start": "2026-02-01", "method": "annuity", "rates": R5, "periods": 2, "interest": "periodic"}, terms=False),
+    loan("with more than one rate, rate_change (next_period or split_days) has no default",
+         {"principal": "120000", "start": "2026-01-15", "method": "equal_principal", "periods": 6, "interest": "periodic", "frequency": "monthly",
+          "rates": [{"from": "2026-01-01", "rate": "0.0420"}, {"from": "2026-04-15", "rate": "0.0360"}]}, terms=False),
     loan("an annuity with more than one rate must say what a rate change does to the instalment",
          {"principal": "240000", "start": "2026-01-15", "method": "annuity", "periods": 12,
           "rates": [{"from": "2026-01-01", "rate": "0.0420"}, {"from": "2026-07-15", "rate": "0.0390"}]}),

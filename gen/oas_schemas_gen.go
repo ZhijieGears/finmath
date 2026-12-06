@@ -3176,12 +3176,16 @@ type Loan struct {
 	Method LoanMethod `json:"method"`
 	// Annual rates from their first day, in date order; the first from start or before. One for a fixed
 	// rate.
-	Rates      []RatePeriod      `json:"rates"`
-	Interest   OptLoanInterest   `json:"interest"`
+	Rates []RatePeriod `json:"rates"`
+	// Required (every method charges interest by it); missing_field when left out.
+	Interest OptLoanInterest `json:"interest"`
+	// Required with more than one rate, where a rate may take effect inside a period; see the operation.
 	RateChange OptLoanRateChange `json:"rate_change"`
 	// Annuity with more than one rate only, and required there; see the operation.
 	InstalmentOnRateChange OptLoanInstalmentOnRateChange `json:"instalment_on_rate_change"`
-	Frequency              OptLoanFrequency              `json:"frequency"`
+	// Required (it sets the due dates, the periodic rate and which periods are whole); missing_field when
+	// left out.
+	Frequency OptFrequency `json:"frequency"`
 	// Number of instalments when dates is not given.
 	Periods      OptInt  `json:"periods"`
 	FirstPayment OptDate `json:"first_payment"`
@@ -3225,7 +3229,7 @@ func (s *Loan) GetInstalmentOnRateChange() OptLoanInstalmentOnRateChange {
 }
 
 // GetFrequency returns the value of Frequency.
-func (s *Loan) GetFrequency() OptLoanFrequency {
+func (s *Loan) GetFrequency() OptFrequency {
 	return s.Frequency
 }
 
@@ -3280,7 +3284,7 @@ func (s *Loan) SetInstalmentOnRateChange(val OptLoanInstalmentOnRateChange) {
 }
 
 // SetFrequency sets the value of Frequency.
-func (s *Loan) SetFrequency(val OptLoanFrequency) {
+func (s *Loan) SetFrequency(val OptFrequency) {
 	s.Frequency = val
 }
 
@@ -3297,83 +3301,6 @@ func (s *Loan) SetFirstPayment(val OptDate) {
 // SetDates sets the value of Dates.
 func (s *Loan) SetDates(val []time.Time) {
 	s.Dates = val
-}
-
-// Merged schema.
-type LoanFrequency string
-
-const (
-	LoanFrequencyWeekly      LoanFrequency = "weekly"
-	LoanFrequencyFortnightly LoanFrequency = "fortnightly"
-	LoanFrequencyMonthly     LoanFrequency = "monthly"
-	LoanFrequencyBimonthly   LoanFrequency = "bimonthly"
-	LoanFrequencyQuarterly   LoanFrequency = "quarterly"
-	LoanFrequencySemiannual  LoanFrequency = "semiannual"
-	LoanFrequencyAnnual      LoanFrequency = "annual"
-)
-
-// AllValues returns all LoanFrequency values.
-func (LoanFrequency) AllValues() []LoanFrequency {
-	return []LoanFrequency{
-		LoanFrequencyWeekly,
-		LoanFrequencyFortnightly,
-		LoanFrequencyMonthly,
-		LoanFrequencyBimonthly,
-		LoanFrequencyQuarterly,
-		LoanFrequencySemiannual,
-		LoanFrequencyAnnual,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s LoanFrequency) MarshalText() ([]byte, error) {
-	switch s {
-	case LoanFrequencyWeekly:
-		return []byte(s), nil
-	case LoanFrequencyFortnightly:
-		return []byte(s), nil
-	case LoanFrequencyMonthly:
-		return []byte(s), nil
-	case LoanFrequencyBimonthly:
-		return []byte(s), nil
-	case LoanFrequencyQuarterly:
-		return []byte(s), nil
-	case LoanFrequencySemiannual:
-		return []byte(s), nil
-	case LoanFrequencyAnnual:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *LoanFrequency) UnmarshalText(data []byte) error {
-	switch LoanFrequency(data) {
-	case LoanFrequencyWeekly:
-		*s = LoanFrequencyWeekly
-		return nil
-	case LoanFrequencyFortnightly:
-		*s = LoanFrequencyFortnightly
-		return nil
-	case LoanFrequencyMonthly:
-		*s = LoanFrequencyMonthly
-		return nil
-	case LoanFrequencyBimonthly:
-		*s = LoanFrequencyBimonthly
-		return nil
-	case LoanFrequencyQuarterly:
-		*s = LoanFrequencyQuarterly
-		return nil
-	case LoanFrequencySemiannual:
-		*s = LoanFrequencySemiannual
-		return nil
-	case LoanFrequencyAnnual:
-		*s = LoanFrequencyAnnual
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
 }
 
 // Annuity with more than one rate only, and required there; see the operation.
@@ -3418,6 +3345,7 @@ func (s *LoanInstalmentOnRateChange) UnmarshalText(data []byte) error {
 	}
 }
 
+// Required (every method charges interest by it); missing_field when left out.
 type LoanInterest string
 
 const (
@@ -3514,6 +3442,7 @@ func (s *LoanMethod) UnmarshalText(data []byte) error {
 	}
 }
 
+// Required with more than one rate, where a rate may take effect inside a period; see the operation.
 type LoanRateChange string
 
 const (
@@ -4253,52 +4182,6 @@ func (o OptLeaseTiming) Get() (v LeaseTiming, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptLeaseTiming) Or(d LeaseTiming) LeaseTiming {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptLoanFrequency returns new OptLoanFrequency with value set to v.
-func NewOptLoanFrequency(v LoanFrequency) OptLoanFrequency {
-	return OptLoanFrequency{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptLoanFrequency is optional LoanFrequency.
-type OptLoanFrequency struct {
-	Value LoanFrequency
-	Set   bool
-}
-
-// IsSet returns true if OptLoanFrequency was set.
-func (o OptLoanFrequency) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptLoanFrequency) Reset() {
-	var v LoanFrequency
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptLoanFrequency) SetTo(v LoanFrequency) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptLoanFrequency) Get() (v LoanFrequency, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptLoanFrequency) Or(d LoanFrequency) LoanFrequency {
 	if v, ok := o.Get(); ok {
 		return v
 	}

@@ -57,8 +57,13 @@ def schedule(params, v, limit):
     if P <= 0:
         raise Problem("nonpositive", "principal")
     start = day(v["start"])
-    freq = v.get("frequency", "monthly")
-    actual = v.get("interest") == "actual_days"
+    for k in ("interest", "frequency"):
+        if k not in v:
+            raise Missing(k)
+    if len(v["rates"]) > 1 and "rate_change" not in v:
+        raise Missing("rate_change")
+    freq = v["frequency"]
+    actual = v["interest"] == "actual_days"
     split = v.get("rate_change") == "split_days"
     keep = False
     if v["method"] == "annuity" and len(v["rates"]) > 1:

@@ -93,7 +93,10 @@ func (UnimplementedHandler) AnnualPercentageRates(ctx context.Context, req *AprR
 // given, or periods dates a whole number of periods after an anchor and on its day of the month, or
 // the last day of a shorter month (weekly and fortnightly: 7 and 14 days): the first at first_payment
 // when given, otherwise one period after start (so a loan from 31 January is due on 28 February, then
-// 31 March). Dates are not moved for holidays; give the dates when they are.
+// 31 March). Dates are not moved for holidays; give the dates when they are. The loan's terms have no
+// defaults: interest and frequency are required for every loan, rate_change for a loan with more than
+// one rate, instalment_on_rate_change for an annuity with more than one rate; one left out is
+// missing_field with its name.
 //
 // The interest of a period is the balance at its start times the period rate, rounded by rounding. The
 // period rate is, with interest periodic, the annual rate divided by the periods a year of frequency

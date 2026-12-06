@@ -7445,7 +7445,6 @@ func (s *Loan) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode Loan to nil")
 	}
 	var requiredBitSet [2]uint8
-	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -7631,56 +7630,6 @@ func (s *Loan) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *Loan) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes LoanFrequency as json.
-func (s LoanFrequency) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes LoanFrequency from json.
-func (s *LoanFrequency) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode LoanFrequency to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch LoanFrequency(v) {
-	case LoanFrequencyWeekly:
-		*s = LoanFrequencyWeekly
-	case LoanFrequencyFortnightly:
-		*s = LoanFrequencyFortnightly
-	case LoanFrequencyMonthly:
-		*s = LoanFrequencyMonthly
-	case LoanFrequencyBimonthly:
-		*s = LoanFrequencyBimonthly
-	case LoanFrequencyQuarterly:
-		*s = LoanFrequencyQuarterly
-	case LoanFrequencySemiannual:
-		*s = LoanFrequencySemiannual
-	case LoanFrequencyAnnual:
-		*s = LoanFrequencyAnnual
-	default:
-		*s = LoanFrequency(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s LoanFrequency) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *LoanFrequency) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8555,46 +8504,6 @@ func (s OptLeaseTiming) MarshalJSON() ([]byte, error) {
 func (s *OptLeaseTiming) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
 		*s = OptLeaseTiming{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes LoanFrequency as json.
-func (o OptLoanFrequency) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes LoanFrequency from json.
-func (o *OptLoanFrequency) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptLoanFrequency to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptLoanFrequency) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptLoanFrequency) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptLoanFrequency{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
