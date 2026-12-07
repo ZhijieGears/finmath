@@ -58,7 +58,7 @@ func ParseDec(s string) (Dec, gen.ValueProblem) {
 		exp = e
 	}
 	ip, fp, _ := strings.Cut(mant, ".")
-	if ip == "" && fp == "" || !allDigits(ip) || !allDigits(fp) {
+	if !allDigits(ip) || !allDigits(fp) {
 		return zero, ProblemNotANumber
 	}
 	c, ok := new(big.Int).SetString(ip+fp, 10)
@@ -123,9 +123,9 @@ func (k ctx) quo(x, y Dec) Dec {
 	if x.IsZero() {
 		return zero
 	}
-	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE, CONDITIONALS_BOUNDARY: a longer shift only carries
-	// more digits into the quotient, which roundSig rounds to the same p; a shift of 0 is no shift.
+	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: a longer shift only carries more digits into the quotient, which roundSig rounds to the same p digits
 	shift := k.p + 1 + digits(y.c) - digits(x.c)
+	// equivalent mutant: CONDITIONALS_BOUNDARY: a shift of 0 is no shift
 	if shift < 0 {
 		shift = 0
 	}
@@ -135,8 +135,7 @@ func (k ctx) quo(x, y Dec) Dec {
 }
 
 func (k ctx) round(x Dec) Dec {
-	// equivalent mutant: CONDITIONALS_BOUNDARY: 10^p kept whole has the value roundSig gives it, and every result
-	// is rounded to its places or trimmed before it is written.
+	// equivalent mutant: CONDITIONALS_BOUNDARY: 10^p kept whole has the value roundSig gives it, and every result is rounded to places or trimmed before it is written
 	if x.c.CmpAbs(pow10(k.p)) < 0 {
 		return x
 	}

@@ -1,7 +1,9 @@
 package ops
 
 import (
+	"encoding/json"
 	"math/big"
+	"os"
 	"strings"
 	"testing"
 
@@ -29,6 +31,7 @@ func TestParseDec(t *testing.T) {
 		{"x.1", "", ProblemNotANumber},
 		{"1:", "", ProblemNotANumber},
 		{"/1", "", ProblemNotANumber},
+		{".-5", "", ProblemNotANumber},
 		{"", "", ProblemNotANumber},
 	} {
 		d, p := ParseDec(k.in)
@@ -90,5 +93,39 @@ func TestString(t *testing.T) {
 func TestExpOfATinyNumber(t *testing.T) {
 	if got := work.exp(Dec{c: big.NewInt(3), e: -60}); got.Cmp(one) != 0 {
 		t.Errorf("e^(3 × 10^-60) to 34 digits = %s, want 1", got)
+	}
+}
+
+// tests/sources/python-decimal/exp-ln.json holds Python decimal's correctly rounded e^x and ln x at 34 digits, half
+// to even (its reference field), for random 34-digit arguments and edge values.
+func TestExpAndLnAgreeWithPythonDecimal(t *testing.T) {
+	b, err := os.ReadFile("../tests/sources/python-decimal/exp-ln.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var v struct {
+		Reference string
+		Exp       []struct{ X, Exp string }
+		Ln        []struct{ X, Ln string }
+	}
+	if err := json.Unmarshal(b, &v); err != nil || v.Reference == "" || len(v.Exp) == 0 || len(v.Ln) == 0 {
+		t.Fatalf("%v", err)
+	}
+	parse := func(s string) Dec {
+		d, p := ParseDec(s)
+		if p != "" {
+			t.Fatalf("%s: %s", s, p)
+		}
+		return d
+	}
+	for _, e := range v.Exp {
+		if got := work.exp(parse(e.X)); got.Cmp(parse(e.Exp)) != 0 {
+			t.Errorf("e^%s = %s, %s gives %s", e.X, got, v.Reference, e.Exp)
+		}
+	}
+	for _, e := range v.Ln {
+		if got := work.ln(parse(e.X)); got.Cmp(parse(e.Ln)) != 0 {
+			t.Errorf("ln %s = %s, %s gives %s", e.X, got, v.Reference, e.Ln)
+		}
 	}
 }

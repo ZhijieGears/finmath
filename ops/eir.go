@@ -46,6 +46,7 @@ func amortise(req *gen.EffectiveInterestRequest, v gen.EffectiveInterestRequestV
 			return res, &Fault{Problem: p, Field: "rate"}
 		}
 	} else {
+		// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: a rate to 38 places instead of 30 moves each row's interest by under 10^-24 of the carrying amount, below any rounding scale
 		roots := cf.rates(precision-4, gen.RoundingModeHalfEven)
 		switch len(roots) {
 		case 0:

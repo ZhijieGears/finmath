@@ -96,6 +96,7 @@ func costItem(req *gen.InventoryRequest, v gen.InventoryRequestValuesItem, lim L
 				q, c = q.Add(m.qty), c.Add(m.cost)
 			}
 		}
+		// equivalent mutant: CONDITIONALS_BOUNDARY: with nothing on hand or received every issue is insufficient_quantity, so the unit cost of 0 ÷ 0 (0) is not used
 		if q.Sign() > 0 {
 			unit, hasUnit = unitCost(c, q), true
 		}

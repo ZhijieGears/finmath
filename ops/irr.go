@@ -86,8 +86,7 @@ func (cf cashFlows) npv(k ctx, r Dec) Dec {
 	if cf.den == 1 {
 		w = k.quo(one, base)
 	} else {
-		// equivalent mutant: ARITHMETIC_BASE: the four guard digits only move npv's last digits; the root search
-		// reads npv's sign and stops 10^-30 from the root (refine), far above them.
+		// equivalent mutant: ARITHMETIC_BASE: four guard digits fewer only move npv's last digits; the root search reads its sign and stops 10^-30 from the root, far above them
 		g := ctx{k.p + 4}
 		w = g.exp(g.quo(g.ln(base), Int(-cf.den)))
 	}

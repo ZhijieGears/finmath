@@ -57,8 +57,7 @@ func bracketSingle(f fn) (bracket, bool) {
 		return bracket{lo, lo, fl, fl}, true
 	}
 	if fl.Sign() != fh.Sign() {
-		// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE, CONDITIONALS_BOUNDARY, INCREMENT_DECREMENT: the
-		// points 0.01 to 100 only narrow the bracket refine starts from; [0, 1000] holds the one root as well.
+		// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE, CONDITIONALS_BOUNDARY, CONDITIONALS_NEGATION, INCREMENT_DECREMENT: the points 0.01 to 100 only narrow the bracket refine starts from; [0, 1000] holds the one root too
 		for e := -2; e <= 2; e++ {
 			p := Dec{c: one.c, e: e}
 			fp := f(scan, p)
@@ -115,8 +114,7 @@ func scanBrackets(f fn) []bracket {
 		v := f(scan, r)
 		if v.IsZero() {
 			out = append(out, bracket{r, r, v, v})
-			// equivalent mutant: INVERT_LOGICAL: a bracket from a zero point gives that point's root again, which
-			// Roots drops as the same.
+			// equivalent mutant: INVERT_LOGICAL: a bracket from a zero point gives that point's root again, which Roots drops as the same
 		} else if !pv.IsZero() && v.Sign() != pv.Sign() {
 			out = append(out, bracket{prev, r, pv, v})
 		}
@@ -129,8 +127,7 @@ func refine(f fn, b bracket, places int, mode gen.RoundingMode) Dec {
 	if b.lo.Cmp(b.hi) == 0 {
 		return b.lo.Places(places, mode)
 	}
-	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: the first narrowing on 18 digits only saves work; with
-	// another width the 34-digit search below starts from a wider bracket and ends at the same root.
+	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: the 18-digit narrowing only saves work; from a wider bracket the 34-digit search below ends at the same root
 	narrowWidth := Dec{c: one.c, e: -14}
 	lo, hi, _, _, root := iterate(scan, f, b.lo, b.hi, b.flo, b.fhi, func(lo, hi Dec) bool {
 		return hi.Sub(lo).Less(narrowWidth)

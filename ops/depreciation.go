@@ -239,9 +239,7 @@ func overlap(a0, a1, b0, b1 Fraction) Fraction {
 	return reduce(Fraction{hi.num*lo.den - lo.num*hi.den, hi.den * lo.den})
 }
 
-// equivalent mutant: CONDITIONALS_BOUNDARY, ARITHMETIC_BASE: maxF and minF compare with a year boundary, whose
-// den is 1, and pick equal values alike; in overlap a wrong answer gives an overlap of 0 or below, which months
-// skips, except between a month's two ends, which increase.
+// equivalent mutant: CONDITIONALS_BOUNDARY, ARITHMETIC_BASE: maxF and minF compare with a year end (den 1) and pick equal values alike; a wrong answer in overlap gives an overlap of 0 or below, which months skips
 func lessF(a, b Fraction) bool { return a.num*b.den < b.num*a.den }
 
 func maxF(a, b Fraction) Fraction {
