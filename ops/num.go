@@ -321,6 +321,7 @@ func (k ctx) exp(x Dec) Dec {
 		// equivalent mutant: ARITHMETIC_BASE: one halving fewer leaves the argument under 2 × 10^-3, where the series still converges within the guard digits
 		m = int(math.Ceil(math.Log2(a/1e-3))) + 1
 	}
+	// equivalent mutant: ARITHMETIC_BASE: m × 3 guard digits for the squarings instead of m ÷ 3 only carry more
 	g := k.p + 8 + m/3
 	scale := pow10(g)
 	r := new(big.Int)
