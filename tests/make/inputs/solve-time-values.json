@@ -518,6 +518,110 @@
    "check": {
     "result": "-9.57859404"
    }
+  },
+  {
+   "note": "a rate of −100% has no future value",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "solve": "future_value",
+    "rate": "-1",
+    "periods": "3",
+    "present_value": "100"
+   }
+  },
+  {
+   "note": "a given rate is ignored when the rate is solved",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "solve": "rate",
+    "rate": "-1",
+    "periods": "1",
+    "present_value": "100",
+    "future_value": "-110"
+   }
+  },
+  {
+   "note": "an annuity at the end of the period: 100 now against 100 a period for two periods is the golden ratio minus one",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "solve": "rate",
+    "periods": "2",
+    "present_value": "100",
+    "payment": "-100",
+    "due": "end"
+   }
+  },
+  {
+   "note": "no rate over zero periods",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "solve": "rate",
+    "periods": "0",
+    "present_value": "100",
+    "future_value": "-100"
+   }
+  },
+  {
+   "note": "two rates: 10% and 20% (−100, then 230, then 230 − 362)",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "solve": "rate",
+    "periods": "2",
+    "present_value": "-100",
+    "payment": "230",
+    "future_value": "-362",
+    "due": "end"
+   }
   }
  ]
 }

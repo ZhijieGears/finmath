@@ -183,18 +183,24 @@ func (t loanTerms) schedule(sc int, mode gen.RoundingMode) (gen.ScheduleResult, 
 	var res gen.ScheduleResult
 	var instalment, fixedPrincipal Dec
 	totalPay, totalInt := zero, zero
-	prevRate := -1
+	prevRate := 0
 	a := t.start
 	bulletInterest := zero
 	changed := false
-	for k := 0; k < len(t.dates); k++ {
+	for k := 0; ; k++ {
+		if k == len(t.dates) {
+			if len(t.dates) >= t.limit {
+				return res, fault(ProblemOverLimit)
+			}
+			t.dates = append(t.dates, step(t.anchor, t.freq, len(t.dates)+t.from))
+		}
 		b := t.dates[k]
 		ri := in(t.rates, a)
 		raw, f := t.periodInterest(balance, k, a, b)
 		if f != nil {
 			return res, f
 		}
-		last := k == n-1 && (!t.keep || !changed)
+		last := k == n-1 && !changed
 		if t.method == gen.LoanMethodBullet {
 			bulletInterest = work.add(bulletInterest, raw)
 			if !last {
@@ -206,29 +212,22 @@ func (t loanTerms) schedule(sc int, mode gen.RoundingMode) (gen.ScheduleResult, 
 		var principal Dec
 		switch t.method { //nolint:exhaustive // interest_only repays nothing before the last period, the default
 		case gen.LoanMethodAnnuity:
-			if ri != prevRate && (prevRate < 0 || t.rates[ri].rate.Cmp(t.rates[prevRate].rate) != 0) {
-				switch {
-				case k == 0:
-					instalment = annuity(balance, work.quo(t.rates[ri].rate, ppy), n).Places(sc, mode)
-					res.Instalment = gen.NewOptString(instalment.String())
-				case t.keep:
-					changed = true
-				default:
-					instalment = annuity(balance, work.quo(t.rates[ri].rate, ppy), n-k).Places(sc, mode)
-				}
+			switch {
+			case k == 0:
+				instalment = annuity(balance, work.quo(t.rates[ri].rate, ppy), n).Places(sc, mode)
+				res.Instalment = gen.NewOptString(instalment.String())
+			case ri == prevRate || t.rates[ri].rate.Cmp(t.rates[prevRate].rate) == 0:
+			case t.keep:
+				changed = true
+			default:
+				instalment = annuity(balance, work.quo(t.rates[ri].rate, ppy), n-k).Places(sc, mode)
 			}
 			principal = instalment.Sub(interest)
-			if t.keep && changed {
+			if changed {
 				if principal.Sign() <= 0 {
 					return res, fault(ProblemPaymentBelowInterest)
 				}
 				last = !principal.Less(balance)
-				if !last && k == len(t.dates)-1 {
-					if len(t.dates) >= t.limit {
-						return res, fault(ProblemOverLimit)
-					}
-					t.dates = append(t.dates, step(t.anchor, t.freq, len(t.dates)+t.from))
-				}
 			}
 			if principal.Sign() < 0 && !last {
 				return res, fault(ProblemPaymentBelowInterest)

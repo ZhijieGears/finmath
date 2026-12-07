@@ -2062,6 +2062,1537 @@
     },
     "start": "2025-12-10"
    }
+  },
+  {
+   "field": "cost",
+   "note": "a cost of zero is not positive",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "nonpositive",
+   "source": "reference",
+   "value": {
+    "cost": "0",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 12,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "start": "2026-01-10"
+   }
+  },
+  {
+   "note": "porcentaje constante over 5 years: coefficient 2 (Ley 27/2014 article 12.1.b)",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "accumulated": "333.33",
+     "book_value": "9666.67",
+     "depreciation": "333.33",
+     "period": "2026-02"
+    },
+    {
+     "accumulated": "666.67",
+     "book_value": "9333.33",
+     "depreciation": "333.34",
+     "period": "2026-03"
+    },
+    {
+     "accumulated": "1000.00",
+     "book_value": "9000.00",
+     "depreciation": "333.33",
+     "period": "2026-04"
+    },
+    {
+     "accumulated": "1333.33",
+     "book_value": "8666.67",
+     "depreciation": "333.33",
+     "period": "2026-05"
+    },
+    {
+     "accumulated": "1666.67",
+     "book_value": "8333.33",
+     "depreciation": "333.34",
+     "period": "2026-06"
+    },
+    {
+     "accumulated": "2000.00",
+     "book_value": "8000.00",
+     "depreciation": "333.33",
+     "period": "2026-07"
+    },
+    {
+     "accumulated": "2333.33",
+     "book_value": "7666.67",
+     "depreciation": "333.33",
+     "period": "2026-08"
+    },
+    {
+     "accumulated": "2666.67",
+     "book_value": "7333.33",
+     "depreciation": "333.34",
+     "period": "2026-09"
+    },
+    {
+     "accumulated": "3000.00",
+     "book_value": "7000.00",
+     "depreciation": "333.33",
+     "period": "2026-10"
+    },
+    {
+     "accumulated": "3333.33",
+     "book_value": "6666.67",
+     "depreciation": "333.33",
+     "period": "2026-11"
+    },
+    {
+     "accumulated": "3666.67",
+     "book_value": "6333.33",
+     "depreciation": "333.34",
+     "period": "2026-12"
+    },
+    {
+     "accumulated": "4000.00",
+     "book_value": "6000.00",
+     "depreciation": "333.33",
+     "period": "2027-01"
+    },
+    {
+     "accumulated": "4200.00",
+     "book_value": "5800.00",
+     "depreciation": "200.00",
+     "period": "2027-02"
+    },
+    {
+     "accumulated": "4400.00",
+     "book_value": "5600.00",
+     "depreciation": "200.00",
+     "period": "2027-03"
+    },
+    {
+     "accumulated": "4600.00",
+     "book_value": "5400.00",
+     "depreciation": "200.00",
+     "period": "2027-04"
+    },
+    {
+     "accumulated": "4800.00",
+     "book_value": "5200.00",
+     "depreciation": "200.00",
+     "period": "2027-05"
+    },
+    {
+     "accumulated": "5000.00",
+     "book_value": "5000.00",
+     "depreciation": "200.00",
+     "period": "2027-06"
+    },
+    {
+     "accumulated": "5200.00",
+     "book_value": "4800.00",
+     "depreciation": "200.00",
+     "period": "2027-07"
+    },
+    {
+     "accumulated": "5400.00",
+     "book_value": "4600.00",
+     "depreciation": "200.00",
+     "period": "2027-08"
+    },
+    {
+     "accumulated": "5600.00",
+     "book_value": "4400.00",
+     "depreciation": "200.00",
+     "period": "2027-09"
+    },
+    {
+     "accumulated": "5800.00",
+     "book_value": "4200.00",
+     "depreciation": "200.00",
+     "period": "2027-10"
+    },
+    {
+     "accumulated": "6000.00",
+     "book_value": "4000.00",
+     "depreciation": "200.00",
+     "period": "2027-11"
+    },
+    {
+     "accumulated": "6200.00",
+     "book_value": "3800.00",
+     "depreciation": "200.00",
+     "period": "2027-12"
+    },
+    {
+     "accumulated": "6400.00",
+     "book_value": "3600.00",
+     "depreciation": "200.00",
+     "period": "2028-01"
+    },
+    {
+     "accumulated": "6520.00",
+     "book_value": "3480.00",
+     "depreciation": "120.00",
+     "period": "2028-02"
+    },
+    {
+     "accumulated": "6640.00",
+     "book_value": "3360.00",
+     "depreciation": "120.00",
+     "period": "2028-03"
+    },
+    {
+     "accumulated": "6760.00",
+     "book_value": "3240.00",
+     "depreciation": "120.00",
+     "period": "2028-04"
+    },
+    {
+     "accumulated": "6880.00",
+     "book_value": "3120.00",
+     "depreciation": "120.00",
+     "period": "2028-05"
+    },
+    {
+     "accumulated": "7000.00",
+     "book_value": "3000.00",
+     "depreciation": "120.00",
+     "period": "2028-06"
+    },
+    {
+     "accumulated": "7120.00",
+     "book_value": "2880.00",
+     "depreciation": "120.00",
+     "period": "2028-07"
+    },
+    {
+     "accumulated": "7240.00",
+     "book_value": "2760.00",
+     "depreciation": "120.00",
+     "period": "2028-08"
+    },
+    {
+     "accumulated": "7360.00",
+     "book_value": "2640.00",
+     "depreciation": "120.00",
+     "period": "2028-09"
+    },
+    {
+     "accumulated": "7480.00",
+     "book_value": "2520.00",
+     "depreciation": "120.00",
+     "period": "2028-10"
+    },
+    {
+     "accumulated": "7600.00",
+     "book_value": "2400.00",
+     "depreciation": "120.00",
+     "period": "2028-11"
+    },
+    {
+     "accumulated": "7720.00",
+     "book_value": "2280.00",
+     "depreciation": "120.00",
+     "period": "2028-12"
+    },
+    {
+     "accumulated": "7840.00",
+     "book_value": "2160.00",
+     "depreciation": "120.00",
+     "period": "2029-01"
+    },
+    {
+     "accumulated": "7912.00",
+     "book_value": "2088.00",
+     "depreciation": "72.00",
+     "period": "2029-02"
+    },
+    {
+     "accumulated": "7984.00",
+     "book_value": "2016.00",
+     "depreciation": "72.00",
+     "period": "2029-03"
+    },
+    {
+     "accumulated": "8056.00",
+     "book_value": "1944.00",
+     "depreciation": "72.00",
+     "period": "2029-04"
+    },
+    {
+     "accumulated": "8128.00",
+     "book_value": "1872.00",
+     "depreciation": "72.00",
+     "period": "2029-05"
+    },
+    {
+     "accumulated": "8200.00",
+     "book_value": "1800.00",
+     "depreciation": "72.00",
+     "period": "2029-06"
+    },
+    {
+     "accumulated": "8272.00",
+     "book_value": "1728.00",
+     "depreciation": "72.00",
+     "period": "2029-07"
+    },
+    {
+     "accumulated": "8344.00",
+     "book_value": "1656.00",
+     "depreciation": "72.00",
+     "period": "2029-08"
+    },
+    {
+     "accumulated": "8416.00",
+     "book_value": "1584.00",
+     "depreciation": "72.00",
+     "period": "2029-09"
+    },
+    {
+     "accumulated": "8488.00",
+     "book_value": "1512.00",
+     "depreciation": "72.00",
+     "period": "2029-10"
+    },
+    {
+     "accumulated": "8560.00",
+     "book_value": "1440.00",
+     "depreciation": "72.00",
+     "period": "2029-11"
+    },
+    {
+     "accumulated": "8632.00",
+     "book_value": "1368.00",
+     "depreciation": "72.00",
+     "period": "2029-12"
+    },
+    {
+     "accumulated": "8704.00",
+     "book_value": "1296.00",
+     "depreciation": "72.00",
+     "period": "2030-01"
+    },
+    {
+     "accumulated": "8812.00",
+     "book_value": "1188.00",
+     "depreciation": "108.00",
+     "period": "2030-02"
+    },
+    {
+     "accumulated": "8920.00",
+     "book_value": "1080.00",
+     "depreciation": "108.00",
+     "period": "2030-03"
+    },
+    {
+     "accumulated": "9028.00",
+     "book_value": "972.00",
+     "depreciation": "108.00",
+     "period": "2030-04"
+    },
+    {
+     "accumulated": "9136.00",
+     "book_value": "864.00",
+     "depreciation": "108.00",
+     "period": "2030-05"
+    },
+    {
+     "accumulated": "9244.00",
+     "book_value": "756.00",
+     "depreciation": "108.00",
+     "period": "2030-06"
+    },
+    {
+     "accumulated": "9352.00",
+     "book_value": "648.00",
+     "depreciation": "108.00",
+     "period": "2030-07"
+    },
+    {
+     "accumulated": "9460.00",
+     "book_value": "540.00",
+     "depreciation": "108.00",
+     "period": "2030-08"
+    },
+    {
+     "accumulated": "9568.00",
+     "book_value": "432.00",
+     "depreciation": "108.00",
+     "period": "2030-09"
+    },
+    {
+     "accumulated": "9676.00",
+     "book_value": "324.00",
+     "depreciation": "108.00",
+     "period": "2030-10"
+    },
+    {
+     "accumulated": "9784.00",
+     "book_value": "216.00",
+     "depreciation": "108.00",
+     "period": "2030-11"
+    },
+    {
+     "accumulated": "9892.00",
+     "book_value": "108.00",
+     "depreciation": "108.00",
+     "period": "2030-12"
+    },
+    {
+     "accumulated": "10000.00",
+     "book_value": "0.00",
+     "depreciation": "108.00",
+     "period": "2031-01"
+    }
+   ],
+   "rules": [
+    "Ley 27/2014 artículo 12.1.b"
+   ],
+   "source": "reference",
+   "total": "10000.00",
+   "value": {
+    "cost": "10000",
+    "method": {
+     "kind": "declining_balance_es",
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "start": "2026-01-10"
+   }
+  },
+  {
+   "note": "porcentaje constante over 8 years: coefficient 2.5 (Ley 27/2014 article 12.1.b)",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "accumulated": "260.42",
+     "book_value": "9739.58",
+     "depreciation": "260.42",
+     "period": "2026-02"
+    },
+    {
+     "accumulated": "520.83",
+     "book_value": "9479.17",
+     "depreciation": "260.41",
+     "period": "2026-03"
+    },
+    {
+     "accumulated": "781.25",
+     "book_value": "9218.75",
+     "depreciation": "260.42",
+     "period": "2026-04"
+    },
+    {
+     "accumulated": "1041.67",
+     "book_value": "8958.33",
+     "depreciation": "260.42",
+     "period": "2026-05"
+    },
+    {
+     "accumulated": "1302.08",
+     "book_value": "8697.92",
+     "depreciation": "260.41",
+     "period": "2026-06"
+    },
+    {
+     "accumulated": "1562.50",
+     "book_value": "8437.50",
+     "depreciation": "260.42",
+     "period": "2026-07"
+    },
+    {
+     "accumulated": "1822.92",
+     "book_value": "8177.08",
+     "depreciation": "260.42",
+     "period": "2026-08"
+    },
+    {
+     "accumulated": "2083.33",
+     "book_value": "7916.67",
+     "depreciation": "260.41",
+     "period": "2026-09"
+    },
+    {
+     "accumulated": "2343.75",
+     "book_value": "7656.25",
+     "depreciation": "260.42",
+     "period": "2026-10"
+    },
+    {
+     "accumulated": "2604.17",
+     "book_value": "7395.83",
+     "depreciation": "260.42",
+     "period": "2026-11"
+    },
+    {
+     "accumulated": "2864.58",
+     "book_value": "7135.42",
+     "depreciation": "260.41",
+     "period": "2026-12"
+    },
+    {
+     "accumulated": "3125.00",
+     "book_value": "6875.00",
+     "depreciation": "260.42",
+     "period": "2027-01"
+    },
+    {
+     "accumulated": "3304.04",
+     "book_value": "6695.96",
+     "depreciation": "179.04",
+     "period": "2027-02"
+    },
+    {
+     "accumulated": "3483.07",
+     "book_value": "6516.93",
+     "depreciation": "179.03",
+     "period": "2027-03"
+    },
+    {
+     "accumulated": "3662.11",
+     "book_value": "6337.89",
+     "depreciation": "179.04",
+     "period": "2027-04"
+    },
+    {
+     "accumulated": "3841.15",
+     "book_value": "6158.85",
+     "depreciation": "179.04",
+     "period": "2027-05"
+    },
+    {
+     "accumulated": "4020.18",
+     "book_value": "5979.82",
+     "depreciation": "179.03",
+     "period": "2027-06"
+    },
+    {
+     "accumulated": "4199.22",
+     "book_value": "5800.78",
+     "depreciation": "179.04",
+     "period": "2027-07"
+    },
+    {
+     "accumulated": "4378.26",
+     "book_value": "5621.74",
+     "depreciation": "179.04",
+     "period": "2027-08"
+    },
+    {
+     "accumulated": "4557.29",
+     "book_value": "5442.71",
+     "depreciation": "179.03",
+     "period": "2027-09"
+    },
+    {
+     "accumulated": "4736.33",
+     "book_value": "5263.67",
+     "depreciation": "179.04",
+     "period": "2027-10"
+    },
+    {
+     "accumulated": "4915.36",
+     "book_value": "5084.64",
+     "depreciation": "179.03",
+     "period": "2027-11"
+    },
+    {
+     "accumulated": "5094.40",
+     "book_value": "4905.60",
+     "depreciation": "179.04",
+     "period": "2027-12"
+    },
+    {
+     "accumulated": "5273.44",
+     "book_value": "4726.56",
+     "depreciation": "179.04",
+     "period": "2028-01"
+    },
+    {
+     "accumulated": "5396.53",
+     "book_value": "4603.47",
+     "depreciation": "123.09",
+     "period": "2028-02"
+    },
+    {
+     "accumulated": "5519.61",
+     "book_value": "4480.39",
+     "depreciation": "123.08",
+     "period": "2028-03"
+    },
+    {
+     "accumulated": "5642.70",
+     "book_value": "4357.30",
+     "depreciation": "123.09",
+     "period": "2028-04"
+    },
+    {
+     "accumulated": "5765.79",
+     "book_value": "4234.21",
+     "depreciation": "123.09",
+     "period": "2028-05"
+    },
+    {
+     "accumulated": "5888.88",
+     "book_value": "4111.12",
+     "depreciation": "123.09",
+     "period": "2028-06"
+    },
+    {
+     "accumulated": "6011.96",
+     "book_value": "3988.04",
+     "depreciation": "123.08",
+     "period": "2028-07"
+    },
+    {
+     "accumulated": "6135.05",
+     "book_value": "3864.95",
+     "depreciation": "123.09",
+     "period": "2028-08"
+    },
+    {
+     "accumulated": "6258.14",
+     "book_value": "3741.86",
+     "depreciation": "123.09",
+     "period": "2028-09"
+    },
+    {
+     "accumulated": "6381.23",
+     "book_value": "3618.77",
+     "depreciation": "123.09",
+     "period": "2028-10"
+    },
+    {
+     "accumulated": "6504.31",
+     "book_value": "3495.69",
+     "depreciation": "123.08",
+     "period": "2028-11"
+    },
+    {
+     "accumulated": "6627.40",
+     "book_value": "3372.60",
+     "depreciation": "123.09",
+     "period": "2028-12"
+    },
+    {
+     "accumulated": "6750.49",
+     "book_value": "3249.51",
+     "depreciation": "123.09",
+     "period": "2029-01"
+    },
+    {
+     "accumulated": "6835.11",
+     "book_value": "3164.89",
+     "depreciation": "84.62",
+     "period": "2029-02"
+    },
+    {
+     "accumulated": "6919.73",
+     "book_value": "3080.27",
+     "depreciation": "84.62",
+     "period": "2029-03"
+    },
+    {
+     "accumulated": "7004.36",
+     "book_value": "2995.64",
+     "depreciation": "84.63",
+     "period": "2029-04"
+    },
+    {
+     "accumulated": "7088.98",
+     "book_value": "2911.02",
+     "depreciation": "84.62",
+     "period": "2029-05"
+    },
+    {
+     "accumulated": "7173.60",
+     "book_value": "2826.40",
+     "depreciation": "84.62",
+     "period": "2029-06"
+    },
+    {
+     "accumulated": "7258.22",
+     "book_value": "2741.78",
+     "depreciation": "84.62",
+     "period": "2029-07"
+    },
+    {
+     "accumulated": "7342.85",
+     "book_value": "2657.15",
+     "depreciation": "84.63",
+     "period": "2029-08"
+    },
+    {
+     "accumulated": "7427.47",
+     "book_value": "2572.53",
+     "depreciation": "84.62",
+     "period": "2029-09"
+    },
+    {
+     "accumulated": "7512.09",
+     "book_value": "2487.91",
+     "depreciation": "84.62",
+     "period": "2029-10"
+    },
+    {
+     "accumulated": "7596.72",
+     "book_value": "2403.28",
+     "depreciation": "84.63",
+     "period": "2029-11"
+    },
+    {
+     "accumulated": "7681.34",
+     "book_value": "2318.66",
+     "depreciation": "84.62",
+     "period": "2029-12"
+    },
+    {
+     "accumulated": "7765.96",
+     "book_value": "2234.04",
+     "depreciation": "84.62",
+     "period": "2030-01"
+    },
+    {
+     "accumulated": "7824.14",
+     "book_value": "2175.86",
+     "depreciation": "58.18",
+     "period": "2030-02"
+    },
+    {
+     "accumulated": "7882.32",
+     "book_value": "2117.68",
+     "depreciation": "58.18",
+     "period": "2030-03"
+    },
+    {
+     "accumulated": "7940.50",
+     "book_value": "2059.50",
+     "depreciation": "58.18",
+     "period": "2030-04"
+    },
+    {
+     "accumulated": "7998.67",
+     "book_value": "2001.33",
+     "depreciation": "58.17",
+     "period": "2030-05"
+    },
+    {
+     "accumulated": "8056.85",
+     "book_value": "1943.15",
+     "depreciation": "58.18",
+     "period": "2030-06"
+    },
+    {
+     "accumulated": "8115.03",
+     "book_value": "1884.97",
+     "depreciation": "58.18",
+     "period": "2030-07"
+    },
+    {
+     "accumulated": "8173.21",
+     "book_value": "1826.79",
+     "depreciation": "58.18",
+     "period": "2030-08"
+    },
+    {
+     "accumulated": "8231.39",
+     "book_value": "1768.61",
+     "depreciation": "58.18",
+     "period": "2030-09"
+    },
+    {
+     "accumulated": "8289.56",
+     "book_value": "1710.44",
+     "depreciation": "58.17",
+     "period": "2030-10"
+    },
+    {
+     "accumulated": "8347.74",
+     "book_value": "1652.26",
+     "depreciation": "58.18",
+     "period": "2030-11"
+    },
+    {
+     "accumulated": "8405.92",
+     "book_value": "1594.08",
+     "depreciation": "58.18",
+     "period": "2030-12"
+    },
+    {
+     "accumulated": "8464.10",
+     "book_value": "1535.90",
+     "depreciation": "58.18",
+     "period": "2031-01"
+    },
+    {
+     "accumulated": "8504.10",
+     "book_value": "1495.90",
+     "depreciation": "40.00",
+     "period": "2031-02"
+    },
+    {
+     "accumulated": "8544.09",
+     "book_value": "1455.91",
+     "depreciation": "39.99",
+     "period": "2031-03"
+    },
+    {
+     "accumulated": "8584.09",
+     "book_value": "1415.91",
+     "depreciation": "40.00",
+     "period": "2031-04"
+    },
+    {
+     "accumulated": "8624.09",
+     "book_value": "1375.91",
+     "depreciation": "40.00",
+     "period": "2031-05"
+    },
+    {
+     "accumulated": "8664.09",
+     "book_value": "1335.91",
+     "depreciation": "40.00",
+     "period": "2031-06"
+    },
+    {
+     "accumulated": "8704.08",
+     "book_value": "1295.92",
+     "depreciation": "39.99",
+     "period": "2031-07"
+    },
+    {
+     "accumulated": "8744.08",
+     "book_value": "1255.92",
+     "depreciation": "40.00",
+     "period": "2031-08"
+    },
+    {
+     "accumulated": "8784.08",
+     "book_value": "1215.92",
+     "depreciation": "40.00",
+     "period": "2031-09"
+    },
+    {
+     "accumulated": "8824.08",
+     "book_value": "1175.92",
+     "depreciation": "40.00",
+     "period": "2031-10"
+    },
+    {
+     "accumulated": "8864.07",
+     "book_value": "1135.93",
+     "depreciation": "39.99",
+     "period": "2031-11"
+    },
+    {
+     "accumulated": "8904.07",
+     "book_value": "1095.93",
+     "depreciation": "40.00",
+     "period": "2031-12"
+    },
+    {
+     "accumulated": "8944.07",
+     "book_value": "1055.93",
+     "depreciation": "40.00",
+     "period": "2032-01"
+    },
+    {
+     "accumulated": "8971.57",
+     "book_value": "1028.43",
+     "depreciation": "27.50",
+     "period": "2032-02"
+    },
+    {
+     "accumulated": "8999.06",
+     "book_value": "1000.94",
+     "depreciation": "27.49",
+     "period": "2032-03"
+    },
+    {
+     "accumulated": "9026.56",
+     "book_value": "973.44",
+     "depreciation": "27.50",
+     "period": "2032-04"
+    },
+    {
+     "accumulated": "9054.06",
+     "book_value": "945.94",
+     "depreciation": "27.50",
+     "period": "2032-05"
+    },
+    {
+     "accumulated": "9081.56",
+     "book_value": "918.44",
+     "depreciation": "27.50",
+     "period": "2032-06"
+    },
+    {
+     "accumulated": "9109.06",
+     "book_value": "890.94",
+     "depreciation": "27.50",
+     "period": "2032-07"
+    },
+    {
+     "accumulated": "9136.56",
+     "book_value": "863.44",
+     "depreciation": "27.50",
+     "period": "2032-08"
+    },
+    {
+     "accumulated": "9164.05",
+     "book_value": "835.95",
+     "depreciation": "27.49",
+     "period": "2032-09"
+    },
+    {
+     "accumulated": "9191.55",
+     "book_value": "808.45",
+     "depreciation": "27.50",
+     "period": "2032-10"
+    },
+    {
+     "accumulated": "9219.05",
+     "book_value": "780.95",
+     "depreciation": "27.50",
+     "period": "2032-11"
+    },
+    {
+     "accumulated": "9246.55",
+     "book_value": "753.45",
+     "depreciation": "27.50",
+     "period": "2032-12"
+    },
+    {
+     "accumulated": "9274.05",
+     "book_value": "725.95",
+     "depreciation": "27.50",
+     "period": "2033-01"
+    },
+    {
+     "accumulated": "9334.54",
+     "book_value": "665.46",
+     "depreciation": "60.49",
+     "period": "2033-02"
+    },
+    {
+     "accumulated": "9395.04",
+     "book_value": "604.96",
+     "depreciation": "60.50",
+     "period": "2033-03"
+    },
+    {
+     "accumulated": "9455.53",
+     "book_value": "544.47",
+     "depreciation": "60.49",
+     "period": "2033-04"
+    },
+    {
+     "accumulated": "9516.03",
+     "book_value": "483.97",
+     "depreciation": "60.50",
+     "period": "2033-05"
+    },
+    {
+     "accumulated": "9576.53",
+     "book_value": "423.47",
+     "depreciation": "60.50",
+     "period": "2033-06"
+    },
+    {
+     "accumulated": "9637.02",
+     "book_value": "362.98",
+     "depreciation": "60.49",
+     "period": "2033-07"
+    },
+    {
+     "accumulated": "9697.52",
+     "book_value": "302.48",
+     "depreciation": "60.50",
+     "period": "2033-08"
+    },
+    {
+     "accumulated": "9758.02",
+     "book_value": "241.98",
+     "depreciation": "60.50",
+     "period": "2033-09"
+    },
+    {
+     "accumulated": "9818.51",
+     "book_value": "181.49",
+     "depreciation": "60.49",
+     "period": "2033-10"
+    },
+    {
+     "accumulated": "9879.01",
+     "book_value": "120.99",
+     "depreciation": "60.50",
+     "period": "2033-11"
+    },
+    {
+     "accumulated": "9939.50",
+     "book_value": "60.50",
+     "depreciation": "60.49",
+     "period": "2033-12"
+    },
+    {
+     "accumulated": "10000.00",
+     "book_value": "0.00",
+     "depreciation": "60.50",
+     "period": "2034-01"
+    }
+   ],
+   "rules": [
+    "Ley 27/2014 artículo 12.1.b"
+   ],
+   "source": "reference",
+   "total": "10000.00",
+   "value": {
+    "cost": "10000",
+    "method": {
+     "kind": "declining_balance_es",
+     "life_months": 96,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "start": "2026-01-10"
+   }
+  },
+  {
+   "field": "factor",
+   "note": "a factor of zero is not positive",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "nonpositive",
+   "source": "reference",
+   "value": {
+    "cost": "10000",
+    "method": {
+     "factor": "0",
+     "kind": "declining_balance",
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month",
+     "switch_to_straight_line": false
+    },
+    "start": "2026-01-10"
+   }
+  },
+  {
+   "note": "next_month from November starts in December",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "accumulated": "400.00",
+     "book_value": "800.00",
+     "depreciation": "400.00",
+     "period": "2026-12"
+    },
+    {
+     "accumulated": "800.00",
+     "book_value": "400.00",
+     "depreciation": "400.00",
+     "period": "2027-01"
+    },
+    {
+     "accumulated": "1200.00",
+     "book_value": "0.00",
+     "depreciation": "400.00",
+     "period": "2027-02"
+    }
+   ],
+   "source": "reference",
+   "total": "1200.00",
+   "value": {
+    "cost": "1200",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 3,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "start": "2026-11-20"
+   }
+  },
+  {
+   "field": "total_units",
+   "note": "total units of zero are not positive",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "nonpositive",
+   "source": "reference",
+   "value": {
+    "cost": "1000",
+    "method": {
+     "kind": "units_of_production",
+     "life_months": 12,
+     "salvage": "0",
+     "start_rule": "next_month",
+     "total_units": "0",
+     "units": [
+      "1"
+     ]
+    },
+    "start": "2026-01-10"
+   }
+  },
+  {
+   "note": "day pro rata from the 29th of a 30-day month: two days of the first month",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "accumulated": "6.67",
+     "book_value": "5993.33",
+     "depreciation": "6.67",
+     "period": "2026-04"
+    },
+    {
+     "accumulated": "106.67",
+     "book_value": "5893.33",
+     "depreciation": "100.00",
+     "period": "2026-05"
+    },
+    {
+     "accumulated": "206.67",
+     "book_value": "5793.33",
+     "depreciation": "100.00",
+     "period": "2026-06"
+    },
+    {
+     "accumulated": "306.67",
+     "book_value": "5693.33",
+     "depreciation": "100.00",
+     "period": "2026-07"
+    },
+    {
+     "accumulated": "406.67",
+     "book_value": "5593.33",
+     "depreciation": "100.00",
+     "period": "2026-08"
+    },
+    {
+     "accumulated": "506.67",
+     "book_value": "5493.33",
+     "depreciation": "100.00",
+     "period": "2026-09"
+    },
+    {
+     "accumulated": "606.67",
+     "book_value": "5393.33",
+     "depreciation": "100.00",
+     "period": "2026-10"
+    },
+    {
+     "accumulated": "706.67",
+     "book_value": "5293.33",
+     "depreciation": "100.00",
+     "period": "2026-11"
+    },
+    {
+     "accumulated": "806.67",
+     "book_value": "5193.33",
+     "depreciation": "100.00",
+     "period": "2026-12"
+    },
+    {
+     "accumulated": "906.67",
+     "book_value": "5093.33",
+     "depreciation": "100.00",
+     "period": "2027-01"
+    },
+    {
+     "accumulated": "1006.67",
+     "book_value": "4993.33",
+     "depreciation": "100.00",
+     "period": "2027-02"
+    },
+    {
+     "accumulated": "1106.67",
+     "book_value": "4893.33",
+     "depreciation": "100.00",
+     "period": "2027-03"
+    },
+    {
+     "accumulated": "1206.67",
+     "book_value": "4793.33",
+     "depreciation": "100.00",
+     "period": "2027-04"
+    },
+    {
+     "accumulated": "1306.67",
+     "book_value": "4693.33",
+     "depreciation": "100.00",
+     "period": "2027-05"
+    },
+    {
+     "accumulated": "1406.67",
+     "book_value": "4593.33",
+     "depreciation": "100.00",
+     "period": "2027-06"
+    },
+    {
+     "accumulated": "1506.67",
+     "book_value": "4493.33",
+     "depreciation": "100.00",
+     "period": "2027-07"
+    },
+    {
+     "accumulated": "1606.67",
+     "book_value": "4393.33",
+     "depreciation": "100.00",
+     "period": "2027-08"
+    },
+    {
+     "accumulated": "1706.67",
+     "book_value": "4293.33",
+     "depreciation": "100.00",
+     "period": "2027-09"
+    },
+    {
+     "accumulated": "1806.67",
+     "book_value": "4193.33",
+     "depreciation": "100.00",
+     "period": "2027-10"
+    },
+    {
+     "accumulated": "1906.67",
+     "book_value": "4093.33",
+     "depreciation": "100.00",
+     "period": "2027-11"
+    },
+    {
+     "accumulated": "2006.67",
+     "book_value": "3993.33",
+     "depreciation": "100.00",
+     "period": "2027-12"
+    },
+    {
+     "accumulated": "2106.67",
+     "book_value": "3893.33",
+     "depreciation": "100.00",
+     "period": "2028-01"
+    },
+    {
+     "accumulated": "2206.67",
+     "book_value": "3793.33",
+     "depreciation": "100.00",
+     "period": "2028-02"
+    },
+    {
+     "accumulated": "2306.67",
+     "book_value": "3693.33",
+     "depreciation": "100.00",
+     "period": "2028-03"
+    },
+    {
+     "accumulated": "2406.67",
+     "book_value": "3593.33",
+     "depreciation": "100.00",
+     "period": "2028-04"
+    },
+    {
+     "accumulated": "2506.67",
+     "book_value": "3493.33",
+     "depreciation": "100.00",
+     "period": "2028-05"
+    },
+    {
+     "accumulated": "2606.67",
+     "book_value": "3393.33",
+     "depreciation": "100.00",
+     "period": "2028-06"
+    },
+    {
+     "accumulated": "2706.67",
+     "book_value": "3293.33",
+     "depreciation": "100.00",
+     "period": "2028-07"
+    },
+    {
+     "accumulated": "2806.67",
+     "book_value": "3193.33",
+     "depreciation": "100.00",
+     "period": "2028-08"
+    },
+    {
+     "accumulated": "2906.67",
+     "book_value": "3093.33",
+     "depreciation": "100.00",
+     "period": "2028-09"
+    },
+    {
+     "accumulated": "3006.67",
+     "book_value": "2993.33",
+     "depreciation": "100.00",
+     "period": "2028-10"
+    },
+    {
+     "accumulated": "3106.67",
+     "book_value": "2893.33",
+     "depreciation": "100.00",
+     "period": "2028-11"
+    },
+    {
+     "accumulated": "3206.67",
+     "book_value": "2793.33",
+     "depreciation": "100.00",
+     "period": "2028-12"
+    },
+    {
+     "accumulated": "3306.67",
+     "book_value": "2693.33",
+     "depreciation": "100.00",
+     "period": "2029-01"
+    },
+    {
+     "accumulated": "3406.67",
+     "book_value": "2593.33",
+     "depreciation": "100.00",
+     "period": "2029-02"
+    },
+    {
+     "accumulated": "3506.67",
+     "book_value": "2493.33",
+     "depreciation": "100.00",
+     "period": "2029-03"
+    },
+    {
+     "accumulated": "3606.67",
+     "book_value": "2393.33",
+     "depreciation": "100.00",
+     "period": "2029-04"
+    },
+    {
+     "accumulated": "3706.67",
+     "book_value": "2293.33",
+     "depreciation": "100.00",
+     "period": "2029-05"
+    },
+    {
+     "accumulated": "3806.67",
+     "book_value": "2193.33",
+     "depreciation": "100.00",
+     "period": "2029-06"
+    },
+    {
+     "accumulated": "3906.67",
+     "book_value": "2093.33",
+     "depreciation": "100.00",
+     "period": "2029-07"
+    },
+    {
+     "accumulated": "4006.67",
+     "book_value": "1993.33",
+     "depreciation": "100.00",
+     "period": "2029-08"
+    },
+    {
+     "accumulated": "4106.67",
+     "book_value": "1893.33",
+     "depreciation": "100.00",
+     "period": "2029-09"
+    },
+    {
+     "accumulated": "4206.67",
+     "book_value": "1793.33",
+     "depreciation": "100.00",
+     "period": "2029-10"
+    },
+    {
+     "accumulated": "4306.67",
+     "book_value": "1693.33",
+     "depreciation": "100.00",
+     "period": "2029-11"
+    },
+    {
+     "accumulated": "4406.67",
+     "book_value": "1593.33",
+     "depreciation": "100.00",
+     "period": "2029-12"
+    },
+    {
+     "accumulated": "4506.67",
+     "book_value": "1493.33",
+     "depreciation": "100.00",
+     "period": "2030-01"
+    },
+    {
+     "accumulated": "4606.67",
+     "book_value": "1393.33",
+     "depreciation": "100.00",
+     "period": "2030-02"
+    },
+    {
+     "accumulated": "4706.67",
+     "book_value": "1293.33",
+     "depreciation": "100.00",
+     "period": "2030-03"
+    },
+    {
+     "accumulated": "4806.67",
+     "book_value": "1193.33",
+     "depreciation": "100.00",
+     "period": "2030-04"
+    },
+    {
+     "accumulated": "4906.67",
+     "book_value": "1093.33",
+     "depreciation": "100.00",
+     "period": "2030-05"
+    },
+    {
+     "accumulated": "5006.67",
+     "book_value": "993.33",
+     "depreciation": "100.00",
+     "period": "2030-06"
+    },
+    {
+     "accumulated": "5106.67",
+     "book_value": "893.33",
+     "depreciation": "100.00",
+     "period": "2030-07"
+    },
+    {
+     "accumulated": "5206.67",
+     "book_value": "793.33",
+     "depreciation": "100.00",
+     "period": "2030-08"
+    },
+    {
+     "accumulated": "5306.67",
+     "book_value": "693.33",
+     "depreciation": "100.00",
+     "period": "2030-09"
+    },
+    {
+     "accumulated": "5406.67",
+     "book_value": "593.33",
+     "depreciation": "100.00",
+     "period": "2030-10"
+    },
+    {
+     "accumulated": "5506.67",
+     "book_value": "493.33",
+     "depreciation": "100.00",
+     "period": "2030-11"
+    },
+    {
+     "accumulated": "5606.67",
+     "book_value": "393.33",
+     "depreciation": "100.00",
+     "period": "2030-12"
+    },
+    {
+     "accumulated": "5706.67",
+     "book_value": "293.33",
+     "depreciation": "100.00",
+     "period": "2031-01"
+    },
+    {
+     "accumulated": "5806.67",
+     "book_value": "193.33",
+     "depreciation": "100.00",
+     "period": "2031-02"
+    },
+    {
+     "accumulated": "5906.67",
+     "book_value": "93.33",
+     "depreciation": "100.00",
+     "period": "2031-03"
+    },
+    {
+     "accumulated": "6000.00",
+     "book_value": "0.00",
+     "depreciation": "93.33",
+     "period": "2031-04"
+    }
+   ],
+   "source": "reference",
+   "total": "6000.00",
+   "value": {
+    "cost": "6000",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "day_pro_rata"
+    },
+    "start": "2026-04-29"
+   }
+  },
+  {
+   "note": "rounding down month by month: the last month takes what is left (333.34)",
+   "params": {
+    "rounding": {
+     "mode": "down",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "accumulated": "333.33",
+     "book_value": "666.67",
+     "depreciation": "333.33",
+     "period": "2026-02"
+    },
+    {
+     "accumulated": "666.66",
+     "book_value": "333.34",
+     "depreciation": "333.33",
+     "period": "2026-03"
+    },
+    {
+     "accumulated": "1000.00",
+     "book_value": "0.00",
+     "depreciation": "333.34",
+     "period": "2026-04"
+    }
+   ],
+   "source": "reference",
+   "total": "1000.00",
+   "value": {
+    "cost": "1000",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 3,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "start": "2026-01-10"
+   }
   }
  ],
  "note": "Expected results from tests/make; Excel's SLN, DDB and SYD examples and the 双倍余额递减法 example assert their figures.",

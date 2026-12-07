@@ -434,6 +434,164 @@
      }
     ]
    }
+  },
+  {
+   "note": "two rates above 199%: 199.5% and 250%",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "problem": "several_rates",
+   "rates": [
+    "1.995000000",
+    "2.500000000"
+   ],
+   "source": "reference",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1"
+     },
+     {
+      "amount": "6.495"
+     },
+     {
+      "amount": "-10.4825"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a rate to 25 places",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 25
+    }
+   },
+   "rate": "0.0866309480365316142930942",
+   "source": "reference",
+   "value": {
+    "flows": [
+     {
+      "amount": "-70000"
+     },
+     {
+      "amount": "12000"
+     },
+     {
+      "amount": "15000"
+     },
+     {
+      "amount": "18000"
+     },
+     {
+      "amount": "21000"
+     },
+     {
+      "amount": "26000"
+     }
+    ]
+   }
+  },
+  {
+   "note": "ten dated flows with nine different gaps",
+   "params": {
+    "day_count": "act_365_fixed",
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "rate": "-0.607137240",
+   "source": "reference",
+   "times": [
+    "0",
+    "0.002739726027397260273972602739726027",
+    "0.008219178082191780821917808219178082",
+    "0.01643835616438356164383561643835616",
+    "0.02739726027397260273972602739726027",
+    "0.04109589041095890410958904109589041",
+    "0.05753424657534246575342465753424658",
+    "0.07671232876712328767123287671232877",
+    "0.09863013698630136986301369863013699",
+    "0.1232876712328767123287671232876712"
+   ],
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000",
+      "date": "2026-01-01"
+     },
+     {
+      "amount": "100",
+      "date": "2026-01-02"
+     },
+     {
+      "amount": "100",
+      "date": "2026-01-04"
+     },
+     {
+      "amount": "100",
+      "date": "2026-01-07"
+     },
+     {
+      "amount": "100",
+      "date": "2026-01-11"
+     },
+     {
+      "amount": "100",
+      "date": "2026-01-16"
+     },
+     {
+      "amount": "100",
+      "date": "2026-01-22"
+     },
+     {
+      "amount": "100",
+      "date": "2026-01-29"
+     },
+     {
+      "amount": "100",
+      "date": "2026-02-06"
+     },
+     {
+      "amount": "150",
+      "date": "2026-02-15"
+     }
+    ]
+   }
+  },
+  {
+   "field": "reference_start",
+   "note": "act_act_icma needs a reference period, which dated flows do not give",
+   "params": {
+    "day_count": "act_act_icma",
+    "kind": "dated",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    }
+   },
+   "problem": "missing_field",
+   "source": "reference",
+   "value": {
+    "flows": [
+     {
+      "amount": "-100",
+      "date": "2026-01-01"
+     },
+     {
+      "amount": "110",
+      "date": "2027-01-01"
+     }
+    ]
+   }
   }
  ],
  "note": "Expected results from tests/make; the spreadsheet examples assert their figures.",

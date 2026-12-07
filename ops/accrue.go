@@ -65,11 +65,13 @@ func accrue(v gen.Accrual, req *gen.AccrualRequest, lim Limits) (gen.AccrualResu
 	}
 	cuts := map[Day]bool{from: true, to: true}
 	for _, b := range balances {
+		// equivalent mutant: CONDITIONALS_BOUNDARY: from and to are cuts already, so taking them in adds nothing.
 		if b.from > from && b.from < to {
 			cuts[b.from] = true
 		}
 	}
 	for _, r := range rates {
+		// equivalent mutant: CONDITIONALS_BOUNDARY: from and to are cuts already, so taking them in adds nothing.
 		if r.from > from && r.from < to {
 			cuts[r.from] = true
 		}
@@ -87,15 +89,14 @@ func accrue(v gen.Accrual, req *gen.AccrualRequest, lim Limits) (gen.AccrualResu
 		fy, _, _ := from.ymd()
 		ty, _, _ := to.ymd()
 		for y := fy + 1; y <= ty; y++ {
-			if d := dayOf(y, 1, 1); d > from && d < to {
-				cuts[d] = true
-			}
+			cuts[dayOf(y, 1, 1)] = true
 		}
 	}
 	days := make([]Day, 0, len(cuts))
 	for d := range cuts {
 		days = append(days, d)
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: the days are map keys, so no two are equal.
 	sort.Slice(days, func(a, b int) bool { return days[a] < days[b] })
 
 	res := gen.AccrualResult{Segments: []gen.AccrualResultSegmentsItem{}, Capitalised: []gen.AccrualResultCapitalisedItem{}}

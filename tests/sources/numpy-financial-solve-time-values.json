@@ -139,6 +139,46 @@
    "result": {
     "result": "-9.57859404"
    }
+  },
+  {
+   "note": "a rate of −100% has no future value",
+   "result": {
+    "result": "0.00"
+   },
+   "differs": {
+    "result": "numpy-financial 1.1.0 gives a future value of 0.00 at a rate of −100%; the contract answers no_solution (field rate) for a rate of −100% or below",
+    "problem": "numpy-financial 1.1.0 gives a future value of 0.00 at a rate of −100%; the contract answers no_solution (field rate) for a rate of −100% or below",
+    "field": "numpy-financial 1.1.0 gives a future value of 0.00 at a rate of −100%; the contract answers no_solution (field rate) for a rate of −100% or below"
+   }
+  },
+  {
+   "note": "a given rate is ignored when the rate is solved",
+   "result": {
+    "result": "0.100000000"
+   }
+  },
+  {
+   "note": "an annuity at the end of the period: 100 now against 100 a period for two periods is the golden ratio minus one",
+   "result": {
+    "result": "0.618033989"
+   }
+  },
+  {
+   "note": "no rate over zero periods",
+   "result": {
+    "problem": "no_solution"
+   }
+  },
+  {
+   "note": "two rates: 10% and 20% (−100, then 230, then 230 − 362)",
+   "result": {
+    "result": "0.100000000"
+   },
+   "differs": {
+    "result": "numpy-financial 1.1.0's rate() returns one root (0.1) from its guess; it does not look for several",
+    "problem": "numpy-financial 1.1.0's rate() returns one root (0.1) from its guess; it does not look for several",
+    "rates": "numpy-financial 1.1.0's rate() returns one root (0.1) from its guess; it does not look for several"
+   }
   }
  ]
 }

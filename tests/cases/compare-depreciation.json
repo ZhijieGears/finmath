@@ -468,6 +468,80 @@
     },
     "tax_rate": "0.25"
    }
+  },
+  {
+   "note": "book and tax under the same rules: the rules are named once",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "rows": [
+    {
+     "book": "3666.67",
+     "difference": "2444.44",
+     "period": "2026",
+     "tax": "6111.11",
+     "temporary_difference": "2444.44"
+    },
+    {
+     "book": "2533.33",
+     "difference": "-450.00",
+     "period": "2027",
+     "tax": "2083.33",
+     "temporary_difference": "1994.44"
+    },
+    {
+     "book": "1520.00",
+     "difference": "146.67",
+     "period": "2028",
+     "tax": "1666.67",
+     "temporary_difference": "2141.11"
+    },
+    {
+     "book": "1110.00",
+     "difference": "-971.11",
+     "period": "2029",
+     "tax": "138.89",
+     "temporary_difference": "1170.00"
+    },
+    {
+     "book": "1080.00",
+     "difference": "-1080.00",
+     "period": "2030",
+     "tax": "0.00",
+     "temporary_difference": "90.00"
+    },
+    {
+     "book": "90.00",
+     "difference": "-90.00",
+     "period": "2031",
+     "tax": "0.00",
+     "temporary_difference": "0.00"
+    }
+   ],
+   "rules": [
+    "企业会计准则第4号—固定资产（2006）应用指南"
+   ],
+   "source": "reference",
+   "value": {
+    "book": {
+     "kind": "double_declining_cn",
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
+    },
+    "cost": "10000",
+    "start": "2026-01-10",
+    "tax": {
+     "kind": "double_declining_cn",
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month"
+    }
+   }
   }
  ],
  "note": "Expected results from tests/make.",

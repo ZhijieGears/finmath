@@ -85,6 +85,7 @@ func costItem(req *gen.InventoryRequest, v gen.InventoryRequestValuesItem, lim L
 	var unit Dec
 	hasUnit := false
 	var layers []layer
+	// equivalent mutant: CONDITIONALS_BOUNDARY: an opening of no quantity and no cost is a layer that adds nothing.
 	if open.qty.Sign() > 0 || !open.cost.IsZero() {
 		layers = append(layers, open)
 	}
@@ -118,30 +119,17 @@ func costItem(req *gen.InventoryRequest, v gen.InventoryRequestValuesItem, lim L
 		case gen.InventoryRequestMethodFifo:
 			cost, layers = takeFIFO(layers, m.qty, unitCost, sc, mode)
 		default:
-			if !hasUnit && balQ.Sign() > 0 {
+			if !hasUnit {
 				unit, hasUnit = unitCost(balC, balQ), true
 			}
 			cost = work.mul(m.qty, unit).Places(sc, mode)
-			if m.qty.Cmp(balQ) == 0 && req.Method == gen.InventoryRequestMethodMovingAverage {
+			if m.qty.Cmp(balQ) == 0 && (req.Method == gen.InventoryRequestMethodMovingAverage || i == len(ms)-1) {
 				cost = balC
 			}
 		}
 		balQ, balC = balQ.Sub(m.qty), balC.Sub(cost)
 		issuedQ, issuedC = issuedQ.Add(m.qty), issuedC.Add(cost)
 		res.Movements[i] = gen.InventoryResultMovementsItem{Quantity: m.qty.Trim(), Cost: cost.Places(sc, mode).String(), BalanceQuantity: balQ.Trim(), BalanceCost: balC.Places(sc, mode).String()}
-	}
-	if req.Method == gen.InventoryRequestMethodPeriodicAverage && balQ.IsZero() && !balC.IsZero() {
-		for i := len(ms) - 1; i >= 0; i-- {
-			if ms[i].issue {
-				c, _ := ParseDec(res.Movements[i].Cost)
-				c = c.Add(balC)
-				issuedC = issuedC.Add(balC)
-				res.Movements[i].Cost = c.Places(sc, mode).String()
-				res.Movements[i].BalanceCost = zero.Places(sc, mode).String()
-				balC = zero
-				break
-			}
-		}
 	}
 	if hasUnit {
 		res.UnitCost = gen.NewOptString(unit.Trim())
@@ -155,7 +143,7 @@ func costItem(req *gen.InventoryRequest, v gen.InventoryRequestValuesItem, lim L
 
 func takeFIFO(layers []layer, qty Dec, unitCost func(cost, qty Dec) Dec, sc int, mode gen.RoundingMode) (Dec, []layer) {
 	cost := zero
-	for qty.Sign() > 0 && len(layers) > 0 {
+	for qty.Sign() > 0 {
 		l := layers[0]
 		if !qty.Less(l.qty) {
 			cost, qty = cost.Add(l.cost), qty.Sub(l.qty)

@@ -919,6 +919,172 @@
     ],
     "to": "2024-07-02"
    }
+  },
+  {
+   "capitalised": [],
+   "interest": "0.00",
+   "note": "an empty period: from equals to, no segments and no interest",
+   "params": {
+    "day_count": "act_360",
+    "round": "segment",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "segments": [],
+   "source": "reference",
+   "value": {
+    "balances": [
+     {
+      "amount": "1000",
+      "from": "2026-03-01"
+     }
+    ],
+    "from": "2026-03-01",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "to": "2026-03-01"
+   }
+  },
+  {
+   "field": "balances",
+   "note": "two balances from the same day are out of order",
+   "params": {
+    "day_count": "act_360",
+    "round": "segment",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "dates_out_of_order",
+   "source": "reference",
+   "value": {
+    "balances": [
+     {
+      "amount": "1000",
+      "from": "2026-03-01"
+     },
+     {
+      "amount": "900",
+      "from": "2026-03-01"
+     }
+    ],
+    "from": "2026-03-01",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "to": "2026-04-01"
+   }
+  },
+  {
+   "field": "capitalise",
+   "note": "capitalising on the first day is out of order: nothing has accrued yet",
+   "params": {
+    "day_count": "act_360",
+    "round": "segment",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "dates_out_of_order",
+   "source": "reference",
+   "value": {
+    "balances": [
+     {
+      "amount": "1000",
+      "from": "2026-03-01"
+     }
+    ],
+    "capitalise": [
+     "2026-03-01"
+    ],
+    "from": "2026-03-01",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "to": "2026-04-01"
+   }
+  },
+  {
+   "capitalised": [
+    {
+     "amount": "3.05",
+     "date": "2026-01-21"
+    }
+   ],
+   "interest": "4.72",
+   "note": "round total with a capitalisation over two rates: the capitalised amount is the unrounded sum rounded down once (3.05), not the rounded segments (3.04)",
+   "params": {
+    "day_count": "act_360",
+    "round": "total",
+    "rounding": {
+     "mode": "down",
+     "scale": 2
+    }
+   },
+   "segments": [
+    {
+     "balance": "1000",
+     "days": 10,
+     "from": "2026-01-01",
+     "interest": "1.38",
+     "rate": "0.05",
+     "to": "2026-01-11"
+    },
+    {
+     "balance": "1000",
+     "days": 10,
+     "from": "2026-01-11",
+     "interest": "1.66",
+     "rate": "0.06",
+     "to": "2026-01-21"
+    },
+    {
+     "balance": "1003.05",
+     "days": 10,
+     "from": "2026-01-21",
+     "interest": "1.67",
+     "rate": "0.06",
+     "to": "2026-01-31"
+    }
+   ],
+   "source": "reference",
+   "value": {
+    "balances": [
+     {
+      "amount": "1000",
+      "from": "2026-01-01"
+     }
+    ],
+    "capitalise": [
+     "2026-01-21"
+    ],
+    "from": "2026-01-01",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     },
+     {
+      "from": "2026-01-11",
+      "rate": "0.06"
+     }
+    ],
+    "to": "2026-01-31"
+   }
   }
  ],
  "note": "Expected results from tests/make; penalty uplifts and capitalisation are the cases' parameters, as the contract leaves them to the caller.",

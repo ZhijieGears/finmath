@@ -58,6 +58,29 @@ func formOf(v any, missing *string) form {
 	return f
 }
 
+func fault(r *apd.Decimal, from, to form) map[string]any {
+	for _, f := range []form{from, to} {
+		if f.years != nil && f.years.Sign() <= 0 {
+			return map[string]any{"problem": "nonpositive", "field": "years"}
+		}
+	}
+	b := new(apd.Decimal)
+	switch from.kind {
+	case "continuous":
+		return nil
+	case "nominal":
+		check(ctx.Quo(b, r, from.periods))
+	case "simple":
+		check(ctx.Mul(b, r, from.years))
+	default:
+		b.Set(r)
+	}
+	if check(ctx.Add(b, one, b)); b.Sign() <= 0 {
+		return map[string]any{"problem": "no_solution"}
+	}
+	return nil
+}
+
 func Prepare(c map[string]any) any {
 	v, r := kit.Value(c), kit.Obj(kit.Obj(c["params"])["rate_rounding"])
 	q := &request{rate: decimal(v["rate"]), mode: kit.Str(r["mode"])}
@@ -149,6 +172,9 @@ func Run(in any) any {
 	q, _ := in.(*request)
 	if q.missing != "" {
 		return map[string]any{"problem": "missing_field", "field": q.missing}
+	}
+	if p := fault(q.rate, q.from, q.to); p != nil {
+		return p
 	}
 	r := rateOf(growth(q.rate, q.from), q.to)
 	c := ctx

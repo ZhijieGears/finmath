@@ -50,13 +50,8 @@ func AnnualPercentageRates(_ context.Context, req *gen.AprRequest, lim Limits) [
 			out[i] = gen.RateResult{Problem: f.problem(), Field: f.field()}
 			continue
 		}
-		changes := signChanges(cf.amounts)
 		if req.Method == gen.AprRequestMethodEuCcd {
-			var roots []Dec
-			if changes > 0 {
-				roots = Roots(cf.npv, changes == 1, places, mode)
-			}
-			out[i] = rateResult(roots, places)
+			out[i] = rateResult(cf.rates(places, mode), places)
 			out[i].Rules = gen.Rules{rules}
 			out[i].Times = cf.times
 			continue
@@ -68,13 +63,10 @@ func AnnualPercentageRates(_ context.Context, req *gen.AprRequest, lim Limits) [
 			}
 			return k.sub(k.pow(one.Add(annual), k.quo(one, n)), one)
 		}
-		var roots []Dec
-		if changes > 0 {
-			roots = Roots(func(k ctx, annual Dec) Dec { return cf.npv(k, periodic(k, annual)) }, changes == 1, places, mode)
-		}
+		roots := rootsOf(func(k ctx, annual Dec) Dec { return cf.npv(k, periodic(k, annual)) }, cf.amounts, places, mode)
 		r := rateResult(roots, places)
 		if len(roots) == 1 {
-			if pr := Roots(cf.npv, changes == 1, places, mode); len(pr) == 1 {
+			if pr := cf.rates(places, mode); len(pr) == 1 {
 				r.PeriodicRate = gen.NewOptString(pr[0].String())
 			}
 		}

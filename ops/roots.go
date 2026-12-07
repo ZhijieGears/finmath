@@ -2,6 +2,7 @@ package ops
 
 import (
 	"math/big"
+	"slices"
 
 	"github.com/ZhijieGears/finmath/gen"
 )
@@ -9,13 +10,19 @@ import (
 type fn func(k ctx, r Dec) Dec
 
 var (
-	minusOne = Int(-1)
-	maxRate  = Int(1000)
-	scan     = ctx{18}
-	half     = Dec{c: big.NewInt(5), e: -1}
+	maxRate = Int(1000)
+	scan    = ctx{18}
 )
 
 type bracket struct{ lo, hi, flo, fhi Dec }
+
+func rootsOf(f fn, amounts []Dec, places int, mode gen.RoundingMode) []Dec {
+	n := signChanges(amounts)
+	if n == 0 {
+		return nil
+	}
+	return Roots(f, n == 1, places, mode)
+}
 
 func Roots(f fn, single bool, places int, mode gen.RoundingMode) []Dec {
 	var brackets []bracket
@@ -36,8 +43,6 @@ func Roots(f fn, single bool, places int, mode gen.RoundingMode) []Dec {
 	return out
 }
 
-var upRates = [...]Dec{{c: one.c, e: -2}, {c: one.c, e: -1}, {c: one.c}, {c: one.c, e: 1}, {c: one.c, e: 2}}
-
 var lowRates = []string{"-0.5", "-0.9", "-0.99", "-0.9999", "-0.999999", "-0.99999999", "-0.9999999999"}
 
 func bracketSingle(f fn) (bracket, bool) {
@@ -52,7 +57,10 @@ func bracketSingle(f fn) (bracket, bool) {
 		return bracket{lo, lo, fl, fl}, true
 	}
 	if fl.Sign() != fh.Sign() {
-		for _, p := range upRates {
+		// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE, CONDITIONALS_BOUNDARY, INCREMENT_DECREMENT: the
+		// points 0.01 to 100 only narrow the bracket refine starts from; [0, 1000] holds the one root as well.
+		for e := -2; e <= 2; e++ {
+			p := Dec{c: one.c, e: e}
 			fp := f(scan, p)
 			switch fp.Sign() {
 			case 0:
@@ -92,16 +100,8 @@ func scanGrid() []Dec {
 		d, _ := ParseDec(s)
 		g = append(g, d)
 	}
-	sortDecs(g)
+	slices.SortFunc(g, Dec.Cmp)
 	return g
-}
-
-func sortDecs(g []Dec) {
-	for i := 1; i < len(g); i++ {
-		for j := i; j > 0 && g[j].Less(g[j-1]); j-- {
-			g[j], g[j-1] = g[j-1], g[j]
-		}
-	}
 }
 
 func scanBrackets(f fn) []bracket {
@@ -113,10 +113,11 @@ func scanBrackets(f fn) []bracket {
 	}
 	for _, r := range g[1:] {
 		v := f(scan, r)
-		switch {
-		case v.IsZero():
+		if v.IsZero() {
 			out = append(out, bracket{r, r, v, v})
-		case !pv.IsZero() && v.Sign() != pv.Sign():
+			// equivalent mutant: INVERT_LOGICAL: a bracket from a zero point gives that point's root again, which
+			// Roots drops as the same.
+		} else if !pv.IsZero() && v.Sign() != pv.Sign() {
 			out = append(out, bracket{prev, r, pv, v})
 		}
 		prev, pv = r, v
@@ -124,12 +125,13 @@ func scanBrackets(f fn) []bracket {
 	return out
 }
 
-var narrowWidth = Dec{c: one.c, e: -14}
-
 func refine(f fn, b bracket, places int, mode gen.RoundingMode) Dec {
 	if b.lo.Cmp(b.hi) == 0 {
 		return b.lo.Places(places, mode)
 	}
+	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: the first narrowing on 18 digits only saves work; with
+	// another width the 34-digit search below starts from a wider bracket and ends at the same root.
+	narrowWidth := Dec{c: one.c, e: -14}
 	lo, hi, _, _, root := iterate(scan, f, b.lo, b.hi, b.flo, b.fhi, func(lo, hi Dec) bool {
 		return hi.Sub(lo).Less(narrowWidth)
 	})
@@ -204,7 +206,7 @@ func iterate(k ctx, f fn, lo, hi, fl, fh Dec, done func(lo, hi Dec) bool) (Dec, 
 func andersonBjorck(k ctx, fNew, fOld Dec) Dec {
 	g := k.sub(one, k.quo(fNew, fOld))
 	if g.Sign() <= 0 {
-		return half
+		return Dec{c: big.NewInt(5), e: -1}
 	}
 	return g
 }

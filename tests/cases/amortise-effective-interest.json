@@ -603,6 +603,34 @@
      }
     ]
    }
+  },
+  {
+   "field": "rate",
+   "note": "a given rate of −100% is out of range",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 6
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "out_of_range",
+   "source": "reference",
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000"
+     },
+     {
+      "amount": "1100"
+     }
+    ],
+    "rate": "-1"
+   }
   }
  ],
  "note": "Expected results from tests/make; IAS 39 IG B.26 asserts its table.",

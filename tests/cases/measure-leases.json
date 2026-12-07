@@ -1036,6 +1036,151 @@
     "rou_periods": 10,
     "timing": "arrears"
    }
+  },
+  {
+   "field": "rate",
+   "note": "a nominal rate of −1200% monthly is a periodic rate of −100%",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "ifrs16"
+   },
+   "problem": "out_of_range",
+   "source": "reference",
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "monthly",
+    "payments": [
+     "100"
+    ],
+    "periods": 3,
+    "rate": "-12",
+    "rate_basis": "nominal",
+    "rou_periods": 3,
+    "timing": "arrears"
+   }
+  },
+  {
+   "liability": "273.19",
+   "note": "ASC 842 operating: payments that do not divide, the last period takes what is left",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "asc842_operating"
+   },
+   "right_of_use": "273.19",
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "depreciation": "86.67",
+     "interest": "13.66",
+     "lease_cost": "100.33",
+     "liability": "186.85",
+     "payment": "100.00",
+     "period": 1,
+     "right_of_use": "186.52"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "90.99",
+     "interest": "9.34",
+     "lease_cost": "100.33",
+     "liability": "96.19",
+     "payment": "100.00",
+     "period": 2,
+     "right_of_use": "95.53"
+    },
+    {
+     "date": "2028-01-01",
+     "depreciation": "95.53",
+     "interest": "4.81",
+     "lease_cost": "100.34",
+     "liability": "0.00",
+     "payment": "101.00",
+     "period": 3,
+     "right_of_use": "0.00"
+    }
+   ],
+   "source": "reference",
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "payments": [
+     "100",
+     "100",
+     "101"
+    ],
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "timing": "arrears"
+   }
+  },
+  {
+   "liability": "3545.95",
+   "note": "IFRS 16: right of use over fewer periods than the payments",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    },
+    "standard": "ifrs16"
+   },
+   "right_of_use": "3545.95",
+   "rows": [
+    {
+     "date": "2026-01-01",
+     "depreciation": "1772.98",
+     "interest": "177.30",
+     "liability": "2723.25",
+     "payment": "1000.00",
+     "period": 1,
+     "right_of_use": "1772.97"
+    },
+    {
+     "date": "2027-01-01",
+     "depreciation": "1772.97",
+     "interest": "136.16",
+     "liability": "1859.41",
+     "payment": "1000.00",
+     "period": 2,
+     "right_of_use": "0.00"
+    },
+    {
+     "date": "2028-01-01",
+     "depreciation": "0.00",
+     "interest": "92.97",
+     "liability": "952.38",
+     "payment": "1000.00",
+     "period": 3,
+     "right_of_use": "0.00"
+    },
+    {
+     "date": "2029-01-01",
+     "depreciation": "0.00",
+     "interest": "47.62",
+     "liability": "0.00",
+     "payment": "1000.00",
+     "period": 4,
+     "right_of_use": "0.00"
+    }
+   ],
+   "source": "reference",
+   "value": {
+    "commencement": "2026-01-01",
+    "frequency": "annual",
+    "payments": [
+     "1000"
+    ],
+    "periods": 4,
+    "rate": "0.05",
+    "rate_basis": "nominal",
+    "rou_periods": 2,
+    "timing": "arrears"
+   }
   }
  ],
  "note": "Expected results from tests/make; IFRS 16 illustrative example 13 asserts its figures.",

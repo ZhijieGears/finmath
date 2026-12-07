@@ -311,6 +311,46 @@
      "kind": "effective"
     }
    }
+  },
+  {
+   "note": "a term of zero years is not positive",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "value": {
+    "rate": "0.02",
+    "from": {
+     "kind": "term",
+     "years": "0"
+    },
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "an effective rate of −100% leaves nothing to grow: no equivalent rate",
+   "source": "reference",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "value": {
+    "rate": "-1",
+    "from": {
+     "kind": "effective"
+    },
+    "to": {
+     "kind": "nominal",
+     "periods": 12
+    }
+   }
   }
  ]
 }

@@ -269,7 +269,9 @@ paths:
         effective, 1 + r; nominal compounded m times a year, (1 + r ÷ m)^m; periodic for m periods a year,
         (1 + r)^m; continuous, e^r; simple over a term of t years, (1 + r × t)^(1 ÷ t); term, the rate for the
         whole term of t years, (1 + r)^(1 ÷ t). The result is rounded by rate_rounding. These are the spreadsheet
-        EFFECT and NOMINAL for nominal and effective rates.
+        EFFECT and NOMINAL for nominal and effective rates. A term of t ≤ 0 years is nonpositive (field years); a
+        rate whose factor base (1 + r, 1 + r ÷ m, 1 + r × t) is not positive grows nothing and has no equivalent
+        rate: no_solution.
       requestBody:
         required: true
         content:
@@ -374,7 +376,8 @@ paths:
         an issue costs quantity × unit cost, rounded, and an issue that empties the stock takes the whole cost.
         periodic_average (月末一次加权平均): the unit cost is (opening cost + receipts' cost) ÷ (opening quantity +
         receipts' quantity); each issue costs quantity × unit cost, rounded, and the closing cost is what is left
-        (倒挤), so an issue that empties the stock takes the rest.
+        (倒挤), so when the period's last movement is an issue that empties the stock, it takes the rest.
+        A movement's quantity is above zero and the opening quantity not below zero (nonpositive otherwise).
         With unit_cost_rounding the unit cost is rounded by it before it is used, otherwise it is kept with 34
         significant digits. An issue of more than the quantity on hand at that point (for periodic_average, more
         than opening plus receipts so far) is the problem insufficient_quantity.
@@ -408,7 +411,7 @@ paths:
         rate when given. Each row: interest = opening × (periodic: the rate; dated: (1 + rate)^t − 1 for the year
         fraction t since the previous flow), rounded by rounding; closing = opening + interest − flow (signs from
         the holder's side, so an asset's carrying amount is positive). The last row's interest is what brings the
-        closing amount to zero.
+        closing amount to zero. A rate of −100% or below is out_of_range (field rate).
       requestBody:
         required: true
         content:
@@ -434,7 +437,8 @@ paths:
       description: |
         Each value is a lease of periods payments, frequency periods a year, paid in advance (at the start of
         each period) or in arrears. The periodic discount rate is the annual rate ÷ periods a year (rate_basis
-        nominal) or (1 + annual rate)^(1 ÷ periods a year) − 1 (effective). The lease liability at commencement is
+        nominal) or (1 + annual rate)^(1 ÷ periods a year) − 1 (effective); a periodic rate of −100% or below
+        discounts nothing and is out_of_range (field rate). The lease liability at commencement is
         the present value of the payments, rounded by rounding (IFRS 16 paragraph 26; ASC 842-20-30-1; 企业会计准则第21号).
         The right-of-use asset is the liability plus payments made at or before commencement, initial direct costs
         and restoration costs, minus incentives received (IFRS 16 paragraph 24).
@@ -649,7 +653,7 @@ components:
           allOf: [{$ref: '#/components/schemas/Frequency'}]
           description: Required (it sets the due dates, the periodic rate and which periods are whole); missing_field when left out
         periods: {type: integer, minimum: 1, maximum: 100000, description: Number of instalments when dates is not given}
-        first_payment: {type: string, format: date}
+        first_payment: {type: string, format: date, description: The first due date; after start (dates_out_of_order otherwise)}
         dates:
           type: array
           minItems: 1
@@ -738,7 +742,7 @@ components:
           type: array
           minItems: 1
           maxItems: 10000
-          description: The balance from each date, in date order; the first from from or before
+          description: The balance from each date, the dates increasing (dates_out_of_order otherwise); the first from from or before
           items:
             type: object
             required: [from, amount]
@@ -749,7 +753,7 @@ components:
           type: array
           minItems: 1
           maxItems: 10000
-          description: Annual rates from each date, in date order; the first from from or before
+          description: Annual rates from each date, the dates increasing (dates_out_of_order otherwise); the first from from or before
           items: {$ref: '#/components/schemas/RatePeriod'}
         capitalise:
           type: array
@@ -912,7 +916,9 @@ components:
         salvage:
           allOf: [{$ref: '#/components/schemas/Decimal'}]
           description: The residual value, 0 when there is none; required
-        factor: {$ref: '#/components/schemas/Decimal'}
+        factor:
+          allOf: [{$ref: '#/components/schemas/Decimal'}]
+          description: Required with declining_balance; above zero (nonpositive otherwise)
         switch_to_straight_line: {type: boolean, description: Required with declining_balance}
         ascending: {type: boolean, description: Required with sum_of_years_digits}
         total_units: {$ref: '#/components/schemas/Decimal'}

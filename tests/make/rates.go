@@ -210,18 +210,33 @@ func growth(r D, f obj) D {
 		if k == "nominal" {
 			per = div(r, m)
 		}
-		return power(add(one, per), m)
+		return power(positiveBase(add(one, per)), m)
 	default:
-		if !has(f, "years") {
-			panic(missing{"years"})
-		}
-		t := decOf(f, "years")
+		t := yearsOf(f)
 		g := add(one, r)
 		if k == "simple" {
 			g = add(one, mul(r, t))
 		}
-		return power(g, div(one, t))
+		return power(positiveBase(g), div(one, t))
 	}
+}
+
+func positiveBase(b D) D {
+	if b.Sign() <= 0 {
+		panic(problem{problem: "no_solution"})
+	}
+	return b
+}
+
+func yearsOf(f obj) D {
+	if !has(f, "years") {
+		panic(missing{"years"})
+	}
+	t := decOf(f, "years")
+	if t.Sign() <= 0 {
+		panic(problem{"nonpositive", "years"})
+	}
+	return t
 }
 
 func rateOf(g D, f obj) D {
@@ -241,10 +256,7 @@ func rateOf(g D, f obj) D {
 		}
 		return per
 	default:
-		if !has(f, "years") {
-			panic(missing{"years"})
-		}
-		t := decOf(f, "years")
+		t := yearsOf(f)
 		over := power(g, t)
 		if k == "simple" {
 			return div(sub(over, one), t)
@@ -256,7 +268,7 @@ func rateOf(g D, f obj) D {
 func opConvert(params, v obj) obj {
 	rp, mode := rounding(params, "rate_rounding", "places")
 	return run(func() obj {
-		r := rateOf(growth(decOf(v, "rate"), object(v, "from")), object(v, "to"))
+		r := rateOf(positiveBase(growth(decOf(v, "rate"), object(v, "from"))), object(v, "to"))
 		return obj{"rate": fixed(r, rp, mode)}
 	})
 }
@@ -294,6 +306,9 @@ func opEIR(params, v obj) obj {
 			}
 			return obj{"problem": "several_rates", "rates": all}
 		}
+	}
+	if add(one, rate).Sign() <= 0 {
+		return obj{"problem": "out_of_range", "field": "rate"}
 	}
 	rows := []any{}
 	carry := neg(am[0])

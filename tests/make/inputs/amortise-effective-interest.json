@@ -382,6 +382,32 @@
     "rows.0.interest": "10000",
     "rows.0.closing": "110000"
    }
+  },
+  {
+   "note": "a given rate of −100% is out of range",
+   "source": "reference",
+   "params": {
+    "kind": "periodic",
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 6
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "flows": [
+     {
+      "amount": "-1000"
+     },
+     {
+      "amount": "1100"
+     }
+    ],
+    "rate": "-1"
+   }
   }
  ]
 }

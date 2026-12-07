@@ -82,13 +82,12 @@ func lcm(a, b int64) int64 { return a / gcd(a, b) * b }
 
 func (cf cashFlows) npv(k ctx, r Dec) Dec {
 	base := one.Add(r)
-	if base.Sign() <= 0 {
-		return zero
-	}
 	var w Dec
 	if cf.den == 1 {
 		w = k.quo(one, base)
 	} else {
+		// equivalent mutant: ARITHMETIC_BASE: the four guard digits only move npv's last digits; the root search
+		// reads npv's sign and stops 10^-30 from the root (refine), far above them.
 		g := ctx{k.p + 4}
 		w = g.exp(g.quo(g.ln(base), Int(-cf.den)))
 	}
@@ -99,9 +98,6 @@ func (cf cashFlows) npv(k ctx, r Dec) Dec {
 			sum = k.mul(sum, gaps.of(k, w, cf.num[i+1]-cf.num[i]))
 		}
 		sum = k.add(sum, cf.amounts[i])
-	}
-	if cf.num[0] > 0 {
-		sum = k.mul(sum, k.powInt(w, int(cf.num[0])))
 	}
 	return sum
 }
@@ -122,6 +118,7 @@ func (g *gapPowers) of(k ctx, w Dec, d int64) Dec {
 		}
 	}
 	p := k.powInt(w, int(d))
+	// equivalent mutant: CONDITIONALS_NEGATION: the powers are a cache; one not kept is computed again alike.
 	if g.n < len(g.d) {
 		g.d[g.n], g.p[g.n] = d, p
 		g.n++
@@ -130,11 +127,7 @@ func (g *gapPowers) of(k ctx, w Dec, d int64) Dec {
 }
 
 func (cf cashFlows) rates(places int, mode gen.RoundingMode) []Dec {
-	n := signChanges(cf.amounts)
-	if n == 0 {
-		return nil
-	}
-	return Roots(cf.npv, n == 1, places, mode)
+	return rootsOf(cf.npv, cf.amounts, places, mode)
 }
 
 func dayCountTime(c gen.DayCount) timeOf {
@@ -151,9 +144,6 @@ func reduce(f Fraction) Fraction {
 	g := gcd(f.num, f.den)
 	if g == 0 {
 		return Fraction{0, 1}
-	}
-	if g < 0 {
-		g = -g
 	}
 	return Fraction{f.num / g, f.den / g}
 }

@@ -31,7 +31,7 @@
   },
   {
    "note": "dated with act_act_isda times",
-   "skip": "the script writes the flow times on ACT/365 fixed only, so it does not call pyxirr's ACT/ACT ISDA"
+   "skip": "the script writes the flow times on ACT/365 fixed only, so it does not call pyxirr with act_act_isda"
   },
   {
    "note": "two rates: -100, 230, -132 has 10% and 20%",
@@ -39,9 +39,9 @@
     "rate": "0.200000000"
    },
    "differs": {
-    "problem": "pyxirr 0.10.8's irr returns one root (0.2) from its starting guess; it does not look for several",
-    "rate": "pyxirr 0.10.8's irr returns one root (0.2) from its starting guess; it does not look for several",
-    "rates": "pyxirr 0.10.8's irr returns one root (0.2) from its starting guess; it does not look for several"
+    "problem": "pyxirr 0.10.8's irr returns one root from its starting guess; it does not look for several",
+    "rate": "pyxirr 0.10.8's irr returns one root from its starting guess; it does not look for several",
+    "rates": "pyxirr 0.10.8's irr returns one root from its starting guess; it does not look for several"
    }
   },
   {
@@ -85,6 +85,36 @@
    "result": {
     "rate": "0.3734"
    }
+  },
+  {
+   "note": "two rates above 199%: 199.5% and 250%",
+   "result": {
+    "rate": "1.995000000"
+   },
+   "differs": {
+    "problem": "pyxirr 0.10.8's irr returns one root from its starting guess; it does not look for several",
+    "rate": "pyxirr 0.10.8's irr returns one root from its starting guess; it does not look for several",
+    "rates": "pyxirr 0.10.8's irr returns one root from its starting guess; it does not look for several"
+   }
+  },
+  {
+   "note": "a rate to 25 places",
+   "result": {
+    "rate": "0.0866309480365316400000000"
+   },
+   "differs": {
+    "rate": "pyxirr computes in float64, about 16 significant digits; the case asks for more places"
+   }
+  },
+  {
+   "note": "ten dated flows with nine different gaps",
+   "result": {
+    "rate": "-0.607137240"
+   }
+  },
+  {
+   "note": "act_act_icma needs a reference period, which dated flows do not give",
+   "skip": "the script writes the flow times on ACT/365 fixed only, so it does not call pyxirr with act_act_icma"
   }
  ]
 }

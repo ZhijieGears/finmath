@@ -403,6 +403,222 @@
     "unit_cost": "15.22",
     "issued_cost": "8371.00"
    }
+  },
+  {
+   "note": "an opening quantity of zero is allowed",
+   "source": "reference",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "0",
+     "cost": "0"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "10",
+      "cost": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     }
+    ]
+   }
+  },
+  {
+   "note": "a movement of zero quantity is not positive",
+   "source": "reference",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "0",
+      "cost": "0"
+     }
+    ]
+   }
+  },
+  {
+   "note": "FIFO issues the opening stock first",
+   "source": "reference",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "10",
+     "cost": "100"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "10",
+      "cost": "150"
+     },
+     {
+      "kind": "issue",
+      "quantity": "5"
+     }
+    ]
+   }
+  },
+  {
+   "note": "FIFO: opening stock received free is issued first at no cost",
+   "source": "reference",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "10",
+     "cost": "0"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "10",
+      "cost": "150"
+     },
+     {
+      "kind": "issue",
+      "quantity": "12"
+     }
+    ]
+   }
+  },
+  {
+   "note": "FIFO: a cost left with no quantity goes with the first issue",
+   "source": "reference",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "opening": {
+     "quantity": "0",
+     "cost": "5"
+    },
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "10",
+      "cost": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     }
+    ]
+   }
+  },
+  {
+   "note": "periodic average with nothing received and nothing in stock",
+   "source": "reference",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "kind": "issue",
+      "quantity": "1"
+     }
+    ]
+   }
+  },
+  {
+   "note": "periodic average: an issue taking the whole balance is costed at the period's unit cost",
+   "source": "reference",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "10",
+      "cost": "100"
+     },
+     {
+      "kind": "issue",
+      "quantity": "10"
+     },
+     {
+      "kind": "receipt",
+      "quantity": "10",
+      "cost": "120"
+     },
+     {
+      "kind": "issue",
+      "quantity": "5"
+     }
+    ]
+   }
+  },
+  {
+   "note": "periodic average: the rounding left when the stock runs out goes to the last issue",
+   "source": "reference",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "movements": [
+     {
+      "kind": "receipt",
+      "quantity": "3",
+      "cost": "10"
+     },
+     {
+      "kind": "issue",
+      "quantity": "1"
+     },
+     {
+      "kind": "issue",
+      "quantity": "1"
+     },
+     {
+      "kind": "issue",
+      "quantity": "1"
+     }
+    ]
+   }
   }
  ]
 }

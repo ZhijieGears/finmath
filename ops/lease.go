@@ -127,6 +127,7 @@ func measure(req *gen.LeaseRequest, v gen.Lease, lim Limits) (gen.LeaseResult, *
 			base = base.Sub(pay)
 		}
 		switch {
+		// equivalent mutant: CONDITIONALS_BOUNDARY: after the last payment the liability is 0, so its interest is 0.
 		case k >= n:
 			interest = zero
 		case k == n-1:

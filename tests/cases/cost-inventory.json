@@ -664,6 +664,360 @@
      "quantity": "300"
     }
    }
+  },
+  {
+   "closing_cost": "60.00",
+   "closing_quantity": "6",
+   "issued_cost": "40.00",
+   "issued_quantity": "4",
+   "movements": [
+    {
+     "balance_cost": "100.00",
+     "balance_quantity": "10",
+     "cost": "100",
+     "quantity": "10"
+    },
+    {
+     "balance_cost": "60.00",
+     "balance_quantity": "6",
+     "cost": "40.00",
+     "quantity": "4"
+    }
+   ],
+   "note": "an opening quantity of zero is allowed",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "reference",
+   "value": {
+    "movements": [
+     {
+      "cost": "100",
+      "kind": "receipt",
+      "quantity": "10"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     }
+    ],
+    "opening": {
+     "cost": "0",
+     "quantity": "0"
+    }
+   }
+  },
+  {
+   "field": "quantity",
+   "note": "a movement of zero quantity is not positive",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "nonpositive",
+   "source": "reference",
+   "value": {
+    "movements": [
+     {
+      "cost": "0",
+      "kind": "receipt",
+      "quantity": "0"
+     }
+    ]
+   }
+  },
+  {
+   "closing_cost": "200.00",
+   "closing_quantity": "15",
+   "issued_cost": "50.00",
+   "issued_quantity": "5",
+   "movements": [
+    {
+     "balance_cost": "250.00",
+     "balance_quantity": "20",
+     "cost": "150",
+     "quantity": "10"
+    },
+    {
+     "balance_cost": "200.00",
+     "balance_quantity": "15",
+     "cost": "50.00",
+     "quantity": "5"
+    }
+   ],
+   "note": "FIFO issues the opening stock first",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "reference",
+   "value": {
+    "movements": [
+     {
+      "cost": "150",
+      "kind": "receipt",
+      "quantity": "10"
+     },
+     {
+      "kind": "issue",
+      "quantity": "5"
+     }
+    ],
+    "opening": {
+     "cost": "100",
+     "quantity": "10"
+    }
+   }
+  },
+  {
+   "closing_cost": "120.00",
+   "closing_quantity": "8",
+   "issued_cost": "30.00",
+   "issued_quantity": "12",
+   "movements": [
+    {
+     "balance_cost": "150.00",
+     "balance_quantity": "20",
+     "cost": "150",
+     "quantity": "10"
+    },
+    {
+     "balance_cost": "120.00",
+     "balance_quantity": "8",
+     "cost": "30.00",
+     "quantity": "12"
+    }
+   ],
+   "note": "FIFO: opening stock received free is issued first at no cost",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "reference",
+   "value": {
+    "movements": [
+     {
+      "cost": "150",
+      "kind": "receipt",
+      "quantity": "10"
+     },
+     {
+      "kind": "issue",
+      "quantity": "12"
+     }
+    ],
+    "opening": {
+     "cost": "0",
+     "quantity": "10"
+    }
+   }
+  },
+  {
+   "closing_cost": "60.00",
+   "closing_quantity": "6",
+   "issued_cost": "45.00",
+   "issued_quantity": "4",
+   "movements": [
+    {
+     "balance_cost": "105.00",
+     "balance_quantity": "10",
+     "cost": "100",
+     "quantity": "10"
+    },
+    {
+     "balance_cost": "60.00",
+     "balance_quantity": "6",
+     "cost": "45.00",
+     "quantity": "4"
+    }
+   ],
+   "note": "FIFO: a cost left with no quantity goes with the first issue",
+   "params": {
+    "method": "fifo",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "reference",
+   "value": {
+    "movements": [
+     {
+      "cost": "100",
+      "kind": "receipt",
+      "quantity": "10"
+     },
+     {
+      "kind": "issue",
+      "quantity": "4"
+     }
+    ],
+    "opening": {
+     "cost": "5",
+     "quantity": "0"
+    }
+   }
+  },
+  {
+   "movement": 0,
+   "note": "periodic average with nothing received and nothing in stock",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "insufficient_quantity",
+   "source": "reference",
+   "value": {
+    "movements": [
+     {
+      "kind": "issue",
+      "quantity": "1"
+     }
+    ]
+   }
+  },
+  {
+   "closing_cost": "55.00",
+   "closing_quantity": "5",
+   "issued_cost": "165.00",
+   "issued_quantity": "15",
+   "movements": [
+    {
+     "balance_cost": "100.00",
+     "balance_quantity": "10",
+     "cost": "100",
+     "quantity": "10"
+    },
+    {
+     "balance_cost": "-10.00",
+     "balance_quantity": "0",
+     "cost": "110.00",
+     "quantity": "10"
+    },
+    {
+     "balance_cost": "110.00",
+     "balance_quantity": "10",
+     "cost": "120",
+     "quantity": "10"
+    },
+    {
+     "balance_cost": "55.00",
+     "balance_quantity": "5",
+     "cost": "55.00",
+     "quantity": "5"
+    }
+   ],
+   "note": "periodic average: an issue taking the whole balance is costed at the period's unit cost",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "reference",
+   "unit_cost": "11",
+   "value": {
+    "movements": [
+     {
+      "cost": "100",
+      "kind": "receipt",
+      "quantity": "10"
+     },
+     {
+      "kind": "issue",
+      "quantity": "10"
+     },
+     {
+      "cost": "120",
+      "kind": "receipt",
+      "quantity": "10"
+     },
+     {
+      "kind": "issue",
+      "quantity": "5"
+     }
+    ]
+   }
+  },
+  {
+   "closing_cost": "0.00",
+   "closing_quantity": "0",
+   "issued_cost": "10.00",
+   "issued_quantity": "3",
+   "movements": [
+    {
+     "balance_cost": "10.00",
+     "balance_quantity": "3",
+     "cost": "10",
+     "quantity": "3"
+    },
+    {
+     "balance_cost": "6.67",
+     "balance_quantity": "2",
+     "cost": "3.33",
+     "quantity": "1"
+    },
+    {
+     "balance_cost": "3.34",
+     "balance_quantity": "1",
+     "cost": "3.33",
+     "quantity": "1"
+    },
+    {
+     "balance_cost": "0.00",
+     "balance_quantity": "0",
+     "cost": "3.34",
+     "quantity": "1"
+    }
+   ],
+   "note": "periodic average: the rounding left when the stock runs out goes to the last issue",
+   "params": {
+    "method": "periodic_average",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "source": "reference",
+   "unit_cost": "3.333333333333333333333333333333333",
+   "value": {
+    "movements": [
+     {
+      "cost": "10",
+      "kind": "receipt",
+      "quantity": "3"
+     },
+     {
+      "kind": "issue",
+      "quantity": "1"
+     },
+     {
+      "kind": "issue",
+      "quantity": "1"
+     },
+     {
+      "kind": "issue",
+      "quantity": "1"
+     }
+    ]
+   }
   }
  ],
  "note": "Expected results from tests/make.",

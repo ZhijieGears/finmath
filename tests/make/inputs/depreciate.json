@@ -681,6 +681,172 @@
     "rows.0.depreciation": "360.00",
     "rows.1.depreciation": "306.00"
    }
+  },
+  {
+   "note": "a cost of zero is not positive",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "0",
+    "start": "2026-01-10",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 12,
+     "salvage": "0",
+     "start_rule": "next_month"
+    }
+   }
+  },
+  {
+   "note": "porcentaje constante over 5 years: coefficient 2 (Ley 27/2014 article 12.1.b)",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "10000",
+    "start": "2026-01-10",
+    "method": {
+     "kind": "declining_balance_es",
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "next_month"
+    }
+   }
+  },
+  {
+   "note": "porcentaje constante over 8 years: coefficient 2.5 (Ley 27/2014 article 12.1.b)",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "10000",
+    "start": "2026-01-10",
+    "method": {
+     "kind": "declining_balance_es",
+     "life_months": 96,
+     "salvage": "0",
+     "start_rule": "next_month"
+    }
+   }
+  },
+  {
+   "note": "a factor of zero is not positive",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "10000",
+    "start": "2026-01-10",
+    "method": {
+     "kind": "declining_balance",
+     "factor": "0",
+     "switch_to_straight_line": false,
+     "life_months": 36,
+     "salvage": "0",
+     "start_rule": "next_month"
+    }
+   }
+  },
+  {
+   "note": "next_month from November starts in December",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "1200",
+    "start": "2026-11-20",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 3,
+     "salvage": "0",
+     "start_rule": "next_month"
+    }
+   }
+  },
+  {
+   "note": "total units of zero are not positive",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "1000",
+    "start": "2026-01-10",
+    "method": {
+     "kind": "units_of_production",
+     "total_units": "0",
+     "units": [
+      "1"
+     ],
+     "life_months": 12,
+     "salvage": "0",
+     "start_rule": "next_month"
+    }
+   }
+  },
+  {
+   "note": "day pro rata from the 29th of a 30-day month: two days of the first month",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "6000",
+    "start": "2026-04-29",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 60,
+     "salvage": "0",
+     "start_rule": "day_pro_rata"
+    }
+   }
+  },
+  {
+   "note": "rounding down month by month: the last month takes what is left (333.34)",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "down",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "1000",
+    "start": "2026-01-10",
+    "method": {
+     "kind": "straight_line",
+     "life_months": 3,
+     "salvage": "0",
+     "start_rule": "next_month"
+    }
+   }
   }
  ]
 }

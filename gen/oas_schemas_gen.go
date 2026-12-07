@@ -17,9 +17,11 @@ func (s *ProblemStatusCode) Error() string {
 type Accrual struct {
 	From time.Time `json:"from"`
 	To   time.Time `json:"to"`
-	// The balance from each date, in date order; the first from from or before.
+	// The balance from each date, the dates increasing (dates_out_of_order otherwise); the first from from
+	// or before.
 	Balances []AccrualBalancesItem `json:"balances"`
-	// Annual rates from each date, in date order; the first from from or before.
+	// Annual rates from each date, the dates increasing (dates_out_of_order otherwise); the first from
+	// from or before.
 	Rates []RatePeriod `json:"rates"`
 	// Dates after from and up to to on which accrued interest is added to the balance, increasing.
 	Capitalise []time.Time `json:"capitalise"`
@@ -1092,7 +1094,8 @@ type DepreciationMethod struct {
 	LifeMonths int                    `json:"life_months"`
 	// The residual value, 0 when there is none; required.
 	Salvage OptDecimal `json:"salvage"`
-	Factor  OptDecimal `json:"factor"`
+	// Required with declining_balance; above zero (nonpositive otherwise).
+	Factor OptDecimal `json:"factor"`
 	// Required with declining_balance.
 	SwitchToStraightLine OptBool `json:"switch_to_straight_line"`
 	// Required with sum_of_years_digits.
@@ -2893,7 +2896,8 @@ type Loan struct {
 	// left out.
 	Frequency OptFrequency `json:"frequency"`
 	// Number of instalments when dates is not given.
-	Periods      OptInt  `json:"periods"`
+	Periods OptInt `json:"periods"`
+	// The first due date; after start (dates_out_of_order otherwise).
 	FirstPayment OptDate `json:"first_payment"`
 	// The due dates, increasing, instead of periods and first_payment.
 	Dates []time.Time `json:"dates"`

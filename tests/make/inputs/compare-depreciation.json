@@ -247,6 +247,33 @@
     "rows.1.deferred_tax": "-25000.00",
     "rows.2.deferred_tax": "0.00"
    }
+  },
+  {
+   "note": "book and tax under the same rules: the rules are named once",
+   "source": "reference",
+   "params": {
+    "fiscal_year_end_month": 12,
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "cost": "10000",
+    "start": "2026-01-10",
+    "book": {
+     "salvage": "0",
+     "start_rule": "next_month",
+     "kind": "double_declining_cn",
+     "life_months": 60
+    },
+    "tax": {
+     "salvage": "0",
+     "start_rule": "next_month",
+     "kind": "double_declining_cn",
+     "life_months": 36
+    }
+   }
   }
  ]
 }

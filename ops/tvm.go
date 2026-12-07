@@ -20,9 +20,6 @@ func (t tvm) growth(k ctx, i Dec) (Dec, Dec) {
 }
 
 func (t tvm) balance(k ctx, i Dec) Dec {
-	if one.Add(i).Sign() <= 0 {
-		return zero
-	}
 	g, a := t.growth(k, i)
 	return k.add(k.add(k.mul(t.pv, g), k.mul(t.pmt, a)), t.fv)
 }
@@ -117,7 +114,7 @@ func (t tvm) solvePeriods(rp int, rmode gen.RoundingMode) ([]string, *Fault) {
 	}
 	p := k.mul(t.pmt, one.Add(k.mul(t.rate, t.due)))
 	num, den := k.sub(p, k.mul(t.fv, t.rate)), k.add(p, k.mul(t.pv, t.rate))
-	if den.IsZero() || num.IsZero() || num.Sign() != den.Sign() {
+	if num.IsZero() || num.Sign() != den.Sign() {
 		return nil, fault(ProblemNoSolution)
 	}
 	return []string{k.quo(k.ln(k.quo(num, den)), k.ln(one.Add(t.rate))).Fixed(rp, rmode)}, nil
@@ -132,11 +129,10 @@ func (t tvm) solveRate(rp int, rmode gen.RoundingMode) ([]string, *Fault) {
 	if t.due.IsZero() {
 		last = last.Add(t.pmt)
 	}
-	n := signChanges([]Dec{first, t.pmt, last})
-	if t.periods.Sign() <= 0 || n == 0 {
+	if t.periods.Sign() <= 0 {
 		return nil, fault(ProblemNoSolution)
 	}
-	roots := Roots(t.balance, n == 1, rp, rmode)
+	roots := rootsOf(t.balance, []Dec{first, t.pmt, last}, rp, rmode)
 	switch len(roots) {
 	case 0:
 		return nil, fault(ProblemNoSolution)

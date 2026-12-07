@@ -277,6 +277,75 @@
    "check": {
     "rows.5.liability": "346511"
    }
+  },
+  {
+   "note": "a nominal rate of −1200% monthly is a periodic rate of −100%",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "frequency": "monthly",
+    "timing": "arrears",
+    "rate_basis": "nominal",
+    "commencement": "2026-01-01",
+    "payments": [
+     "100"
+    ],
+    "periods": 3,
+    "rate": "-12",
+    "rou_periods": 3
+   }
+  },
+  {
+   "note": "ASC 842 operating: payments that do not divide, the last period takes what is left",
+   "source": "reference",
+   "params": {
+    "standard": "asc842_operating",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "frequency": "annual",
+    "timing": "arrears",
+    "rate_basis": "nominal",
+    "commencement": "2026-01-01",
+    "payments": [
+     "100",
+     "100",
+     "101"
+    ],
+    "rate": "0.05"
+   }
+  },
+  {
+   "note": "IFRS 16: right of use over fewer periods than the payments",
+   "source": "reference",
+   "params": {
+    "standard": "ifrs16",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "frequency": "annual",
+    "timing": "arrears",
+    "rate_basis": "nominal",
+    "commencement": "2026-01-01",
+    "payments": [
+     "1000"
+    ],
+    "periods": 4,
+    "rate": "0.05",
+    "rou_periods": 2
+   }
   }
  ]
 }

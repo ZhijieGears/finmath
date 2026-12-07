@@ -187,6 +187,7 @@ func YearFractions(_ context.Context, req *gen.YearFractionRequest) []gen.YearFr
 		if v.ReferenceStart.Set {
 			k.HasReference, k.RefStart, k.RefEnd = true, DayOf(v.ReferenceStart.Value), DayOf(v.ReferenceEnd.Value)
 		}
+		// equivalent mutant: CONDITIONALS_BOUNDARY: an empty map answers every lookup as a nil map does.
 		if len(v.Holidays) > 0 {
 			k.Holidays = make(map[Day]bool, len(v.Holidays))
 			for _, h := range v.Holidays {

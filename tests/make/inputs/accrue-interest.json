@@ -562,6 +562,132 @@
     "interest": "310.94",
     "segments.0.interest": "19.85"
    }
+  },
+  {
+   "note": "an empty period: from equals to, no segments and no interest",
+   "source": "reference",
+   "params": {
+    "day_count": "act_360",
+    "round": "segment",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "from": "2026-03-01",
+    "to": "2026-03-01",
+    "balances": [
+     {
+      "from": "2026-03-01",
+      "amount": "1000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ]
+   }
+  },
+  {
+   "note": "two balances from the same day are out of order",
+   "source": "reference",
+   "params": {
+    "day_count": "act_360",
+    "round": "segment",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "from": "2026-03-01",
+    "to": "2026-04-01",
+    "balances": [
+     {
+      "from": "2026-03-01",
+      "amount": "1000"
+     },
+     {
+      "from": "2026-03-01",
+      "amount": "900"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ]
+   }
+  },
+  {
+   "note": "capitalising on the first day is out of order: nothing has accrued yet",
+   "source": "reference",
+   "params": {
+    "day_count": "act_360",
+    "round": "segment",
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "from": "2026-03-01",
+    "to": "2026-04-01",
+    "balances": [
+     {
+      "from": "2026-03-01",
+      "amount": "1000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "capitalise": [
+     "2026-03-01"
+    ]
+   }
+  },
+  {
+   "note": "round total with a capitalisation over two rates: the capitalised amount is the unrounded sum rounded down once (3.05), not the rounded segments (3.04)",
+   "source": "reference",
+   "params": {
+    "day_count": "act_360",
+    "round": "total",
+    "rounding": {
+     "mode": "down",
+     "scale": 2
+    }
+   },
+   "value": {
+    "from": "2026-01-01",
+    "to": "2026-01-31",
+    "balances": [
+     {
+      "from": "2026-01-01",
+      "amount": "1000"
+     }
+    ],
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     },
+     {
+      "from": "2026-01-11",
+      "rate": "0.06"
+     }
+    ],
+    "capitalise": [
+     "2026-01-21"
+    ]
+   }
   }
  ]
 }

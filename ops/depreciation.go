@@ -2,6 +2,7 @@ package ops
 
 import (
 	"context"
+	"slices"
 	"strconv"
 
 	"github.com/ZhijieGears/finmath/gen"
@@ -75,19 +76,13 @@ func (a asset) yearAmounts() ([]Dec, *Fault) {
 			out[0] = base
 			return out, nil
 		}
-		for y := 1; y <= n; y++ {
-			if y >= n-1 {
-				// 企业会计准则第4号—固定资产 应用指南: the last two years share book value less salvage equally.
-				half := work.quo(book.Sub(a.salvage), Int(2))
-				out[y-1] = half
-				if y == n-1 {
-					out[y] = book.Sub(a.salvage).Sub(half)
-				}
-				break
-			}
-			out[y-1] = work.mul(book, rate)
-			book = book.Sub(out[y-1])
+		for y := 0; y < n-2; y++ {
+			out[y] = work.mul(book, rate)
+			book = book.Sub(out[y])
 		}
+		// 企业会计准则第4号—固定资产 应用指南: the last two years share book value less salvage equally.
+		half := work.quo(book.Sub(a.salvage), Int(2))
+		out[n-2], out[n-1] = half, book.Sub(a.salvage).Sub(half)
 		return out, nil
 	}
 	var rate Dec
@@ -209,6 +204,7 @@ func (a asset) months(sc int, mode gen.RoundingMode, lim Limits) ([]month, *Faul
 			sum := zero
 			for yi, amt := range years {
 				lo, hi := Fraction{int64(12 * yi), 1}, Fraction{int64(12 * (yi + 1)), 1}
+				// equivalent mutant: CONDITIONALS_BOUNDARY: an overlap of 0 adds 0.
 				if ov := overlap(u0, u1, lo, hi); ov.num > 0 {
 					sum = work.add(sum, work.quo(work.mul(amt, Int(ov.num)), Int(ov.den*12)))
 				}
@@ -228,12 +224,9 @@ func spread(amount func(u0, u1 Fraction) Dec, life, fNum, fDen int64) []Dec {
 	for j := int64(0); ; j++ {
 		u1 := Fraction{fNum + j*fDen, fDen}
 		if u1.num >= life*u1.den {
-			u1 = Fraction{life, 1}
+			return append(out, amount(u0, Fraction{life, 1}))
 		}
 		out = append(out, amount(u0, u1))
-		if u1.num == life*u1.den {
-			return out
-		}
 		u0 = u1
 	}
 }
@@ -246,7 +239,11 @@ func overlap(a0, a1, b0, b1 Fraction) Fraction {
 	return reduce(Fraction{hi.num*lo.den - lo.num*hi.den, hi.den * lo.den})
 }
 
+// equivalent mutant: CONDITIONALS_BOUNDARY, ARITHMETIC_BASE: maxF and minF compare with a year boundary, whose
+// den is 1, and pick equal values alike; in overlap a wrong answer gives an overlap of 0 or below, which months
+// skips, except between a month's two ends, which increase.
 func lessF(a, b Fraction) bool { return a.num*b.den < b.num*a.den }
+
 func maxF(a, b Fraction) Fraction {
 	if lessF(a, b) {
 		return b
@@ -404,7 +401,7 @@ func compare(v gen.DepreciationDifferenceRequestValuesItem, sc int, mode gen.Rou
 			byLabel[p.label] = e
 		}
 	}
-	sortStrings(labels)
+	slices.Sort(labels)
 	temp := zero
 	res.Rows = []gen.DepreciationDifferenceResultRowsItem{}
 	for _, l := range labels {
@@ -428,12 +425,4 @@ func prefixed(f *Fault, p string) *Fault {
 		return f
 	}
 	return &Fault{Problem: f.Problem, Field: p + f.Field}
-}
-
-func sortStrings(s []string) {
-	for i := 1; i < len(s); i++ {
-		for j := i; j > 0 && s[j] < s[j-1]; j-- {
-			s[j], s[j-1] = s[j-1], s[j]
-		}
-	}
 }

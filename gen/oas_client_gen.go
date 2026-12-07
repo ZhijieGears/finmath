@@ -61,7 +61,7 @@ type Invoker interface {
 	// interest = opening × (periodic: the rate; dated: (1 + rate)^t − 1 for the year fraction t since
 	// the previous flow), rounded by rounding; closing = opening + interest − flow (signs from the
 	// holder's side, so an asset's carrying amount is positive). The last row's interest is what brings
-	// the closing amount to zero.
+	// the closing amount to zero. A rate of −100% or below is out_of_range (field rate).
 	//
 	// POST /instruments/effective-interest
 	AmortiseEffectiveInterest(ctx context.Context, request *EffectiveInterestRequest) (*AmortiseEffectiveInterestOK, error)
@@ -156,7 +156,9 @@ type Invoker interface {
 	// form: effective, 1 + r; nominal compounded m times a year, (1 + r ÷ m)^m; periodic for m periods a
 	// year, (1 + r)^m; continuous, e^r; simple over a term of t years, (1 + r × t)^(1 ÷ t); term, the
 	// rate for the whole term of t years, (1 + r)^(1 ÷ t). The result is rounded by rate_rounding. These
-	// are the spreadsheet EFFECT and NOMINAL for nominal and effective rates.
+	// are the spreadsheet EFFECT and NOMINAL for nominal and effective rates. A term of t ≤ 0 years is
+	// nonpositive (field years); a rate whose factor base (1 + r, 1 + r ÷ m, 1 + r × t) is not positive
+	// grows nothing and has no equivalent rate: no_solution.
 	//
 	// POST /rates/convert
 	ConvertRates(ctx context.Context, request *ConvertRateRequest) (*ConvertRatesOK, error)
@@ -170,10 +172,12 @@ type Invoker interface {
 	// issue costs quantity × unit cost, rounded, and an issue that empties the stock takes the whole
 	// cost. periodic_average (月末一次加权平均): the unit cost is (opening cost + receipts' cost)
 	// ÷ (opening quantity + receipts' quantity); each issue costs quantity × unit cost, rounded, and the
-	// closing cost is what is left (倒挤), so an issue that empties the stock takes the rest. With
-	// unit_cost_rounding the unit cost is rounded by it before it is used, otherwise it is kept with 34
-	// significant digits. An issue of more than the quantity on hand at that point (for periodic_average,
-	// more than opening plus receipts so far) is the problem insufficient_quantity.
+	// closing cost is what is left (倒挤), so when the period's last movement is an issue that empties
+	// the stock, it takes the rest. A movement's quantity is above zero and the opening quantity not below
+	// zero (nonpositive otherwise). With unit_cost_rounding the unit cost is rounded by it before it is
+	// used, otherwise it is kept with 34 significant digits. An issue of more than the quantity on hand at
+	// that point (for periodic_average, more than opening plus receipts so far) is the problem
+	// insufficient_quantity.
 	//
 	// POST /inventory/costs
 	CostInventory(ctx context.Context, request *InventoryRequest) (*CostInventoryOK, error)
@@ -218,17 +222,18 @@ type Invoker interface {
 	//
 	// Each value is a lease of periods payments, frequency periods a year, paid in advance (at the start
 	// of each period) or in arrears. The periodic discount rate is the annual rate ÷ periods a year
-	// (rate_basis nominal) or (1 + annual rate)^(1 ÷ periods a year) − 1 (effective). The lease
-	// liability at commencement is the present value of the payments, rounded by rounding (IFRS 16
-	// paragraph 26; ASC 842-20-30-1; 企业会计准则第21号). The right-of-use asset is the liability
-	// plus payments made at or before commencement, initial direct costs and restoration costs, minus
-	// incentives received (IFRS 16 paragraph 24). Each period: interest = the liability after any payment
-	// in advance × the periodic rate, rounded, the last period's interest what brings the liability to
-	// zero. ifrs16 and asc842_finance: the right-of-use asset is depreciated straight-line over
-	// rou_periods, each period rounded, the last taking the rest. asc842_operating: a single lease cost
-	// each period, (the payments + initial direct costs + payments at or before commencement −
-	// incentives) ÷ periods, rounded, the last taking the rest (ASC 842-20-25-6), and the right-of-use
-	// asset is reduced by the lease cost minus the interest (ASC 842-20-35-3).
+	// (rate_basis nominal) or (1 + annual rate)^(1 ÷ periods a year) − 1 (effective); a periodic rate
+	// of −100% or below discounts nothing and is out_of_range (field rate). The lease liability at
+	// commencement is the present value of the payments, rounded by rounding (IFRS 16 paragraph 26; ASC
+	// 842-20-30-1; 企业会计准则第21号). The right-of-use asset is the liability plus payments made
+	// at or before commencement, initial direct costs and restoration costs, minus incentives received
+	// (IFRS 16 paragraph 24). Each period: interest = the liability after any payment in advance × the
+	// periodic rate, rounded, the last period's interest what brings the liability to zero. ifrs16 and
+	// asc842_finance: the right-of-use asset is depreciated straight-line over rou_periods, each period
+	// rounded, the last taking the rest. asc842_operating: a single lease cost each period, (the payments
+	// + initial direct costs + payments at or before commencement − incentives) ÷ periods, rounded, the
+	// last taking the rest (ASC 842-20-25-6), and the right-of-use asset is reduced by the lease cost
+	// minus the interest (ASC 842-20-35-3).
 	//
 	// POST /leases/measure
 	MeasureLeases(ctx context.Context, request *LeaseRequest) (*MeasureLeasesOK, error)
@@ -408,7 +413,7 @@ func (c *Client) sendAccrueInterest(ctx context.Context, request *AccrualRequest
 // interest = opening × (periodic: the rate; dated: (1 + rate)^t − 1 for the year fraction t since
 // the previous flow), rounded by rounding; closing = opening + interest − flow (signs from the
 // holder's side, so an asset's carrying amount is positive). The last row's interest is what brings
-// the closing amount to zero.
+// the closing amount to zero. A rate of −100% or below is out_of_range (field rate).
 //
 // POST /instruments/effective-interest
 func (c *Client) AmortiseEffectiveInterest(ctx context.Context, request *EffectiveInterestRequest) (*AmortiseEffectiveInterestOK, error) {
@@ -811,7 +816,9 @@ func (c *Client) sendCompareDepreciation(ctx context.Context, request *Depreciat
 // form: effective, 1 + r; nominal compounded m times a year, (1 + r ÷ m)^m; periodic for m periods a
 // year, (1 + r)^m; continuous, e^r; simple over a term of t years, (1 + r × t)^(1 ÷ t); term, the
 // rate for the whole term of t years, (1 + r)^(1 ÷ t). The result is rounded by rate_rounding. These
-// are the spreadsheet EFFECT and NOMINAL for nominal and effective rates.
+// are the spreadsheet EFFECT and NOMINAL for nominal and effective rates. A term of t ≤ 0 years is
+// nonpositive (field years); a rate whose factor base (1 + r, 1 + r ÷ m, 1 + r × t) is not positive
+// grows nothing and has no equivalent rate: no_solution.
 //
 // POST /rates/convert
 func (c *Client) ConvertRates(ctx context.Context, request *ConvertRateRequest) (*ConvertRatesOK, error) {
@@ -902,10 +909,12 @@ func (c *Client) sendConvertRates(ctx context.Context, request *ConvertRateReque
 // issue costs quantity × unit cost, rounded, and an issue that empties the stock takes the whole
 // cost. periodic_average (月末一次加权平均): the unit cost is (opening cost + receipts' cost)
 // ÷ (opening quantity + receipts' quantity); each issue costs quantity × unit cost, rounded, and the
-// closing cost is what is left (倒挤), so an issue that empties the stock takes the rest. With
-// unit_cost_rounding the unit cost is rounded by it before it is used, otherwise it is kept with 34
-// significant digits. An issue of more than the quantity on hand at that point (for periodic_average,
-// more than opening plus receipts so far) is the problem insufficient_quantity.
+// closing cost is what is left (倒挤), so when the period's last movement is an issue that empties
+// the stock, it takes the rest. A movement's quantity is above zero and the opening quantity not below
+// zero (nonpositive otherwise). With unit_cost_rounding the unit cost is rounded by it before it is
+// used, otherwise it is kept with 34 significant digits. An issue of more than the quantity on hand at
+// that point (for periodic_average, more than opening plus receipts so far) is the problem
+// insufficient_quantity.
 //
 // POST /inventory/costs
 func (c *Client) CostInventory(ctx context.Context, request *InventoryRequest) (*CostInventoryOK, error) {
@@ -1181,17 +1190,18 @@ func (c *Client) sendInternalRates(ctx context.Context, request *InternalRateReq
 //
 // Each value is a lease of periods payments, frequency periods a year, paid in advance (at the start
 // of each period) or in arrears. The periodic discount rate is the annual rate ÷ periods a year
-// (rate_basis nominal) or (1 + annual rate)^(1 ÷ periods a year) − 1 (effective). The lease
-// liability at commencement is the present value of the payments, rounded by rounding (IFRS 16
-// paragraph 26; ASC 842-20-30-1; 企业会计准则第21号). The right-of-use asset is the liability
-// plus payments made at or before commencement, initial direct costs and restoration costs, minus
-// incentives received (IFRS 16 paragraph 24). Each period: interest = the liability after any payment
-// in advance × the periodic rate, rounded, the last period's interest what brings the liability to
-// zero. ifrs16 and asc842_finance: the right-of-use asset is depreciated straight-line over
-// rou_periods, each period rounded, the last taking the rest. asc842_operating: a single lease cost
-// each period, (the payments + initial direct costs + payments at or before commencement −
-// incentives) ÷ periods, rounded, the last taking the rest (ASC 842-20-25-6), and the right-of-use
-// asset is reduced by the lease cost minus the interest (ASC 842-20-35-3).
+// (rate_basis nominal) or (1 + annual rate)^(1 ÷ periods a year) − 1 (effective); a periodic rate
+// of −100% or below discounts nothing and is out_of_range (field rate). The lease liability at
+// commencement is the present value of the payments, rounded by rounding (IFRS 16 paragraph 26; ASC
+// 842-20-30-1; 企业会计准则第21号). The right-of-use asset is the liability plus payments made
+// at or before commencement, initial direct costs and restoration costs, minus incentives received
+// (IFRS 16 paragraph 24). Each period: interest = the liability after any payment in advance × the
+// periodic rate, rounded, the last period's interest what brings the liability to zero. ifrs16 and
+// asc842_finance: the right-of-use asset is depreciated straight-line over rou_periods, each period
+// rounded, the last taking the rest. asc842_operating: a single lease cost each period, (the payments
+// + initial direct costs + payments at or before commencement − incentives) ÷ periods, rounded, the
+// last taking the rest (ASC 842-20-25-6), and the right-of-use asset is reduced by the lease cost
+// minus the interest (ASC 842-20-35-3).
 //
 // POST /leases/measure
 func (c *Client) MeasureLeases(ctx context.Context, request *LeaseRequest) (*MeasureLeasesOK, error) {

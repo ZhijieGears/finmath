@@ -41,6 +41,7 @@ func ParseDec(s string) (Dec, gen.ValueProblem) {
 		s = s[1:]
 	}
 	mant, exp := s, 0
+	// equivalent mutant: CONDITIONALS_BOUNDARY: a number that starts with its exponent has no digits either way.
 	if i := strings.IndexAny(s, "eE"); i >= 0 {
 		mant = s[:i]
 		es := strings.TrimPrefix(strings.TrimPrefix(s[i+1:], "+"), "-")
@@ -90,6 +91,7 @@ func align(x, y Dec) (*big.Int, *big.Int, int) {
 	switch {
 	case x.e == y.e:
 		return x.c, y.c, x.e
+	// equivalent mutant: CONDITIONALS_BOUNDARY: equal exponents are the case above.
 	case x.e > y.e:
 		return new(big.Int).Mul(x.c, pow10(x.e-y.e)), y.c, y.e
 	default:
@@ -121,6 +123,8 @@ func (k ctx) quo(x, y Dec) Dec {
 	if x.IsZero() {
 		return zero
 	}
+	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE, CONDITIONALS_BOUNDARY: a longer shift only carries
+	// more digits into the quotient, which roundSig rounds to the same p; a shift of 0 is no shift.
 	shift := k.p + 1 + digits(y.c) - digits(x.c)
 	if shift < 0 {
 		shift = 0
@@ -131,6 +135,8 @@ func (k ctx) quo(x, y Dec) Dec {
 }
 
 func (k ctx) round(x Dec) Dec {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: 10^p kept whole has the value roundSig gives it, and every result
+	// is rounded to its places or trimmed before it is written.
 	if x.c.CmpAbs(pow10(k.p)) < 0 {
 		return x
 	}
@@ -144,9 +150,6 @@ func digits(c *big.Int) int {
 	n := int(float64(c.BitLen())*0.30102999566398120) + 1
 	if c.CmpAbs(pow10(n-1)) < 0 {
 		n--
-	}
-	if c.CmpAbs(pow10(n)) >= 0 {
-		n++
 	}
 	return n
 }
@@ -170,20 +173,14 @@ func pow10(n int) *big.Int {
 	return new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(n)), nil)
 }
 
-// roundSig rounds c × 10^e to p significant digits. sticky says a non-zero part below c, of c's sign, was cut
-// off already (c is the truncation toward zero of the value).
+// roundSig rounds c × 10^e, c of more than p digits, to p significant digits. sticky says a non-zero part below
+// c, of c's sign, was cut off already (c is the truncation toward zero of the value).
 func roundSig(c *big.Int, e, p int, mode gen.RoundingMode, sticky bool) Dec {
-	drop := digits(c) - p
-	if drop <= 0 {
-		if !sticky {
-			return Dec{c: c, e: e}
-		}
-		return roundDrop(new(big.Int).Mul(c, big.NewInt(10)), e-1, 1, mode, true)
-	}
-	return roundDrop(c, e, drop, mode, sticky)
+	return roundDrop(c, e, digits(c)-p, mode, sticky)
 }
 
 func roundDrop(c *big.Int, e, drop int, mode gen.RoundingMode, sticky bool) Dec {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: a zero c is exact, and nothing exact is rounded away.
 	neg := c.Sign() < 0
 	q, r := new(big.Int).QuoRem(c, pow10(drop), new(big.Int))
 	cmp := r.Lsh(r, 1).CmpAbs(pow10(drop))
@@ -216,6 +213,7 @@ func away(mode gen.RoundingMode, neg, exact bool, cmp int, odd bool) bool {
 		return neg
 	}
 	if cmp != 0 {
+		// equivalent mutant: CONDITIONALS_BOUNDARY: cmp is not 0 here.
 		return cmp > 0
 	}
 	switch mode { //nolint:exhaustive // the directed modes returned above; half_even is the default
@@ -233,6 +231,7 @@ func away(mode gen.RoundingMode, neg, exact bool, cmp int, odd bool) bool {
 }
 
 func (x Dec) Places(places int, mode gen.RoundingMode) Dec {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: at exactly places, both ways leave c as it is.
 	if -x.e <= places {
 		return Dec{c: new(big.Int).Mul(x.c, pow10(places+x.e)), e: -places}
 	}
@@ -279,6 +278,7 @@ func (x Dec) Sig() string { return work.round(x).Trim() }
 
 func (k ctx) powInt(x Dec, n int) Dec {
 	g := ctx{k.p + 6}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: x^0 is 1 both ways.
 	if n < 0 {
 		return k.quo(one, g.powInt(x, -n))
 	}
@@ -289,6 +289,7 @@ func (k ctx) powInt(x Dec, n int) Dec {
 			r = g.mul(r, b)
 		}
 		n >>= 1
+		// equivalent mutant: CONDITIONALS_BOUNDARY: the square after the last bit is not used.
 		if n > 0 {
 			b = g.mul(b, b)
 		}
@@ -351,7 +352,7 @@ func (k ctx) ln(x Dec) Dec {
 	}
 	g, m, n := ctx{k.p + 8}, x, 0
 	var y Dec
-	if d := x.Sub(one); d.Abs().Less(half) {
+	if d := x.Sub(one); d.Abs().mulInt(2).Less(one) {
 		if lead := -(digits(d.c) + d.e); lead > 0 {
 			g = ctx{g.p + lead}
 		}

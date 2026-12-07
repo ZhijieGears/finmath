@@ -3495,6 +3495,62 @@
     "total_interest": "1650.76",
     "total_payment": "9650.76"
    }
+  },
+  {
+   "note": "fortnightly instalments",
+   "skip": "the script maps monthly, quarterly and annual periods onto rust_finprim's periodic rate; no fortnightly"
+  },
+  {
+   "note": "a first payment on the start day is out of order",
+   "skip": "the contract answers this request with dates_out_of_order (first_payment); rust_finprim 0.5.1 has no such check and the script computes an annuity anyway"
+  },
+  {
+   "note": "split_days with the rate changing on a due date: the period before it is charged at the old rate only",
+   "skip": "rust_finprim 0.5.1 has only the annuity schedule (amort_schedule); no equal_principal"
+  },
+  {
+   "note": "a first payment at the end of the month after a start at the end of February is a regular period",
+   "skip": "rust_finprim 0.5.1's amort_schedule has no odd first period"
+  },
+  {
+   "note": "keep, the new rate starts after the last due date: the term stays",
+   "skip": "rust_finprim 0.5.1's amort_schedule takes one rate; the case changes the rate"
+  },
+  {
+   "note": "keep: a rate whose interest equals the instalment repays nothing",
+   "skip": "the contract answers this request with payment_below_interest; rust_finprim 0.5.1 has no such check and the script computes an annuity anyway"
+  },
+  {
+   "note": "an instalment that rounds to 0 at scale 0 repays the principal in the last period",
+   "result": {
+    "instalment": "0",
+    "rows": [
+     {
+      "balance": "1",
+      "interest": "0",
+      "payment": "0",
+      "principal": "0"
+     },
+     {
+      "balance": "1",
+      "interest": "0",
+      "payment": "0",
+      "principal": "0"
+     },
+     {
+      "balance": "0",
+      "interest": "0",
+      "payment": "1",
+      "principal": "1"
+     }
+    ],
+    "total_interest": "0",
+    "total_payment": "1"
+   }
+  },
+  {
+   "note": "recompute when the rate is set again unchanged: the instalment stays",
+   "skip": "rust_finprim 0.5.1's amort_schedule takes one rate; the case changes the rate"
   }
  ]
 }

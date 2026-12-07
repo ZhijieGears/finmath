@@ -464,3 +464,110 @@ func TestRejectedRequests(t *testing.T) {
 		}
 	}
 }
+
+func flows(n int, dated bool) []any {
+	out := make([]any, n)
+	for i := range out {
+		f := map[string]any{"amount": "10"}
+		if i == 0 {
+			f["amount"] = "-25"
+		}
+		if dated {
+			f["date"] = fmt.Sprintf("2026-01-%02d", i+1)
+		}
+		out[i] = f
+	}
+	return out
+}
+
+func movements(n int) []any {
+	out := []any{map[string]any{"kind": "receipt", "quantity": "10", "cost": "100"}}
+	for len(out) < n {
+		out = append(out, map[string]any{"kind": "issue", "quantity": "1"})
+	}
+	return out
+}
+
+func loan(more map[string]any) map[string]any {
+	l := map[string]any{
+		"principal": "1000", "start": "2026-01-15", "method": "annuity", "interest": "periodic", "frequency": "monthly",
+		"rates": []any{map[string]any{"from": "2026-01-01", "rate": "0.05"}},
+	}
+	maps.Copy(l, more)
+	return l
+}
+
+func TestConfiguredLimits(t *testing.T) {
+	r2 := map[string]any{"scale": 2, "mode": "half_up"}
+	rr := map[string]any{"places": 6, "mode": "half_even"}
+	accrual := func(balances, rates, capitalise int) map[string]any {
+		a := map[string]any{"from": "2026-01-01", "to": "2026-01-31"}
+		var bs, rs, cs []any
+		for i := range balances {
+			bs = append(bs, map[string]any{"from": fmt.Sprintf("2026-01-%02d", i+1), "amount": "1000"})
+		}
+		for i := range rates {
+			rs = append(rs, map[string]any{"from": fmt.Sprintf("2026-01-%02d", i+1), "rate": "0.05"})
+		}
+		for i := range capitalise {
+			cs = append(cs, fmt.Sprintf("2026-01-%02d", i+20))
+		}
+		a["balances"], a["rates"], a["capitalise"] = bs, rs, cs
+		return a
+	}
+	asset := func(months int) map[string]any {
+		return map[string]any{"cost": "1200", "start": "2026-01-10", "method": map[string]any{"kind": "straight_line", "life_months": months, "salvage": "0", "start_rule": "next_month"}}
+	}
+	lease := func(n int) map[string]any {
+		return map[string]any{"frequency": "annual", "timing": "arrears", "rate_basis": "nominal", "commencement": "2026-01-01", "payments": []any{"100"}, "periods": n, "rate": "0.05", "rou_periods": 1}
+	}
+	keep := loan(map[string]any{
+		"periods": 2, "rates": []any{map[string]any{"from": "2026-01-01", "rate": "0"}, map[string]any{"from": "2026-02-15", "rate": "8.4"}},
+		"rate_change": "next_period", "instalment_on_rate_change": "keep",
+	})
+	limits := map[string]any{"periods": 3, "flows": 3, "movements": 3}
+	for _, k := range []struct {
+		name, path string
+		params     map[string]any
+		at, over   map[string]any
+		limits     map[string]any
+	}{
+		{"accrual dates", "/interest/accruals", map[string]any{"rounding": r2, "day_count": "act_360", "round": "segment"}, accrual(1, 1, 1), accrual(1, 2, 1), limits},
+		{"periodic flows", "/rates/internal", map[string]any{"kind": "periodic", "rate_rounding": rr}, map[string]any{"flows": flows(3, false)}, map[string]any{"flows": flows(4, false)}, limits},
+		{"dated flows", "/rates/internal", map[string]any{"kind": "dated", "day_count": "act_365_fixed", "rate_rounding": rr}, map[string]any{"flows": flows(3, true)}, map[string]any{"flows": flows(4, true)}, limits},
+		{"movements", "/inventory/costs", map[string]any{"method": "fifo", "rounding": r2}, map[string]any{"movements": movements(3)}, map[string]any{"movements": movements(4)}, limits},
+		{"depreciation months", "/assets/depreciation", map[string]any{"rounding": r2}, asset(3), asset(4), limits},
+		{"lease periods", "/leases/measure", map[string]any{"standard": "ifrs16", "rounding": r2}, lease(3), lease(4), limits},
+		{"schedule periods", "/loans/schedules", map[string]any{"rounding": r2}, loan(map[string]any{"periods": 3}), loan(map[string]any{"periods": 4}), limits},
+		{
+			"schedule dates", "/loans/schedules",
+			map[string]any{"rounding": r2},
+			loan(map[string]any{"dates": []any{"2026-02-15", "2026-03-15", "2026-04-15"}}),
+			loan(map[string]any{"dates": []any{"2026-02-15", "2026-03-15", "2026-04-15", "2026-05-15"}}), limits,
+		},
+		// A kept instalment at 70% a month repays 1000 in four periods: the term runs past its two due dates.
+		{"kept instalment", "/loans/schedules", map[string]any{"rounding": r2}, keep, keep, nil},
+	} {
+		check := func(value map[string]any, lim map[string]any, wantOver bool) {
+			cfg, _ := json.Marshal(map[string]any{"limits": lim})
+			s := serverWith(t, dataDir(t), gearkit.Config{Raw: cfg})
+			body := maps.Clone(k.params)
+			body["values"] = []any{value}
+			code, _, raw, err := post(s.URL+k.path, body)
+			var got struct{ Results []map[string]any }
+			if err != nil || code != http.StatusOK || json.Unmarshal(raw, &got) != nil || len(got.Results) != 1 {
+				t.Fatalf("%s: status %d %s %v", k.name, code, raw, err)
+			}
+			if over := got.Results[0]["problem"] == "over_limit"; over != wantOver {
+				t.Errorf("%s with limits %v: %v, want over_limit %v", k.name, lim, got.Results[0], wantOver)
+			}
+		}
+		if k.limits == nil {
+			check(k.at, map[string]any{"periods": 4}, false)
+			check(k.over, map[string]any{"periods": 3}, true)
+			continue
+		}
+		check(k.at, k.limits, false)
+		check(k.over, k.limits, true)
+	}
+}

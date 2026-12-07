@@ -79,6 +79,14 @@
   {
    "note": "a result above 10^34 keeps the contract's 34 significant digits, the digits after them are zeros",
    "skip": "the result is above 10^34; QuantLib's float64 keeps about 16 significant digits, the case 34"
+  },
+  {
+   "note": "a term of zero years is not positive",
+   "skip": "QuantLib's InterestRate is always a rate a year; it has no rate over a term that is not annualised"
+  },
+  {
+   "note": "an effective rate of −100% leaves nothing to grow: no equivalent rate",
+   "skip": "QuantLib raises RuntimeError: positive compound factor required where the case reports no_solution"
   }
  ]
 }

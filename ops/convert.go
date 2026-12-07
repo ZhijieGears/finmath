@@ -21,6 +21,7 @@ func growthOf(k ctx, r Dec, f gen.RateForm) (Dec, *Fault) {
 		if f.Kind == gen.RateFormKindNominal {
 			per = k.quo(r, m)
 		}
+		// equivalent mutant: CONDITIONALS_BOUNDARY: a base of 0 grows to 0, which ConvertRates rejects the same way.
 		if one.Add(per).Sign() <= 0 {
 			return zero, fault(ProblemNoSolution)
 		}
@@ -34,6 +35,7 @@ func growthOf(k ctx, r Dec, f gen.RateForm) (Dec, *Fault) {
 	if f.Kind == gen.RateFormKindSimple {
 		g = one.Add(k.mul(r, t))
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: a base of 0 grows to 0, which ConvertRates rejects the same way.
 	if g.Sign() <= 0 {
 		return zero, fault(ProblemNoSolution)
 	}

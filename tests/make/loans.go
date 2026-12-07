@@ -120,6 +120,9 @@ func schedule(params, v obj, limit int) obj {
 		}
 		if has(v, "first_payment") {
 			fp := day(str(v, "first_payment"))
+			if !fp.After(start) {
+				panic(problem{"dates_out_of_order", "first_payment"})
+			}
 			for k := range periods {
 				dates = append(dates, step(fp, freq, k))
 			}
@@ -382,6 +385,9 @@ func opAccrue(params, v obj) obj {
 	for _, x := range list(v, "balances") {
 		m := asObj(x)
 		bals = append(bals, dated{day(str(m, "from")), decOf(m, "amount")})
+		if n := len(bals); n > 1 && !bals[n-1].from.After(bals[n-2].from) {
+			return obj{"problem": "dates_out_of_order", "field": "balances"}
+		}
 	}
 	if bals[0].from.After(a0) {
 		return obj{"problem": "rates_start_late", "field": "balances"}

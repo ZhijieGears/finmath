@@ -65,7 +65,11 @@ func yearAmounts(cost, salvage D, m obj) []D {
 		if !has(m, "switch_to_straight_line") {
 			panic(missing{"switch_to_straight_line"})
 		}
-		rate = div(decOf(m, "factor"), num(int64(n)))
+		f := decOf(m, "factor")
+		if f.Sign() <= 0 {
+			panic(problem{"nonpositive", "factor"})
+		}
+		rate = div(f, num(int64(n)))
 	}
 	switchSL, _ := m["switch_to_straight_line"].(bool)
 	switched := false
@@ -398,6 +402,14 @@ func opInventory(params, v obj) obj {
 	}
 	opening := object(v, "opening")
 	oq, oc := optDec(opening, "quantity", "0"), optDec(opening, "cost", "0")
+	if oq.Sign() < 0 {
+		return obj{"problem": "nonpositive", "field": "opening.quantity"}
+	}
+	for _, x := range list(v, "movements") {
+		if decOf(asObj(x), "quantity").Sign() <= 0 {
+			return obj{"problem": "nonpositive", "field": "quantity"}
+		}
+	}
 	var mv []movement
 	for _, x := range list(v, "movements") {
 		m := asObj(x)
@@ -527,6 +539,9 @@ func opLease(params, v obj) obj {
 	i := div(annual, m)
 	if str(v, "rate_basis") == "effective" {
 		i = sub(power(add(one, annual), div(one, m)), one)
+	}
+	if add(one, i).Sign() <= 0 {
+		return obj{"problem": "out_of_range", "field": "rate"}
 	}
 	adv := str(v, "timing") == "advance"
 	ex := map[string]D{}

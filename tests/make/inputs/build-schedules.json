@@ -1042,6 +1042,223 @@
    "check": {
     "rows.2.interest": "292.45"
    }
+  },
+  {
+   "note": "fortnightly instalments",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "fortnightly",
+    "principal": "1000",
+    "start": "2026-01-05",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.052"
+     }
+    ],
+    "periods": 4
+   }
+  },
+  {
+   "note": "a first payment on the start day is out of order",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-01-15",
+    "first_payment": "2026-01-15",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     }
+    ],
+    "periods": 3
+   }
+  },
+  {
+   "note": "split_days with the rate changing on a due date: the period before it is charged at the old rate only",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "12000",
+    "start": "2026-01-15",
+    "method": "equal_principal",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.04"
+     },
+     {
+      "from": "2026-03-15",
+      "rate": "0.05"
+     }
+    ],
+    "rate_change": "split_days",
+    "periods": 4
+   }
+  },
+  {
+   "note": "a first payment at the end of the month after a start at the end of February is a regular period",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-02-28",
+    "first_payment": "2026-03-31",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.06"
+     }
+    ],
+    "periods": 3
+   }
+  },
+  {
+   "note": "keep, the new rate starts after the last due date: the term stays",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     },
+     {
+      "from": "2026-06-01",
+      "rate": "0.07"
+     }
+    ],
+    "rate_change": "next_period",
+    "instalment_on_rate_change": "keep",
+    "periods": 3
+   }
+  },
+  {
+   "note": "keep: a rate whose interest equals the instalment repays nothing",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0"
+     },
+     {
+      "from": "2026-02-15",
+      "rate": "12"
+     }
+    ],
+    "rate_change": "next_period",
+    "instalment_on_rate_change": "keep",
+    "periods": 2
+   }
+  },
+  {
+   "note": "an instalment that rounds to 0 at scale 0 repays the principal in the last period",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 0
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "1",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.12"
+     }
+    ],
+    "periods": 3
+   }
+  },
+  {
+   "note": "recompute when the rate is set again unchanged: the instalment stays",
+   "source": "reference",
+   "params": {
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "value": {
+    "interest": "periodic",
+    "frequency": "monthly",
+    "principal": "10000",
+    "start": "2026-01-15",
+    "method": "annuity",
+    "rates": [
+     {
+      "from": "2026-01-01",
+      "rate": "0.05"
+     },
+     {
+      "from": "2026-03-15",
+      "rate": "0.05"
+     }
+    ],
+    "rate_change": "next_period",
+    "instalment_on_rate_change": "recompute",
+    "periods": 6
+   }
   }
  ]
 }

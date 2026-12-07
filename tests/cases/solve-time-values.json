@@ -505,6 +505,120 @@
     "rate": "0.01",
     "solve": "periods"
    }
+  },
+  {
+   "field": "rate",
+   "note": "a rate of −100% has no future value",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "no_solution",
+   "source": "reference",
+   "value": {
+    "periods": "3",
+    "present_value": "100",
+    "rate": "-1",
+    "solve": "future_value"
+   }
+  },
+  {
+   "note": "a given rate is ignored when the rate is solved",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "0.100000000",
+   "source": "reference",
+   "value": {
+    "future_value": "-110",
+    "periods": "1",
+    "present_value": "100",
+    "rate": "-1",
+    "solve": "rate"
+   }
+  },
+  {
+   "note": "an annuity at the end of the period: 100 now against 100 a period for two periods is the golden ratio minus one",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "result": "0.618033989",
+   "source": "reference",
+   "value": {
+    "due": "end",
+    "payment": "-100",
+    "periods": "2",
+    "present_value": "100",
+    "solve": "rate"
+   }
+  },
+  {
+   "note": "no rate over zero periods",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "no_solution",
+   "source": "reference",
+   "value": {
+    "future_value": "-100",
+    "periods": "0",
+    "present_value": "100",
+    "solve": "rate"
+   }
+  },
+  {
+   "note": "two rates: 10% and 20% (−100, then 230, then 230 − 362)",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 9
+    },
+    "rounding": {
+     "mode": "half_up",
+     "scale": 2
+    }
+   },
+   "problem": "several_rates",
+   "rates": [
+    "0.100000000",
+    "0.200000000"
+   ],
+   "source": "reference",
+   "value": {
+    "due": "end",
+    "future_value": "-362",
+    "payment": "230",
+    "periods": "2",
+    "present_value": "-100",
+    "solve": "rate"
+   }
   }
  ],
  "note": "Expected results from tests/make; the spreadsheet examples (Microsoft Excel function reference, the same in LibreOffice Calc 25.2) assert their figures.",

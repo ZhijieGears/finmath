@@ -623,6 +623,138 @@
     "start": "2023-02-01"
    },
    "year_fraction": "0.2547945205479452054794520547945205"
+  },
+  {
+   "days": 365,
+   "note": "2000 is a leap year (divisible by 400): NL/365 leaves out 29 February 2000",
+   "params": {
+    "convention": "nl_365"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2001-01-01",
+    "start": "2000-01-01"
+   },
+   "year_fraction": "1"
+  },
+  {
+   "days": 365,
+   "note": "2100 is not a leap year (divisible by 100, not by 400): ACT/ACT ISDA counts it as 365 days",
+   "params": {
+    "convention": "act_act_isda"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2101-01-01",
+    "start": "2100-01-01"
+   },
+   "year_fraction": "1"
+  },
+  {
+   "days": 27,
+   "note": "29 February as the last day is counted out",
+   "params": {
+    "convention": "nl_365"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2024-02-29",
+    "start": "2024-02-01"
+   },
+   "year_fraction": "0.07397260273972602739726027397260274"
+  },
+  {
+   "note": "a reference period of no days",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "problem": "outside_reference_period",
+   "source": "reference",
+   "value": {
+    "end": "2026-01-01",
+    "frequency": "annual",
+    "reference_end": "2026-01-01",
+    "reference_start": "2026-01-01",
+    "start": "2026-01-01"
+   }
+  },
+  {
+   "days": 46,
+   "note": "SIA: D1 in February but not its last day stays, D2 31 stays",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2007-03-31",
+    "start": "2007-02-15"
+   },
+   "year_fraction": "0.1277777777777777777777777777777778"
+  },
+  {
+   "days": 28,
+   "note": "SIA: D1 the last day of January, D2 the last day of February stays 28",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2007-02-28",
+    "start": "2007-01-31"
+   },
+   "year_fraction": "0.07777777777777777777777777777777778"
+  },
+  {
+   "days": 43,
+   "note": "SIA: only D2 the last day of February stays 28",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2007-02-28",
+    "start": "2007-01-15"
+   },
+   "year_fraction": "0.1194444444444444444444444444444444"
+  },
+  {
+   "days": 1466,
+   "note": "AFB counting back from 15 February: whole years land on 15 February",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2004-02-15",
+    "start": "2000-02-10"
+   },
+   "year_fraction": "4.01369863013698630136986301369863"
+  },
+  {
+   "days": 93,
+   "note": "AFB: a rest starting on 29 February counts over 366",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2004-06-01",
+    "start": "2004-02-29"
+   },
+   "year_fraction": "0.2540983606557377049180327868852459"
+  },
+  {
+   "days": 365,
+   "note": "AFB from 29 February to 28 February of the next year is one whole year: counting back lands on 29 February",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "source": "reference",
+   "value": {
+    "end": "2005-02-28",
+    "start": "2004-02-29"
+   },
+   "year_fraction": "1"
   }
  ],
  "note": "Expected results from tests/make; QuantLib 1.44 gives the same days and fractions (tests/sources/QuantLib-year-fractions.json). Published examples assert their figures.",

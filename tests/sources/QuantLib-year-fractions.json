@@ -309,6 +309,81 @@
     "days": 93,
     "year_fraction": "0.2547945205479452"
    }
+  },
+  {
+   "note": "2000 is a leap year (divisible by 400): NL/365 leaves out 29 February 2000",
+   "result": {
+    "days": 365,
+    "year_fraction": "1.0"
+   }
+  },
+  {
+   "note": "2100 is not a leap year (divisible by 100, not by 400): ACT/ACT ISDA counts it as 365 days",
+   "result": {
+    "days": 365,
+    "year_fraction": "1.0"
+   }
+  },
+  {
+   "note": "29 February as the last day is counted out",
+   "result": {
+    "days": 27,
+    "year_fraction": "0.07397260273972603"
+   }
+  },
+  {
+   "note": "a reference period of no days",
+   "result": {
+    "days": 0,
+    "year_fraction": "0.0"
+   },
+   "differs": {
+    "problem": "QuantLib's ActualActual ISMA gives 0 for an empty period in an empty reference period; the contract reports outside_reference_period",
+    "days": "QuantLib's ActualActual ISMA gives 0 for an empty period in an empty reference period; the contract reports outside_reference_period",
+    "year_fraction": "QuantLib's ActualActual ISMA gives 0 for an empty period in an empty reference period; the contract reports outside_reference_period"
+   }
+  },
+  {
+   "note": "SIA: D1 in February but not its last day stays, D2 31 stays",
+   "result": {
+    "days": 46,
+    "year_fraction": "0.12777777777777777"
+   }
+  },
+  {
+   "note": "SIA: D1 the last day of January, D2 the last day of February stays 28",
+   "result": {
+    "days": 28,
+    "year_fraction": "0.07777777777777778"
+   }
+  },
+  {
+   "note": "SIA: only D2 the last day of February stays 28",
+   "result": {
+    "days": 43,
+    "year_fraction": "0.11944444444444445"
+   }
+  },
+  {
+   "note": "AFB counting back from 15 February: whole years land on 15 February",
+   "result": {
+    "days": 1466,
+    "year_fraction": "4.013698630136986"
+   }
+  },
+  {
+   "note": "AFB: a rest starting on 29 February counts over 366",
+   "result": {
+    "days": 93,
+    "year_fraction": "0.2540983606557377"
+   }
+  },
+  {
+   "note": "AFB from 29 February to 28 February of the next year is one whole year: counting back lands on 29 February",
+   "result": {
+    "days": 365,
+    "year_fraction": "1.0"
+   }
   }
  ]
 }

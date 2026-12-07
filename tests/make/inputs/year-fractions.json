@@ -553,6 +553,119 @@
    "check": {
     "days": 93
    }
+  },
+  {
+   "note": "2000 is a leap year (divisible by 400): NL/365 leaves out 29 February 2000",
+   "source": "reference",
+   "params": {
+    "convention": "nl_365"
+   },
+   "value": {
+    "start": "2000-01-01",
+    "end": "2001-01-01"
+   }
+  },
+  {
+   "note": "2100 is not a leap year (divisible by 100, not by 400): ACT/ACT ISDA counts it as 365 days",
+   "source": "reference",
+   "params": {
+    "convention": "act_act_isda"
+   },
+   "value": {
+    "start": "2100-01-01",
+    "end": "2101-01-01"
+   }
+  },
+  {
+   "note": "29 February as the last day is counted out",
+   "source": "reference",
+   "params": {
+    "convention": "nl_365"
+   },
+   "value": {
+    "start": "2024-02-01",
+    "end": "2024-02-29"
+   }
+  },
+  {
+   "note": "a reference period of no days",
+   "source": "reference",
+   "params": {
+    "convention": "act_act_icma"
+   },
+   "value": {
+    "start": "2026-01-01",
+    "end": "2026-01-01",
+    "reference_start": "2026-01-01",
+    "reference_end": "2026-01-01",
+    "frequency": "annual"
+   }
+  },
+  {
+   "note": "SIA: D1 in February but not its last day stays, D2 31 stays",
+   "source": "reference",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "value": {
+    "start": "2007-02-15",
+    "end": "2007-03-31"
+   }
+  },
+  {
+   "note": "SIA: D1 the last day of January, D2 the last day of February stays 28",
+   "source": "reference",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "value": {
+    "start": "2007-01-31",
+    "end": "2007-02-28"
+   }
+  },
+  {
+   "note": "SIA: only D2 the last day of February stays 28",
+   "source": "reference",
+   "params": {
+    "convention": "30_360_us"
+   },
+   "value": {
+    "start": "2007-01-15",
+    "end": "2007-02-28"
+   }
+  },
+  {
+   "note": "AFB counting back from 15 February: whole years land on 15 February",
+   "source": "reference",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "value": {
+    "start": "2000-02-10",
+    "end": "2004-02-15"
+   }
+  },
+  {
+   "note": "AFB: a rest starting on 29 February counts over 366",
+   "source": "reference",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "value": {
+    "start": "2004-02-29",
+    "end": "2004-06-01"
+   }
+  },
+  {
+   "note": "AFB from 29 February to 28 February of the next year is one whole year: counting back lands on 29 February",
+   "source": "reference",
+   "params": {
+    "convention": "act_act_afb"
+   },
+   "value": {
+    "start": "2004-02-29",
+    "end": "2005-02-28"
+   }
   }
  ]
 }

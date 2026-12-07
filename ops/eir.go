@@ -46,11 +46,7 @@ func amortise(req *gen.EffectiveInterestRequest, v gen.EffectiveInterestRequestV
 			return res, &Fault{Problem: p, Field: "rate"}
 		}
 	} else {
-		n := signChanges(cf.amounts)
-		var roots []Dec
-		if n > 0 {
-			roots = Roots(cf.npv, n == 1, precision-4, gen.RoundingModeHalfEven)
-		}
+		roots := cf.rates(precision-4, gen.RoundingModeHalfEven)
 		switch len(roots) {
 		case 0:
 			return res, fault(ProblemNoRate)
@@ -68,6 +64,7 @@ func amortise(req *gen.EffectiveInterestRequest, v gen.EffectiveInterestRequestV
 	}
 	res.Rate = gen.NewOptString(rate.Fixed(req.RateRounding.Places, req.RateRounding.Mode))
 	carrying := cf.amounts[0].Neg()
+	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: only the capacity changes.
 	res.Rows = make([]gen.EffectiveInterestResultRowsItem, 0, len(cf.amounts)-1)
 	for k := 1; k < len(cf.amounts); k++ {
 		flow := cf.amounts[k]

@@ -314,6 +314,49 @@
      "kind": "effective"
     }
    }
+  },
+  {
+   "field": "years",
+   "note": "a term of zero years is not positive",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "problem": "nonpositive",
+   "source": "reference",
+   "value": {
+    "from": {
+     "kind": "term",
+     "years": "0"
+    },
+    "rate": "0.02",
+    "to": {
+     "kind": "effective"
+    }
+   }
+  },
+  {
+   "note": "an effective rate of −100% leaves nothing to grow: no equivalent rate",
+   "params": {
+    "rate_rounding": {
+     "mode": "half_even",
+     "places": 8
+    }
+   },
+   "problem": "no_solution",
+   "source": "reference",
+   "value": {
+    "from": {
+     "kind": "effective"
+    },
+    "rate": "-1",
+    "to": {
+     "kind": "nominal",
+     "periods": 12
+    }
+   }
   }
  ],
  "note": "Expected results from tests/make; Excel's EFFECT and NOMINAL examples assert their figures.",
