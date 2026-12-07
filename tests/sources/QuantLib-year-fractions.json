@@ -1,248 +1,311 @@
 {
- "reference": "QuantLib 1.44",
+ "reference": "QuantLib 1.44 (QuantLib-Python 1.44, CPython 3.15.0)",
  "cases": "year-fractions.json",
- "vectors": [
+ "entries": [
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1: 61/365 + 121/366 = 0.497724380567",
-   "output": {
+   "result": {
     "days": 182,
     "year_fraction": "0.49772438056740775"
    }
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1, ICMA: 182 / (2 × 182) = 0.5",
-   "output": {
+   "result": {
     "days": 182,
     "year_fraction": "0.5"
    }
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 1, AFB: 182/366 = 0.497267759563",
-   "output": {
+   "result": {
     "days": 182,
     "year_fraction": "0.4972677595628415"
    }
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2 (short first period): 150/365",
-   "output": {
+   "result": {
     "days": 150,
     "year_fraction": "0.4109589041095891"
    }
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2, ICMA with the notional period 1998-07-01 to 1999-07-01: 150/365",
-   "output": {
+   "result": {
     "days": 150,
     "year_fraction": "0.410958904109589"
    }
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 2, AFB: 150/365",
-   "output": {
+   "result": {
     "days": 150,
     "year_fraction": "0.410958904109589"
    }
   },
   {
    "note": "ISDA, EMU and Market Conventions: Recent Developments (1998), section 4, example 3 (long first period, first part): 334/365",
-   "output": {
+   "result": {
     "days": 334,
     "year_fraction": "0.915068493150685"
    }
   },
   {
    "note": "a whole leap year across two calendar years: 1/365 + 365/366",
-   "output": {
+   "result": {
     "days": 366,
     "year_fraction": "1.0000074855902388"
    }
   },
   {
    "note": "four whole years, one of them leap",
-   "output": {
+   "result": {
     "days": 1461,
     "year_fraction": "4.0"
    }
   },
   {
    "note": "AFB over three years: whole years back from 1997-06-30, then 140/365",
-   "output": {
+   "result": {
     "days": 1236,
     "year_fraction": "3.383561643835616"
    }
   },
   {
    "note": "AFB counting back from 28 February in a leap year lands on 29 February",
-   "output": {
+   "result": {
     "days": 1461,
     "year_fraction": "4.002739726027397"
    }
   },
   {
    "note": "人民币利率管理规定 article 20: 年利率 ÷ 360; 181 days",
-   "output": {
+   "result": {
     "days": 181,
     "year_fraction": "0.5027777777777778"
    }
   },
   {
    "note": "an empty period",
-   "output": {
+   "result": {
     "days": 0,
     "year_fraction": "0.0"
    }
   },
   {
    "note": "a leap year still counts 366/365",
-   "output": {
+   "result": {
     "days": 366,
     "year_fraction": "1.0027397260273974"
    }
   },
   {
+   "note": "ICMA rule 251.1(i), annual: the period contains 29 February",
+   "skip": "QuantLib 1.44 has no ACT/365L day counter (ICMA Rule 251.1(i))"
+  },
+  {
+   "note": "annual, no 29 February in the period",
+   "skip": "QuantLib 1.44 has no ACT/365L day counter (ICMA Rule 251.1(i))"
+  },
+  {
+   "note": "semiannual: the end date is in a leap year",
+   "skip": "QuantLib 1.44 has no ACT/365L day counter (ICMA Rule 251.1(i))"
+  },
+  {
+   "note": "semiannual: the end date is in a common year",
+   "skip": "QuantLib 1.44 has no ACT/365L day counter (ICMA Rule 251.1(i))"
+  },
+  {
+   "note": "frequency is needed",
+   "skip": "QuantLib 1.44 has no ACT/365L day counter (ICMA Rule 251.1(i))"
+  },
+  {
    "note": "29 February 2024 is not counted",
-   "output": {
+   "result": {
     "days": 365,
     "year_fraction": "1.0"
    }
   },
   {
    "note": "29 February as the first day is not after start",
-   "output": {
+   "result": {
     "days": 1,
     "year_fraction": "0.0027397260273972603"
    }
   },
   {
    "note": "two 29 Februaries",
-   "output": {
+   "result": {
     "days": 1520,
     "year_fraction": "4.164383561643835"
    }
   },
   {
    "note": "ISDA 4.16(f): D1 31 → 30, then D2 31 → 30",
-   "output": {
+   "result": {
     "days": 60,
     "year_fraction": "0.16666666666666666"
    }
   },
   {
    "note": "D1 30, D2 31 → 30",
-   "output": {
+   "result": {
     "days": 60,
     "year_fraction": "0.16666666666666666"
    }
   },
   {
    "note": "D1 29: D2 stays 31",
-   "output": {
+   "result": {
     "days": 62,
     "year_fraction": "0.17222222222222222"
    }
   },
   {
    "note": "Bond Basis has no February rule",
-   "output": {
+   "result": {
     "days": 33,
     "year_fraction": "0.09166666666666666"
    }
   },
   {
    "note": "ISDA 4.16(g): D2 31 → 30 whatever D1",
-   "output": {
+   "result": {
     "days": 61,
     "year_fraction": "0.16944444444444445"
    }
   },
   {
    "note": "February end stays 28",
-   "output": {
+   "result": {
     "days": 182,
     "year_fraction": "0.5055555555555555"
    }
   },
   {
    "note": "ISDA 4.16(h): the last day of February → 30",
-   "output": {
+   "result": {
     "days": 180,
     "year_fraction": "0.5"
    }
   },
   {
    "note": "end is the maturity in February: D2 stays 29",
-   "output": {
+   "result": {
     "days": 179,
     "year_fraction": "0.49722222222222223"
    }
   },
   {
    "note": "end is the last day of February but not the maturity: → 30",
-   "output": {
+   "result": {
     "days": 180,
     "year_fraction": "0.5"
    }
   },
   {
+   "note": "a February end needs the maturity",
+   "skip": "the case leaves out maturity, which the contract requires here (missing_field); QuantLib takes it as an argument with no such check"
+  },
+  {
+   "note": "no February: maturity is not needed",
+   "skip": "the script always builds QuantLib's Thirty360.ISDA with the maturity, which this case leaves out (the contract needs it only for a February end)"
+  },
+  {
    "note": "SIA: both the last day of February → both 30",
-   "output": {
+   "result": {
     "days": 360,
     "year_fraction": "1.0"
    }
   },
   {
    "note": "SIA: D1 the last day of February → 30, then D2 31 → 30",
-   "output": {
+   "result": {
     "days": 30,
     "year_fraction": "0.08333333333333333"
    }
   },
   {
    "note": "SIA: D2 31 and D1 31 → 30",
-   "output": {
+   "result": {
     "days": 60,
     "year_fraction": "0.16666666666666666"
    }
   },
   {
    "note": "SIA: D2 31 stays when D1 is 15",
-   "output": {
+   "result": {
     "days": 76,
     "year_fraction": "0.2111111111111111"
    }
   },
   {
    "note": "Brazil's business days: weekends and two holidays out",
-   "output": {
+   "result": {
     "days": 8,
     "year_fraction": "0.031746031746031744"
    }
   },
   {
    "note": "without holidays only weekends",
-   "output": {
+   "result": {
     "days": 5,
     "year_fraction": "0.01984126984126984"
    }
   },
   {
    "note": "ISDA 4.16(a): 1",
-   "output": {
+   "result": {
     "days": 1,
     "year_fraction": "1.0"
+   },
+   "differs": {
+    "days": "QuantLib's OneDayCounter counts 1 day for any period; 1/1 counts the actual days and only fixes the fraction at 1 (ISDA 2006 section 4.16(a))"
+   }
+  },
+  {
+   "note": "end before start",
+   "result": {
+    "days": -31,
+    "year_fraction": "-0.08611111111111111"
+   },
+   "differs": {
+    "problem": "QuantLib counts a negative period (−31 days); the contract reports end_before_start",
+    "days": "QuantLib counts a negative period (−31 days); the contract reports end_before_start",
+    "year_fraction": "QuantLib counts a negative period (−31 days); the contract reports end_before_start"
+   }
+  },
+  {
+   "note": "ICMA needs the reference period",
+   "skip": "the case leaves out reference_start, which the contract requires here (missing_field); QuantLib takes it as an argument with no such check"
+  },
+  {
+   "note": "only one end of the reference period",
+   "skip": "the case leaves out reference_end, which the contract requires here (missing_field); QuantLib takes it as an argument with no such check"
+  },
+  {
+   "note": "the period starts before its reference period",
+   "result": {
+    "days": 212,
+    "year_fraction": "0.5842391304347826"
+   },
+   "differs": {
+    "problem": "QuantLib's ActualActual ISMA extrapolates a period that starts before its reference period; the contract reports outside_reference_period",
+    "days": "QuantLib's ActualActual ISMA extrapolates a period that starts before its reference period; the contract reports outside_reference_period",
+    "year_fraction": "QuantLib's ActualActual ISMA extrapolates a period that starts before its reference period; the contract reports outside_reference_period"
    }
   },
   {
    "note": "SIX Swiss Exchange, Guide to the Calculation of Accrued Interest on SWXess (version 5.0.1), figure 2: a regular semi-annual period 22.10.2024 to 22.04.2025, settlement 15.01.2025: 85/182 of a half year",
-   "output": {
+   "result": {
     "days": 85,
     "year_fraction": "0.23351648351648352"
    }
   },
   {
    "note": "SIX guide figure 4: a short first period of annual coupons from 01.02.2023, notional period 01.07.2022 to 01.07.2023, settlement 05.05.2023: 93/365",
-   "output": {
+   "result": {
     "days": 93,
     "year_fraction": "0.2547945205479452"
    }

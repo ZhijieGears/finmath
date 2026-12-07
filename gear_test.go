@@ -9,7 +9,6 @@ import (
 	"log/slog"
 	"maps"
 	"math"
-	"math/big"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -464,78 +463,4 @@ func TestRejectedRequests(t *testing.T) {
 			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
 		}
 	}
-}
-
-// differs are the vectors of tests/sources whose reference gives other results than the case, with the reason; every
-// other vector must agree with its case (launchpad docs/platform/gears.md section 2.4).
-var differs = map[string]map[string]string{
-	"QuantLib-year-fractions.json": {
-		"ISDA 4.16(a): 1": "QuantLib's OneDayCounter counts 1 day for any period; 1/1 counts the actual days and only fixes the fraction at 1 (ISDA 2006 section 4.16(a))",
-	},
-	"rust_finprim-build-schedules.json": {
-		"rounding down to whole units (scale 0)": "rust_finprim rounds each row's unrounded interest and principal on their own, so with rounding down a row pays 33610; the contract pays the rounded instalment, 33611, and takes the principal as instalment less interest (PBC announcement 2021 No. 3)",
-	},
-}
-
-// The vectors in tests/sources are what the parts' references (candidates.yaml) give for the cases that have a result
-// and that they compute; bench/native and bench/vectors write them (launchpad docs/platform/gears.md section 2.4).
-// Each must agree with its case: year fractions to 1e-15 relative, as bench/compare compares the float64
-// references, everything else exactly.
-func TestReferencesAgree(t *testing.T) {
-	files, err := filepath.Glob(filepath.Join("tests", "sources", "*.json"))
-	if err != nil || len(files) == 0 {
-		t.Fatalf("no vectors in tests/sources: %v", err)
-	}
-	for _, path := range files {
-		raw, err := os.ReadFile(path)
-		if err != nil {
-			t.Fatal(err)
-		}
-		var v struct {
-			Reference string `json:"reference"`
-			Cases     string `json:"cases"`
-			Vectors   []struct {
-				Note   string `json:"note"`
-				Output any    `json:"output"`
-			} `json:"vectors"`
-		}
-		if err := casejson.Decode(raw, &v); err != nil || v.Reference == "" || len(v.Vectors) == 0 {
-			t.Fatalf("%s: %v", path, err)
-		}
-		f := readCases(t, filepath.Join("tests", "cases", v.Cases))
-		known := differs[filepath.Base(path)]
-		for _, vec := range v.Vectors {
-			i := slices.IndexFunc(f.Cases, func(c map[string]any) bool { return c["note"] == vec.Note })
-			if i < 0 {
-				t.Errorf("%s: no case %q in %s", path, vec.Note, v.Cases)
-				continue
-			}
-			want := casejson.Expected(f.Cases[i], batch[f.Operation].item, f.Echo)
-			agree := casejson.Matches(vec.Output, f.Cases[i], batch[f.Operation].item, f.Echo)
-			if v.Cases == "year-fractions.json" {
-				agree = sameYearFraction(vec.Output, want)
-			}
-			switch why, ok := known[vec.Note]; {
-			case !agree && !ok:
-				t.Errorf("%s, %s: %q\n %s %v\n case %v", path, v.Cases, vec.Note, v.Reference, vec.Output, want)
-			case agree && ok:
-				t.Errorf("%s: %q agrees now; remove it from differs (%s)", path, vec.Note, why)
-			}
-		}
-	}
-}
-
-func sameYearFraction(got, want any) bool {
-	g, _ := got.(map[string]any)
-	w, _ := want.(map[string]any)
-	a, okA := new(big.Rat).SetString(fmt.Sprint(g["year_fraction"]))
-	b, okB := new(big.Rat).SetString(fmt.Sprint(w["year_fraction"]))
-	if !okA || !okB || !casejson.Same(g["days"], w["days"]) || len(g) != len(w) {
-		return false
-	}
-	if b.Sign() == 0 {
-		return a.Sign() == 0
-	}
-	d := new(big.Rat).Quo(new(big.Rat).Sub(a, b), b)
-	return new(big.Rat).Abs(d).Cmp(big.NewRat(1, 1e15)) <= 0
 }

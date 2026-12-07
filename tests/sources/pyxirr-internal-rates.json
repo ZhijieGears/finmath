@@ -1,74 +1,89 @@
 {
- "reference": "pyxirr 0.10.8",
+ "reference": "pyxirr 0.10.8 (CPython 3.15.0)",
  "cases": "internal-rates.json",
- "vectors": [
+ "not_expressed": {
+  "times": "pyxirr gives the rate only; the flow times are the contract's account of the calculation"
+ },
+ "entries": [
   {
    "note": "Microsoft Excel IRR example: -70000 then 12000, 15000, 18000, 21000: -2.1%",
-   "output": {
+   "result": {
     "rate": "-0.021"
    }
   },
   {
    "note": "Excel IRR example with a fifth year of 26000: 8.7%",
-   "output": {
+   "result": {
     "rate": "0.087"
    }
   },
   {
    "note": "Excel XIRR example: 0.373362535 (Excel's iteration stops near the root; the root to 9 places is 0.373362534)",
-   "output": {
-    "rate": "0.373362534",
-    "times": [
-     "0",
-     "0.1643835616438356164383561643835616",
-     "0.8301369863013698630136986301369863",
-     "1.126027397260273972602739726027397",
-     "1.249315068493150684931506849315068"
-    ]
+   "result": {
+    "rate": "0.373362534"
    }
   },
   {
    "note": "dated flows in any order",
-   "output": {
-    "rate": "0.373362534",
-    "times": [
-     "1.249315068493150684931506849315068",
-     "0",
-     "0.8301369863013698630136986301369863",
-     "1.126027397260273972602739726027397",
-     "0.1643835616438356164383561643835616"
-    ]
+   "result": {
+    "rate": "0.373362534"
+   }
+  },
+  {
+   "note": "dated with act_act_isda times",
+   "skip": "the script writes the flow times on ACT/365 fixed only, so it does not call pyxirr's ACT/ACT ISDA"
+  },
+  {
+   "note": "two rates: -100, 230, -132 has 10% and 20%",
+   "result": {
+    "rate": "0.200000000"
+   },
+   "differs": {
+    "problem": "pyxirr 0.10.8's irr returns one root (0.2) from its starting guess; it does not look for several",
+    "rate": "pyxirr 0.10.8's irr returns one root (0.2) from its starting guess; it does not look for several",
+    "rates": "pyxirr 0.10.8's irr returns one root (0.2) from its starting guess; it does not look for several"
+   }
+  },
+  {
+   "note": "no rate: the flows do not change sign",
+   "skip": "pyxirr 0.10.8 raises InvalidPaymentsError: negative and positive payments are required where the case reports no_rate"
+  },
+  {
+   "note": "no rate although the signs change: 1 - 3v + 3v² is never zero",
+   "result": {
+    "problem": "no_rate"
    }
   },
   {
    "note": "a loss of 99%: -0.99",
-   "output": {
+   "result": {
     "rate": "-0.990000000"
    }
   },
   {
    "note": "a zero rate",
-   "output": {
+   "result": {
     "rate": "0.000000000"
    }
   },
   {
+   "note": "a dated flow without a date",
+   "skip": "a flow has no date (missing_field); the script answers that itself before calling pyxirr, so the answer is not pyxirr's"
+  },
+  {
+   "note": "dated flows need day_count: it has no default",
+   "skip": "the case leaves out day_count, which the contract requires for dated flows (missing_field); pyxirr's xirr defaults to ACT/365F"
+  },
+  {
    "note": "Excel IRR example: IRR(-70000, 12000, 15000) = -44.4% after two years",
-   "output": {
+   "result": {
     "rate": "-0.444"
    }
   },
   {
    "note": "Excel XIRR example to the published 37.34%",
-   "output": {
-    "rate": "0.3734",
-    "times": [
-     "0",
-     "0.1643835616438356164383561643835616",
-     "0.8301369863013698630136986301369863",
-     "1.126027397260273972602739726027397",
-     "1.249315068493150684931506849315068"
-    ]
+   "result": {
+    "rate": "0.3734"
    }
   }
  ]

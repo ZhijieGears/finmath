@@ -1,118 +1,142 @@
 {
- "reference": "numpy-financial 1.1.0",
+ "reference": "numpy-financial 1.1.0 (NumPy 2.5.5, CPython 3.15.0)",
  "cases": "solve-time-values.json",
- "vectors": [
+ "entries": [
   {
    "note": "Microsoft Excel PMT example: PMT(8%/12, 10, 10000) = -1037.03",
-   "output": {
+   "result": {
     "result": "-1037.03"
    }
   },
   {
    "note": "Excel FV example: FV(6%/12, 10, -200, -500, 1) = 2581.40",
-   "output": {
+   "result": {
     "result": "2581.40"
    }
   },
   {
    "note": "Excel PV example: PV(0.08/12, 12*20, 500, , 0) = -59777.15",
-   "output": {
+   "result": {
     "result": "-59777.15"
    }
   },
   {
    "note": "Excel NPER example: NPER(12%/12, -100, -1000, 10000, 1) = 59.6738657",
-   "output": {
+   "result": {
     "result": "59.673865674"
    }
   },
   {
    "note": "Excel RATE example: RATE(4*12, -200, 8000) × 12 = 9.24% a year, so 0.0077 a month",
-   "output": {
+   "result": {
     "result": "0.0077"
    }
   },
   {
    "note": "复利: 10000 at 3% a year for 10 years",
-   "output": {
+   "result": {
     "result": "13439.16"
    }
   },
   {
    "note": "compound over a fractional number of periods",
-   "output": {
+   "result": {
     "result": "1103.02"
    }
   },
   {
    "note": "a zero rate: payments add up",
-   "output": {
+   "result": {
     "result": "-250.00"
    }
   },
   {
    "note": "periods at a zero rate",
-   "output": {
+   "result": {
     "result": "4.000000000"
    }
   },
   {
    "note": "the rate that doubles money in 7 periods",
-   "output": {
+   "result": {
     "result": "0.104089514"
    }
   },
   {
    "note": "a negative rate",
-   "output": {
+   "result": {
     "result": "-0.010050506"
    }
   },
   {
+   "note": "periods that cannot pay off the loan",
+   "result": {
+    "problem": "no_solution"
+   }
+  },
+  {
+   "note": "no rate when every amount has the same sign",
+   "result": {
+    "result": "-1.583128470"
+   },
+   "differs": {
+    "result": "numpy-financial 1.1.0's rate() runs Newton's method from a guess of 0.1 and returns −1.583128470 where no rate solves the equation; it reports no root",
+    "problem": "numpy-financial 1.1.0's rate() runs Newton's method from a guess of 0.1 and returns −1.583128470 where no rate solves the equation; it reports no root"
+   }
+  },
+  {
+   "note": "rate is needed unless solved",
+   "skip": "the case leaves out rate, which the contract requires here (missing_field); numpy-financial has no missing argument and the script passes 0"
+  },
+  {
+   "note": "due (end or start) has no default when there is a payment",
+   "skip": "the case leaves out due, which the contract requires here (missing_field); numpy-financial has no missing argument and the script passes due end"
+  },
+  {
    "note": "rounding by the request: ceiling to cents",
-   "output": {
+   "result": {
     "result": "-34.00"
    }
   },
   {
    "note": "Excel PMT example: PMT(8%/12, 10, 10000, , 1) = -1030.16, payments at the start",
-   "output": {
+   "result": {
     "result": "-1030.16"
    }
   },
   {
    "note": "Excel PMT example: PMT(6%/12, 18*12, 0, 50000) = -129.08 a month to save 50000",
-   "output": {
+   "result": {
     "result": "-129.08"
    }
   },
   {
    "note": "Excel FV example: FV(12%/12, 12, -1000) = 12682.50",
-   "output": {
+   "result": {
     "result": "12682.50"
    }
   },
   {
    "note": "Excel FV example: FV(11%/12, 35, -2000, , 1) = 82846.25",
-   "output": {
+   "result": {
     "result": "82846.25"
    }
   },
   {
    "note": "Excel FV example: FV(6%/12, 12, -100, -1000, 1) = 2301.40",
-   "output": {
+   "result": {
     "result": "2301.40"
    }
   },
   {
    "note": "Excel NPER example: NPER(12%/12, -100, -1000, 10000) = 60.0821229, payments at the end",
-   "output": {
+   "result": {
     "result": "60.0821229"
    }
   },
   {
    "note": "Excel NPER example: NPER(12%/12, -100, -1000) = -9.57859404",
-   "output": {
+   "result": {
     "result": "-9.57859404"
    }
   }

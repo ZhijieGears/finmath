@@ -65,15 +65,15 @@
 go run ./tests/make tests
 ```
 
-各部分的差分参照（`candidates.yaml` 里 `roles: [reference]` 的候选）对用例的输出存在 `tests/sources/<候选>-<用例文件>`，`TestReferencesAgree` 逐条比，已知的差异与原因写在测试的 `differs` 里。参照更新版本后重新生成（在 `bench/` 里）：
+各部分的差分参照（`candidates.yaml` 里 `roles: [reference]` 的候选）要别的运行时，它们对全部用例的输出存在 `tests/sources/<候选>-<用例文件>`（`reference` 写明参照与运行时的确切版本），`reference_test.go` 逐条与用例的期望值比：每个用例一条，只略过文件里写明理由的部分（`not_expressed` 是参照给不出的字段，条目的 `differs` 是参照答得不同的字段，`skip` 是整条不比的）；年数按 1e-15 的相对误差比（参照是 float64）。少了、重复、没写理由的条目与已经不再不同的 `differs` 都让测试失败。导出的方法：照提交 f4b1c4e 里的对比程序（`bench/native` 与 `bench/finprim`）跑一遍全部用例，把每个用例的结果原样写出，再按条写上理由：
 
-```sh
-FINMATH_VECTORS=1 uv run --no-project --with numpy-financial==1.1.0 python -I native/tvm.py numpy_financial > ../tests/sources/numpy-financial-solve-time-values.json
-FINMATH_VECTORS=1 uv run --no-project --with pyxirr==0.10.8 python -I native/irr.py pyxirr > ../tests/sources/pyxirr-internal-rates.json
-FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/quantlib.py daycount > ../tests/sources/QuantLib-year-fractions.json
-FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/quantlib.py convert > ../tests/sources/QuantLib-convert-rates.json
-(cd finprim && FINMATH_VECTORS=1 cargo run --release --quiet -- annuity) > ../tests/sources/rust_finprim-build-schedules.json
-```
+- `numpy-financial-solve-time-values.json`：`bench/native/tvm.py numpy_financial`，numpy-financial 1.1.0（NumPy 2.5.5，CPython 3.15.0）。
+- `pyxirr-internal-rates.json`：`bench/native/irr.py pyxirr`，pyxirr 0.10.8（CPython 3.15.0）。
+- `QuantLib-year-fractions.json`：`bench/native/quantlib.py daycount`，QuantLib 1.44 的 Python 绑定（CPython 3.15.0）。
+- `QuantLib-convert-rates.json`：`bench/native/quantlib.py convert`，同上。
+- `rust_finprim-build-schedules.json`：`bench/finprim`（`annuity`），rust_finprim 0.5.1（rust_decimal 1.43.0，Rust 1.99.1）。
+
+alpeb/go-finance 是 Go 的参照，在 `bench/compare` 的正确性测试里照样跑，不另存输出。
 
 ## 候选与选择
 
