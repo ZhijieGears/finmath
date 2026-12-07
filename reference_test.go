@@ -54,8 +54,6 @@ func TestReferenceOutputs(t *testing.T) {
 	}
 }
 
-// referenceProblems lists what does not hold in r: every case has exactly one entry, every entry agrees with its
-// case except where a reason says why not, and every field listed as differing still differs.
 func referenceProblems(t *testing.T, r referenceFile) []string {
 	f := readCases(t, filepath.Join("tests", "cases", r.Cases))
 	byNote := map[string]map[string]any{}
@@ -125,8 +123,6 @@ func referenceProblems(t *testing.T, r referenceFile) []string {
 	return out
 }
 
-// withinFloat64 gives got the case's value of field when the reference's binary floating-point value is the same
-// to 1e-15 relative (as bench/compare compares the float64 candidates); the field is then compared as agreeing.
 func withinFloat64(got, want any, field string) any {
 	g, _ := got.(map[string]any)
 	w, _ := want.(map[string]any)
