@@ -19,7 +19,7 @@
 | `annualPercentageRates` | 年化利率：消费信贷指令的 APR（`eu_ccd`，西班牙的 TAE 同一方程）与人民银行公告的复利、单利年化 |
 | `convertRates` | 实际、名义、期利率、连续复利、单利与一段期间的利率互换 |
 | `depreciate` | 折旧与摊销计划：直线、工作量、双倍余额递减（中国）、porcentaje constante（西班牙）、余额递减（可转直线）、年数总和（可递增），按月，可按会计年度汇总 |
-| `compareDepreciation` | 会计与税法两种折旧的差额、暂时性差异与递延税 |
+| `compareDepreciation` | 会计与税法两种折旧的差额、暂时性差异与递延税（进行中，不在任何发布的版本里，见下面“候选与选择”） |
 | `costInventory` | 存货计价：先进先出、移动加权平均、月末一次加权平均 |
 | `amortiseEffectiveInterest` | 实际利率法的摊余成本表（IFRS 9、企业会计准则第22号） |
 | `measureLeases` | 租赁负债与使用权资产：IFRS 16（企业会计准则第21号）、ASC 842 融资租赁与经营租赁 |

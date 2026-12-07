@@ -142,6 +142,10 @@ func (UnimplementedHandler) BuildSchedules(ctx context.Context, req *ScheduleReq
 // and 24; 企业会计准则第18号). Whether the deferred tax may be recognised is the caller's
 // judgement.
 //
+// Not released: this operation is in progress and is not part of any released version. A wrong result
+// here has financial consequences, so it is released only with three published worked examples behind
+// its expected values; it has two (IAS 12 illustrative examples 1 and 2).
+//
 // POST /assets/depreciation-differences
 func (UnimplementedHandler) CompareDepreciation(ctx context.Context, req *DepreciationDifferenceRequest) (r *CompareDepreciationOK, _ error) {
 	return r, ht.ErrNotImplemented
