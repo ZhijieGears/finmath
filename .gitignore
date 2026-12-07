@@ -4,3 +4,5 @@
 target/
 # Python bytecode tests/make and bench/native leave behind.
 __pycache__/
+# go build ./tests/make at the root leaves its binary here.
+/make

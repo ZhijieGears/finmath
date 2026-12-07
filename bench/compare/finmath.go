@@ -43,7 +43,7 @@ var Parts = []Part{
 	{Name: "利率换算", Input: input, Candidates: []Candidate{
 		{Name: Own, Footprint: "own-convert", Prepare: own.PrepareConvert, Run: own.Convert},
 		{Name: "cockroachdb/apd", Footprint: "apd-convert", Prepare: apd.Prepare, Run: apd.Run},
-		{Name: "shopspring/decimal", Footprint: "shopspring-convert", Prepare: shopspring.Prepare, Run: shopspring.Run},
+		{Name: "shopspring/decimal", Prepare: shopspring.Prepare, Run: shopspring.Run},
 	}},
 	{Name: "直线法与工作量法", Input: input, Candidates: []Candidate{
 		{Name: Own, Prepare: own.PrepareDepreciate, Run: own.Depreciate},

@@ -68,7 +68,6 @@ go run ./tests/make tests
 各部分的差分参照（`candidates.yaml` 里 `roles: [reference]` 的候选）对用例的输出存在 `tests/sources/<候选>-<用例文件>`，`TestReferencesAgree` 逐条比，已知的差异与原因写在测试的 `differs` 里。参照更新版本后重新生成（在 `bench/` 里）：
 
 ```sh
-go run ./vectors                                                     # alpeb/go-finance
 FINMATH_VECTORS=1 uv run --no-project --with numpy-financial==1.1.0 python -I native/tvm.py numpy_financial > ../tests/sources/numpy-financial-solve-time-values.json
 FINMATH_VECTORS=1 uv run --no-project --with pyxirr==0.10.8 python -I native/irr.py pyxirr > ../tests/sources/pyxirr-internal-rates.json
 FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/quantlib.py daycount > ../tests/sources/QuantLib-year-fractions.json
@@ -80,7 +79,7 @@ FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/qua
 
 服务的需求：launchpad 在同一进程里调，用在贷款、计息、折旧、存货与租赁的单据与报表上，一次请求最多 1000 个值；结果要逐分钱可复核，所以只用精确十进制，舍入由请求定。
 
-对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖），照 devkit 的约定：`bench/compare/finmath.go` 列出十六个部分，每个部分取一个操作的用例文件（`bench/cases` 按方法或利率个数筛选）；`bench/adapt/<候选>` 的 `Prepare` 在计时之外读用例，`Run` 计时，把库的输出写成契约的结果，库没有的方法或参数算作不对。别的语言按原生方式跑，列在 `bench/native.yaml`：numpy-financial、pyxirr 与 QuantLib（Python 绑定）走 `bench/native/harness.py`，rust_finprim（rust_decimal）在 `bench/finprim/`。
+对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖），照 devkit 的约定：`bench/compare/finmath.go` 列出十六个部分，每个部分取一个操作的用例文件（`bench/cases` 按方法或利率个数筛选）；`bench/adapt/<候选>` 的 `Prepare` 在计时之外读用例，`Run` 计时，把库的输出写成契约的结果，库没有的方法或参数算作不对。别的语言的候选（numpy-financial、pyxirr、QuantLib 的 Python 绑定、rust_finprim）都没通过适配，不计时（launchpad `docs/platform/gears.md` 2.3 节），只作差分参照（上面“用例”）；Go 的候选没通过适配的也不计时，`bench/compare` 的正确性测试照样报出它们过了几个用例。
 
 税会差异（`compareDepreciation`）还在进行中、不随 v0.1.0 发布：权威的外部例子只有 IAS 12 IE 例 1 与例 2，还差一个（用例里的中级会计实务讲义出版方不明，不算）。
 
@@ -94,7 +93,7 @@ FINMATH_VECTORS=1 uv run --no-project --with QuantLib==1.44 python -I native/qua
 | 复利与货币时间价值、IRR 与 XIRR | OpenFormula 1.2 第 2 部分 6.12 与 Excel 的函数文档；参照 numpy-financial、pyxirr | 每年看一次两个库的发布说明与测试集，有新版就重新生成向量 |
 | 计息天数、利率换算 | ISDA 2006 Definitions 4.16、ICMA Rule 251；参照 QuantLib | QuantLib 每次发布（约一季度一次）看计息天数的改动，有就重新生成向量 |
 | 罚息与计息 | 银发〔2003〕251号、Ley 3/2004 artículo 7 | 法规改版时 |
-| 直线法与工作量法、加速折旧、税会差异 | 企业所得税法实施条例第五十九条、企业会计准则第4号与第18号、Ley 27/2014 artículo 12、IAS 12；参照 alpeb/go-finance | 法规与准则改版时；go-finance 有新提交时重新生成向量 |
+| 直线法与工作量法、加速折旧、税会差异 | 企业所得税法实施条例第五十九条、企业会计准则第4号与第18号、Ley 27/2014 artículo 12、IAS 12；参照 alpeb/go-finance（在 `bench/compare` 里跑） | 法规与准则改版时；go-finance 有新提交时重跑 `bench/compare` 的正确性测试 |
 | 先进先出、加权平均 | 企业会计准则第1号、Real Decreto 1514/2007 norma 10ª | 准则改版时 |
 | 实际利率法摊余成本、租赁计量 | IFRS 9、IFRS 16、企业会计准则第21号与第22号、ASC 842 | 准则改版时 |
 
