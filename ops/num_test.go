@@ -96,10 +96,8 @@ func TestExpOfATinyNumber(t *testing.T) {
 	}
 }
 
-// tests/sources/python-decimal/exp-ln.json holds Python decimal's correctly rounded e^x and ln x at 34 digits, half
-// to even (its reference field), for random 34-digit arguments and edge values.
-func TestExpAndLnAgreeWithPythonDecimal(t *testing.T) {
-	b, err := os.ReadFile("../tests/sources/python-decimal/exp-ln.json")
+func TestExpLnAndPowAgreeWithPythonDecimal(t *testing.T) {
+	b, err := os.ReadFile("../tests/sources/python-decimal/exp-ln-pow.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -107,8 +105,9 @@ func TestExpAndLnAgreeWithPythonDecimal(t *testing.T) {
 		Reference string
 		Exp       []struct{ X, Exp string }
 		Ln        []struct{ X, Ln string }
+		Pow       []struct{ X, Y, Pow string }
 	}
-	if err := json.Unmarshal(b, &v); err != nil || v.Reference == "" || len(v.Exp) == 0 || len(v.Ln) == 0 {
+	if err := json.Unmarshal(b, &v); err != nil || v.Reference == "" || len(v.Exp) == 0 || len(v.Ln) == 0 || len(v.Pow) == 0 {
 		t.Fatalf("%v", err)
 	}
 	parse := func(s string) Dec {
@@ -126,6 +125,11 @@ func TestExpAndLnAgreeWithPythonDecimal(t *testing.T) {
 	for _, e := range v.Ln {
 		if got := work.ln(parse(e.X)); got.Cmp(parse(e.Ln)) != 0 {
 			t.Errorf("ln %s = %s, %s gives %s", e.X, got, v.Reference, e.Ln)
+		}
+	}
+	for _, e := range v.Pow {
+		if got := work.pow(parse(e.X), parse(e.Y)); got.Cmp(parse(e.Pow)) != 0 {
+			t.Errorf("%s^%s = %s, %s gives %s", e.X, e.Y, got, v.Reference, e.Pow)
 		}
 	}
 }

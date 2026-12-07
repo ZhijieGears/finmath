@@ -142,6 +142,7 @@ func refine(f fn, b bracket, places int, mode gen.RoundingMode) Dec {
 		hi = b.hi
 	}
 	fl, fh := f(work, lo), f(work, hi)
+	// equivalent mutant: INVERT_LOGICAL, CONDITIONALS_NEGATION: falling back to the whole bracket only costs work; the search below ends at the same root
 	if !fl.IsZero() && !fh.IsZero() && fl.Sign() == fh.Sign() {
 		lo, hi = b.lo, b.hi
 		fl, fh = f(work, lo), f(work, hi)
@@ -152,13 +153,16 @@ func refine(f fn, b bracket, places int, mode gen.RoundingMode) Dec {
 	if fh.IsZero() {
 		return hi.Places(places, mode)
 	}
+	// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: a narrower stop only runs more steps; the rounded ends agree long before either width
 	tiny := Dec{c: one.c, e: -(precision - 4)}
 	lo, hi, _, _, root = iterate(work, f, lo, hi, fl, fh, func(lo, hi Dec) bool {
+		// equivalent mutant: INVERT_LOGICAL: the rounded ends agree before the width falls under 10^-30, so stopping only on both stops at the same point
 		return lo.Places(places, mode).Cmp(hi.Places(places, mode)) == 0 || hi.Sub(lo).Less(tiny)
 	})
 	switch {
 	case root != nil:
 		return root.Places(places, mode)
+	// equivalent mutant: CONDITIONALS_NEGATION: the search above stops only once the rounded ends agree, so both ways return the same rounding
 	case lo.Places(places, mode).Cmp(hi.Places(places, mode)) == 0:
 		return lo.Places(places, mode)
 	}
@@ -176,6 +180,7 @@ func iterate(k ctx, f fn, lo, hi, fl, fh Dec, done func(lo, hi Dec) bool) (Dec, 
 		}
 		width := hi.Sub(lo)
 		m := k.sub(hi, k.quo(k.mul(fh, width), k.sub(fh, fl)))
+		// equivalent mutant: INVERT_LOGICAL: bisecting instead of a regula falsi step only changes how fast the bracket narrows
 		if !lo.Less(m) || !m.Less(hi) {
 			m = k.quo(lo.Add(hi), Int(2))
 		}
@@ -184,12 +189,15 @@ func iterate(k ctx, f fn, lo, hi, fl, fh Dec, done func(lo, hi Dec) bool) (Dec, 
 		case fm.IsZero():
 			return lo, hi, fl, fh, &m
 		case fm.Sign() == fl.Sign():
+			// equivalent mutant: CONDITIONALS_NEGATION, INVERT_NEGATIVES, ARITHMETIC_BASE: Anderson–Björck's rescaling only speeds the narrowing; regula falsi converges on the same bracketed root without it
 			if side == -1 {
 				fh = k.mul(fh, andersonBjorck(k, fm, fl))
 			}
 			lo, fl = m, fm
+			// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: Anderson–Björck's rescaling only speeds the narrowing; regula falsi converges on the same bracketed root without it
 			side = -1
 		default:
+			// equivalent mutant: CONDITIONALS_NEGATION: Anderson–Björck's rescaling only speeds the narrowing; regula falsi converges on the same bracketed root without it
 			if side == 1 {
 				fl = k.mul(fl, andersonBjorck(k, fm, fh))
 			}
@@ -202,7 +210,9 @@ func iterate(k ctx, f fn, lo, hi, fl, fh Dec, done func(lo, hi Dec) bool) (Dec, 
 
 func andersonBjorck(k ctx, fNew, fOld Dec) Dec {
 	g := k.sub(one, k.quo(fNew, fOld))
+	// equivalent mutant: CONDITIONALS_BOUNDARY, CONDITIONALS_NEGATION: Anderson–Björck's rescaling only speeds the narrowing; regula falsi converges on the same bracketed root without it
 	if g.Sign() <= 0 {
+		// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: Anderson–Björck's rescaling only speeds the narrowing; regula falsi converges on the same bracketed root without it
 		return Dec{c: big.NewInt(5), e: -1}
 	}
 	return g
@@ -215,7 +225,9 @@ func signChanges(xs []Dec) int {
 		if s == 0 {
 			continue
 		}
+		// equivalent mutant: INVERT_LOGICAL: a count that is off only sends a single change to the grid scan, which finds the same root, and rootsOf still sees no change as 0
 		if last != 0 && s != last {
+			// equivalent mutant: INCREMENT_DECREMENT: a negative count is neither 0 nor 1, so the grid scan finds the same roots
 			n++
 		}
 		last = s

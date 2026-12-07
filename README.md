@@ -73,6 +73,8 @@ go run ./tests/make tests
 - `QuantLib-convert-rates.json`：`bench/native/quantlib.py convert`，同上。
 - `rust_finprim-build-schedules.json`：`bench/finprim`（`annuity`），rust_finprim 0.5.1（rust_decimal 1.43.0，Rust 1.99.1）。
 
+- `python-decimal/exp-ln-pow.json`：`ops` 的 e^x、ln x 与 x^y 对照 Python 3.14.4 decimal（34 位有效数字、四舍六入五成双）的值，参数是固定种子的随机 34 位数加边界值；`ops/num_test.go` 逐条比。
+
 alpeb/go-finance 是 Go 的参照，在 `bench/compare` 的正确性测试里照样跑，不另存输出。
 
 ## 候选与选择

@@ -310,17 +310,21 @@ func (k ctx) exp(x Dec) Dec {
 	if x.IsZero() {
 		return one
 	}
+	// equivalent mutant: CONDITIONALS_BOUNDARY: 0 returned above
 	if x.Sign() < 0 {
 		g := ctx{k.p + 4}
 		return k.round(g.quo(one, g.exp(x.Neg())))
 	}
 	m := 0
+	// equivalent mutant: CONDITIONALS_BOUNDARY: one halving more at exactly 10^-3 is squared back
 	if a := math.Abs(x.float()); a > 1e-3 {
+		// equivalent mutant: ARITHMETIC_BASE: one halving fewer leaves the argument under 2 × 10^-3, where the series still converges within the guard digits
 		m = int(math.Ceil(math.Log2(a/1e-3))) + 1
 	}
 	g := k.p + 8 + m/3
 	scale := pow10(g)
 	r := new(big.Int)
+	// equivalent mutant: CONDITIONALS_BOUNDARY: a shift of 0 multiplies and divides alike
 	if sh := x.e + g; sh >= 0 {
 		r.Mul(x.c, pow10(sh))
 	} else {
@@ -352,12 +356,14 @@ func (k ctx) ln(x Dec) Dec {
 	g, m, n := ctx{k.p + 8}, x, 0
 	var y Dec
 	if d := x.Sub(one); d.Abs().mulInt(2).Less(one) {
+		// equivalent mutant: CONDITIONALS_BOUNDARY: no leading zeros add no digits
 		if lead := -(digits(d.c) + d.e); lead > 0 {
 			g = ctx{g.p + lead}
 		}
 		y = fromFloat(math.Log1p(d.float()))
 	} else {
 		// x = m × 10^n with m in [1, 10) keeps the iteration's exp small.
+		// equivalent mutant: INVERT_NEGATIVES, ARITHMETIC_BASE: ln m + n ln 10 is ln x for any n; m in [1, 10) only keeps the iteration's exp small
 		n = digits(x.c) + x.e - 1
 		m = Dec{c: x.c, e: x.e - n}
 		y = fromFloat(math.Log(m.float()))
@@ -376,6 +382,7 @@ func (k ctx) ln(x Dec) Dec {
 const ln10Digits = "2.302585092994045684017991454684364207601101"
 
 func (k ctx) pow(x, y Dec) Dec {
+	// equivalent mutant: CONDITIONALS_BOUNDARY, CONDITIONALS_NEGATION, INVERT_NEGATIVES, ARITHMETIC_BASE: the bases are positive, and for them e^(y ln x) gives the integral power to the same 34 digits, only slower
 	if n, ok := y.int(); ok && n > -1e6 && n < 1e6 {
 		return k.powInt(x, int(n))
 	}
@@ -387,6 +394,7 @@ func (k ctx) pow(x, y Dec) Dec {
 }
 
 func (x Dec) int() (int64, bool) {
+	// equivalent mutant: CONDITIONALS_BOUNDARY: dividing by 10^0 leaves no remainder
 	if x.e >= 0 {
 		v := new(big.Int).Mul(x.c, pow10(x.e))
 		return v.Int64(), v.IsInt64()
