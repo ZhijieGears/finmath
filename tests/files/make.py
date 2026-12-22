@@ -96,8 +96,10 @@ def numbers():
         sign = "-" if r.random() < 0.3 else ""
         return f"{sign}{r.randrange(10 ** (n - 1), 10 ** n)}e{r.randrange(-45, 12)}"
 
-    for _ in range(1000):
-        op, a, b = r.choice("+-*/"), number(), number()
+    # A digit fewer because of something 39 places below.
+    edges = [("+", "1e31", "-6.3009362404122936697056809014239125021E-8"), ("-", "1e38", "0.65927001993126959846157354343454928849")]
+    for k in range(1000):
+        op, a, b = edges[k] if k < len(edges) else (r.choice("+-*/"), number(), number())
         do = {"+": exact.add, "-": exact.subtract, "*": exact.multiply, "/": exact.divide}[op]
         out.append(f"{op} {a} {b} {text(c38.plus(do(Decimal(a), Decimal(b))))}")
     for _ in range(1000):

@@ -284,7 +284,7 @@ fn yearly_cost_of_the_eu() {
     );
 }
 
-// Regulation Z of the United States, appendix J: payments of a single advance.
+// Regulation Z of the United States, appendix J: payments of a single advance. The figures were written down from memory, not read from the official text.
 #[test]
 fn annual_percentage_rate_of_the_us() {
     let step = |months, on| Step::Months { months, day: on };
@@ -345,6 +345,21 @@ fn annual_percentage_rate_of_the_us() {
         let found = xirr(&flows, &Time::Us(unit), Way::HalfUp.digits(4)).unwrap();
         assert_eq!(found.only().unwrap(), d(rate), "{start}");
     }
+
+    // Twice a month, on the 1st and the 16th.
+    let half = |first| dates(day(first), step(1, day(first).day()), 12).unwrap();
+    let mut flows = vec![Flow {
+        date: day("1978-02-23"),
+        amount: -5000_00,
+    }];
+    for date in half("1978-03-01").into_iter().chain(half("1978-03-16")) {
+        flows.push(Flow {
+            date,
+            amount: 219_17,
+        });
+    }
+    let found = xirr(&flows, &Time::Us(Unit::HalfMonths), Way::HalfUp.digits(4)).unwrap();
+    assert_eq!(found.only().unwrap(), d("0.1034"));
 }
 
 // Microsoft's examples for IRR, XIRR, PMT, FV, PV, NPER, RATE, EFFECT, NOMINAL, and LibreOffice's for EFFECT.

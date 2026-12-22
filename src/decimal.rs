@@ -508,6 +508,11 @@ impl Add for Decimal {
             a.exponent -= room as i32;
             cut = gap - room;
             if cut > DIGITS {
+                // Less than a tenth of the last digit: only seen if one is taken from 1000…, which then has a digit fewer.
+                let seen = cut == DIGITS + 1 && b.digits > ten(DIGITS) / 2;
+                if seen && a.less != b.less && a.digits == ten(DIGITS - 1) {
+                    return Self::new(a.less, ten(DIGITS) - 1, a.exponent - 1);
+                }
                 return a;
             }
             (b.digits, rest) = by_ten(0, b.digits, cut);
