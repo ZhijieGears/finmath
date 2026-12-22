@@ -7,7 +7,7 @@ use crate::error::Error;
 use crate::{MAX, sum, too_many};
 
 /// Goods that came in together.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Layer {
     /// How many, or how much: above nought.
     pub quantity: Decimal,
@@ -16,11 +16,11 @@ pub struct Layer {
 }
 
 /// Something that came in or went out.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Move {
     /// It came in, with its cost.
     In(Layer),
-    /// So much went out.
+    /// So much went out; 0 for nothing.
     Out(Decimal),
 }
 
@@ -44,7 +44,7 @@ pub enum StockMethod {
 }
 
 /// Something taken out, for one cost.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Taken {
     /// Which move it came in with; `None` if it was there in the beginning, or for an average.
     pub from: Option<usize>,
@@ -59,7 +59,7 @@ pub struct Taken {
 }
 
 /// What a [`Move`] did.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct StockRow {
     /// What came in or went out.
     pub cost: i64,
@@ -72,7 +72,7 @@ pub struct StockRow {
 }
 
 /// What [`stock`] returns.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Stock {
     /// Each move.
     pub rows: Vec<StockRow>,
@@ -98,7 +98,7 @@ pub fn stock(
     }
     let fits = |step: &Move| match step {
         Move::In(layer) => fine(layer),
-        Move::Out(quantity) => quantity.is_more(),
+        Move::Out(quantity) => quantity.good() && !quantity.is_less(),
     };
     if let Some(at) = moves.iter().position(|step| !fits(step)) {
         return Err(Error::BadEntry("moves", at));
@@ -260,13 +260,15 @@ fn average(
                 };
                 pool.cost -= cost;
                 there.quantity = left;
-                taken.push(Taken {
-                    from: None,
-                    quantity: *quantity,
-                    unit: now,
-                    exact,
-                    cost,
-                });
+                if quantity.is_more() {
+                    taken.push(Taken {
+                        from: None,
+                        quantity: *quantity,
+                        unit: now,
+                        exact,
+                        cost,
+                    });
+                }
                 cost
             }
         };

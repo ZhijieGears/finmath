@@ -2,7 +2,7 @@
 
 use jiff::civil::Date;
 
-use crate::dates::{Step, dates};
+use crate::dates::{Step, alike, between, dates, fits};
 use crate::days::{DayCount, Span, count};
 use crate::decimal::{Decimal, Rounding};
 use crate::error::Error;
@@ -31,22 +31,35 @@ pub enum Due {
 pub enum Interest {
     /// Every period has the same part of a year, however many days it has.
     Periods {
-        /// How many make a year: 12 for months.
+        /// How many make a year: 12 for months. It has to go with the dates: [`Step::Months`] with 12 / `year` months, or days that make 360 to 366 with it; the days of [`Due::On`] about as far apart.
         year: u32,
-        /// How days are counted in a period that is not whole: a first one of another length, and one in which a rate changes or something is repaid. `None`: the first counts as whole, others are divided by their days. With [`Due::On`] the first is never whole unless this is `None`.
-        broken: Option<DayCount>,
+        /// What becomes of a period that is not whole.
+        broken: Broken,
     },
     /// By the days of each period.
     Days(DayCount),
     /// On all that was lent, until the end, however much of it is repaid: a flat rate. All of it is known from the beginning, and the last instalment takes what is left over by rounding.
     ///
-    /// The first period counts as whole. With one rate, without pauses, and with [`Extra::All`] as the only event; not with [`Kind::AtEnd`], [`Kind::Own`] or another [`Instalment`] than [`Instalment::Exact`].
+    /// With one rate, without pauses, and with [`Extra::All`] as the only event; not with [`Kind::AtEnd`], [`Kind::Own`] or another [`Instalment`] than [`Instalment::Exact`].
     Flat {
-        /// How many periods make a year: 12 for months.
+        /// How many periods make a year, as with [`Interest::Periods`].
         year: u32,
+        /// How long a first period counts that is not whole.
+        broken: Broken,
         /// How much of it belongs to each period, and so how much is saved by repaying early.
         spread: Spread,
     },
+}
+
+/// How a period is reckoned that is not a whole one: a first one that is longer or shorter than the others, or a part of one, because a rate changes or something is repaid within.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Broken {
+    /// The first counts as a whole one, whether it has 18 days or 49. A part counts by its share of the days of its period.
+    Whole,
+    /// The first counts by its share of a whole one: with instalments at the end of each month, 18 days before the end of February are 18 / 28 of a month. If it is longer, it is whole ones back from the first instalment, and its share of the one before. A part as with `Whole`. Not with [`Due::On`], which does not say how long a whole one is.
+    Share,
+    /// The first and every part by their days. With [`Due::On`] the first is never a whole one.
+    Days(DayCount),
 }
 
 /// How flat interest is shared out over the periods.
@@ -170,7 +183,7 @@ pub struct Event {
 /// What is repaid early, or lent later.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Extra {
-    /// So much principal; the interest up to that day is paid with the next instalment.
+    /// So much principal; the interest up to that day is paid with the next instalment, and is in [`LoanRow::accrued`] until then.
     Principal(i64),
     /// So much in all: the interest up to that day first, then principal.
     Payment(i64),
@@ -181,7 +194,7 @@ pub enum Extra {
 }
 
 /// What is lent and how it is repaid.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Loan {
     /// What is bought, or lent.
     pub price: i64,
@@ -225,7 +238,7 @@ pub enum RowKind {
 }
 
 /// A row of a [`Plan`].
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct LoanRow {
     /// Which instalment, from 1 on. What is repaid early or lent later has the number of the next one.
     pub number: usize,
@@ -249,12 +262,14 @@ pub struct LoanRow {
     pub added: i64,
     /// Interest that is still to be paid, and bears none.
     pub waiting: i64,
+    /// Interest of this period up to the day of an [`Event`] that did not pay it: the next instalment does. It is owed besides `closing` and `waiting` if the plan is ended here.
+    pub accrued: i64,
     /// The principal after: `opening` + `added` − `principal`.
     pub closing: i64,
 }
 
 /// An instalment, or an equal part of the principal, that was reckoned.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Level {
     /// The first instalment it is for.
     pub number: usize,
@@ -265,7 +280,7 @@ pub struct Level {
 }
 
 /// What [`plan`] returns.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Plan {
     /// What was lent on the first day.
     pub first: i64,
@@ -335,9 +350,46 @@ struct Run<'a> {
     level: Option<(i64, Decimal)>,
     /// How many instalments; none if it goes on until all is repaid.
     end: Option<usize>,
+    /// Whether interest was added in a pause that the instalment does not know of yet.
+    grown: bool,
     /// The next one of the events.
     early: usize,
     steps: usize,
+}
+
+/// A part of a year in its shortest form.
+fn short(over: i64, under: i64) -> Span {
+    let (mut a, mut b) = (over, under);
+    while b != 0 {
+        (a, b) = (b, a % b);
+    }
+    Span {
+        days: 0,
+        over: over / a.max(1),
+        under: under / a.max(1),
+    }
+}
+
+/// The part of a year from one day to another, by their share of the periods that go through `on`, of which so many make a year.
+fn shared(from: Date, to: Date, on: Date, step: Step, year: u32) -> Result<Span, Error> {
+    match step {
+        Step::Months { months, day } => {
+            let how = DayCount::ActActIcma {
+                coupon: on,
+                months,
+                day,
+            };
+            count(from, to, &how)
+        }
+        Step::Days(days) => {
+            let gone = between(from, to);
+            Ok(Span {
+                days: gone,
+                over: gone,
+                under: i64::from(days) * i64::from(year),
+            })
+        }
+    }
 }
 
 /// The interest within a period so far.
@@ -382,10 +434,31 @@ impl<'a> Run<'a> {
         if loan.rates.len() > 1 && loan.change.is_none() {
             return Err(Error::BadInput("change"));
         }
-        match loan.interest {
-            Interest::Periods { year: 0, .. } | Interest::Flat { year: 0, .. } => {
+        // Whether so many periods a year go with the dates.
+        let goes = |year: u32, field: &'static str| match &loan.due {
+            Due::Every { step, .. } if !fits(*step, year) => Err(Error::BadInput(field)),
+            Due::Every { .. } => Ok(()),
+            Due::On(_) if year == 0 => Err(Error::BadInput(field)),
+            Due::On(days) => {
+                let odd = |two: &[Date]| !matches!(two, [a, b] if alike(*a, *b, year));
+                match days.windows(2).position(odd) {
+                    Some(at) => Err(Error::BadEntry("due", at + 1)),
+                    None => Ok(()),
+                }
+            }
+        };
+        if let Interest::Periods { year, broken } | Interest::Flat { year, broken, .. } =
+            &loan.interest
+        {
+            goes(*year, "interest")?;
+            if *broken == Broken::Share && matches!(loan.due, Due::On(_)) {
                 return Err(Error::BadInput("interest"));
             }
+        }
+        if let Kind::Equal(Instalment::Standard { year }) = loan.kind {
+            goes(year, "kind")?;
+        }
+        match loan.interest {
             Interest::Flat { .. } => {
                 let kind = matches!(
                     loan.kind,
@@ -402,7 +475,7 @@ impl<'a> Run<'a> {
         if loan.balloon < 0 || loan.balloon >= lent || loan.balloon > 0 && !levels {
             return Err(Error::BadInput("balloon"));
         }
-        if let Kind::Equal(Instalment::Given(..=0) | Instalment::Standard { year: 0 }) = loan.kind {
+        if let Kind::Equal(Instalment::Given(..=0)) = loan.kind {
             return Err(Error::BadInput("kind"));
         }
         let given = matches!(loan.kind, Kind::Equal(Instalment::Given(_)));
@@ -460,6 +533,7 @@ impl<'a> Run<'a> {
             balloon: loan.balloon,
             level: None,
             end,
+            grown: false,
             early: 0,
             steps: 0,
         };
@@ -482,27 +556,49 @@ impl<'a> Run<'a> {
         let (from, to) = self.bounds(row);
         match &self.loan.interest {
             Interest::Days(how) => count(from, to, how),
-            Interest::Periods {
-                broken: Some(how), ..
-            } if row == 0 && !self.first_is_whole()? => count(from, to, how),
-            Interest::Periods { year, .. } => Ok(Span {
-                days: crate::dates::between(from, to),
-                over: 1,
-                under: i64::from(*year),
-            }),
-            Interest::Flat { year, spread } => {
+            Interest::Periods { year, broken } => self.regular(row, *year, broken),
+            Interest::Flat {
+                year,
+                broken,
+                spread: Spread::Even,
+            } => self.regular(row, *year, broken),
+            Interest::Flat { .. } => {
+                // Of all the years there are, this digit of all: 2 × digit / (count × (count + 1)).
                 let count = self.due.len() as i64;
-                let (over, under) = match spread {
-                    Spread::Even => (1, 1),
-                    // Of the years there are, this digit of all: 2 × digit / (count × (count + 1)).
-                    Spread::Digits => (2 * (count - row as i64), count + 1),
+                let (over, under) = self.years()?;
+                let whole = (2 * (count - row as i64)).checked_mul(over);
+                let all = (count * (count + 1)).checked_mul(under);
+                let (Some(over), Some(under)) = (whole, all) else {
+                    return Err(Error::TooLarge);
                 };
                 Ok(Span {
-                    days: crate::dates::between(from, to),
-                    over,
-                    under: under * i64::from(*year),
+                    days: between(from, to),
+                    ..short(over, under)
                 })
             }
+        }
+    }
+
+    /// The part of a year a period is of which so many make one, with the first as `broken` says.
+    fn regular(&self, row: usize, year: u32, broken: &Broken) -> Result<Span, Error> {
+        let (from, to) = self.bounds(row);
+        let whole = Span {
+            days: between(from, to),
+            over: 1,
+            under: i64::from(year),
+        };
+        if row > 0 || *broken == Broken::Whole {
+            return Ok(whole);
+        }
+        let step = match &self.loan.due {
+            Due::Every { first, step, .. } if step.at(*first, -1)? == from => return Ok(whole),
+            Due::Every { step, .. } => Some(*step),
+            Due::On(_) => None,
+        };
+        match (broken, step) {
+            (Broken::Days(how), _) => count(from, to, how),
+            (_, Some(step)) => shared(from, to, to, step, year),
+            _ => Err(Error::BadInput("interest")),
         }
     }
 
@@ -511,20 +607,27 @@ impl<'a> Run<'a> {
         matches!(self.loan.interest, Interest::Flat { .. }).then_some(self.lent)
     }
 
-    /// All flat interest, from the first period to the last.
-    fn all_flat(&self, lent: i64, rate: Decimal) -> Decimal {
-        let year = match self.loan.interest {
-            Interest::Flat { year, .. } => i64::from(year),
-            _ => 1,
+    /// The years a flat rate is for, from the first period to the last.
+    fn years(&self) -> Result<(i64, i64), Error> {
+        let Interest::Flat { year, broken, .. } = &self.loan.interest else {
+            return Ok((0, 1));
         };
-        (Decimal::whole(lent) * rate).times(self.due.len() as i64, year)
+        let first = self.regular(0, *year, broken)?;
+        let (year, more) = (i64::from(*year), self.due.len() as i64 - 1);
+        if first.over == 1 && first.under == year {
+            return Ok((more + 1, year));
+        }
+        let over = first.over.checked_mul(year);
+        let over = over.and_then(|over| over.checked_add(first.under.checked_mul(more)?));
+        let under = first.under.checked_mul(year);
+        let all = short(over.ok_or(Error::TooLarge)?, under.ok_or(Error::TooLarge)?);
+        Ok((all.over, all.under))
     }
 
-    fn first_is_whole(&self) -> Result<bool, Error> {
-        match &self.loan.due {
-            Due::Every { first, step, .. } => Ok(step.at(*first, -1)? == self.loan.start),
-            Due::On(_) => Ok(false),
-        }
+    /// All flat interest, from the first period to the last.
+    fn all_flat(&self, lent: i64, rate: Decimal) -> Result<Decimal, Error> {
+        let (over, under) = self.years()?;
+        Ok((Decimal::whole(lent) * rate).times(over, under))
     }
 
     /// The part of a year between two days of a period.
@@ -533,20 +636,32 @@ impl<'a> Run<'a> {
         if (from, to) == bounds {
             return self.spans.get(row).copied().ok_or(Error::TooLarge);
         }
-        match &self.loan.interest {
-            Interest::Days(how)
-            | Interest::Periods {
-                broken: Some(how), ..
-            } => count(from, to, how),
-            Interest::Periods { year, broken: None } => Ok(part(from, to, bounds, *year)),
-            Interest::Flat { .. } => {
+        match (&self.loan.interest, &self.loan.due) {
+            (
+                Interest::Days(how)
+                | Interest::Periods {
+                    broken: Broken::Days(how),
+                    ..
+                },
+                _,
+            ) => count(from, to, how),
+            (
+                Interest::Periods {
+                    year,
+                    broken: Broken::Share,
+                },
+                Due::Every { first, step, .. },
+            ) if row == 0 => shared(from, to, *first, *step, *year),
+            (Interest::Periods { year, .. }, _) => Ok(part(from, to, bounds, *year)),
+            (Interest::Flat { .. }, _) => {
                 let whole = self.spans.get(row).copied().ok_or(Error::TooLarge)?;
-                let days = crate::dates::between(from, to);
-                Ok(Span {
-                    days,
-                    over: whole.over * days,
-                    under: whole.under * crate::dates::between(bounds.0, bounds.1),
-                })
+                let days = between(from, to);
+                let over = whole.over.checked_mul(days);
+                let under = whole.under.checked_mul(between(bounds.0, bounds.1));
+                let (Some(over), Some(under)) = (over, under) else {
+                    return Err(Error::TooLarge);
+                };
+                Ok(Span { days, over, under })
             }
         }
     }
@@ -584,7 +699,7 @@ impl<'a> Run<'a> {
                 return Ok(());
             }
             Kind::Equal(_) if self.flat().is_some() => {
-                let all = self.all_flat(self.lent, rate);
+                let all = self.all_flat(self.lent, rate)?;
                 let owed = Decimal::whole(self.lent - self.balloon) + all;
                 let exact = owed / Decimal::whole(self.due.len() as i64);
                 (exact.money(self.loan.round_instalment)?, exact)
@@ -606,6 +721,7 @@ impl<'a> Run<'a> {
             _ => return Ok(()),
         };
         self.level = Some((amount, rate));
+        self.grown = false;
         self.levels.push(Level {
             number: row + 1,
             exact,
@@ -650,6 +766,9 @@ impl<'a> Run<'a> {
             too_many("rows", at + 1, MAX)?;
             if grows(self, at) {
                 left = left * self.growth(at, rate);
+            }
+            if !left.good() {
+                return Err(Error::TooLarge);
             }
             if paid && left >= before {
                 return Err(Error::NotRepaid(at));
@@ -807,8 +926,15 @@ impl<'a> Run<'a> {
 
     /// Before a period: finds the instalment if there is none yet or the rate is another.
     fn begin(&mut self, row: usize, rate: Decimal) -> Result<(), Error> {
+        // The usual formula and equal principal do not see a pause that is still to come: what it added is spread over the instalments after it.
+        let usual = matches!(
+            self.loan.kind,
+            Kind::Equal(Instalment::Standard { .. }) | Kind::EqualPrincipal
+        );
+        let spread = self.grown && usual && self.end.is_some() && self.paused(row).is_none();
         let then = match self.level {
             None => Adjust::Instalment,
+            Some(_) if spread => Adjust::Instalment,
             Some((_, with)) if with == rate => return Ok(()),
             Some((amount, _)) => {
                 self.level = Some((amount, rate));
@@ -881,6 +1007,7 @@ impl<'a> Run<'a> {
             principal,
             added: 0,
             waiting: self.waiting,
+            accrued: if now { 0 } else { so_far },
             closing: self.balance,
         });
         self.early += 1;
@@ -901,7 +1028,7 @@ impl<'a> Run<'a> {
         if let Some(lent) = self.flat().filter(|_| number == self.due.len()) {
             // All of it was agreed: what is left over by rounding is in the last one.
             let rate = self.rate(date);
-            let all = self.all_flat(lent, rate).money(self.loan.round_interest)?;
+            let all = self.all_flat(lent, rate)?.money(self.loan.round_interest)?;
             interest = net([all], [sum(self.rows.iter().map(|row| row.interest))?])?;
         }
         let pause = self.paused(row).filter(|_| self.balance > 0);
@@ -972,8 +1099,10 @@ impl<'a> Run<'a> {
             principal,
             added,
             waiting: self.waiting,
+            accrued: 0,
             closing: self.balance,
         });
+        self.grown |= pause == Some(Paused::Added) && added > 0;
         Ok(!last && (self.balance > 0 || self.waiting > 0))
     }
 }

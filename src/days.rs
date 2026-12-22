@@ -35,7 +35,7 @@ pub enum DayCount {
         coupon: Date,
         /// Months from one coupon to the next.
         months: u32,
-        /// The day of the month coupons are paid on; 31 is always the last.
+        /// The day of the month coupons are paid on, which `coupon` has to be on; 31 is always the last.
         day: i8,
     },
     /// Whole years back from the last day; the days left / 366 if there is a 29 February in them, else / 365: ACT/ACT by the AFB, "Euro".
@@ -53,7 +53,7 @@ pub enum DayCount {
     },
     /// The 31st at the start is the 30th, at the end the 1st of the next month: 30E+/360.
     Thirty360EPlus,
-    /// As `Thirty360E`, / 365.
+    /// As `Thirty360E`, both 31sts are the 30th, / 365: 30E/365.
     Thirty365,
     /// Working days, the first one counted and the last one not / a number of them: BUS/252.
     Business(Calendar),
@@ -294,6 +294,10 @@ fn isda(from: Date, to: Date, days: i64) -> Span {
 fn icma(from: Date, to: Date, coupon: Date, months: u32, day: i8) -> Result<Span, Error> {
     let step = Step::Months { months, day };
     step.check()?;
+    if step.at(coupon, 0)? != coupon {
+        // The 15th is no coupon of those on the 1st.
+        return Err(Error::BadInput("coupon"));
+    }
     let months = i64::from(months);
     let whole = |date: Date| i64::from(date.year()) * 12 + i64::from(date.month());
     // The last coupon day that is not after `from`.
@@ -341,7 +345,7 @@ fn afb(from: Date, to: Date, days: i64) -> Result<Span, Error> {
     // From the end back by whole years; from 28 February to the 29th where there is one.
     let back = |years: i64| -> Result<Date, Error> {
         let date = months_later(to, -12 * years, to.day())?;
-        if to.month() == 2 && to.day() == 28 && leap(date.year()) {
+        if years > 0 && to.month() == 2 && to.day() == 28 && leap(date.year()) {
             return later(date, 1);
         }
         Ok(date)

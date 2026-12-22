@@ -48,6 +48,12 @@ fn numbers() {
     let none = d("1") / d("0");
     assert!(!none.good() && !(none * d("0")).good() && !(none - none).good());
     assert_eq!(none.to_string(), "?");
+    // It is not more, less or equal to anything, itself included, as with floats.
+    for other in [none, d("0"), d("1"), d("-1")] {
+        assert_eq!(none.partial_cmp(&other), None);
+        assert!(none != other && other != none);
+        assert!(!(none > other || none < other || none >= other || none <= other));
+    }
     is(none.money(CENT), "too_large");
     is(none.round(Way::Up.digits(2)), "too_large");
     let mut power = d("1e10");
@@ -214,7 +220,7 @@ fn values_over_time() {
         amount: 1,
     }];
     is(
-        xirr(&flow, &Time::Eu(Unit::Months(0)), six),
+        xirr(&flow, &Time::Eu(Unit::Months { months: 0, day: 31 }), six),
         "bad_input: time",
     );
     is(
@@ -332,7 +338,7 @@ fn loans() {
         but(&|l| {
             l.interest = Interest::Periods {
                 year: 0,
-                broken: None,
+                broken: Broken::Whole,
             }
         }),
         "bad_input: interest",
@@ -486,11 +492,16 @@ fn loans() {
     );
     is(but(&|l| l.price = i64::MAX), "too_large");
 
-    let flat = |spread| Interest::Flat { year: 12, spread };
+    let flat = |spread| Interest::Flat {
+        year: 12,
+        broken: Broken::Whole,
+        spread,
+    };
     is(
         but(&|l| {
             l.interest = Interest::Flat {
                 year: 0,
+                broken: Broken::Whole,
                 spread: Spread::Even,
             }
         }),
@@ -515,9 +526,80 @@ fn loans() {
     );
 }
 
+// Interest for the 12th part of a year on payments that are a year apart, or 90 days, is refused: it would be wrong by as much, in silence.
+#[test]
+fn steps_that_are_not_those_of_the_rate() {
+    let good = loan(1000_00, "2026-01-01", "2026-02-01", 12, "0.12");
+    let with = |change: &dyn Fn(&mut Loan)| {
+        let mut one = good.clone();
+        change(&mut one);
+        plan(&one).map(|plan| plan.rows.len())
+    };
+    let every = |first: &str, step| Due::Every {
+        first: day(first),
+        step,
+        count: 3,
+    };
+    let periods = |year| Interest::Periods {
+        year,
+        broken: Broken::Whole,
+    };
+    let month = |months| Step::Months { months, day: 1 };
+    let yearly = every("2027-01-01", month(12));
+    is(with(&|l| l.due = yearly.clone()), "bad_input: interest");
+    is(with(&|l| l.interest = periods(1)), "bad_input: interest");
+    is(
+        with(&|l| {
+            l.interest = Interest::Flat {
+                year: 4,
+                broken: Broken::Whole,
+                spread: Spread::Even,
+            }
+        }),
+        "bad_input: interest",
+    );
+    is(
+        with(&|l| l.kind = Kind::Equal(Instalment::Standard { year: 4 })),
+        "bad_input: kind",
+    );
+    for (step, year) in [
+        (month(12), 1),
+        (month(3), 4),
+        (Step::Days(7), 52),
+        (Step::Days(30), 12),
+        (Step::Days(14), 26),
+        (Step::Days(360), 1),
+    ] {
+        let due = every("2026-02-01", step);
+        let made = with(&|l| (l.due, l.interest) = (due.clone(), periods(year)));
+        assert_eq!(made, Ok(3), "{step:?}");
+        let made = with(&|l| (l.due, l.interest) = (due.clone(), periods(year + 1)));
+        is(made, "bad_input: interest");
+    }
+
+    // Days that were agreed one by one may be moved a little, by a Sunday or a holiday.
+    let on = |days: &[&str]| Due::On(days.iter().map(|one| day(one)).collect());
+    let moved = on(&["2026-02-02", "2026-02-28", "2026-04-01"]);
+    assert_eq!(with(&|l| l.due = moved.clone()), Ok(3));
+    let missing = on(&["2026-02-02", "2026-03-02", "2026-05-01"]);
+    is(with(&|l| l.due = missing.clone()), "bad_entry: due 2");
+    // How long a whole period is cannot be told from them.
+    is(
+        with(&|l| {
+            l.due = moved.clone();
+            l.interest = Interest::Periods {
+                year: 12,
+                broken: Broken::Share,
+            };
+        }),
+        "bad_input: interest",
+    );
+}
+
 #[test]
 fn late_payments() {
     let claim = Claim {
+        item: 0,
         due: day("2026-01-01"),
         part: Part::Principal,
         amount: 100,
@@ -814,6 +896,14 @@ fn leases() {
     is(but(&|l| l.incentives = -1), "bad_input: incentives");
     is(but(&|l| l.incentives = 9999), "bad_input: incentives");
     is(but(&|l| l.step = Step::Days(0)), "bad_input: step");
+    // A rate for months with payments each year, and the other way round.
+    let step = |months| Step::Months { months, day: 1 };
+    is(but(&|l| l.step = step(12)), "bad_input: compound");
+    is(
+        but(&|l| l.compound = Compound::Nominal(1)),
+        "bad_input: compound",
+    );
+    is(but(&|l| l.step = Step::Days(7)), "bad_input: compound");
     is(
         but(&|l| l.changes = vec![change(1, None)]),
         "bad_entry: changes 0",
@@ -858,6 +948,19 @@ fn leases() {
     is(but(&|a| a.flows[0].date = a.start), "bad_entry: flows 0");
     is(but(&|a| a.flows[0].amount = -1), "no_rate");
     is(but(&|a| a.rate = Some(d("-1"))), "bad_input: rate");
+    // A period of a year that is a month, or three years.
+    is(
+        but(&|a| a.flows[0].date = day("2026-02-01")),
+        "bad_entry: flows 0",
+    );
+    is(
+        but(&|a| a.flows[0].date = day("2029-01-01")),
+        "bad_entry: flows 0",
+    );
+    // Of 100 at 5 % with 110 coming back 5 are too many; found, the rate leaves nothing.
+    assert_eq!(but(&|a| a.rate = Some(d("0.05"))).unwrap().left, -5);
+    assert_eq!(good.rate, None);
+    assert_eq!(amortise(&good).unwrap().left, 0);
 }
 
 #[test]
@@ -880,9 +983,12 @@ fn stocks() {
             "bad_entry: moves 0",
         );
         is(
-            run(&ten, &[Move::Out(d("0"))], method),
+            run(&ten, &[Move::In(layer("0", 0))], method),
             "bad_entry: moves 0",
         );
+        // Nothing sold, as happens in a list made by a program, costs nothing.
+        let none = run(&ten, &[Move::Out(d("0"))], method).unwrap();
+        assert_eq!((none.rows[0].cost, none.rows[0].value), (0, 100));
         is(
             run(
                 &ten,

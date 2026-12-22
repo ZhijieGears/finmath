@@ -135,6 +135,13 @@ def days():
         "Whole": ql.OneDayCounter(),
     }
     out = []
+    # The end of February, in and out of leap years, near and far.
+    for x, y in [("2028-02-28", "2028-02-28"), ("1992-02-27", "1992-02-28"), ("2000-01-31", "2000-02-28"), ("2026-02-28", "2028-02-28"), ("2027-02-28", "2028-02-28"),
+                 ("2027-02-27", "2028-02-28"), ("2028-02-28", "2028-02-29"), ("2028-02-28", "2029-02-28"), ("2028-02-29", "2029-02-28"), ("2024-02-28", "2028-02-28"),
+                 ("2024-02-29", "2028-02-29"), ("2023-02-28", "2028-02-29"), ("2024-02-28", "2030-02-28"), ("2024-02-29", "2030-02-28"), ("2024-03-01", "2030-02-28")]:
+        x, y = dt.date.fromisoformat(x), dt.date.fromisoformat(y)
+        for name, how in simple.items():
+            out.append(f"{name} {x} {y} {how.dayCount(q(x), q(y))} {how.yearFraction(q(x), q(y))!r}")
     for _ in range(120):
         x, y = some_day(r), some_day(r)
         if r.random() < 0.6:
@@ -332,7 +339,7 @@ class Loan:
             for _ in range(r.randrange(1, 4)):
                 day += dt.timedelta(r.randrange(20, 400))
                 self.rates.append((day, F(r.randrange(0, 1500), 10**4)))
-        self.by = r.choice(["Periods", "PeriodsBroken", "Days"])
+        self.by = r.choice(["PeriodsWhole", "PeriodsShare", "PeriodsDays", "Days"])
         self.days = r.choice([360, 365])
         self.balloon = r.choice([0, 0, self.lent // 3]) if self.kind in ("Exact", "Standard", "Principal") else 0
         self.pauses = []
@@ -381,8 +388,18 @@ class Loan:
         """The part of a year from a to b within the period k."""
         x, y = self.due(k - 1), self.due(k)
         whole = k > 0 or add_months(self.first, -self.months, self.on) == self.start
-        if self.by == "Days" or self.by == "PeriodsBroken" and (not whole or (a, b) != (x, y)):
+        if self.by == "Days" or self.by == "PeriodsDays" and (not whole or (a, b) != (x, y)):
             return F((b - a).days, self.days)
+        if self.by == "PeriodsShare" and not whole:
+            # Back from the first instalment, each day is its part of the period it is in.
+            all_, end, n = F(0), self.first, 0
+            while end > a:
+                n += 1
+                start = add_months(self.first, -n * self.months, self.on)
+                inside = (min(b, end) - max(a, start)).days
+                all_ += F(max(inside, 0), (end - start).days) * F(self.months, 12)
+                end = start
+            return all_
         return F((b - a).days, (y - x).days) * F(self.months, 12)
 
     def end(self, k, last, rate, open_, paid):
@@ -436,7 +453,7 @@ class Loan:
     def rows(self):
         self.balance, waiting, out = self.lent, 0, []
         last, level, with_ = self.count, None, None
-        early, k = list(self.early), 0
+        early, k, grown = list(self.early), 0, False
         r_i = lambda x: rounded(x, self.ways[0], self.ways[1])
         levels = self.kind in ("Exact", "Standard", "Principal", "Given")
 
@@ -460,7 +477,10 @@ class Loan:
             a, b = self.due(k - 1), self.due(k)
             rate = self.rate(a)
             whole = lambda: self.balance * rate * self.part(k, a, b)
-            if with_ is None:
+            # What a pause added is spread over the instalments after it.
+            spread = grown and self.kind in ("Standard", "Principal") and last is not None and self.pause(k) is None
+            if with_ is None or spread:
+                grown = False
                 anew("Instalment", k, rate, whole())
             elif with_ != rate:
                 anew(self.then, k, rate, whole())
@@ -491,7 +511,7 @@ class Loan:
                     self.balloon = min(self.balloon, self.balance)
                     if what in ("Payment", "All"):
                         open_, waiting = F(0), 0
-                    out.append(("Lent" if what == "Lent" else "Early", x, so_far if what in ("Payment", "All") else 0, pay, principal, self.balance, waiting))
+                    out.append(("Lent" if what == "Lent" else "Early", x, so_far if what in ("Payment", "All") else 0, pay, principal, self.balance, waiting, 0 if what in ("Payment", "All") else so_far))
                     if self.balance == 0 and waiting == 0 and open_ == 0:
                         return self.finish(out, early)
                     if self.balance:
@@ -510,6 +530,7 @@ class Loan:
                     pay = interest
                 elif what == "Added":
                     self.balance += interest
+                    grown |= interest > 0
                 elif what == "Later":
                     waiting = owed
             else:
@@ -532,7 +553,7 @@ class Loan:
                 else:
                     pay, waiting = principal + owed, 0
                 self.balance -= principal
-            out.append((kind, b, interest, pay, principal, self.balance, waiting))
+            out.append((kind, b, interest, pay, principal, self.balance, waiting, 0))
             if ends or self.balance == 0 and waiting == 0:
                 return self.finish(out, early)
             k += 1
@@ -580,6 +601,7 @@ def lates():
             (start + dt.timedelta(r.randrange(0, 200)), r.choice([p for p in parts if p != "Late"]), r.randrange(100, 10**6), r.random() < 0.7)
             for _ in range(r.randrange(1, 6))
         ]
+        items = list(range(len(claims))) if r.random() < 0.5 else [r.randrange(0, 3) for _ in claims]
         until = start + dt.timedelta(r.randrange(100, 600))
         paid = sorted((start + dt.timedelta(r.randrange(0, (until - start).days)), r.randrange(100, 10**6)) for _ in range(r.randrange(0, 5)))
         by_date = r.random() < 0.5
@@ -608,10 +630,15 @@ def lates():
         uses, over = [], []
         since = [[] for _ in claims]  # days in the time of grace that may still count
         by_age = sorted(range(n), key=lambda i: claims[i][0])
+        ages = [items[i] for i in by_age]
+        together = [sum(c[2] for c, j in zip(claims, items) if j == items[i]) for i in range(n)]
+        with_fee = {}
         waiting = list(paid)
         day = min(c[0] for c in claims + [(start,)])
         while day <= until:
-            for i, (due, _, amount, bears) in enumerate(claims):
+            for i in by_age:
+                due, _, _, bears = claims[i]
+                amount = together[i]
                 gone = (day - due).days
                 if gone <= 0:
                     continue
@@ -628,19 +655,19 @@ def lates():
                 if fee != "-":
                     what, fixed_, share = fee.split(":")
                     both = [int(fixed_), rounded(amount * F(share), way)]
-                    fees[i] = {"amount": both[0], "share": both[1], "more": max(both), "less": min(both)}[what]
+                    if with_fee.setdefault(items[i], i) == i:
+                        fees[i] = {"amount": both[0], "share": both[1], "more": max(both), "less": min(both)}[what]
                 bearing = (left[i] if bears else 0) + base2[i]
                 exact[i] += bearing * (part + sum(since[i]))
                 since[i] = []
                 most = {"-": None, "s": rounded(amount * F(1, 20), way), "a": 2000}[limit[0]]
-                charged[i] = rounded(exact[i], way)
-                if most is not None:
-                    charged[i] = min(charged[i], most)
+                others = sum(c for j, c in enumerate(charged) if j != i and items[j] == items[i])
+                charged[i] = rounded(exact[i], way) if most is None else max(charged[i], min(rounded(exact[i], way), most - others))
             if day in compound:
                 base2 = [c - p for c, p in zip(charged, late_paid)]
             while waiting and waiting[0][0] == day:
                 rest, no = waiting.pop(0)[1], len(over)
-                pairs = [(i, p) for i in by_age for p in order] if oldest else [(i, p) for p in order for i in by_age]
+                pairs = [(i, p) for x in dict.fromkeys(ages) for p in order for i in by_age if items[i] == x] if oldest else [(i, p) for p in order for i in by_age]
                 for i, p in pairs:
                     if claims[i][0] > day:
                         continue
@@ -665,7 +692,7 @@ def lates():
         out.append(
             " ".join(
                 [
-                    show(f"{d}:{p}:{a}:{int(b)}" for d, p, a, b in claims),
+                    show(f"{d}:{p}:{a}:{int(b)}:{j}" for (d, p, a, b), j in zip(claims, items)),
                     show(f"{d}:{a}" for d, a in paid),
                     str(until),
                     ("date=" if by_date else "days=") + show(f"{d}:{float(x)}" for d, x in rates),
@@ -766,7 +793,7 @@ def assets():
         method = r.choice(["Straight", "Declining", "Declining", "Digits"])
         factor = r.choice(["1", "1.5", "2"]) if method == "Declining" else "-"
         pace = r.choice(["Year", "Month", "Business:1", "Business:4"]) if method == "Declining" else "-"
-        then = r.choice(["Straight", "Rest", "Stays", "Months:12", "Months:24"]) if method == "Declining" else "-"
+        then = r.choice(["Straight", "Rest", "Stays", "Months:12", "Months:18", "Months:24"]) if method == "Declining" else "-"
         rising = method == "Digits" and r.random() < 0.3
         first = r.choice(["Same", "Next", "UpTo:15", "Days", "Half", "MiddleOfYear:1", "MiddleOfYear:7", "MiddleOfQuarter:1"])
         exact, way = r.random() < 0.5, r.choice(WAYS)
@@ -861,6 +888,8 @@ def assets():
                             until = room
                         else:
                             until = room + (int(pace[9:]) - now.month - 1) % 12
+                        if then.startswith("Months") and left > int(then[7:]):
+                            until = min(until, left - int(then[7:]))  # from that very month on
                         own, even = book * rate, (book - rest) / left
                         if then == "Straight" and even >= own:
                             linear = True
@@ -975,9 +1004,23 @@ def flats():
         kind, way = r.choice(["Exact", "Principal", "Interest"]), r.choice(WAYS)
         balloon = r.choice([0, lent // 4]) if kind != "Interest" else 0
         due = [add_months(start, k * months, start.day) for k in range(n + 1)]
-        total = lent * rate * n * months / 12
-        shares = [F(n - k, n * (n + 1) // 2) if digits else F(1, n) for k in range(n)]
-        out_early = start + dt.timedelta(r.randrange(1, (due[-1] - start).days)) if r.random() < 0.4 else None
+        # The first period may be longer or shorter: a whole one all the same, or what it is of one, or by days.
+        broken, whole = r.choice(["Whole", "Share", "Days"]), F(months, 12)
+        due[0] += dt.timedelta(r.choice([0, 0, -20, 11, -r.randrange(1, 200)]))
+        odd, first = (due[1] - due[0]).days, whole
+        if broken == "Days" and due[0] != start:
+            first = F(odd, 365)
+        elif broken == "Share" and due[0] != start:
+            first, end, k = F(0), due[1], 0
+            while end > due[0]:
+                k += 1
+                begin = add_months(due[1], -k * months, start.day)
+                first += F((end - max(begin, due[0])).days, (end - begin).days) * whole
+                end = begin
+        years_ = first + (n - 1) * whole
+        total = lent * rate * years_
+        shares = [F(n - k, n * (n + 1) // 2) if digits else (whole if k else first) / years_ for k in range(n)]
+        out_early = due[0] + dt.timedelta(r.randrange(1, (due[-1] - due[0]).days)) if r.random() < 0.4 else None
         level = rounded((lent - balloon + (total if kind == "Exact" else 0)) / n, way) if kind != "Interest" else None
         balance, rows, so_far = lent, [], 0
         for k in range(n):
@@ -999,7 +1042,7 @@ def flats():
         if rows is None:
             continue
         out.append(
-            f"{kind} {lent} {start} {months} {n} {float(rate)} {'Digits' if digits else 'Even'} {balloon} "
+            f"{kind} {lent} {due[0]} {due[1]} {start.day} {broken} {months} {n} {float(rate)} {'Digits' if digits else 'Even'} {balloon} "
             f"{out_early or '-'} {way} {';'.join(':'.join(map(str, x)) for x in rows)}"
         )
     write("flats.txt", out)

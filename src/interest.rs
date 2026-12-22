@@ -9,7 +9,7 @@ use crate::error::Error;
 use crate::{MAX, sum, too_many};
 
 /// A yearly rate and the first day it holds; it does so until the next one in the list.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Rate {
     /// From this day on.
     pub from: Date,
@@ -27,7 +27,7 @@ pub struct Balance {
 }
 
 /// Interest for days on which nothing changed: `base` × `rate` × `span`.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Piece {
     /// The first day.
     pub from: Date,
@@ -68,7 +68,7 @@ pub enum Each {
 }
 
 /// What [`accrue`] returns.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Accrued {
     /// All interest.
     pub interest: i64,
@@ -192,7 +192,7 @@ pub fn accrue(
 }
 
 /// How a rate is quoted. All but [`Quote::Simple`] and [`Quote::Discount`] are for a year or part of it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Quote {
     /// What a year really brings, interest on interest included.
     Effective,

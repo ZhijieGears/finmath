@@ -5,6 +5,7 @@ mod known;
 mod office;
 mod properties;
 mod tables;
+mod yearly;
 
 use finmath::*;
 use jiff::civil::Date;
@@ -44,7 +45,7 @@ fn loan(price: i64, start: &str, first: &str, count: usize, rate: &str) -> Loan 
         change: None,
         interest: Interest::Periods {
             year: 12,
-            broken: None,
+            broken: Broken::Whole,
         },
         kind: Kind::Equal(Instalment::Exact),
         balloon: 0,

@@ -31,8 +31,8 @@ pub use lease::{
     LeasePlan, LeaseRow, New, amortise, lease,
 };
 pub use loan::{
-    Adjust, Due, Event, Extra, Instalment, Interest, Kind, Level, Loan, LoanRow, Own, Pause,
-    Paused, Plan, RateChange, RowKind, Spread, When, plan,
+    Adjust, Broken, Due, Event, Extra, Instalment, Interest, Kind, Level, Loan, LoanRow, Own,
+    Pause, Paused, Plan, RateChange, RowKind, Spread, When, plan,
 };
 pub use money::Annuity;
 pub use stock::{Layer, Move, Stock, StockMethod, StockRow, Taken, stock};

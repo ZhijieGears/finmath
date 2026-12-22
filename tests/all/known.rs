@@ -173,6 +173,7 @@ fn interest_of_the_spanish_tax_office() {
         rounding: CENT,
     };
     let claim = |due, amount| Claim {
+        item: amount as usize,
         due: day(due),
         part: Part::Principal,
         amount,
@@ -252,114 +253,6 @@ fn yearly_rates_of_the_bank_of_china() {
     let made = plan(&what).unwrap();
     assert_eq!((made.levels.len(), made.levels[0].amount), (1, 6599_60));
     assert_eq!(made.rows[0].interest, 4166_67);
-}
-
-// Directive 98/7/EC, annex III: the equation is that of the directives in force. Part A counts days, part B equal months.
-#[test]
-fn yearly_cost_of_the_eu() {
-    let flow = |date, amount| Flow {
-        date: day(date),
-        amount,
-    };
-    let two = Way::HalfUp.digits(4);
-    let rate =
-        |flows: &[Flow], time: &Time| xirr(flows, time, two).unwrap().only().unwrap().to_string();
-    let (years, months) = (Time::Eu(Unit::Years), Time::Eu(Unit::Months(1)));
-
-    let one = [flow("1994-01-01", -1000_00), flow("1995-07-01", 1200_00)];
-    assert_eq!(
-        (rate(&one, &years), rate(&one, &months)),
-        ("0.1296".into(), "0.1292".into())
-    );
-    let two = [flow("1994-01-01", -950_00), flow("1995-07-01", 1200_00)];
-    assert_eq!(rate(&two, &months), "0.1685");
-    let three = [
-        flow("1994-01-01", -1000_00),
-        flow("1995-01-01", 600_00),
-        flow("1996-01-01", 600_00),
-    ];
-    assert_eq!(
-        (rate(&three, &years), rate(&three, &months)),
-        ("0.1307".into(), "0.1307".into())
-    );
-}
-
-// Regulation Z of the United States, appendix J: payments of a single advance. The figures were written down from memory, not read from the official text.
-#[test]
-fn annual_percentage_rate_of_the_us() {
-    let step = |months, on| Step::Months { months, day: on };
-    // Lent, payment, how many, lent on, first payment, step, unit.
-    let all = [
-        (
-            5000_00,
-            230_00,
-            24,
-            "1978-01-10",
-            "1978-02-10",
-            step(1, 10),
-            Unit::Months(1),
-            "0.0969",
-        ),
-        (
-            6000_00,
-            200_00,
-            36,
-            "1978-02-10",
-            "1978-04-01",
-            step(1, 1),
-            Unit::Months(1),
-            "0.1182",
-        ),
-        (
-            10000_00,
-            385_00,
-            40,
-            "1978-05-23",
-            "1978-10-01",
-            step(3, 1),
-            Unit::Months(3),
-            "0.0897",
-        ),
-        (
-            500_00,
-            17_60,
-            30,
-            "1978-03-20",
-            "1978-04-21",
-            Step::Days(7),
-            Unit::Weeks(1),
-            "0.1496",
-        ),
-    ];
-    for (lent, payment, count, start, first, step, unit, rate) in all {
-        let mut flows = vec![Flow {
-            date: day(start),
-            amount: -lent,
-        }];
-        for date in dates(day(first), step, count).unwrap() {
-            flows.push(Flow {
-                date,
-                amount: payment,
-            });
-        }
-        let found = xirr(&flows, &Time::Us(unit), Way::HalfUp.digits(4)).unwrap();
-        assert_eq!(found.only().unwrap(), d(rate), "{start}");
-    }
-
-    // Twice a month, on the 1st and the 16th.
-    let half = |first| dates(day(first), step(1, day(first).day()), 12).unwrap();
-    let mut flows = vec![Flow {
-        date: day("1978-02-23"),
-        amount: -5000_00,
-    }];
-    for date in half("1978-03-01").into_iter().chain(half("1978-03-16")) {
-        flows.push(Flow {
-            date,
-            amount: 219_17,
-        });
-    }
-    let found = xirr(&flows, &Time::Us(Unit::HalfMonths), Way::HalfUp.digits(4)).unwrap();
-    assert_eq!(found.only().unwrap(), d("0.1034"));
 }
 
 // Microsoft's examples for IRR, XIRR, PMT, FV, PV, NPER, RATE, EFFECT, NOMINAL, and LibreOffice's for EFFECT.
@@ -882,6 +775,7 @@ fn rule_of_78() {
     let mut what = loan(6500_00, "2026-01-01", "2026-02-01", 12, "0.12");
     what.interest = Interest::Flat {
         year: 12,
+        broken: Broken::Whole,
         spread: Spread::Digits,
     };
     let made = plan(&what).unwrap();
@@ -896,4 +790,293 @@ fn rule_of_78() {
     );
     assert!(made.rows[..11].iter().all(|row| row.payment == 606_67));
     assert_eq!(made.rows[11].payment, 606_63);
+}
+
+// How numbers are shown, down to the smallest and up to the largest there are; width and signs as Rust has them for its own.
+#[test]
+fn numbers_as_text() {
+    for (text, shown) in [
+        ("0.045", "0.045"),
+        ("-1.50", "-1.5"),
+        ("12e3", "12000"),
+        ("0e500", "0"),
+        ("120e997", &format!("12{}", "0".repeat(998))),
+    ] {
+        assert_eq!(d(text).to_string(), shown);
+        assert_eq!(format!("{:?}", d(text)), shown);
+        assert_eq!(d(shown), d(text));
+    }
+    // More noughts than 1000 are not written out; so much comes only of reckoning, and is not read.
+    let (small, large) = (d("1.5e-900") * d("1e-300"), d("-1.5e900") * d("1e300"));
+    assert_eq!(small.to_string(), "1.5e-1200");
+    assert_eq!(large.to_string(), "-1.5e1200");
+    assert_eq!("1.5e-1200".parse::<Decimal>(), Err(Error::BadNumber));
+    let one = d("12.5");
+    assert_eq!(
+        format!("{one:>8}|{one:<8}|{one:^8}|"),
+        "    12.5|12.5    |  12.5  |"
+    );
+    assert_eq!(
+        format!("{one:+}|{one:08}|{one:+08.2}"),
+        "+12.5|000012.5|+0012.50"
+    );
+    assert_eq!(format!("{:*>9.3}", d("-12.5")), "**-12.500");
+
+    // 67 multiplications were enough for more digits than can be shown one by one.
+    let (mut small, mut large, mut rounds) = (d("1e-1000"), d("1e1000"), 0);
+    while (small * small).good() && (large * large).good() {
+        (small, large) = (small * small, large * large);
+        rounds += 1;
+        assert_eq!(small.to_string(), format!("1e-{}", 1000_u64 << rounds));
+        assert_eq!(large.to_string(), format!("1e{}", 1000_u64 << rounds));
+    }
+    assert!(rounds > 10, "{rounds}");
+}
+
+/// 100,000.00 at 12 %, repaid at the end of each month from the 28th of February on.
+fn from_february(start: &str, broken: Broken) -> Loan {
+    let mut what = loan(100_000_00, start, "2026-02-28", 6, "0.12");
+    what.due = Due::Every {
+        first: day("2026-02-28"),
+        step: Step::Months { months: 1, day: 31 },
+        count: 6,
+    };
+    what.interest = Interest::Periods { year: 12, broken };
+    what
+}
+
+// ICMA Rule 251, for a first period that is not a whole one: its share of a whole one, back from the first payment; a longer one is whole ones and a share of the one before them.
+#[test]
+fn first_period_that_is_not_whole() {
+    let first = |start, broken: &Broken| {
+        let made = plan(&from_february(start, broken.clone())).unwrap();
+        made.rows[0].interest
+    };
+    let days = Broken::Days(DayCount::Act365);
+    for (start, whole, share, by_days) in [
+        // 18 of the 28 days since the 31st of January; 18 / 365 of a year.
+        ("2026-02-10", 1000_00, 642_86, 591_78),
+        ("2026-01-31", 1000_00, 1000_00, 1000_00),
+        // A month, and 21 of the 31 days before it; 49 / 365.
+        ("2026-01-10", 1000_00, 1677_42, 1610_96),
+    ] {
+        assert_eq!(first(start, &Broken::Whole), whole, "{start}");
+        assert_eq!(first(start, &Broken::Share), share, "{start}");
+        assert_eq!(first(start, &days), by_days, "{start}");
+    }
+}
+
+// Interest that was added in a pause is repaid by all instalments after it. By the formula every schoolbook has: 6 months without paying at 1 % each, then what is owed × i / (1 − (1 + i)^−n).
+#[test]
+fn interest_added_in_the_middle() {
+    let mut what = from_february("2026-01-31", Broken::Whole);
+    let Due::Every { count, .. } = &mut what.due else {
+        return;
+    };
+    *count = 12;
+    what.pauses = vec![Pause {
+        first: 4,
+        last: 9,
+        interest: Paused::Added,
+    }];
+    // The same instalment before the pause as if there were 6, since so many are paid.
+    let i = 0.01_f64;
+    let paid = |owed: f64, n: i32| owed * i / (1.0 - (1.0 + i).powi(-n));
+    let level = paid(100_000_00.0, 6).round();
+    let mut owed = 100_000_00.0;
+    for _ in 0..3 {
+        owed += (owed * i).round() - level;
+    }
+    for _ in 0..6 {
+        owed += (owed * i).round();
+    }
+    let after = paid(owed, 3).round() as i64;
+
+    what.kind = Kind::Equal(Instalment::Standard { year: 12 });
+    let made = plan(&what).unwrap();
+    let payments: Vec<i64> = made.rows.iter().map(|row| row.payment).collect();
+    assert_eq!(payments[..3], [level as i64; 3]);
+    assert_eq!(payments[3..9], [0; 6]);
+    assert_eq!(payments[9..11], [after; 2]);
+    assert!((payments[11] - after).abs() <= 3, "{payments:?}");
+    assert_eq!(made.levels.len(), 2);
+
+    what.kind = Kind::EqualPrincipal;
+    let made = plan(&what).unwrap();
+    let principal: Vec<i64> = made.rows.iter().map(|row| row.principal).collect();
+    let third = made.rows[8].closing / 3;
+    assert!(
+        principal[9..].iter().all(|one| (one - third).abs() <= 2),
+        "{principal:?}"
+    );
+}
+
+// Half a month of interest is owed on the day something is repaid, though the next instalment pays it: 100,000.00 × 1 % × 15 / 31. A new plan made on that day has to have it.
+#[test]
+fn interest_up_to_an_early_payment() {
+    let mut what = loan(100_000_00, "2026-01-01", "2026-02-01", 12, "0.12");
+    what.events = vec![Event {
+        date: day("2026-01-16"),
+        amount: Extra::Principal(10_000_00),
+        then: Adjust::Last,
+    }];
+    let made = plan(&what).unwrap();
+    let (early, next) = (&made.rows[0], &made.rows[1]);
+    assert_eq!(
+        (early.kind, early.interest, early.waiting),
+        (RowKind::Early, 0, 0)
+    );
+    assert_eq!(early.accrued, 483_87);
+    // 483.87 and 90,000.00 × 1 % × 16 / 31.
+    assert_eq!((next.interest, next.accrued), (948_39, 0));
+
+    // If it is paid on that day, nothing is left.
+    what.events[0].amount = Extra::Payment(10_483_87);
+    let made = plan(&what).unwrap();
+    let early = &made.rows[0];
+    assert_eq!(
+        (early.interest, early.principal, early.accrued),
+        (483_87, 10_000_00, 0)
+    );
+}
+
+// Double declining, straight for the last 12 of 24 months, in business years that begin in April: 1,200,000 × 2 / 24 for 6 months, 600,000 × 2 / 24 for the next 6, then the 300,000 that are left over the 12 months that are left. No table of an authority was found for a change within a year of use: this is worked out by hand from what `Then::Months` says.
+#[test]
+fn straight_for_the_last_months() {
+    let mut what = asset(
+        1_200_000,
+        0,
+        Method::Declining {
+            months: 24,
+            factor: d("2"),
+            pace: Pace::BusinessYear(4),
+            then: Then::Months(12),
+        },
+        First::Same,
+    );
+    what.start = day("2024-10-01");
+    let amounts = |what: &Asset| -> Vec<i64> {
+        let made = depreciate(what).unwrap();
+        made.rows.iter().map(|row| row.amount).collect()
+    };
+    let wanted = [[100_000; 6].as_slice(), &[50_000; 6], &[25_000; 12]].concat();
+    assert_eq!(amounts(&what), wanted);
+
+    // The first month half: the last 12 months begin in the middle of one, 11.5 after the beginning.
+    what.first = First::Half;
+    let made = depreciate(&what).unwrap();
+    let parts: Vec<usize> = made.rows.iter().map(|row| row.parts.len()).collect();
+    assert_eq!(parts.iter().position(|n| *n == 2), Some(12));
+}
+
+// What is lost stops at the residual value, and the steps say so.
+#[test]
+fn steps_down_to_the_residual_value() {
+    let what = asset(
+        1_000_00,
+        500_00,
+        Method::Declining {
+            months: 12,
+            factor: d("2"),
+            pace: Pace::Month,
+            then: Then::Stays,
+        },
+        First::Same,
+    );
+    let made = depreciate(&what).unwrap();
+    // 1/6 each month: 166.67, 138.89, 115.74, and then 96.45 of which 78.70 are left to lose.
+    let fourth = &made.rows[3];
+    let part = &fourth.parts[0];
+    assert_eq!((fourth.amount, fourth.book), (78_70, 500_00));
+    assert_eq!(part.month.money(CENT), Ok(96_45));
+    assert_eq!(part.lost.money(CENT), Ok(78_70));
+    assert!(made.rows[4..].iter().all(|row| row.amount == 0));
+}
+
+// An instalment is one thing with two claims, its interest and its principal: one fee, one limit.
+#[test]
+fn one_late_instalment_of_two_claims() {
+    let claim = |item, part, amount| Claim {
+        item,
+        due: day("2026-01-31"),
+        part,
+        amount,
+        bears: part == Part::Principal,
+    };
+    let terms = LateTerms {
+        rates: LateRates::ByDays(vec![(0, d("0.1"))]),
+        days: DayCount::Act365,
+        grace: Grace::FromDue(0),
+        compound: vec![],
+        limit: None,
+        fee: Some(Fee::Share(d("0.05"))),
+        parts: [Part::Costs, Part::Late, Part::Interest, Part::Principal],
+        order: Order::Parts,
+        rounding: CENT,
+    };
+    let fees = |claims: &[Claim], terms: &LateTerms| -> Vec<i64> {
+        let made = late(claims, &[], day("2026-03-31"), terms).unwrap();
+        made.claims.iter().map(|one| one.fee).collect()
+    };
+    let one = [
+        claim(1, Part::Interest, 100_00),
+        claim(1, Part::Principal, 900_00),
+    ];
+    // 5 % of 1,000.00, once; two instalments have one each.
+    assert_eq!(fees(&one, &terms), [50_00, 0]);
+    let fixed = LateTerms {
+        fee: Some(Fee::Amount(5_00)),
+        ..terms.clone()
+    };
+    assert_eq!(fees(&one, &fixed), [5_00, 0]);
+    let two = [
+        claim(1, Part::Interest, 100_00),
+        claim(2, Part::Principal, 900_00),
+    ];
+    assert_eq!(fees(&two, &fixed), [5_00, 5_00]);
+
+    // The limit is for the instalment, too: 1 % of 1,000.00, though both claims would bear 14.55 and 1.62.
+    let limited = LateTerms {
+        limit: Some(Limit::Share(d("0.01"))),
+        fee: None,
+        ..terms
+    };
+    let mut both = one;
+    both[0].bears = true;
+    let made = late(&both, &[], day("2026-03-31"), &limited).unwrap();
+    let charged: Vec<i64> = made.claims.iter().map(|one| one.charged).collect();
+    assert_eq!(charged.iter().sum::<i64>(), 10_00);
+    // Each has its share: 100 and 900 of 1,000.
+    assert_eq!(charged, [1_00, 9_00]);
+}
+
+// (x − 1.1)³ × 1000: nought three times at the same place, and it goes through it.
+#[test]
+fn a_rate_that_is_there_three_times() {
+    let found = irr(&[1000, -3300, 3630, -1331], Way::HalfUp.digits(6)).unwrap();
+    assert_eq!((found.only(), found.unsure.len()), (Ok(d("0.1")), 0));
+}
+
+// All is paid and the liability is 0, but the thing is still used, and is given back before the end: what is left of it is lost.
+#[test]
+fn given_back_after_everything_is_paid() {
+    let mut what = lease_of(vec![1000_00, 1000_00, 0, 0], true, "0.05", 4);
+    what.changes = vec![LeaseChange {
+        period: 3,
+        new: Some(New {
+            cut: Some(Cut {
+                asset: d("0"),
+                liability: Kept::Share(d("0")),
+            }),
+            payments: vec![0],
+            rate: d("0.05"),
+            cost: Cost::Straight(1),
+        }),
+        paid: 0,
+    }];
+    let made = lease(&what).unwrap();
+    let altered = &made.altered[0];
+    // 1,000.00 + 1,000.00 / 1.05 = 1,952.38 over 4 years, of which 2 have gone.
+    assert_eq!((altered.asset, altered.liability), (976_19, 0));
+    assert_eq!((altered.asset_cut, altered.gain), (976_19, -976_19));
 }

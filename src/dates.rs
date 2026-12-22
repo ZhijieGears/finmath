@@ -75,6 +75,22 @@ impl Step {
     }
 }
 
+/// Whether so many of these steps make a year: 12 of a month, 4 of three; with days about a year, 360 to 366.
+pub(crate) fn fits(step: Step, year: u32) -> bool {
+    match step {
+        Step::Months { months, .. } => u64::from(months) * u64::from(year) == 12,
+        Step::Days(days) => (360..=366).contains(&(u64::from(days) * u64::from(year))),
+    }
+}
+
+/// Whether from one date to the next is one of so many periods in a year, moved by 10 days at most, and by less than half of it.
+pub(crate) fn alike(from: Date, to: Date, year: u32) -> bool {
+    // In quarters of a day, for all periods of a year together.
+    let year = i64::from(year);
+    let off = (between(from, to) * 4 * year - 1461).abs();
+    off <= (40 * year).min(730)
+}
+
 /// So many dates: `first`, and each a step after the one before.
 ///
 /// Every date is reckoned from the first, so the 31st comes back after a short month. Move what falls on a holiday yourself: calendars differ from country to country.

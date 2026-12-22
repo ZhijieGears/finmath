@@ -8,7 +8,7 @@ use crate::{MAX, too_many};
 /// Something now, the same payment each period, and something at the end, together worth nought at a rate: the PV, PMT, FV, NPER and RATE of spreadsheets, with their signs.
 ///
 /// What you get is above nought, what you pay is below. Each of the five is found from the other four: the field with its own name is not looked at.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Annuity {
     /// For one period, not for a year.
     pub rate: Decimal,

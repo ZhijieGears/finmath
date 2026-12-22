@@ -9,7 +9,7 @@ use crate::error::Error;
 use crate::{Carry, MAX, net, sum, too_many};
 
 /// How much an asset loses, and when.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Method {
     /// The same each month.
     Straight {
@@ -62,9 +62,9 @@ pub enum Pace {
 /// How [`Method::Declining`] ends: a part of what is left never comes to nought by itself.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Then {
-    /// Straight over the months left as soon as that is more.
+    /// Straight over the months left, from the first time the book value is looked at anew and that is more.
     Straight,
-    /// Straight for so many last months: 24 for the last two years.
+    /// Straight for so many last months, from the very month they begin with: 24 for the last two years.
     Months(u32),
     /// The last stretch takes the rest.
     Rest,
@@ -105,7 +105,7 @@ pub enum Last {
 }
 
 /// Something new about an asset during its life, from the beginning of a month on.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Change {
     /// Any day of the month.
     pub month: Date,
@@ -114,7 +114,7 @@ pub struct Change {
 }
 
 /// What is new about an asset. What was depreciated before stays as it is.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum What {
     /// It will last for so many months from now on, and this is what will be left. Not for [`Method::Use`].
     Life {
@@ -148,7 +148,7 @@ pub struct Sale {
 }
 
 /// Something that is depreciated.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Asset {
     /// What it cost.
     pub cost: i64,
@@ -168,8 +168,8 @@ pub struct Asset {
     pub carry: Carry,
 }
 
-/// A part of a month and what a whole month loses in it: both multiplied are the loss.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// A part of a month, what a whole month loses in it, and the loss: both multiplied, but no more than is left to lose.
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct By {
     /// The part of the month: `over` / `under`.
     pub part: Span,
@@ -177,10 +177,12 @@ pub struct By {
     pub base: Decimal,
     /// What a whole month loses, not rounded.
     pub month: Decimal,
+    /// What is lost: `part` × `month`. Less than that if the residual value is reached before; more in the last month of [`Method::Use`], which takes what is left.
+    pub lost: Decimal,
 }
 
 /// A month of an [`AssetPlan`].
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct AssetRow {
     /// Its first day.
     pub month: Date,
@@ -208,7 +210,7 @@ pub struct Sold {
 }
 
 /// What [`depreciate`] returns.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct AssetPlan {
     /// Every month.
     pub rows: Vec<AssetRow>,
@@ -416,11 +418,12 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
                 part,
                 base,
                 month: month.sound()?,
+                lost: lost.sound()?,
             });
         } else {
             while room > 0 && gone < now.life {
                 if left == 0 {
-                    left = stretch(&asset.method, gone, part, room, month);
+                    left = stretch(&asset.method, gone, now.life, part, room, month);
                     now.find(&asset.method, gone, left, part)?;
                 }
                 let (pace, base) = now.pace.unwrap_or_default();
@@ -431,6 +434,7 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
                     part: span(step, part),
                     base: base.sound()?,
                     month: pace.sound()?,
+                    lost: amount.sound()?,
                 });
                 lost = lost + amount;
                 now.book = now.book - amount;
@@ -528,8 +532,16 @@ fn span(over: i64, under: i64) -> Span {
 }
 
 /// For how long the pace stays the same, in parts of a month; `room` is what is left of this one.
-fn stretch(method: &Method, gone: i64, part: i64, room: i64, month: Date) -> i64 {
-    match method {
+fn stretch(method: &Method, gone: i64, life: i64, part: i64, room: i64, month: Date) -> i64 {
+    // The last months that are straight begin a stretch of their own.
+    let until = match method {
+        Method::Declining {
+            then: Then::Months(months),
+            ..
+        } => life - i64::from(*months) * part - gone,
+        _ => 0,
+    };
+    let whole = match method {
         Method::Declining {
             pace: Pace::Month, ..
         } => room,
@@ -539,7 +551,8 @@ fn stretch(method: &Method, gone: i64, part: i64, room: i64, month: Date) -> i64
         } => (11 - year_month(month, *first)) * part + room,
         Method::Declining { .. } | Method::Digits { .. } => 12 * part - gone % (12 * part),
         _ => i64::MAX,
-    }
+    };
+    if until > 0 { whole.min(until) } else { whole }
 }
 
 impl Now {

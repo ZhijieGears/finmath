@@ -136,6 +136,17 @@ impl Chance {
         }
     }
 
+    /// How many steps make a year, mostly.
+    fn fitting(&mut self, step: Step) -> u32 {
+        let year = match step {
+            Step::Days(days) => 364_u32.checked_div(days),
+            Step::Months { months, .. } => 12_u32.checked_div(months),
+        };
+        let other = self.small();
+        let year = year.unwrap_or(other);
+        self.one(&[year, year, year, other])
+    }
+
     fn count(&mut self) -> DayCount {
         let calendar = Calendar::new(&[jiff::civil::Weekday::Sunday], &[self.day()], 252).unwrap();
         let icma = DayCount::ActActIcma {
@@ -188,6 +199,13 @@ impl Chance {
     }
 }
 
+/// Whether it is an answer; it can be shown, and there is nothing in it that is no number.
+fn seen<T: std::fmt::Debug>(made: &Result<T, Error>) -> bool {
+    let shown = format!("{made:?}");
+    assert!(made.is_err() || !shown.contains('?'), "{shown}");
+    made.is_ok()
+}
+
 /// Everything that can be put into every function, most of it wrong: an answer or an error, never a crash and never a number that does not add up.
 #[test]
 fn whatever_is_put_in() {
@@ -201,7 +219,7 @@ fn whatever_is_put_in() {
     for case in 0..cases {
         c.1 = case % 2 == 0;
         let (from, to, how) = (c.day(), c.day(), c.count());
-        let _ = count(from, to, &how);
+        seen(&count(from, to, &how));
         let _ = dates(from, c.step(), c.below(2000));
 
         let balances = c.list(3, |c| Balance {
@@ -215,7 +233,15 @@ fn whatever_is_put_in() {
             Each::Piece(rounding),
             Each::Day(digits, rounding),
         ]);
-        good[0] += accrue(from, to, &balances, &c.rates(), &how, &compound, each).is_ok() as u32;
+        good[0] += seen(&accrue(
+            from,
+            to,
+            &balances,
+            &c.rates(),
+            &how,
+            &compound,
+            each,
+        )) as u32;
 
         let (n, years) = (c.small(), c.decimal());
         let quotes = [
@@ -226,27 +252,32 @@ fn whatever_is_put_in() {
             Quote::Simple(years),
             Quote::Discount(years),
         ];
-        good[1] += convert(c.decimal(), c.one(&quotes), c.one(&quotes), c.digits()).is_ok() as u32;
+        good[1] += seen(&convert(
+            c.decimal(),
+            c.one(&quotes),
+            c.one(&quotes),
+            c.digits(),
+        )) as u32;
 
         let flows = c.list(12, |c| Flow {
             date: c.day(),
             amount: c.amount(),
         });
         let amounts: Vec<i64> = flows.iter().map(|flow| flow.amount).collect();
-        let unit = c.small();
+        let (unit, day) = (c.small(), c.within(-1, 33) as i8);
         let unit = c.one(&[
             Unit::Days,
             Unit::Weeks(unit),
-            Unit::HalfMonths,
-            Unit::Months(unit),
-            Unit::Years,
+            Unit::HalfMonths { day },
+            Unit::Months { months: unit, day },
+            Unit::Years { day },
         ]);
         let time = c.one(&[Time::Days(how.clone()), Time::Eu(unit), Time::Us(unit)]);
-        good[2] += irr(&amounts, c.digits()).is_ok() as u32;
-        good[3] += xirr(&flows, &time, c.digits()).is_ok() as u32;
-        let _ = npv(&amounts, c.decimal(), c.rounding());
-        let _ = xnpv(&flows, &time, c.decimal(), c.rounding());
-        let _ = mirr(&amounts, c.decimal(), c.decimal(), c.digits());
+        good[2] += seen(&irr(&amounts, c.digits())) as u32;
+        good[3] += seen(&xirr(&flows, &time, c.digits())) as u32;
+        seen(&npv(&amounts, c.decimal(), c.rounding()));
+        seen(&xnpv(&flows, &time, c.decimal(), c.rounding()));
+        seen(&mirr(&amounts, c.decimal(), c.decimal(), c.digits()));
         let one = Annuity {
             rate: c.decimal(),
             count: c.decimal(),
@@ -262,7 +293,7 @@ fn whatever_is_put_in() {
             one.count(c.digits()),
         );
         if one.count < d("100") {
-            let _ = one.rate(c.digits());
+            seen(&one.rate(c.digits()));
         }
 
         let first = if c.1 {
@@ -270,6 +301,9 @@ fn whatever_is_put_in() {
         } else {
             date(2027, c.one(&[1, 3, 5]), 31)
         };
+        let step = c.step();
+        let year = c.fitting(step);
+        let broken = c.one(&[Broken::Whole, Broken::Share, Broken::Days(how.clone())]);
         let what = Loan {
             price: c.amount(),
             down: c.one(&[0, 0, 1, -1]),
@@ -279,7 +313,7 @@ fn whatever_is_put_in() {
             } else {
                 Due::Every {
                     first,
-                    step: c.step(),
+                    step,
                     count: c.below(60),
                 }
             },
@@ -298,13 +332,11 @@ fn whatever_is_put_in() {
             interest: match c.below(4) {
                 0 => Interest::Days(how.clone()),
                 1 => Interest::Flat {
-                    year: c.small(),
-                    spread: Spread::Digits,
+                    year,
+                    broken,
+                    spread: c.one(&[Spread::Even, Spread::Digits]),
                 },
-                _ => Interest::Periods {
-                    year: c.small(),
-                    broken: Some(how.clone()),
-                },
+                _ => Interest::Periods { year, broken },
             },
             kind: match c.below(6) {
                 0 => Kind::EqualPrincipal,
@@ -326,7 +358,9 @@ fn whatever_is_put_in() {
             round_interest: c.rounding(),
             round_instalment: c.rounding(),
         };
-        if let Ok(plan) = plan(&what) {
+        let made = plan(&what);
+        seen(&made);
+        if let Ok(plan) = made {
             good[4] += 1;
             check(&plan);
         }
@@ -402,7 +436,9 @@ fn whatever_is_put_in() {
             ]),
             carry: c.one(&[Carry::Rounded(rounding), Carry::Exact(rounding)]),
         };
-        if let Ok(plan) = depreciate(&what) {
+        let made = depreciate(&what);
+        seen(&made);
+        if let Ok(plan) = made {
             good[5] += 1;
             let mut book = what.cost;
             for row in &plan.rows {
@@ -413,15 +449,17 @@ fn whatever_is_put_in() {
 
         let payments = c.list(20, Chance::amount);
         let carry = c.one(&[Carry::Rounded(rounding), Carry::Exact(rounding)]);
+        let step = c.step();
+        let year = c.fitting(step);
         let compound = c.one(&[
-            Compound::Nominal(n),
-            Compound::Effective(n),
+            Compound::Nominal(year),
+            Compound::Effective(year),
             Compound::Days(how.clone()),
         ]);
         let cost = c.one(&[Cost::Even, Cost::Straight(n)]);
         let what = Lease {
             start: from,
-            step: c.step(),
+            step,
             payments: payments
                 .iter()
                 .map(|one| if c.below(3) == 0 { *one } else { 500 })
@@ -453,7 +491,9 @@ fn whatever_is_put_in() {
             }),
             carry,
         };
-        if let Ok(plan) = lease(&what) {
+        let made = lease(&what);
+        seen(&made);
+        if let Ok(plan) = made {
             good[6] += 1;
             for row in &plan.rows {
                 assert_eq!(
@@ -473,7 +513,7 @@ fn whatever_is_put_in() {
             compound,
             carry,
         };
-        let _ = amortise(&what);
+        seen(&amortise(&what));
 
         let terms = LateTerms {
             rates: if c.below(2) == 0 {
@@ -496,6 +536,7 @@ fn whatever_is_put_in() {
             rounding: c.rounding(),
         };
         let claims = c.list(3, |c| Claim {
+            item: c.small() as usize % 2,
             due: c.day(),
             part: c.one(&[Part::Costs, Part::Interest, Part::Principal]),
             amount: c.amount(),
@@ -506,7 +547,7 @@ fn whatever_is_put_in() {
             amount: c.amount(),
         });
         paid.sort_by_key(|one| one.date);
-        good[7] += late(&claims, &paid, to, &terms).is_ok() as u32;
+        good[7] += seen(&late(&claims, &paid, to, &terms)) as u32;
 
         let moves = c.list(9, |c| {
             let quantity = c.decimal();
@@ -526,7 +567,7 @@ fn whatever_is_put_in() {
             StockMethod::Moving { unit },
             StockMethod::Period { unit },
         ]);
-        good[8] += stock(&[], &moves, method, rounding).is_ok() as u32;
+        good[8] += seen(&stock(&[], &moves, method, rounding)) as u32;
     }
     // Enough of it has to be right, or this says nothing.
     println!("{good:?} of {cases}");

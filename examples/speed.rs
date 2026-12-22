@@ -54,7 +54,7 @@ fn main() -> Result<(), Error> {
     };
     let months = Interest::Periods {
         year: 12,
-        broken: None,
+        broken: Broken::Whole,
     };
     let mortgage = loan(360, months.clone());
     time("a loan of 360 months, equal instalments", || {
@@ -74,7 +74,7 @@ fn main() -> Result<(), Error> {
         100_000,
         Interest::Periods {
             year: 365,
-            broken: None,
+            broken: Broken::Whole,
         },
     );
     long.due = Due::Every {
@@ -92,7 +92,7 @@ fn main() -> Result<(), Error> {
         xirr(&flows, &Time::Days(DayCount::Act365), six)
     })?;
     time("yearly cost by the EU directive", || {
-        xirr(&flows, &Time::Eu(Unit::Months(1)), six)
+        xirr(&flows, &Time::Eu(Unit::Months { months: 1, day: 31 }), six)
     })?;
     let mixed: Vec<i64> = (0..40)
         .map(|n| if n % 3 == 0 { -500_00 } else { 200_00 + n })
@@ -138,6 +138,7 @@ fn main() -> Result<(), Error> {
 
     let claims: Vec<Claim> = (1..=12)
         .map(|month| Claim {
+            item: month as usize,
             due: date(2026, month, 5),
             part: Part::Principal,
             amount: 900_00,

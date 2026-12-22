@@ -1,5 +1,8 @@
 //! What payments at different times are worth together, and the rate that makes them worth nought.
 
+use std::cell::Cell;
+use std::cmp::Ordering;
+
 use jiff::civil::Date;
 
 use crate::dates::{between, later, months_later};
@@ -18,6 +21,8 @@ pub struct Flow {
 }
 
 /// What whole periods are counted in; days are what is left over.
+///
+/// Months are counted back from a payment to the same day of an earlier month, and `day` says which day that is where the date alone does not: 28 February may be the 28th, the 30th of a month that has none, or the last. It is the day of the month payments were agreed for, as in [`Step::Months`](crate::Step::Months): 30 for the 30th, 31 for the last of each month. A payment on that day, or on the last of a shorter month, is counted back to that day; any other to the day it has itself.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Unit {
     /// Days.
@@ -25,11 +30,36 @@ pub enum Unit {
     /// So many weeks.
     Weeks(u32),
     /// Half months: 24 a year.
-    HalfMonths,
-    /// So many months.
-    Months(u32),
+    HalfMonths {
+        /// The day of the month payments are for, 1 to 31; of two, the later one.
+        day: i8,
+    },
+    /// Months.
+    Months {
+        /// So many are one unit.
+        months: u32,
+        /// The day of the month payments are for, 1 to 31.
+        day: i8,
+    },
     /// Years.
-    Years,
+    Years {
+        /// The day of the month payments are for, 1 to 31.
+        day: i8,
+    },
+}
+
+impl Unit {
+    /// The day of the month a payment is for.
+    fn day(self, date: Date) -> i8 {
+        match self {
+            Self::HalfMonths { day } | Self::Months { day, .. } | Self::Years { day }
+                if date.day() == date.days_in_month() =>
+            {
+                day.max(date.day())
+            }
+            _ => date.day(),
+        }
+    }
 }
 
 /// How the time from the first payment to another is measured, and what the rate means.
@@ -37,9 +67,9 @@ pub enum Unit {
 pub enum Time {
     /// By days, for a yearly effective rate. With [`DayCount::Act365`] it is the XIRR of spreadsheets.
     Days(DayCount),
-    /// For the yearly cost of a credit (APR, TAEG, TAE, effektiver Jahreszins) as in Directives 2008/48/EC and (EU) 2023/2225: whole weeks (1/52), months (1/12) or years back from each payment, then the days left / 365 or 366, whichever the year that ends with them has. `Unit::Weeks(1)`, `Unit::Months(1)` or `Unit::Years`.
+    /// For the yearly cost of a credit (APR, TAEG, TAE, effektiver Jahreszins) as in Directives 2008/48/EC and (EU) 2023/2225: whole weeks (1/52), months (1/12) or years back from each payment, then the days left / 365 or 366, whichever the year that ends with them has. A week, a month or a year.
     Eu(Unit),
-    /// For the annual percentage rate by the actuarial method of Regulation Z, Appendix J, of the United States: whole unit-periods back from each payment, and simple interest for the part that is left. The rate is that of a unit-period times those in a year. Up to `Unit::Months(11)`, or `Unit::Years`.
+    /// For the annual percentage rate by the actuarial method of Regulation Z, Appendix J, of the United States: whole unit-periods back from each payment, and simple interest for the part that is left. The rate is that of a unit-period times those in a year. Months up to 11, weeks up to 52. A loan of less than a year that is repaid at once has a rule of its own there, (b)(5)(vi) and (vii), which this is not.
     Us(Unit),
 }
 
@@ -53,13 +83,24 @@ impl Time {
                 under,
             })
         };
+        if let Self::Eu(unit) | Self::Us(unit) = self
+            && let Unit::HalfMonths { day } | Unit::Months { day, .. } | Unit::Years { day } = unit
+            && !(1..=31).contains(day)
+        {
+            return Err(Error::BadInput("time"));
+        }
         match self {
-            Self::Eu(Unit::Weeks(1) | Unit::Months(1) | Unit::Years) | Self::Days(_) => span(1, 1),
+            Self::Days(_)
+            | Self::Eu(Unit::Weeks(1) | Unit::Months { months: 1, .. } | Unit::Years { .. }) => {
+                span(1, 1)
+            }
             Self::Us(Unit::Days) => span(365, 1),
             Self::Us(Unit::Weeks(n @ 1..=52)) => span(52, i64::from(*n)),
-            Self::Us(Unit::HalfMonths) => span(24, 1),
-            Self::Us(Unit::Months(n @ 1..=11)) => span(12, i64::from(*n)),
-            Self::Us(Unit::Years) => span(1, 1),
+            Self::Us(Unit::HalfMonths { .. }) => span(24, 1),
+            Self::Us(Unit::Months {
+                months: n @ 1..=11, ..
+            }) => span(12, i64::from(*n)),
+            Self::Us(Unit::Years { .. }) => span(1, 1),
             _ => Err(Error::BadInput("time")),
         }
     }
@@ -76,12 +117,16 @@ impl Time {
             simple: none,
         };
         // As many whole units as fit, back from the date, and the day reached.
+        let on = match self {
+            Self::Eu(unit) | Self::Us(unit) => unit.day(date),
+            Self::Days(_) => date.day(),
+        };
         let back = |months: i64| -> Result<(i64, Date), Error> {
             let gap = i64::from(date.year() - first.year()) * 12 + i64::from(date.month())
                 - i64::from(first.month());
             let mut n = gap / months;
             loop {
-                let day = months_later(date, -n * months, last_or(date))?;
+                let day = months_later(date, -n * months, on)?;
                 if day >= first {
                     return Ok((n, day));
                 }
@@ -93,7 +138,7 @@ impl Time {
             Self::Eu(unit) => {
                 let (n, year, day) = match unit {
                     Unit::Weeks(_) => (days / 7, 52, later(date, -(days / 7) * 7)?),
-                    Unit::Months(_) => back(1).map(|(n, day)| (n, 12, day))?,
+                    Unit::Months { .. } => back(1).map(|(n, day)| (n, 12, day))?,
                     _ => back(12).map(|(n, day)| (n, 1, day))?,
                 };
                 let left = between(first, day);
@@ -112,13 +157,13 @@ impl Time {
                         let long = i64::from(*weeks) * 7;
                         (days / long, days % long, long)
                     }
-                    Unit::Months(1) => {
+                    Unit::Months { months: 1, .. } => {
                         let (n, day) = back(1)?;
                         (n, between(first, day), 30)
                     }
-                    Unit::HalfMonths | Unit::Months(_) => {
-                        let long = if let Unit::Months(n) = unit {
-                            i64::from(*n) * 30
+                    Unit::HalfMonths { .. } | Unit::Months { .. } => {
+                        let long = if let Unit::Months { months, .. } = unit {
+                            i64::from(*months) * 30
                         } else {
                             15
                         };
@@ -126,13 +171,13 @@ impl Time {
                         let all = n * 30 + between(first, day);
                         (all / long, all % long, long)
                     }
-                    Unit::Years => {
+                    Unit::Years { .. } => {
                         let (n, day) = back(12)?;
                         let mut months = 0;
-                        while months_later(day, -months, last_or(date))? > first {
+                        while months_later(day, -months, on)? > first {
                             months += 1;
                         }
-                        if months_later(day, -months, last_or(date))? == first {
+                        if months_later(day, -months, on)? == first {
                             (n, months, 12)
                         } else {
                             (n, between(first, day), 365)
@@ -156,15 +201,6 @@ impl Time {
     }
 }
 
-/// The day of the month to count months with: the last stays the last.
-fn last_or(date: Date) -> i8 {
-    if date.day() == date.days_in_month() {
-        31
-    } else {
-        date.day()
-    }
-}
-
 /// How far a payment is from the first one, in years or units.
 #[derive(Clone, Copy)]
 struct Distance {
@@ -173,7 +209,7 @@ struct Distance {
 }
 
 /// A payment and what it is worth on the day of the first one.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct WorthStep {
     /// The payment.
     pub amount: i64,
@@ -188,7 +224,7 @@ pub struct WorthStep {
 }
 
 /// What [`npv`] and [`xnpv`] return.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Worth {
     /// All together, not rounded.
     pub exact: Decimal,
@@ -201,7 +237,7 @@ pub struct Worth {
 /// The rates found by [`irr`] and [`xirr`].
 ///
 /// Looked for between −99.99 % and 1,000,000 %. In that range none is missing: where that cannot be told, it is in `unsure`.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Rates {
     /// Every rate that makes the payments worth nought, the lowest first.
     pub rates: Vec<Decimal>,
@@ -217,6 +253,34 @@ impl Rates {
             ([], true) => Err(Error::NoRate),
             _ => Err(Error::SeveralRates),
         }
+    }
+
+    /// The one that is nearest to an estimate, such as the rate of the contract: what comes of looking for it by iteration from there, as Regulation Z has it in appendix J, (b)(9). [`Error::SeveralRates`] if two are as near, or one that is `unsure` may be nearer.
+    pub fn near(&self, estimate: Decimal) -> Result<Decimal, Error> {
+        estimate.sound()?;
+        let far = |rate: Decimal| (rate - estimate).abs();
+        let mut best: Option<Decimal> = None;
+        let mut alike = false;
+        for rate in &self.rates {
+            let old = best.map_or(Ordering::Greater, |best| {
+                far(best)
+                    .partial_cmp(&far(*rate))
+                    .unwrap_or(Ordering::Equal)
+            });
+            match old {
+                Ordering::Greater => (best, alike) = (Some(*rate), false),
+                Ordering::Equal => alike |= best != Some(*rate),
+                Ordering::Less => {}
+            }
+        }
+        let nearer = |(low, high): &(Decimal, Decimal)| {
+            let inside = *low <= estimate && estimate <= *high;
+            inside || best.is_none_or(|best| far(*low).min(far(*high)) <= far(best))
+        };
+        if alike || self.unsure.iter().any(nearer) {
+            return Err(Error::SeveralRates);
+        }
+        best.ok_or(Error::NoRate)
     }
 }
 
@@ -336,6 +400,8 @@ struct Powers {
     base: Decimal,
     /// The root for the last denominator.
     root: (i64, Decimal),
+    /// The last time as whole periods and what is left over, and what 1 is worth for each.
+    last: (i64, Decimal, i64, Decimal),
 }
 
 impl Powers {
@@ -343,7 +409,37 @@ impl Powers {
         Self {
             base,
             root: (1, Decimal::ONE / base),
+            last: (0, Decimal::ONE, 0, Decimal::ONE),
         }
+    }
+
+    /// The same as `factor` for times that only become later, going on from the one before: a few multiplications instead of a power. Each may be wrong in the last of 38 digits, and there are at most [`MAX`] of them.
+    fn next(&mut self, distance: &Distance, rate: Decimal) -> Decimal {
+        let Span { over, under, .. } = distance.time;
+        if under != self.root.0 {
+            let part = Decimal::ONE / Decimal::whole(under);
+            self.root = (under, self.base.raise(-part));
+            (self.last.2, self.last.3) = (0, Decimal::ONE);
+        }
+        let grow = |from: &mut i64, worth: &mut Decimal, to: i64, by: Decimal| {
+            match to - *from {
+                0 => {}
+                1 => *worth = *worth * by,
+                more @ 2.. => *worth = *worth * by.power(more as u32),
+                _ => *worth = by.power(to as u32),
+            }
+            *from = to;
+        };
+        let (whole, whole_worth, left, left_worth) = &mut self.last;
+        if over / under != *whole {
+            grow(whole, whole_worth, over / under, Decimal::ONE / self.base);
+        }
+        grow(left, left_worth, over % under, self.root.1);
+        let all = match *left {
+            0 => *whole_worth,
+            _ => *whole_worth * *left_worth,
+        };
+        simply(all, distance, rate)
     }
 
     /// What 1 is worth so long before.
@@ -361,12 +457,17 @@ impl Powers {
         if left > 0 {
             all = all * self.root.1.power(left as u32);
         }
-        if distance.simple.over > 0 {
-            let part = rate.times(distance.simple.over, distance.simple.under);
-            all = all / (Decimal::ONE + part);
-        }
-        all
+        simply(all, distance, rate)
     }
+}
+
+/// The part with simple interest on top.
+fn simply(all: Decimal, distance: &Distance, rate: Decimal) -> Decimal {
+    if distance.simple.over == 0 {
+        return all;
+    }
+    let part = rate.times(distance.simple.over, distance.simple.under);
+    all / (Decimal::ONE + part)
 }
 
 fn worth(
@@ -415,6 +516,16 @@ struct Term {
 
 /// Derivatives looked at.
 const LEVELS: i32 = 8;
+/// How much longer a term takes with all digits than with floating point numbers.
+const DECIMAL: usize = 10;
+
+/// What is known of a sum at a rate.
+#[derive(Clone, Copy)]
+struct Sign {
+    /// Below nought or above; none if it is nought or too near.
+    less: Option<bool>,
+    nought: bool,
+}
 
 /// Finds every rate there is.
 ///
@@ -422,6 +533,10 @@ const LEVELS: i32 = 8;
 struct Search {
     flows: Vec<(i64, Distance)>,
     terms: Vec<Term>,
+    /// The times, with all digits.
+    times: Vec<Decimal>,
+    /// Terms gone through so far.
+    steps: Cell<usize>,
     units: Decimal,
     longest: f64,
     /// Changes of the sign from one payment to the next.
@@ -467,6 +582,13 @@ impl Search {
             })
             .collect();
         Ok(Self {
+            times: all
+                .iter()
+                .map(|(_, distance)| {
+                    Decimal::whole(distance.time.over) / Decimal::whole(distance.time.under)
+                })
+                .collect(),
+            steps: Cell::new(0),
             longest: terms.iter().map(|term| term.time).fold(0.0, f64::max),
             simple: terms.iter().any(|term| term.simple > 0.0),
             flows: all,
@@ -474,6 +596,12 @@ impl Search {
             units,
             changes,
         })
+    }
+
+    /// Counts work: so many times through all terms.
+    fn walked(&self, times: usize) -> Result<(), Error> {
+        self.steps.set(self.steps.get() + times * self.terms.len());
+        too_many("steps", self.steps.get(), MAX_STEPS)
     }
 
     fn rates(&self, digits: Digits) -> Result<Rates, Error> {
@@ -529,23 +657,52 @@ impl Search {
     }
 
     /// The same derivative with all digits, and all its terms without their signs.
-    fn sum(&self, rate: Decimal, level: i32, from: f64) -> (Decimal, Decimal) {
+    fn sum(&self, rate: Decimal, level: i32, from: f64) -> Result<(Decimal, Decimal), Error> {
+        self.walked(DECIMAL)?;
         let mut powers = Powers::new(Decimal::ONE + rate);
-        let from = if from > 0.0 { self.flows.last() } else { None };
-        let years = |distance: &Distance| {
-            Decimal::whole(distance.time.over) / Decimal::whole(distance.time.under)
-        };
-        let from = from.map_or(Decimal::ZERO, |(_, distance)| years(distance));
+        let from = if from > 0.0 { self.times.last() } else { None };
+        let from = from.copied().unwrap_or_default();
         let (mut sum, mut size) = (Decimal::ZERO, Decimal::ZERO);
-        for (amount, distance) in &self.flows {
-            let mut worth = Decimal::whole(*amount) * powers.factor(distance, rate);
+        for ((amount, distance), time) in self.flows.iter().zip(&self.times) {
+            let mut worth = Decimal::whole(*amount) * powers.next(distance, rate);
             if level > 0 {
-                worth = worth * (from - years(distance)).power(level as u32);
+                worth = worth * (from - *time).power(level as u32);
             }
             sum = sum + worth;
             size = size + worth.abs();
         }
-        (sum, size)
+        Ok((sum, size))
+    }
+
+    /// Whether a derivative is below nought at a rate; `None` where it is nought, or too little to be told.
+    fn sign(&self, rate: Decimal, level: i32, from: f64) -> Result<Sign, Error> {
+        self.walked(1)?;
+        // With floating point numbers first: that says it unless nearly everything cancels out.
+        let near = rate.rough();
+        let grown = near.ln_1p();
+        let origin = self.origin(near);
+        let (mut sum, mut size) = (0.0, 0.0);
+        for term in &self.terms {
+            let worth =
+                term.amount * (from - term.time).powi(level) * ((origin - term.time) * grown).exp()
+                    / (1.0 + term.simple * near);
+            sum += worth;
+            size += worth.abs();
+        }
+        let long = self.longest * (4.0 * grown.abs() + near.abs() / (1.0 + near));
+        let error = f64::EPSILON * (32.0 + self.terms.len() as f64 + long);
+        if sum.abs() > 2.0 * size * error && size.is_finite() {
+            return Ok(Sign {
+                less: Some(sum < 0.0),
+                nought: false,
+            });
+        }
+        let (sum, size) = self.sum(rate, level, from)?;
+        let told = sum.abs() > size * Decimal::DIM;
+        Ok(Sign {
+            less: told.then_some(sum.is_less()),
+            nought: sum.is_zero(),
+        })
     }
 
     /// The one rate there is if the sign changes once.
@@ -569,7 +726,7 @@ impl Search {
         }
         // Exactly at the end, or beyond it.
         let end = Decimal::of_rough(near);
-        Ok(self.sum(end, 0, 0.0).0.is_zero().then_some(end))
+        Ok(self.sum(end, 0, 0.0)?.0.is_zero().then_some(end))
     }
 
     /// Whether a derivative can be nought on a stretch.
@@ -612,14 +769,12 @@ impl Search {
         // With a part of simple interest the terms are no powers any more: only the slope is known.
         let levels = if self.simple { 1 } else { LEVELS };
         let mut left = vec![(0.0, HIGH), (LOW, 0.0)];
-        let mut steps = 0;
         while let Some((low, high)) = left.pop() {
             let mut level = 0;
             while level <= levels && self.can_be_nought(low, high, level) {
                 level += 1;
             }
-            steps += self.terms.len() * (level as usize + 1);
-            too_many("steps", steps, MAX_STEPS)?;
+            self.walked(level as usize + 1)?;
             if level <= levels {
                 if level > 0 {
                     self.resolve(low, high, level, &mut found, &mut unsure)?;
@@ -659,21 +814,21 @@ impl Search {
             points.push(first);
             points.append(&mut turns);
             points.push(last);
-            // The sign at each of them; none where it is nought, or too little to be told.
             let mut signs = Vec::with_capacity(points.len());
             for point in &points {
-                let (sum, size) = self.sum(*point, level, from);
-                let told = sum.abs() > size * Decimal::DIM;
-                signs.push((*point, told.then_some(sum.is_less()), sum.is_zero()));
+                signs.push((*point, self.sign(*point, level, from)?));
             }
+            let mut before = None;
             for (at, two) in signs.windows(2).enumerate() {
-                let [(a, x, nought), (b, y, _)] = two else {
+                let [(a, x), (b, y)] = two else {
                     continue;
                 };
-                match (x, y) {
+                match (x.less, y.less) {
                     (None, _) if level > 0 => turns.push(*a),
                     // At the beginning of the stretch it only passes; at a turn it may touch and go back.
-                    (None, _) if at == 0 && *nought => found.push(*a),
+                    (None, _) if at == 0 && x.nought => found.push(*a),
+                    // Another sign after it than before: it passes, however flat.
+                    (None, Some(y)) if before == Some(!y) => found.push(*a),
                     (None, _) => unsure.push((a.rough(), a.rough())),
                     (Some(x), Some(y)) if x != y => {
                         let root = self.refine(a.rough(), b.rough(), level, from)?;
@@ -685,9 +840,10 @@ impl Search {
                     }
                     _ => {}
                 }
+                before = x.less;
             }
             // The end is the beginning of the next stretch, unless there is none.
-            if let Some((_, None, _)) = signs.last() {
+            if let Some((_, Sign { less: None, .. })) = signs.last() {
                 if level > 0 {
                     turns.push(last);
                 } else if high == HIGH {
@@ -704,6 +860,7 @@ impl Search {
         let falls = self.rough(low, level, from).0 > 0.0;
         let mut rate = low + (high - low) / 2.0;
         for _ in 0..200 {
+            self.walked(1)?;
             let (sum, slope) = self.rough(rate, level, from);
             if sum == 0.0 {
                 break;
@@ -728,7 +885,7 @@ impl Search {
         let (least, most) = (Decimal::of_rough(a.min(b)), Decimal::of_rough(a.max(b)));
         let mut near = Decimal::of_rough(rate);
         for _ in 0..12 {
-            let (sum, _) = self.sum(near, level, from);
+            let (sum, _) = self.sum(near, level, from)?;
             let slope = self.rough(near.rough(), level, from).1;
             if sum.is_zero() || slope == 0.0 {
                 break;

@@ -1,5 +1,7 @@
 //! Interest and penalties for what is paid late, and what a payment is used for.
 
+use std::collections::BTreeMap;
+
 use jiff::civil::Date;
 
 use crate::dates::later;
@@ -25,6 +27,8 @@ pub enum Part {
 /// Something that is owed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Claim {
+    /// What it belongs to: an instalment, an invoice. Any number of your own; claims with the same one are parts of the same thing, such as the interest and the principal of an instalment. There is one [`LateTerms::fee`] and one [`LateTerms::limit`] for all of them together.
+    pub item: usize,
     /// The last day on which it is paid in time.
     pub due: Date,
     /// What it is for.
@@ -54,7 +58,7 @@ pub enum Grace {
 }
 
 /// The rates for paying late.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum LateRates {
     /// By the calendar, in order: rates that are fixed anew from time to time. The first from the first due date or before.
     ByDate(Vec<Rate>),
@@ -62,21 +66,21 @@ pub enum LateRates {
     ByDays(Vec<(u32, Decimal)>),
 }
 
-/// The most that interest for paying one claim late may come to.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// The most that interest for paying one thing late may come to: all claims of an [`item`](Claim::item) together.
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Limit {
-    /// This part of the claim: 0.05 is 5 %.
+    /// This part of what was claimed for it in the beginning: 0.05 is 5 %.
     Share(Decimal),
     /// So much.
     Amount(i64),
 }
 
-/// A fee for paying a claim late; a share is one of the whole claim: 0.05 is 5 %.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// A fee for paying late. A share is one of all that was claimed for the [`item`](Claim::item) in the beginning, whatever was paid since: 0.05 is 5 %.
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Fee {
     /// So much.
     Amount(i64),
-    /// This part of the claim.
+    /// This part.
     Share(Decimal),
     /// Whichever is more.
     More(i64, Decimal),
@@ -87,14 +91,14 @@ pub enum Fee {
 /// What a payment is used for first.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Order {
-    /// Everything of the claim that has been due longest, in the order of `parts`; then the next one.
+    /// Everything of the [`item`](Claim::item) that has been due longest, in the order of `parts`; then the next one.
     Oldest,
     /// The first of `parts` for all claims, the one due longest first; then the next part.
     Parts,
 }
 
 /// What was agreed, or the law says, about paying late.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct LateTerms {
     /// The rates.
     pub rates: LateRates,
@@ -104,9 +108,9 @@ pub struct LateTerms {
     pub grace: Grace,
     /// Days on which interest that is still open is added to what bears interest, in order; empty for never.
     pub compound: Vec<Date>,
-    /// The most there may be for each claim, without the fee.
+    /// The most there may be for each [`item`](Claim::item), without the fee.
     pub limit: Option<Limit>,
-    /// Once for each claim that is late after the days of grace.
+    /// Once for each [`item`](Claim::item), as soon as one of its claims is late after the days of grace; it is with that claim.
     pub fee: Option<Fee>,
     /// What payments are used for first: each [`Part`] once.
     pub parts: [Part; 4],
@@ -130,7 +134,7 @@ pub struct Use {
 }
 
 /// How a claim stands in the end.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Open {
     /// What is left of the claim itself.
     pub amount: i64,
@@ -147,7 +151,7 @@ pub struct Open {
 }
 
 /// What [`late`] returns.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Late {
     /// Every claim, in the order given.
     pub claims: Vec<Open>,
@@ -157,8 +161,44 @@ pub struct Late {
     pub left: Vec<i64>,
 }
 
+/// What claims have in common that belong to the same thing.
+struct Item {
+    /// The most interest there may be for it.
+    limit: i64,
+    /// All interest of its claims, and whether the fee is with one of them.
+    charged: i64,
+    fee: Option<i64>,
+    /// Its claims, the one due longest first.
+    claims: Vec<usize>,
+}
+
+impl Item {
+    /// Charges what came on top since the last time. Where the limit does not leave room for all of it, each claim gets its share of the room.
+    fn charge(&mut self, all: &mut [Running]) -> Result<(), Error> {
+        let more =
+            |at: &usize, all: &[Running]| all.get(*at).map_or(0, |one| one.wanted - one.charged);
+        let wanted = sum(self.claims.iter().map(|at| more(at, all)))?;
+        let given = wanted.min(self.limit - self.charged);
+        // Each has what the shares come to so far, less what was given: so they add up.
+        let (mut passed, mut done) = (0_i64, 0_i64);
+        for at in &self.claims {
+            passed += more(at, all);
+            let so_far = i128::from(given) * i128::from(passed) / i128::from(wanted.max(1));
+            let so_far = i64::try_from(so_far).map_err(|_| Error::TooLarge)?;
+            if let Some(one) = all.get_mut(*at) {
+                one.charged += so_far - done;
+            }
+            done = so_far;
+        }
+        self.charged += given;
+        Ok(())
+    }
+}
+
 struct Running {
     claim: Claim,
+    /// The place of its item.
+    item: usize,
     /// Interest is counted up to and with this day; more comes once it is later than `free`.
     from: Date,
     free: Date,
@@ -166,6 +206,8 @@ struct Running {
     fee: i64,
     fee_paid: i64,
     late_paid: i64,
+    /// The interest so far, rounded, without the limit; and as much of it as the limit leaves.
+    wanted: i64,
     charged: i64,
     /// Interest that bears interest.
     compound: i64,
@@ -188,11 +230,52 @@ pub fn late(
     let grace = match terms.grace {
         Grace::FromDue(days) | Grace::FromEnd(days) => i64::from(days),
     };
+    // Sorting keeps the order of those that are due on the same day.
+    let mut oldest: Vec<usize> = (0..claims.len()).collect();
+    oldest.sort_by_key(|at| claims.get(*at).map(|claim| claim.due));
+    let mut places: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut items: Vec<Item> = Vec::new();
+    for at in &oldest {
+        let Some(claim) = claims.get(*at) else {
+            continue;
+        };
+        let place = *places.entry(claim.item).or_insert(items.len());
+        if place == items.len() {
+            items.push(Item {
+                limit: 0,
+                charged: 0,
+                fee: None,
+                claims: Vec::with_capacity(1),
+            });
+        }
+        if let Some(item) = items.get_mut(place) {
+            item.claims.push(*at);
+        }
+    }
+    for item in &mut items {
+        let amounts = item.claims.iter().filter_map(|at| claims.get(*at));
+        let whole = Decimal::whole(sum(amounts.map(|claim| claim.amount))?);
+        let part = |share| (whole * share).money(terms.rounding);
+        item.limit = match terms.limit {
+            None => i64::MAX,
+            Some(Limit::Amount(most)) => most,
+            Some(Limit::Share(share)) => part(share)?,
+        };
+        item.fee = match terms.fee {
+            None => None,
+            Some(Fee::Amount(amount)) => Some(amount),
+            Some(Fee::Share(share)) => Some(part(share)?),
+            Some(Fee::More(amount, share)) => Some(amount.max(part(share)?)),
+            Some(Fee::Less(amount, share)) => Some(amount.min(part(share)?)),
+        };
+    }
+    let order: Vec<Vec<usize>> = items.iter().map(|item| item.claims.clone()).collect();
     let mut all = Vec::with_capacity(claims.len());
     for claim in claims {
         let free = later(claim.due, grace)?;
         all.push(Running {
             claim: *claim,
+            item: places.get(&claim.item).copied().unwrap_or_default(),
             from: match terms.grace {
                 Grace::FromDue(_) => claim.due,
                 Grace::FromEnd(_) => free,
@@ -202,14 +285,13 @@ pub fn late(
             fee: 0,
             fee_paid: 0,
             late_paid: 0,
+            wanted: 0,
             charged: 0,
             compound: 0,
             exact: Decimal::ZERO,
             pieces: Vec::new(),
         });
     }
-    let mut oldest: Vec<usize> = (0..all.len()).collect();
-    oldest.sort_by_key(|at| claims.get(*at).map(|claim| claim.due));
 
     let mut out = Late {
         claims: Vec::new(),
@@ -220,7 +302,15 @@ pub fn late(
     let mut pass = |all: &mut [Running], day: Date| {
         steps += all.len();
         too_many("steps", steps, MAX_STEPS)?;
-        all.iter_mut().try_for_each(|one| one.pass(day, terms))
+        for at in &oldest {
+            let Some(one) = all.get_mut(*at) else {
+                continue;
+            };
+            if let Some(item) = items.get_mut(one.item) {
+                one.pass(day, terms, item)?;
+            }
+        }
+        items.iter_mut().try_for_each(|item| item.charge(all))
     };
     let mut compound = terms
         .compound
@@ -274,8 +364,10 @@ pub fn late(
         };
         match terms.order {
             Order::Oldest => {
-                for claim in &oldest {
-                    terms.parts.iter().for_each(|part| take(*claim, *part));
+                for claims in &order {
+                    for part in terms.parts {
+                        claims.iter().for_each(|claim| take(*claim, part));
+                    }
                 }
             }
             Order::Parts => {
@@ -369,7 +461,7 @@ fn check(claims: &[Claim], paid: &[Paid], until: Date, terms: &LateTerms) -> Res
 
 impl Running {
     /// Interest up to and with this day.
-    fn pass(&mut self, day: Date, terms: &LateTerms) -> Result<(), Error> {
+    fn pass(&mut self, day: Date, terms: &LateTerms, item: &mut Item) -> Result<(), Error> {
         let open = self.claim.amount - self.paid;
         if day <= self.free {
             return Ok(());
@@ -379,14 +471,8 @@ impl Running {
             self.from = self.from.max(day);
             return Ok(());
         }
-        if let Some(fee) = terms.fee.filter(|_| self.fee == 0) {
-            let part = |share| (Decimal::whole(self.claim.amount) * share).money(terms.rounding);
-            self.fee = match fee {
-                Fee::Amount(amount) => amount,
-                Fee::Share(share) => part(share)?,
-                Fee::More(amount, share) => amount.max(part(share)?),
-                Fee::Less(amount, share) => amount.min(part(share)?),
-            };
+        if let Some(fee) = item.fee.take() {
+            self.fee = fee;
         }
         let base = if self.claim.bears { open } else { 0 };
         let base = sum([base, self.compound])?;
@@ -411,14 +497,7 @@ impl Running {
             }
             self.from = to;
         }
-        let most = match terms.limit {
-            None => i64::MAX,
-            Some(Limit::Amount(most)) => most,
-            Some(Limit::Share(share)) => {
-                (Decimal::whole(self.claim.amount) * share).money(terms.rounding)?
-            }
-        };
-        self.charged = self.exact.money(terms.rounding)?.min(most);
+        self.wanted = self.exact.money(terms.rounding)?;
         Ok(())
     }
 

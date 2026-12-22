@@ -2,7 +2,7 @@
 
 use jiff::civil::Date;
 
-use crate::dates::{Step, bounds};
+use crate::dates::{Step, alike, bounds, fits};
 use crate::days::{DayCount, Span, count};
 use crate::decimal::Decimal;
 use crate::error::Error;
@@ -12,9 +12,9 @@ use crate::{Carry, MAX, MAX_STEPS, Way, net, sum, too_many};
 /// What a yearly rate brings in one period.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Compound {
-    /// The rate divided by so many periods in a year: 12 for months.
+    /// The rate divided by so many periods in a year: 12 for months. The dates have to go with it: a table by the year has 1.
     Nominal(u32),
-    /// The root: after so many periods it has grown by the rate.
+    /// The root: after so many periods it has grown by the rate. The dates have to go with it.
     Effective(u32),
     /// By days: (1 + rate) to the power of the part of a year.
     Days(DayCount),
@@ -25,6 +25,14 @@ impl Compound {
         match self {
             Self::Nominal(0) | Self::Effective(0) => Err(Error::BadInput("compound")),
             _ => Ok(()),
+        }
+    }
+
+    /// How many periods it has in a year; none if it goes by days.
+    fn periods(&self) -> Option<u32> {
+        match self {
+            Self::Nominal(year) | Self::Effective(year) => Some(*year),
+            Self::Days(_) => None,
         }
     }
 
@@ -56,7 +64,7 @@ impl Compound {
 }
 
 /// Something carried at amortised cost: a bond, a loan with fees.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Amortise {
     /// When it begins.
     pub start: Date,
@@ -66,14 +74,14 @@ pub struct Amortise {
     pub flows: Vec<Flow>,
     /// The effective rate a year; `None` if it is to be found.
     pub rate: Option<Decimal>,
-    /// What the rate brings from one flow to the next. With [`Compound::Nominal`] and [`Compound::Effective`] every flow is one period after the one before, whatever its date.
+    /// What the rate brings from one flow to the next. With [`Compound::Nominal`] and [`Compound::Effective`] every flow counts as one period after the one before, and has to be about one: moved by 10 days at most, and by less than half of it.
     pub compound: Compound,
     /// How it is rounded.
     pub carry: Carry,
 }
 
 /// A row of [`Amortised`].
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct AmortisedRow {
     /// The day of the flow.
     pub date: Date,
@@ -92,17 +100,19 @@ pub struct AmortisedRow {
 }
 
 /// What [`amortise`] returns.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Amortised {
     /// The effective rate a year, with 20 digits if it was found.
     pub rate: Decimal,
     /// Each flow.
     pub rows: Vec<AmortisedRow>,
+    /// What is still carried after the last flow: 0 if the rate was found. If it is not 0 with a rate that was given, that rate and these flows do not belong together, or there is more to come.
+    pub left: i64,
 }
 
 /// The table of amortised cost with the effective interest method.
 ///
-/// If the rate is found here the last row ends at 0. With a rate that is given, what is left stays in the last `closing`.
+/// If the rate is found here the last row ends at 0. With a rate that is given, look at [`Amortised::left`].
 pub fn amortise(what: &Amortise) -> Result<Amortised, Error> {
     let rounding = what.carry.rounding().check("carry")?;
     what.compound.check()?;
@@ -115,7 +125,8 @@ pub fn amortise(what: &Amortise) -> Result<Amortised, Error> {
     }
     let mut last = what.start;
     for (at, flow) in what.flows.iter().enumerate() {
-        if flow.date <= last {
+        let fits = |year| alike(last, flow.date, year);
+        if flow.date <= last || !what.compound.periods().is_none_or(fits) {
             return Err(Error::BadEntry("flows", at));
         }
         last = flow.date;
@@ -153,7 +164,11 @@ pub fn amortise(what: &Amortise) -> Result<Amortised, Error> {
         });
         (date, opening) = (flow.date, closing);
     }
-    Ok(Amortised { rate, rows })
+    Ok(Amortised {
+        rate,
+        rows,
+        left: opening,
+    })
 }
 
 fn found(what: &Amortise) -> Result<Rates, Error> {
@@ -196,7 +211,7 @@ pub enum Cost {
 }
 
 /// A lease as the lessee counts it.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Lease {
     /// The day it begins.
     pub start: Date,
@@ -227,7 +242,7 @@ pub struct Lease {
 }
 
 /// Something new about a lease.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct LeaseChange {
     /// At the beginning of which period, counted from 1; the first there may be is 2. One more than there are periods is the end of the last one.
     pub period: usize,
@@ -238,7 +253,7 @@ pub struct LeaseChange {
 }
 
 /// A lease from a change on.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct New {
     /// What was given back, if anything: less space, less time.
     pub cut: Option<Cut>,
@@ -251,7 +266,7 @@ pub struct New {
 }
 
 /// A part of a lease that ends. The difference between what goes out of the liability and out of the right of use is a gain or a loss at once.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Cut {
     /// The part of the right of use that is kept: 0.5 for a half.
     pub asset: Decimal,
@@ -260,7 +275,7 @@ pub struct Cut {
 }
 
 /// How much of the liability is kept.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Kept {
     /// This part of it.
     Share(Decimal),
@@ -269,7 +284,7 @@ pub enum Kept {
 }
 
 /// A period of a [`LeasePlan`].
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct LeaseRow {
     /// Its first day.
     pub from: Date,
@@ -313,7 +328,7 @@ pub struct Altered {
 }
 
 /// What [`lease`] returns.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct LeasePlan {
     /// Paid on the day it begins, as part of the right of use.
     pub first: i64,
@@ -583,7 +598,9 @@ impl Book {
                 Kept::Payments(payments) => present(what, payments, self.rate, days, at)?,
                 Kept::Share(_) => return Err(Error::BadEntry("changes", place)),
             };
-            if !part(cut.asset) || kept > self.liability {
+            // A millionth of the smallest unit is only what rounding left, also of a liability that is paid.
+            let more = (kept - self.liability) * Decimal::whole(1_000_000);
+            if !part(cut.asset) || more > one {
                 return Err(Error::BadEntry("changes", place));
             }
             use_kept = use_kept * cut.asset;
@@ -631,6 +648,11 @@ impl Book {
 /// Every day a period begins or ends, for the longest the lease ever gets.
 fn check(what: &Lease) -> Result<Vec<Date>, Error> {
     what.compound.check()?;
+    what.step.check()?;
+    let goes = |year| fits(what.step, year);
+    if !what.compound.periods().is_none_or(goes) {
+        return Err(Error::BadInput("compound"));
+    }
     let length = |payments: &[i64], cost: Cost| -> Option<usize> {
         let fine = !payments.is_empty() && payments.iter().all(|payment| *payment >= 0);
         match cost {

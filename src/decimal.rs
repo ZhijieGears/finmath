@@ -155,7 +155,7 @@ fn up(quotient: u128, rest: u128, by: u128) -> bool {
 
 /// A decimal number: a rate such as `0.045`, a quantity, an amount that is not rounded yet.
 ///
-/// It is made of text and shown as text. Up to 38 digits are kept: what does not fit into them is rounded half to even in the last one. `+`, `-`, `*` and `/` may be used; what comes of a division by nought is no number any more, nor is anything reckoned with it: it is shown as `?`, and every function answers [`Error::TooLarge`] instead of a result.
+/// It is made of text and shown as text. Up to 38 digits are kept: what does not fit into them is rounded half to even in the last one. `+`, `-`, `*` and `/` may be used; what comes of a division by nought is no number any more, nor is anything reckoned with it: it is shown as `?`, compares with nothing, not even itself, and every function answers [`Error::TooLarge`] instead of a result. [`Decimal::good`] tells.
 #[derive(Clone, Copy)]
 pub struct Decimal {
     less: bool,
@@ -252,6 +252,24 @@ impl Decimal {
     /// Above nought.
     pub(crate) fn is_more(self) -> bool {
         !self.less && self.digits != 0 && self.good()
+    }
+
+    /// The smaller one; no number if one of them is none.
+    pub(crate) fn min(self, other: Self) -> Self {
+        match self.partial_cmp(&other) {
+            None => Self::BAD,
+            Some(Ordering::Greater) => other,
+            Some(_) => self,
+        }
+    }
+
+    /// The larger one; no number if one of them is none.
+    pub(crate) fn max(self, other: Self) -> Self {
+        match self.partial_cmp(&other) {
+            None => Self::BAD,
+            Some(Ordering::Less) => other,
+            Some(_) => self,
+        }
     }
 
     pub(crate) fn abs(self) -> Self {
@@ -623,42 +641,27 @@ impl Div for Decimal {
 
 impl PartialEq for Decimal {
     fn eq(&self, other: &Self) -> bool {
-        self.cmp(other) == Ordering::Equal
+        self.partial_cmp(other) == Some(Ordering::Equal)
     }
 }
-
-impl Eq for Decimal {}
 
 impl PartialOrd for Decimal {
+    /// By size. What is no number any more is neither less, nor equal, nor more than anything, itself included, as with floating point numbers.
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for Decimal {
-    fn cmp(&self, other: &Self) -> Ordering {
-        match (self.good(), other.good()) {
-            (true, true) => {}
-            (false, false) => return Ordering::Equal,
-            (good, _) => {
-                return if good {
-                    Ordering::Less
-                } else {
-                    Ordering::Greater
-                };
-            }
+        if !self.good() || !other.good() {
+            return None;
         }
         let sign = |n: &Self| i32::from(n.is_more()) - i32::from(n.is_less());
         let (a, b) = (sign(self), sign(other));
         if a != b || a == 0 {
-            return a.cmp(&b);
+            return Some(a.cmp(&b));
         }
         let size = self.top().cmp(&other.top()).then_with(|| {
             // The same place of the first digit: with noughts both have 38 digits.
             let full = |n: &Self| n.digits * ten(DIGITS - length(n.digits));
             full(self).cmp(&full(other))
         });
-        if a < 0 { size.reverse() } else { size }
+        Some(if a < 0 { size.reverse() } else { size })
     }
 }
 
@@ -741,11 +744,16 @@ impl FromStr for Decimal {
     }
 }
 
+/// Noughts written out at most; beyond that a number is shown with an exponent.
+const NOUGHTS: i32 = 1000;
+
 impl fmt::Display for Decimal {
-    /// Without an exponent, and without noughts at the end. `{:.2}` shows at least 2 digits behind the point; it never rounds.
+    /// Without an exponent, and without noughts at the end: `0.045`. More than 1000 noughts are shown as `1.5e-1200`.
+    ///
+    /// `{:.2}` shows at least 2 digits behind the point; it never rounds. Width, alignment, `+` and `0` are as with other numbers.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if !self.good() {
-            return f.write_str("?");
+            return f.pad_integral(true, "", "?");
         }
         let mut digits = self.digits;
         let mut exponent = if digits == 0 { 0 } else { self.exponent };
@@ -753,31 +761,36 @@ impl fmt::Display for Decimal {
             digits /= 10;
             exponent += 1;
         }
-        if self.is_less() {
-            f.write_str("-")?;
-        }
-        let digits = digits.to_string();
-        let least = f.precision().unwrap_or(0);
-        let shown = if exponent >= 0 {
-            write!(f, "{digits}{:0<1$}", "", exponent as usize)?;
-            0
-        } else {
-            let behind = exponent.unsigned_abs() as usize;
-            let digits = format!("{digits:0>0$}", behind + 1);
-            let (whole, part) = digits.split_at(digits.len() - behind);
-            write!(f, "{whole}.{part}")?;
-            behind
+        let mut text = digits.to_string();
+        let put = |text: &mut String, noughts: usize| {
+            text.extend(std::iter::repeat_n('0', noughts));
         };
-        if shown < least {
-            write!(
-                f,
-                "{}{:0<2$}",
-                if shown == 0 { "." } else { "" },
-                "",
-                least - shown
-            )?;
+        if exponent > NOUGHTS || exponent < -NOUGHTS - DIGITS as i32 {
+            while digits.is_multiple_of(10) {
+                digits /= 10;
+                exponent += 1;
+            }
+            text = digits.to_string();
+            exponent += text.len() as i32 - 1;
+            if text.len() > 1 {
+                text.insert(1, '.');
+            }
+            text += &format!("e{exponent}");
+        } else {
+            let behind = exponent.min(0).unsigned_abs() as usize;
+            put(&mut text, exponent.max(0) as usize);
+            if text.len() <= behind {
+                let mut all = String::with_capacity(behind + 2);
+                put(&mut all, behind + 1 - text.len());
+                text = all + &text;
+            }
+            let least = f.precision().unwrap_or(0);
+            if behind.max(least) > 0 {
+                text.insert(text.len() - behind, '.');
+                put(&mut text, least.saturating_sub(behind));
+            }
         }
-        Ok(())
+        f.pad_integral(!self.is_less(), "", &text)
     }
 }
 
