@@ -71,6 +71,19 @@ pub enum Limit {
     Amount(i64),
 }
 
+/// A fee for paying a claim late; a share is one of the whole claim: 0.05 is 5 %.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fee {
+    /// So much.
+    Amount(i64),
+    /// This part of the claim.
+    Share(Decimal),
+    /// Whichever is more.
+    More(i64, Decimal),
+    /// Whichever is less.
+    Less(i64, Decimal),
+}
+
 /// What a payment is used for first.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Order {
@@ -93,13 +106,13 @@ pub struct LateTerms {
     pub compound: Vec<Date>,
     /// The most there may be for each claim, without the fee.
     pub limit: Option<Limit>,
-    /// Once for each claim that is late after the days of grace; 0 for none.
-    pub fee: i64,
+    /// Once for each claim that is late after the days of grace.
+    pub fee: Option<Fee>,
     /// What payments are used for first: each [`Part`] once.
     pub parts: [Part; 4],
     /// Whether claims or parts go first.
     pub order: Order,
-    /// For the interest of each claim, all of it up to a day together.
+    /// For the interest of each claim, all of it up to a day together, and for a share.
     pub rounding: Rounding,
 }
 
@@ -302,7 +315,15 @@ fn check(claims: &[Claim], paid: &[Paid], until: Date, terms: &LateTerms) -> Res
         }
         last = Some(one.date);
     }
-    if terms.fee < 0 {
+    let fits = match terms.fee {
+        None => true,
+        Some(Fee::Amount(amount)) => amount >= 0,
+        Some(Fee::Share(share)) => !share.is_less(),
+        Some(Fee::More(amount, share) | Fee::Less(amount, share)) => {
+            amount >= 0 && !share.is_less()
+        }
+    };
+    if !fits {
         return Err(Error::BadInput("fee"));
     }
     match terms.limit {
@@ -350,11 +371,22 @@ impl Running {
     /// Interest up to and with this day.
     fn pass(&mut self, day: Date, terms: &LateTerms) -> Result<(), Error> {
         let open = self.claim.amount - self.paid;
-        if day <= self.free || open == 0 && self.compound == 0 {
+        if day <= self.free {
             return Ok(());
         }
-        if self.fee == 0 {
-            self.fee = terms.fee;
+        if open == 0 && self.compound == 0 {
+            // Interest that is still open may be added later, and counts from then on.
+            self.from = self.from.max(day);
+            return Ok(());
+        }
+        if let Some(fee) = terms.fee.filter(|_| self.fee == 0) {
+            let part = |share| (Decimal::whole(self.claim.amount) * share).money(terms.rounding);
+            self.fee = match fee {
+                Fee::Amount(amount) => amount,
+                Fee::Share(share) => part(share)?,
+                Fee::More(amount, share) => amount.max(part(share)?),
+                Fee::Less(amount, share) => amount.min(part(share)?),
+            };
         }
         let base = if self.claim.bears { open } else { 0 };
         let base = sum([base, self.compound])?;

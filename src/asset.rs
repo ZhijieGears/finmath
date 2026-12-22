@@ -16,6 +16,11 @@ pub enum Method {
         /// Useful life.
         months: u32,
     },
+    /// The same each day, so that a month loses by its days. With [`First::Days`] the life begins on the day itself, else with a month; not with half months.
+    Days {
+        /// Useful life.
+        months: u32,
+    },
     /// By what it was used for.
     Use {
         /// What it can do in all its life: kilometres, hours, pieces.
@@ -155,7 +160,7 @@ pub struct Asset {
     pub method: Method,
     /// The month it begins with.
     pub first: First,
-    /// In order, one each month at most.
+    /// In order; several in one month are done one after the other.
     pub changes: Vec<Change>,
     /// Sold before its end.
     pub sale: Option<Sale>,
@@ -163,7 +168,7 @@ pub struct Asset {
     pub carry: Carry,
 }
 
-/// A part of a month and what a whole month loses in it.
+/// A part of a month and what a whole month loses in it: both multiplied are the loss.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct By {
     /// The part of the month: `over` / `under`.
@@ -306,10 +311,16 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
 
     // Time is counted in parts of the first month, so that the last one ends to the day.
     let part = share.under;
+    let first_day = if asset.first == First::Days {
+        asset.start
+    } else {
+        begin
+    };
     let mut now = Now {
         life: life * part,
         total: match &asset.method {
             Method::Use { total, .. } => *total,
+            Method::Days { .. } => days(first_day, months_later(first_day, life, first_day.day())?),
             _ => Decimal::ZERO,
         },
         residual: whole(asset.residual),
@@ -334,17 +345,32 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
             break;
         }
         let mut change = 0;
-        if let Some(new) = changes.next_if(|new| months(begin, new.month) == at) {
+        while let Some(new) = changes.next_if(|new| months(begin, new.month) == at) {
             // From here on it is reckoned from what stands in the books.
             let before = book;
-            now.change(new.what, &mut book, part, &asset.method)?;
-            change = sum([book, -before])?;
+            now.change(new.what, &mut book, part, &asset.method, month)?;
+            change = sum([change, book, -before])?;
             (origin, left) = (book, 0);
             if matches!(new.what, What::Life { .. }) {
                 gone = 0;
             }
         }
+        let long = i64::from(month.days_in_month());
         let used = match &asset.method {
+            Method::Days { .. } if now.total.is_zero() => break,
+            Method::Days { .. } => {
+                let from = if at == 0 {
+                    i64::from(first_day.day()) - 1
+                } else {
+                    0
+                };
+                let to = match sale.filter(|(last, _)| *last == at).map(|(_, sale)| sale) {
+                    Some(sale) if sale.last == Last::None => 0,
+                    Some(sale) if sale.last == Last::Days => i64::from(sale.date.day()),
+                    _ => long,
+                };
+                Some(Decimal::whole((to - from).max(0)).min(now.total))
+            }
             Method::Use { used, .. } => match used.get(at as usize) {
                 Some(used) => Some(*used),
                 None => break,
@@ -363,6 +389,16 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
         if let Some(used) = used {
             let base = now.book - now.residual;
             // It may do more than it was thought to, but has nothing to lose any more.
+            // What it does in a whole month, or did in this one.
+            let (unit, whole_month) = match asset.method {
+                Method::Days { .. } => (used, Decimal::whole(long)),
+                _ => (Decimal::ONE, used),
+            };
+            let month = if now.total.is_more() {
+                base * whole_month / now.total
+            } else {
+                Decimal::ZERO
+            };
             let amount = if now.total.is_more() {
                 base * used / now.total
             } else {
@@ -372,10 +408,14 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
             done = !now.total.is_more();
             lost = if done { base } else { amount };
             now.book = now.book - lost;
+            let part = match asset.method {
+                Method::Days { .. } => span(unit.money(crate::Way::Down.to(1))?, long),
+                _ => span(1, 1),
+            };
             parts.push(By {
-                part: span(1, 1),
+                part,
                 base,
-                month: amount.sound()?,
+                month: month.sound()?,
             });
         } else {
             while room > 0 && gone < now.life {
@@ -446,6 +486,10 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
         }),
     };
     Ok(AssetPlan { rows, sold })
+}
+
+fn days(from: Date, to: Date) -> Decimal {
+    Decimal::whole(between(from, to))
 }
 
 fn months(from: Date, to: Date) -> i64 {
@@ -551,10 +595,14 @@ impl Now {
         book: &mut i64,
         part: i64,
         method: &Method,
+        month: Date,
     ) -> Result<(), Error> {
         match what {
             What::Life { months, residual } => {
                 self.life = i64::from(months) * part;
+                if matches!(method, Method::Days { .. }) {
+                    self.total = days(month, months_later(month, i64::from(months), 1)?);
+                }
                 self.residual = Decimal::whole(residual);
                 self.rate(method, i64::from(months));
                 self.straight = false;
@@ -620,9 +668,13 @@ fn check(asset: &Asset) -> Result<i64, Error> {
     if !fits {
         return Err(Error::BadInput("first"));
     }
+    let days = matches!(asset.method, Method::Days { .. });
+    if days && matches!(asset.first, First::Half | First::MiddleOfQuarter(_)) {
+        return Err(Error::BadInput("first"));
+    }
     let bad = Err(Error::BadInput("method"));
     let life = match &asset.method {
-        Method::Straight { months } => *months,
+        Method::Straight { months } | Method::Days { months } => *months,
         Method::Declining {
             months,
             factor,
@@ -669,13 +721,14 @@ fn check(asset: &Asset) -> Result<i64, Error> {
             What::Value(value) => value >= 0,
             What::Added(cost) => cost > 0,
         };
-        if place <= last || !fits {
+        if place < last.max(1) || !fits {
             return Err(Error::BadEntry("changes", at));
         }
         last = place;
     }
     if let Some(sale) = asset.sale {
-        if sale.price < 0 || between(asset.start, sale.date) < 0 {
+        let half = days && sale.last == Last::Half;
+        if sale.price < 0 || half || between(asset.start, sale.date) < 0 {
             return Err(Error::BadInput("sale"));
         }
         if let Method::Use { used, .. } = &asset.method {

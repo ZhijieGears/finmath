@@ -53,7 +53,7 @@ pub enum DayCount {
     },
     /// The 31st at the start is the 30th, at the end the 1st of the next month: 30E+/360.
     Thirty360EPlus,
-    /// As `Thirty360`, / 365.
+    /// As `Thirty360E`, / 365.
     Thirty365,
     /// Working days, the first one counted and the last one not / a number of them: BUS/252.
     Business(Calendar),
@@ -63,13 +63,26 @@ pub enum DayCount {
     PerDay,
 }
 
-/// The days nobody works, for [`DayCount::Business`].
+/// The days nobody works: for [`DayCount::Business`], and to move what falls on one of them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Calendar {
     rest: [bool; 7],
     working: i64,
     holidays: Vec<i64>,
     year: u32,
+}
+
+/// Where a day goes on which nobody works.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Roll {
+    /// To the next working day.
+    Following,
+    /// To the next one, but to the one before if that is in another month.
+    ModifiedFollowing,
+    /// To the working day before.
+    Preceding,
+    /// To the one before, but to the next one if that is in another month.
+    ModifiedPreceding,
 }
 
 impl Calendar {
@@ -85,6 +98,9 @@ impl Calendar {
                 *day = true;
             }
         }
+        if week.iter().all(|rest| *rest) {
+            return Err(Error::BadInput("rest"));
+        }
         let mut all: Vec<i64> = holidays
             .iter()
             .filter(|day| !rest.contains(&day.weekday()))
@@ -98,6 +114,35 @@ impl Calendar {
             holidays: all,
             year,
         })
+    }
+
+    /// Whether this is a working day.
+    pub fn works(&self, day: Date) -> bool {
+        let week = day.weekday().to_monday_zero_offset() as usize;
+        let rest = self.rest.get(week).copied().unwrap_or_default();
+        !rest && self.holidays.binary_search(&number(day)).is_err()
+    }
+
+    /// The day itself if it is a working day, else the one it is moved to.
+    pub fn roll(&self, day: Date, roll: Roll) -> Result<Date, Error> {
+        let to = |mut day: Date, step: i64| {
+            while !self.works(day) {
+                day = later(day, step)?;
+            }
+            Ok(day)
+        };
+        let moved = match roll {
+            Roll::Following | Roll::ModifiedFollowing => to(day, 1)?,
+            Roll::Preceding | Roll::ModifiedPreceding => to(day, -1)?,
+        };
+        if moved.month() == day.month() {
+            return Ok(moved);
+        }
+        match roll {
+            Roll::ModifiedFollowing => to(day, -1),
+            Roll::ModifiedPreceding => to(day, 1),
+            _ => Ok(moved),
+        }
     }
 
     /// Working days from the first (with it) to the last (without it).
@@ -188,15 +233,10 @@ pub fn count(from: Date, to: Date, how: &DayCount) -> Result<Span, Error> {
             day,
         } => icma(from, to, *coupon, *months, *day)?,
         DayCount::ActActAfb => afb(from, to, days)?,
-        DayCount::Thirty360 | DayCount::Thirty365 => {
+        DayCount::Thirty360 => {
             let first = first.min(30);
             let last = if first == 30 { last.min(30) } else { last };
-            let year = if *how == DayCount::Thirty360 {
-                360
-            } else {
-                365
-            };
-            months(first, last, year)
+            months(first, last, 360)
         }
         DayCount::Thirty360Us => {
             let february = |date: Date| date.month() == 2 && is_last(date);
@@ -211,6 +251,7 @@ pub fn count(from: Date, to: Date, how: &DayCount) -> Result<Span, Error> {
             months(start, last, 360)
         }
         DayCount::Thirty360E => months(first.min(30), last.min(30), 360),
+        DayCount::Thirty365 => months(first.min(30), last.min(30), 365),
         DayCount::Thirty360EIsda { end } => {
             let start = if is_last(from) { 30 } else { first };
             let whole = is_last(to) && !(to.month() == 2 && to == *end);

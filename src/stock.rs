@@ -29,6 +29,8 @@ pub enum Move {
 pub enum StockMethod {
     /// First in, first out.
     First,
+    /// Last in, first out, of what is there when it goes out.
+    Last,
     /// The average of what is there at that moment.
     Moving {
         /// The cost of one is rounded first; `None`: it is not.
@@ -102,7 +104,9 @@ pub fn stock(
         return Err(Error::BadEntry("moves", at));
     }
     match method {
-        StockMethod::First => first(opening, moves, rounding),
+        StockMethod::First | StockMethod::Last => {
+            layers(opening, moves, method == StockMethod::First, rounding)
+        }
         StockMethod::Moving { unit } => average(opening, moves, unit, None, rounding),
         StockMethod::Period { unit } => {
             let ins = moves.iter().filter_map(|step| match step {
@@ -128,7 +132,12 @@ fn together<'a>(layers: impl Iterator<Item = &'a Layer>) -> Result<Layer, Error>
     Ok(all)
 }
 
-fn first(opening: &[Layer], moves: &[Move], rounding: Rounding) -> Result<Stock, Error> {
+fn layers(
+    opening: &[Layer],
+    moves: &[Move],
+    oldest: bool,
+    rounding: Rounding,
+) -> Result<Stock, Error> {
     // Every layer with where it came from, what is left of it, and what one cost.
     let unit = |layer: &Layer| Decimal::whole(layer.cost) / layer.quantity;
     let mut layers: VecDeque<(Option<usize>, Layer, Decimal)> = opening
@@ -151,7 +160,12 @@ fn first(opening: &[Layer], moves: &[Move], rounding: Rounding) -> Result<Stock,
                     return Err(Error::NotEnough(at));
                 }
                 while open.is_more() {
-                    let Some((from, layer, unit)) = layers.front_mut() else {
+                    let next = if oldest {
+                        layers.front_mut()
+                    } else {
+                        layers.back_mut()
+                    };
+                    let Some((from, layer, unit)) = next else {
                         return Err(Error::NotEnough(at));
                     };
                     let part = open.min(layer.quantity);
@@ -172,8 +186,10 @@ fn first(opening: &[Layer], moves: &[Move], rounding: Rounding) -> Result<Stock,
                     layer.quantity = layer.quantity - part;
                     layer.cost -= cost;
                     open = open - part;
-                    if all {
+                    if all && oldest {
                         layers.pop_front();
+                    } else if all {
+                        layers.pop_back();
                     }
                 }
                 let cost = sum(taken.iter().map(|one| one.cost))?;

@@ -257,6 +257,38 @@ pub fn xirr(flows: &[Flow], time: &Time, digits: Digits) -> Result<Rates, Error>
     Search::new(&dated(flows, time)?, units)?.rates(digits)
 }
 
+/// The rate for one period if what goes out is borrowed at one rate and what comes in is put away at another until the end: MIRR. There is always one, and one only.
+pub fn mirr(
+    amounts: &[i64],
+    borrowed: Decimal,
+    put_away: Decimal,
+    digits: Digits,
+) -> Result<Decimal, Error> {
+    digits.check("digits")?;
+    too_many("amounts", amounts.len(), MAX)?;
+    let one = Decimal::ONE;
+    let (cost, gain) = (one + borrowed, one + put_away);
+    if !cost.is_more() {
+        return Err(Error::BadInput("borrowed"));
+    }
+    if !gain.is_more() {
+        return Err(Error::BadInput("put_away"));
+    }
+    // What goes out as it is worth at the start, what comes in as it is worth at the end.
+    let (mut out, mut back) = (Decimal::ZERO, Decimal::ZERO);
+    for amount in amounts.iter().rev() {
+        out = out / cost + Decimal::whole((*amount).min(0));
+    }
+    for amount in amounts {
+        back = back * gain + Decimal::whole((*amount).max(0));
+    }
+    if out.is_zero() || back.is_zero() {
+        return Err(Error::NoRate);
+    }
+    let periods = Decimal::whole(amounts.len() as i64 - 1);
+    ((back / -out).raise(one / periods) - one).round(digits)
+}
+
 fn periods(amounts: &[i64]) -> Result<Vec<(i64, Distance)>, Error> {
     too_many("amounts", amounts.len(), MAX)?;
     let place = |over| Span {
@@ -361,9 +393,6 @@ fn worth(
 /// The lowest and the highest rate looked for.
 const LOW: f64 = -0.9999;
 const HIGH: f64 = 10_000.0;
-/// Parts the range is cut into, at most.
-const PARTS: usize = 20_000;
-
 /// A payment as it is searched with: its time in years or units, and the part with simple interest.
 struct Term {
     amount: f64,
@@ -371,9 +400,12 @@ struct Term {
     simple: f64,
 }
 
+/// Derivatives looked at.
+const LEVELS: i32 = 8;
+
 /// Finds every rate there is.
 ///
-/// Each payment alone is worth less the higher the rate, so between two rates the sum is bounded by what the payments are worth at both ends. A stretch in which these bounds leave out nought has no rate; one in which those of the slope do has one at most, and the signs at its ends say whether. Everything else is halved, until it is too narrow. This is done with floating point numbers and a margin for their errors; the signs and the rates themselves are found with all digits.
+/// With s, the logarithm of 1 + rate, each payment is worth a × e^(q × s): a sum of powers whose derivatives are such sums again, and each of its terms only grows or only falls. So on a stretch the sum and its derivatives are bounded by what their terms are at both ends. If the bounds leave out nought for one of the derivatives, the one before it has one root at most, and the signs at the ends say whether; the one before that has one at most between those, and so on back to the sum itself. Everything else is halved, until it is too narrow. The bounds are reckoned with floating point numbers and a margin for their errors; the signs and the rates themselves with all digits.
 struct Search {
     flows: Vec<(i64, Distance)>,
     terms: Vec<Term>,
@@ -382,12 +414,6 @@ struct Search {
     /// Changes of the sign from one payment to the next.
     changes: usize,
     simple: bool,
-}
-
-/// Bounds of the sum and of its slope on a stretch.
-struct Bounds {
-    sum: (f64, f64),
-    slope: (f64, f64),
 }
 
 impl Search {
@@ -468,34 +494,50 @@ impl Search {
         Ok(out)
     }
 
-    /// The sum and its slope at a rate; below nought as seen from the last payment, which keeps them in range.
-    fn rough(&self, rate: f64) -> (f64, f64) {
+    /// What the powers are counted from: below nought payments far away are worth most, and are seen from the last one so that nothing leaves the range.
+    fn origin(&self, rate: f64) -> f64 {
+        if rate < 0.0 { self.longest } else { 0.0 }
+    }
+
+    /// A derivative of the sum, and its slope by the rate; both times the same number above nought.
+    fn rough(&self, rate: f64, level: i32, from: f64) -> (f64, f64) {
         let grown = rate.ln_1p();
-        // Below nought the payments that are far away are worth most: seen from the last one.
-        let from = if rate < 0.0 { self.longest } else { 0.0 };
+        let near = self.origin(rate);
         let (mut sum, mut slope) = (0.0, 0.0);
         for term in &self.terms {
             let part = 1.0 + term.simple * rate;
-            let worth = term.amount * ((from - term.time) * grown).exp() / part;
+            let worth =
+                term.amount * (from - term.time).powi(level) * ((near - term.time) * grown).exp()
+                    / part;
             sum += worth;
             slope -= worth * (term.time / (1.0 + rate) + term.simple / part);
         }
         (sum, slope)
     }
 
-    /// The sum with all digits.
-    fn sum(&self, rate: Decimal) -> Decimal {
+    /// The same derivative with all digits, and all its terms without their signs.
+    fn sum(&self, rate: Decimal, level: i32, from: f64) -> (Decimal, Decimal) {
         let mut powers = Powers::new(Decimal::ONE + rate);
-        self.flows
-            .iter()
-            .fold(Decimal::ZERO, |sum, (amount, distance)| {
-                sum + Decimal::whole(*amount) * powers.factor(distance, rate)
-            })
+        let from = if from > 0.0 { self.flows.last() } else { None };
+        let years = |distance: &Distance| {
+            Decimal::whole(distance.time.over) / Decimal::whole(distance.time.under)
+        };
+        let from = from.map_or(Decimal::ZERO, |(_, distance)| years(distance));
+        let (mut sum, mut size) = (Decimal::ZERO, Decimal::ZERO);
+        for (amount, distance) in &self.flows {
+            let mut worth = Decimal::whole(*amount) * powers.factor(distance, rate);
+            if level > 0 {
+                worth = worth * (from - years(distance)).power(level as u32);
+            }
+            sum = sum + worth;
+            size = size + worth.abs();
+        }
+        (sum, size)
     }
 
     /// The one rate there is if the sign changes once.
     fn only(&self) -> Result<Option<Decimal>, Error> {
-        let sign = |rate: f64| self.rough(rate).0 > 0.0;
+        let sign = |rate: f64| self.rough(rate, 0, 0.0).0 > 0.0;
         let at_nought = sign(0.0);
         // Outwards from nought, on the side where the sign becomes another.
         let mut near = 0.0;
@@ -508,87 +550,71 @@ impl Search {
         };
         for far in steps {
             if sign(*far) != at_nought {
-                return self.refine(near, *far).map(Some);
+                return self.refine(near, *far, 0, 0.0).map(Some);
             }
             near = *far;
         }
         // Exactly at the end, or beyond it.
         let end = Decimal::of_rough(near);
-        Ok(self.sum(end).is_zero().then_some(end))
+        Ok(self.sum(end, 0, 0.0).0.is_zero().then_some(end))
     }
 
-    fn bounds(&self, low: f64, high: f64) -> Bounds {
-        let from = if high <= 0.0 { self.longest } else { 0.0 };
+    /// Whether a derivative can be nought on a stretch.
+    fn can_be_nought(&self, low: f64, high: f64, level: i32) -> bool {
+        let from = self.origin(low);
         let (a, b) = (low.ln_1p(), high.ln_1p());
-        let mut out = Bounds {
-            sum: (0.0, 0.0),
-            slope: (0.0, 0.0),
-        };
-        let (mut size, mut steep) = (0.0, 0.0);
-        let add = |to: &mut (f64, f64), amount: f64, least: f64, most: f64| {
-            let (x, y) = (amount * least, amount * most);
-            to.0 += x.min(y);
-            to.1 += x.max(y);
-        };
+        let (mut least, mut most, mut size) = (0.0, 0.0, 0.0);
         for term in &self.terms {
             let power = from - term.time;
             let part = |rate: f64| 1.0 + term.simple * rate;
-            // Grows with the rate if `power` is above nought, else shrinks; the simple part always shrinks.
+            // The power grows with the rate or falls; the part with simple interest always falls.
             let (x, y) = ((power * a).exp(), (power * b).exp());
-            let (least, most) = (x.min(y) / part(high), x.max(y) / part(low));
-            add(&mut out.sum, term.amount, least, most);
-            size += term.amount.abs() * most;
-            // The slope by the logarithm of 1 + rate.
-            let bend = |rate: f64| term.simple * (1.0 + rate) / part(rate);
-            let (first, last) = (power - bend(high), power - bend(low));
-            let all = [least * first, least * last, most * first, most * last];
-            let least = all.iter().copied().fold(f64::INFINITY, f64::min);
-            let most = all.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-            add(&mut out.slope, term.amount, least, most);
-            steep += term.amount.abs() * most.abs().max(least.abs());
+            let (mut x, mut y) = (x.min(y) / part(high), x.max(y) / part(low));
+            if term.simple > 0.0 && level == 1 {
+                let bend = |rate: f64| term.simple * (1.0 + rate) / part(rate);
+                let (first, last) = (power - bend(high), power - bend(low));
+                let all = [x * first, x * last, y * first, y * last];
+                x = all.iter().copied().fold(f64::INFINITY, f64::min);
+                y = all.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            } else {
+                let by = power.powi(level);
+                (x, y) = (x * by, y * by);
+            }
+            (x, y) = (x * term.amount, y * term.amount);
+            least += x.min(y);
+            most += x.max(y);
+            size += x.abs().max(y.abs());
         }
-        // What floating point numbers may be wrong by: each term by its power, which errs by the exponent, and the sum.
-        let error = f64::EPSILON
-            * (8.0 + self.terms.len() as f64 + 4.0 * self.longest * a.abs().max(b.abs()));
-        out.sum.0 -= size * error;
-        out.sum.1 += size * error;
-        out.slope.0 -= steep * error;
-        out.slope.1 += steep * error;
-        out
+        // What floating point numbers may be wrong by: each term by its power, which errs with the exponent, and the sum.
+        let long = self.longest * a.abs().max(b.abs());
+        let error = f64::EPSILON * (16.0 + self.terms.len() as f64 + 4.0 * long);
+        least - size * error <= 0.0 && most + size * error >= 0.0
     }
 
     /// Every rate, and the stretches where it cannot be told.
     #[allow(clippy::type_complexity, reason = "used once")]
     fn scan(&self) -> Result<(Vec<Decimal>, Vec<(f64, f64)>), Error> {
-        let outside = |(low, high): (f64, f64)| low > 0.0 || high < 0.0;
         let mut found: Vec<Decimal> = Vec::new();
         let mut unsure: Vec<(f64, f64)> = Vec::new();
+        // With a part of simple interest the terms are no powers any more: only the slope is known.
+        let levels = if self.simple { 1 } else { LEVELS };
         let mut left = vec![(0.0, HIGH), (LOW, 0.0)];
-        let mut parts = 0;
+        let mut steps = 0;
         while let Some((low, high)) = left.pop() {
-            parts += 1;
-            too_many("steps", parts * self.terms.len(), MAX_STEPS)?;
-            let bounds = self.bounds(low, high);
-            if outside(bounds.sum) {
-                continue;
+            let mut level = 0;
+            while level <= levels && self.can_be_nought(low, high, level) {
+                level += 1;
             }
-            if outside(bounds.slope) {
-                let (first, last) = (Decimal::of_rough(low), Decimal::of_rough(high));
-                let (a, b) = (self.sum(first), self.sum(last));
-                if b.is_zero() {
-                    // The next stretch begins with it.
-                    if high == HIGH {
-                        found.push(last);
-                    }
-                } else if a.is_zero() {
-                    found.push(first);
-                } else if a.is_less() != b.is_less() {
-                    found.push(self.refine(low, high)?);
+            steps += self.terms.len() * (level as usize + 1);
+            too_many("steps", steps, MAX_STEPS)?;
+            if level <= levels {
+                if level > 0 {
+                    self.resolve(low, high, level, &mut found, &mut unsure)?;
                 }
                 continue;
             }
             let (a, b) = (low.ln_1p(), high.ln_1p());
-            if b - a < 1e-7 || parts > PARTS {
+            if b - a < 1e-7 {
                 match unsure.last_mut() {
                     Some(last) if last.1 == low => last.1 = high,
                     _ => unsure.push((low, high)),
@@ -602,13 +628,70 @@ impl Search {
         Ok((found, unsure))
     }
 
-    /// The rate between two at which the sum has different signs, with all digits.
-    fn refine(&self, a: f64, b: f64) -> Result<Decimal, Error> {
+    /// The rates on a stretch where a derivative is never nought.
+    fn resolve(
+        &self,
+        low: f64,
+        high: f64,
+        level: i32,
+        found: &mut Vec<Decimal>,
+        unsure: &mut Vec<(f64, f64)>,
+    ) -> Result<(), Error> {
+        let from = self.origin(low);
+        let (first, last) = (Decimal::of_rough(low), Decimal::of_rough(high));
+        // Where the derivative after this one is nought.
+        let mut turns: Vec<Decimal> = Vec::new();
+        for level in (0..level).rev() {
+            let mut points = Vec::with_capacity(turns.len() + 2);
+            points.push(first);
+            points.append(&mut turns);
+            points.push(last);
+            // The sign at each of them; none where it is nought, or too little to be told.
+            let mut signs = Vec::with_capacity(points.len());
+            for point in &points {
+                let (sum, size) = self.sum(*point, level, from);
+                let told = sum.abs() > size * Decimal::DIM;
+                signs.push((*point, told.then_some(sum.is_less()), sum.is_zero()));
+            }
+            for (at, two) in signs.windows(2).enumerate() {
+                let [(a, x, nought), (b, y, _)] = two else {
+                    continue;
+                };
+                match (x, y) {
+                    (None, _) if level > 0 => turns.push(*a),
+                    // At the beginning of the stretch it only passes; at a turn it may touch and go back.
+                    (None, _) if at == 0 && *nought => found.push(*a),
+                    (None, _) => unsure.push((a.rough(), a.rough())),
+                    (Some(x), Some(y)) if x != y => {
+                        let root = self.refine(a.rough(), b.rough(), level, from)?;
+                        if level > 0 {
+                            turns.push(root)
+                        } else {
+                            found.push(root)
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            // The end is the beginning of the next stretch, unless there is none.
+            if let Some((_, None, _)) = signs.last() {
+                if level > 0 {
+                    turns.push(last);
+                } else if high == HIGH {
+                    found.push(last);
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// The root of a derivative between two rates at which it has different signs, with all digits.
+    fn refine(&self, a: f64, b: f64, level: i32, from: f64) -> Result<Decimal, Error> {
         let (mut low, mut high) = (a.min(b), a.max(b));
-        let falls = self.rough(low).0 > 0.0;
+        let falls = self.rough(low, level, from).0 > 0.0;
         let mut rate = low + (high - low) / 2.0;
         for _ in 0..200 {
-            let (sum, slope) = self.rough(rate);
+            let (sum, slope) = self.rough(rate, level, from);
             if sum == 0.0 {
                 break;
             }
@@ -624,15 +707,16 @@ impl Search {
             }
             let done = (next - rate).abs() <= 1e-15 * (1.0 + rate.abs());
             rate = next;
-            if done || next <= low && next >= high {
+            if done {
                 break;
             }
         }
-        // From here with all digits: the slope is right to 10 digits at least, so each step adds as many.
+        // From here with all digits: the slope is right to many of them, so each step adds as many.
+        let (least, most) = (Decimal::of_rough(a.min(b)), Decimal::of_rough(a.max(b)));
         let mut near = Decimal::of_rough(rate);
         for _ in 0..12 {
-            let sum = self.sum(near);
-            let slope = self.rough(near.rough()).1;
+            let (sum, _) = self.sum(near, level, from);
+            let slope = self.rough(near.rough(), level, from).1;
             if sum.is_zero() || slope == 0.0 {
                 break;
             }
@@ -643,7 +727,7 @@ impl Search {
                 Decimal::ONE
             };
             let step = sum * scale / Decimal::of_rough(slope);
-            near = near - step;
+            near = (near - step).max(least).min(most);
             if step.abs() < Decimal::TINY * (Decimal::ONE + near.abs()) {
                 break;
             }

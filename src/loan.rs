@@ -38,6 +38,24 @@ pub enum Interest {
     },
     /// By the days of each period.
     Days(DayCount),
+    /// On all that was lent, until the end, however much of it is repaid: a flat rate. All of it is known from the beginning, and the last instalment takes what is left over by rounding.
+    ///
+    /// The first period counts as whole. With one rate, without pauses, and with [`Extra::All`] as the only event; not with [`Kind::AtEnd`], [`Kind::Own`] or another [`Instalment`] than [`Instalment::Exact`].
+    Flat {
+        /// How many periods make a year: 12 for months.
+        year: u32,
+        /// How much of it belongs to each period, and so how much is saved by repaying early.
+        spread: Spread,
+    },
+}
+
+/// How flat interest is shared out over the periods.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Spread {
+    /// The same for each.
+    Even,
+    /// By the sum of the digits, the "rule of 78": with 3 periods 3/6, 2/6, 1/6.
+    Digits,
 }
 
 /// What is paid each time.
@@ -83,7 +101,7 @@ pub enum Own {
     Rest,
 }
 
-/// What happens to the plan when the rate changes, or something is repaid early.
+/// What happens to the plan when the rate changes, something is repaid early, or more is lent.
 ///
 /// It counts for [`Kind::Equal`] and [`Kind::EqualPrincipal`]; the others have nothing to be changed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -138,9 +156,9 @@ pub enum Paused {
     Free,
 }
 
-/// Something repaid before it was due.
+/// Something that is paid or lent besides the instalments.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Early {
+pub struct Event {
     /// The day; on a due date it comes after the instalment.
     pub date: Date,
     /// How much.
@@ -149,7 +167,7 @@ pub struct Early {
     pub then: Adjust,
 }
 
-/// How much is repaid early.
+/// What is repaid early, or lent later.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Extra {
     /// So much principal; the interest up to that day is paid with the next instalment.
@@ -158,6 +176,8 @@ pub enum Extra {
     Payment(i64),
     /// All that is owed, interest up to that day included.
     All,
+    /// So much more is lent: a loan that is paid out in parts. The interest goes on until the next instalment.
+    Lent(i64),
 }
 
 /// What is lent and how it is repaid.
@@ -183,8 +203,8 @@ pub struct Loan {
     pub balloon: i64,
     /// In order, none within another.
     pub pauses: Vec<Pause>,
-    /// In order of their dates.
-    pub early: Vec<Early>,
+    /// What is repaid early or lent later, in order of their dates.
+    pub events: Vec<Event>,
     /// For the interest of each row.
     pub round_interest: Rounding,
     /// For the instalment, or the equal part of the principal.
@@ -200,12 +220,14 @@ pub enum RowKind {
     Paused,
     /// Something repaid early.
     Early,
+    /// Something more was lent.
+    Lent,
 }
 
 /// A row of a [`Plan`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct LoanRow {
-    /// Which instalment, from 1 on. Something repaid early has the number of the next one.
+    /// Which instalment, from 1 on. What is repaid early or lent later has the number of the next one.
     pub number: usize,
     /// What it is.
     pub kind: RowKind,
@@ -219,9 +241,9 @@ pub struct LoanRow {
     pub exact: Decimal,
     /// The interest for this row.
     pub interest: i64,
-    /// What is paid. Without `principal` it is the interest paid, with what was waiting.
+    /// What is paid; below nought if it is lent. Without `principal` it is the interest paid, with what was waiting.
     pub payment: i64,
-    /// The part of the payment that repays principal.
+    /// The part of the payment that repays principal; below nought if more is lent.
     pub principal: i64,
     /// Interest that was added to the principal instead of being paid.
     pub added: i64,
@@ -245,7 +267,9 @@ pub struct Level {
 /// What [`plan`] returns.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Plan {
-    /// What was lent: the price less what was paid at once.
+    /// What was lent on the first day.
+    pub first: i64,
+    /// What was lent in all: the price less what was paid at once, and what was lent later.
     pub lent: i64,
     /// Every payment.
     pub rows: Vec<LoanRow>,
@@ -262,7 +286,7 @@ impl Plan {
     pub fn flows(&self, start: Date) -> Vec<Flow> {
         let lent = Flow {
             date: start,
-            amount: -self.lent,
+            amount: -self.first,
         };
         let paid = self.rows.iter().filter(|row| row.payment != 0);
         std::iter::once(lent)
@@ -281,15 +305,16 @@ pub fn plan(loan: &Loan) -> Result<Plan, Error> {
     while run.period(row)? {
         row += 1;
     }
-    if run.early < loan.early.len() {
+    if run.early < loan.events.len() {
         // After everything was repaid.
-        return Err(Error::BadEntry("early", run.early));
+        return Err(Error::BadEntry("events", run.early));
     }
     let rows = run.rows;
     Ok(Plan {
-        lent: run.lent,
+        first: run.lent,
+        lent: sum([run.lent, sum(rows.iter().map(|row| (-row.payment).max(0)))?])?,
         interest: sum(rows.iter().map(|row| row.interest))?,
-        paid: sum(rows.iter().map(|row| row.payment))?,
+        paid: sum(rows.iter().map(|row| row.payment.max(0)))?,
         rows,
         levels: run.levels,
     })
@@ -310,7 +335,7 @@ struct Run<'a> {
     level: Option<(i64, Decimal)>,
     /// How many instalments; none if it goes on until all is repaid.
     end: Option<usize>,
-    /// The next one to be repaid early.
+    /// The next one of the events.
     early: usize,
     steps: usize,
 }
@@ -357,8 +382,21 @@ impl<'a> Run<'a> {
         if loan.rates.len() > 1 && loan.change.is_none() {
             return Err(Error::BadInput("change"));
         }
-        if matches!(loan.interest, Interest::Periods { year: 0, .. }) {
-            return Err(Error::BadInput("interest"));
+        match loan.interest {
+            Interest::Periods { year: 0, .. } | Interest::Flat { year: 0, .. } => {
+                return Err(Error::BadInput("interest"));
+            }
+            Interest::Flat { .. } => {
+                let kind = matches!(
+                    loan.kind,
+                    Kind::Equal(Instalment::Exact) | Kind::EqualPrincipal | Kind::InterestOnly
+                );
+                let events = loan.events.iter().all(|one| one.amount == Extra::All);
+                if !kind || !events || loan.rates.len() > 1 || !loan.pauses.is_empty() {
+                    return Err(Error::BadInput("interest"));
+                }
+            }
+            _ => {}
         }
         let levels = matches!(loan.kind, Kind::Equal(_) | Kind::EqualPrincipal);
         if loan.balloon < 0 || loan.balloon >= lent || loan.balloon > 0 && !levels {
@@ -397,12 +435,15 @@ impl<'a> Run<'a> {
             }
             last = pause.last;
         }
-        too_many("early", loan.early.len(), MAX)?;
+        too_many("events", loan.events.len(), MAX)?;
         let mut last = loan.start;
-        for (at, early) in loan.early.iter().enumerate() {
-            let none = matches!(early.amount, Extra::Principal(..=0) | Extra::Payment(..=0));
+        for (at, early) in loan.events.iter().enumerate() {
+            let none = matches!(
+                early.amount,
+                Extra::Principal(..=0) | Extra::Payment(..=0) | Extra::Lent(..=0)
+            );
             if early.date < last || none || anew(early.then) {
-                return Err(Error::BadEntry("early", at));
+                return Err(Error::BadEntry("events", at));
             }
             last = early.date;
         }
@@ -411,7 +452,7 @@ impl<'a> Run<'a> {
             loan,
             lent,
             spans: Vec::with_capacity(due.len()),
-            rows: Vec::with_capacity(due.len() + loan.early.len()),
+            rows: Vec::with_capacity(due.len() + loan.events.len()),
             due,
             levels: Vec::new(),
             balance: lent,
@@ -449,7 +490,34 @@ impl<'a> Run<'a> {
                 over: 1,
                 under: i64::from(*year),
             }),
+            Interest::Flat { year, spread } => {
+                let count = self.due.len() as i64;
+                let (over, under) = match spread {
+                    Spread::Even => (1, 1),
+                    // Of the years there are, this digit of all: 2 × digit / (count × (count + 1)).
+                    Spread::Digits => (2 * (count - row as i64), count + 1),
+                };
+                Ok(Span {
+                    days: crate::dates::between(from, to),
+                    over,
+                    under: under * i64::from(*year),
+                })
+            }
         }
+    }
+
+    /// What was lent at first if the rate is a flat one.
+    fn flat(&self) -> Option<i64> {
+        matches!(self.loan.interest, Interest::Flat { .. }).then_some(self.lent)
+    }
+
+    /// All flat interest, from the first period to the last.
+    fn all_flat(&self, lent: i64, rate: Decimal) -> Decimal {
+        let year = match self.loan.interest {
+            Interest::Flat { year, .. } => i64::from(year),
+            _ => 1,
+        };
+        (Decimal::whole(lent) * rate).times(self.due.len() as i64, year)
     }
 
     fn first_is_whole(&self) -> Result<bool, Error> {
@@ -471,6 +539,15 @@ impl<'a> Run<'a> {
                 broken: Some(how), ..
             } => count(from, to, how),
             Interest::Periods { year, broken: None } => Ok(part(from, to, bounds, *year)),
+            Interest::Flat { .. } => {
+                let whole = self.spans.get(row).copied().ok_or(Error::TooLarge)?;
+                let days = crate::dates::between(from, to);
+                Ok(Span {
+                    days,
+                    over: whole.over * days,
+                    under: whole.under * crate::dates::between(bounds.0, bounds.1),
+                })
+            }
         }
     }
 
@@ -505,6 +582,12 @@ impl<'a> Run<'a> {
             Kind::Equal(Instalment::Given(amount)) => {
                 self.level = Some((amount, rate));
                 return Ok(());
+            }
+            Kind::Equal(_) if self.flat().is_some() => {
+                let all = self.all_flat(self.lent, rate);
+                let owed = Decimal::whole(self.lent - self.balloon) + all;
+                let exact = owed / Decimal::whole(self.due.len() as i64);
+                (exact.money(self.loan.round_instalment)?, exact)
             }
             Kind::Equal(instalment) => {
                 let end = self.last_row(row, grown, rate)?;
@@ -689,7 +772,7 @@ impl<'a> Run<'a> {
         };
         let mut at = from;
         loop {
-            while let Some(early) = self.loan.early.get(self.early).filter(|e| e.date == at) {
+            while let Some(early) = self.loan.events.get(self.early).filter(|e| e.date == at) {
                 let rate = if split { self.rate(at) } else { rate };
                 self.repay(row, *early, &mut open, rate)?;
                 if self.balance == 0 && self.waiting == 0 && open.exact.is_zero() {
@@ -697,7 +780,7 @@ impl<'a> Run<'a> {
                 }
             }
             let mut end = to;
-            if let Some(early) = self.loan.early.get(self.early) {
+            if let Some(early) = self.loan.events.get(self.early) {
                 end = end.min(early.date);
             }
             if split {
@@ -709,7 +792,8 @@ impl<'a> Run<'a> {
             if !free && self.balance > 0 {
                 let rate = if split { self.rate(at) } else { rate };
                 let span = self.share(row, at, end)?;
-                let piece = Piece::new(at, end, self.balance, rate, span);
+                let base = self.flat().unwrap_or(self.balance);
+                let piece = Piece::new(at, end, base, rate, span);
                 open.exact = open.exact + piece.interest;
                 open.pieces.push(piece);
             }
@@ -755,24 +839,26 @@ impl<'a> Run<'a> {
     fn repay(
         &mut self,
         row: usize,
-        early: Early,
+        early: Event,
         open: &mut Open,
         rate: Decimal,
     ) -> Result<(), Error> {
-        let bad = Error::BadEntry("early", self.early);
+        let bad = Error::BadEntry("events", self.early);
         let so_far = open.exact.money(self.loan.round_interest)?;
         let owed = sum([so_far, self.waiting])?;
         let (payment, principal) = match early.amount {
             Extra::Principal(amount) => (amount, amount),
             Extra::Payment(amount) => (amount, amount - owed),
             Extra::All => (sum([self.balance, owed])?, self.balance),
+            Extra::Lent(amount) => (-amount, -amount),
         };
-        if principal < 0 || principal > self.balance {
+        let lent = matches!(early.amount, Extra::Lent(_));
+        if principal < 0 && !lent || principal > self.balance {
             return Err(bad);
         }
-        let now = !matches!(early.amount, Extra::Principal(_));
+        let now = !matches!(early.amount, Extra::Principal(_) | Extra::Lent(_));
         let opening = self.balance;
-        self.balance -= principal;
+        self.balance = sum([opening, -principal])?;
         self.balloon = self.balloon.min(self.balance);
         let (exact, pieces) = if now {
             self.waiting = 0;
@@ -785,7 +871,7 @@ impl<'a> Run<'a> {
         };
         self.rows.push(LoanRow {
             number: row + 1,
-            kind: RowKind::Early,
+            kind: if lent { RowKind::Lent } else { RowKind::Early },
             date: early.date,
             opening,
             pieces,
@@ -811,7 +897,13 @@ impl<'a> Run<'a> {
     /// The payment at the end of a period; false when all is repaid.
     fn instalment(&mut self, row: usize, date: Date, open: Open) -> Result<bool, Error> {
         let number = row + 1;
-        let interest = open.exact.money(self.loan.round_interest)?;
+        let mut interest = open.exact.money(self.loan.round_interest)?;
+        if let Some(lent) = self.flat().filter(|_| number == self.due.len()) {
+            // All of it was agreed: what is left over by rounding is in the last one.
+            let rate = self.rate(date);
+            let all = self.all_flat(lent, rate).money(self.loan.round_interest)?;
+            interest = sum([all, -sum(self.rows.iter().map(|row| row.interest))?])?;
+        }
         let pause = self.paused(row).filter(|_| self.balance > 0);
         let level = self.level.map_or(0, |level| level.0);
         let mut last = self.end == Some(number) || self.balance == 0;

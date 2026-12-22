@@ -18,21 +18,21 @@ pub use asset::{
     What, depreciate, years,
 };
 pub use dates::{Step, dates};
-pub use days::{Calendar, DayCount, Span, count};
+pub use days::{Calendar, DayCount, Roll, Span, count};
 pub use decimal::{Decimal, Digits, Rounding, Way};
 pub use error::Error;
-pub use flows::{Flow, Rates, Time, Unit, Worth, WorthStep, irr, npv, xirr, xnpv};
+pub use flows::{Flow, Rates, Time, Unit, Worth, WorthStep, irr, mirr, npv, xirr, xnpv};
 pub use interest::{Accrued, Balance, Each, Piece, Quote, Rate, accrue, convert};
 pub use late::{
-    Claim, Grace, Late, LateRates, LateTerms, Limit, Open, Order, Paid, Part, Use, late,
+    Claim, Fee, Grace, Late, LateRates, LateTerms, Limit, Open, Order, Paid, Part, Use, late,
 };
 pub use lease::{
     Altered, Amortise, Amortised, AmortisedRow, Compound, Cost, Cut, Kept, Lease, LeaseChange,
     LeasePlan, LeaseRow, New, amortise, lease,
 };
 pub use loan::{
-    Adjust, Due, Early, Extra, Instalment, Interest, Kind, Loan, LoanRow, Own, Pause, Paused, Plan,
-    RateChange, RowKind, When, plan,
+    Adjust, Due, Event, Extra, Instalment, Interest, Kind, Level, Loan, LoanRow, Own, Pause,
+    Paused, Plan, RateChange, RowKind, Spread, When, plan,
 };
 pub use money::Annuity;
 pub use stock::{Layer, Move, Stock, StockMethod, StockRow, Taken, stock};

@@ -176,6 +176,13 @@ impl Decimal {
         exponent: -34,
     };
 
+    /// 10⁻²⁸ of all that was added up: less than that is nought as well as anything.
+    pub(crate) const DIM: Self = Self {
+        less: false,
+        digits: 1,
+        exponent: -28,
+    };
+
     pub(crate) const fn whole(n: i64) -> Self {
         Self {
             less: n < 0,
