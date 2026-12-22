@@ -358,35 +358,45 @@ impl Decimal {
             return self;
         }
         let cut = long - SURE;
-        let (by, rest) = (ten(cut), self.digits % ten(cut));
-        let digits = self.digits / by;
-        let digits = digits + u128::from(up(digits, rest, by));
+        let (digits, rest) = by_ten(0, self.digits, cut);
+        let digits = digits + u128::from(up(digits, rest, ten(cut)));
         Self::new(self.less, digits, self.exponent + cut as i32)
     }
 
-    /// The whole number of halves of `to` in its size, and whether that is all of it.
+    /// How many times `to` it is with the point moved to the right by `behind`, rounded: whether it is below nought, and the size.
     ///
     /// Everything that is rounded goes through here.
-    fn halves(self, to: Self) -> Result<(u128, bool), Error> {
-        let n = (self.abs() * Self::whole(2) / to).sound()?.settled();
-        if n.exponent >= 0 {
-            let digits = n
-                .digits
-                .checked_mul(ten(n.exponent.min(38) as u32))
-                .filter(|_| n.exponent <= 38)
-                .ok_or(Error::TooLarge)?;
-            return Ok((digits, true));
+    fn multiples(self, way: Way, behind: i32, to: u128) -> Result<(bool, u128), Error> {
+        if !self.good() {
+            return Err(Error::TooLarge);
         }
-        let cut = n.exponent.unsigned_abs();
-        if cut > DIGITS {
-            return Ok((0, n.digits == 0));
-        }
-        Ok((n.digits / ten(cut), n.digits % ten(cut) == 0))
-    }
-
-    /// How many times `to` it is, rounded: sign and size.
-    fn multiples(self, way: Way, to: Self) -> Result<(bool, u128), Error> {
-        let (halves, all) = self.halves(to)?;
+        let n = self.settled();
+        let exponent = n.exponent + behind;
+        // How many halves of the smallest unit, and whether that is all.
+        let (halves, all) = if exponent >= 0 {
+            if exponent > DIGITS as i32 {
+                return Err(Error::TooLarge);
+            }
+            let whole = n.digits.checked_mul(ten(exponent as u32));
+            let halves = whole.and_then(|whole| whole.checked_mul(2));
+            (halves.ok_or(Error::TooLarge)?, true)
+        } else if exponent.unsigned_abs() > DIGITS {
+            (0, n.digits == 0)
+        } else {
+            let cut = exponent.unsigned_abs();
+            let (whole, rest) = by_ten(0, n.digits, cut);
+            let half = ten(cut) / 2;
+            (
+                whole * 2 + u128::from(rest >= half),
+                rest == 0 || rest == half,
+            )
+        };
+        // The same in halves of `to`.
+        let (halves, all) = if to == 1 {
+            (halves, all)
+        } else {
+            (halves / to, all && halves % to == 0)
+        };
         let (whole, half) = (halves / 2, halves % 2 == 1);
         let exact = all && !half;
         let more = match way {
@@ -407,8 +417,7 @@ impl Decimal {
     /// Rounded to so many digits behind the point.
     pub fn round(self, digits: Digits) -> Result<Self, Error> {
         digits.check("digits")?;
-        let to = Self::new(false, 1, -i32::from(digits.digits));
-        let (less, n) = self.multiples(digits.way, to)?;
+        let (less, n) = self.multiples(digits.way, i32::from(digits.digits), 1)?;
         if n >= ten(DIGITS) {
             return Err(Error::TooLarge);
         }
@@ -418,8 +427,7 @@ impl Decimal {
     /// Rounded to an amount in the smallest unit: 12.5 is twelve cents and a half.
     pub fn money(self, rounding: Rounding) -> Result<i64, Error> {
         rounding.check("rounding")?;
-        let to = Self::whole(rounding.to);
-        let (less, n) = self.multiples(rounding.way, to)?;
+        let (less, n) = self.multiples(rounding.way, 0, rounding.to.unsigned_abs().into())?;
         let size = i64::try_from(n)
             .ok()
             .and_then(|n| n.checked_mul(rounding.to))
@@ -461,34 +469,54 @@ impl Add for Decimal {
         } else {
             (other, self)
         };
+        // What of the smaller one lies below the last digit of the other: `rest` / `by`.
+        let (mut rest, mut cut) = (0, 0);
         if a.exponent != b.exponent {
             let gap = (a.exponent - b.exponent) as u32;
             let room = (DIGITS - length(a.digits)).min(gap);
             a.digits *= ten(room);
             a.exponent -= room as i32;
-            let cut = gap - room;
+            cut = gap - room;
             if cut > DIGITS {
                 return a;
             }
-            if cut > 0 {
-                let (by, rest) = (ten(cut), b.digits % ten(cut));
-                b.digits /= by;
-                b.digits += u128::from(up(b.digits, rest, by));
-                b.exponent = a.exponent;
+            (b.digits, rest) = by_ten(0, b.digits, cut);
+        }
+        if a.less == b.less {
+            let digits = a.digits + b.digits;
+            if digits < ten(DIGITS) {
+                let digits = digits + u128::from(up(digits, rest, ten(cut)));
+                return Self::new(a.less, digits, a.exponent);
             }
+            // One digit more: the last one goes, together with the rest.
+            let last = digits % 10;
+            let more = last > 5 || last == 5 && (rest > 0 || digits / 10 % 2 == 1);
+            return Self::new(a.less, digits / 10 + u128::from(more), a.exponent + 1);
         }
-        let (less, digits) = if a.less == b.less {
-            (a.less, a.digits + b.digits)
-        } else if a.digits >= b.digits {
-            (a.less, a.digits - b.digits)
-        } else {
-            (b.less, b.digits - a.digits)
-        };
-        if digits >= ten(DIGITS) {
-            let digits = digits / 10 + u128::from(up(digits / 10, digits % 10, 10));
-            return Self::new(less, digits, a.exponent + 1);
+        if rest == 0 {
+            return if a.digits >= b.digits {
+                Self::new(a.less, a.digits - b.digits, a.exponent)
+            } else {
+                Self::new(b.less, b.digits - a.digits, a.exponent)
+            };
         }
-        Self::new(less, digits, a.exponent)
+        // Here `a` has 38 digits, or 37 at least, and is the larger one.
+        let digits = a.digits - b.digits;
+        if digits > ten(DIGITS - 1) {
+            let left = ten(cut) - rest;
+            let digits = digits - 1;
+            let digits = digits + u128::from(up(digits, left, ten(cut)));
+            return Self::new(a.less, digits, a.exponent);
+        }
+        // One digit fewer: the next one comes from the rest.
+        let (next, rest) = by_ten(0, rest, cut - 1);
+        let digits = digits * 10 - next;
+        if rest == 0 {
+            return Self::new(a.less, digits, a.exponent - 1);
+        }
+        let digits = digits - 1;
+        let digits = digits + u128::from(up(digits, ten(cut - 1) - rest, ten(cut - 1)));
+        Self::new(a.less, digits, a.exponent - 1)
     }
 }
 
