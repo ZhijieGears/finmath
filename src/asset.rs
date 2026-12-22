@@ -6,7 +6,7 @@ use crate::dates::{between, months_later};
 use crate::days::Span;
 use crate::decimal::Decimal;
 use crate::error::Error;
-use crate::{Carry, MAX, sum, too_many};
+use crate::{Carry, MAX, net, sum, too_many};
 
 /// How much an asset loses, and when.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -349,7 +349,7 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
             // From here on it is reckoned from what stands in the books.
             let before = book;
             now.change(new.what, &mut book, part, &asset.method, month)?;
-            change = sum([change, book, -before])?;
+            change = net([change, book], [before])?;
             (origin, left) = (book, 0);
             if matches!(new.what, What::Life { .. }) {
                 gone = 0;
@@ -452,11 +452,11 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
             // The last month takes what is left over by rounding.
             residual
         } else if exact {
-            sum([origin, -(whole(origin) - now.book).money(rounding)?])?.max(residual)
+            net([origin], [(whole(origin) - now.book).money(rounding)?])?.max(residual)
         } else {
-            sum([book, -lost.money(rounding)?])?.max(residual)
+            net([book], [lost.money(rounding)?])?.max(residual)
         };
-        let amount = sum([book, -after])?;
+        let amount = net([book], [after])?;
         book = after;
         if !exact {
             now.book = whole(book);
@@ -482,7 +482,7 @@ pub fn depreciate(asset: &Asset) -> Result<AssetPlan, Error> {
         None => None,
         Some(sale) => Some(Sold {
             book,
-            gain: sum([sale.price, -book])?,
+            gain: net([sale.price], [book])?,
         }),
     };
     Ok(AssetPlan { rows, sold })

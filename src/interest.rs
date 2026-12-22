@@ -237,8 +237,17 @@ pub fn convert(rate: Decimal, from: Quote, to: Quote, digits: Digits) -> Result<
         Quote::Periodic(n) => (one + rate, one / whole(n)),
         Quote::Continuous => (rate.exp(), one),
         Quote::Simple(years) => (one + rate * years, years),
-        Quote::Discount(years) => (one / (one - rate * years), years),
+        Quote::Discount(years) => {
+            let left = one - rate * years;
+            if !left.is_more() && left.good() {
+                return Err(Error::BadInput("rate"));
+            }
+            (one / left, years)
+        }
     };
+    if !grown.good() {
+        return Err(Error::TooLarge);
+    }
     if !grown.is_more() {
         // Everything or more is lost: no other rate says the same.
         return Err(Error::BadInput("rate"));

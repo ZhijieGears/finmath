@@ -183,6 +183,13 @@ impl Decimal {
         exponent: -28,
     };
 
+    /// 10⁻³⁰ of a number is nothing.
+    const DUST: Self = Self {
+        less: false,
+        digits: 1,
+        exponent: -30,
+    };
+
     pub(crate) const fn whole(n: i64) -> Self {
         Self {
             less: n < 0,
@@ -197,9 +204,14 @@ impl Decimal {
         exponent: NONE,
     };
 
-    fn new(less: bool, digits: u128, exponent: i32) -> Self {
+    fn new(less: bool, mut digits: u128, mut exponent: i32) -> Self {
         if digits == 0 {
             return Self::ZERO;
+        }
+        if digits == ten(DIGITS) {
+            // Rounded up from 38 nines.
+            digits = 1;
+            exponent += DIGITS as i32;
         }
         if (-RANGE..=RANGE).contains(&exponent) {
             Self {
@@ -246,6 +258,17 @@ impl Decimal {
         Self {
             less: false,
             ..self
+        }
+    }
+
+    /// Less another one; nought if the difference is only what 38 digits could not hold.
+    pub(crate) fn minus(self, other: Self) -> Self {
+        let left = self - other;
+        let dust = self.abs().max(other.abs()) * Self::DUST;
+        if left.good() && left.abs() <= dust {
+            Self::ZERO
+        } else {
+            left
         }
     }
 
@@ -435,11 +458,11 @@ impl Decimal {
     pub fn money(self, rounding: Rounding) -> Result<i64, Error> {
         rounding.check("rounding")?;
         let (less, n) = self.multiples(rounding.way, 0, rounding.to.unsigned_abs().into())?;
-        let size = i64::try_from(n)
+        let size = i128::try_from(n)
             .ok()
-            .and_then(|n| n.checked_mul(rounding.to))
+            .and_then(|n| n.checked_mul(rounding.to.into()))
             .ok_or(Error::TooLarge)?;
-        Ok(if less { -size } else { size })
+        i64::try_from(if less { -size } else { size }).map_err(|_| Error::TooLarge)
     }
 }
 
@@ -554,9 +577,6 @@ impl Mul for Decimal {
             (digits, rest) = by_ten(high, low, cut);
         }
         digits += u128::from(up(digits, rest, ten(cut)));
-        if digits == ten(DIGITS) {
-            return Self::new(less, ten(DIGITS - 1), exponent + cut as i32 + 1);
-        }
         Self::new(less, digits, exponent + cut as i32)
     }
 }
@@ -591,10 +611,6 @@ impl Div for Decimal {
                     exponent += n as i32;
                 }
             }
-        }
-        if quotient == ten(DIGITS) {
-            quotient = 1;
-            exponent += DIGITS as i32;
         }
         Self::new(self.less != by.less, quotient, exponent)
     }

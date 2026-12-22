@@ -7,7 +7,7 @@ use crate::days::{DayCount, Span, count};
 use crate::decimal::Decimal;
 use crate::error::Error;
 use crate::flows::{Flow, Rates, Time, irr, xirr};
-use crate::{Carry, MAX, MAX_STEPS, Way, sum, too_many};
+use crate::{Carry, MAX, MAX_STEPS, Way, net, sum, too_many};
 
 /// What a yearly rate brings in one period.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -137,7 +137,7 @@ pub fn amortise(what: &Amortise) -> Result<Amortised, Error> {
         } else if exact {
             carried.money(rounding)?
         } else {
-            sum([opening, interest.money(rounding)?, -flow.amount])?
+            net([opening, interest.money(rounding)?], [flow.amount])?
         };
         if !exact {
             carried = Decimal::whole(closing);
@@ -147,7 +147,7 @@ pub fn amortise(what: &Amortise) -> Result<Amortised, Error> {
             opening,
             span,
             exact: interest.sound()?,
-            interest: sum([closing, flow.amount, -opening])?,
+            interest: net([closing, flow.amount], [opening])?,
             flow: flow.amount,
             closing,
         });
@@ -338,6 +338,8 @@ struct Book {
     /// The first of `payments` is for this period, from 0 on.
     since: usize,
     rate: Decimal,
+    /// 1 and its interest for a period, as long as all are alike.
+    growth: Option<Decimal>,
     /// What the right of use goes down by with [`Cost::Straight`], else the cost of a period; and until which period.
     level: Decimal,
     until: usize,
@@ -361,7 +363,7 @@ pub fn lease(what: &Lease) -> Result<LeasePlan, Error> {
     let worth = present(what, &payments, what.rate, &days, 0)?;
     let liability = worth.money(rounding)?;
     let extra = sum([first, what.prepaid, what.costs, what.restoring])?;
-    let extra = sum([extra, -what.incentives])?;
+    let extra = net([extra], [what.incentives])?;
     let asset = sum([liability, extra])?;
     if asset < 0 {
         return Err(Error::BadInput("incentives"));
@@ -378,6 +380,7 @@ pub fn lease(what: &Lease) -> Result<LeasePlan, Error> {
         payments,
         since: 0,
         rate: what.rate,
+        growth: None,
         level: Decimal::ZERO,
         until: 0,
         even: false,
@@ -482,7 +485,13 @@ impl Book {
         let place = at - self.since;
         let payment = self.payments.get(place).copied().unwrap_or_default();
         let last = place + 1 >= self.payments.len();
-        let (growth, _) = what.compound.growth(self.rate, from, to)?;
+        let growth = match self.growth {
+            Some(growth) => growth,
+            None => what.compound.growth(self.rate, from, to)?.0,
+        };
+        if !matches!(what.compound, Compound::Days(_)) {
+            self.growth = Some(growth);
+        }
         let paid = Decimal::whole(payment);
         let bears = if what.advance {
             self.liability - paid
@@ -497,9 +506,9 @@ impl Book {
         } else if exact {
             self.liability.money(rounding)?
         } else {
-            sum([opening, interest.money(rounding)?, -payment])?
+            net([opening, interest.money(rounding)?], [payment])?
         };
-        let booked = sum([closing, payment, -opening])?;
+        let booked = net([closing, payment], [opening])?;
 
         let down = if self.even {
             // With what is booked where that goes on, so that both together are what the period costs.
@@ -518,7 +527,7 @@ impl Book {
         } else if exact {
             self.asset.money(rounding)?
         } else {
-            sum([asset, -down.money(rounding)?])?
+            net([asset], [down.money(rounding)?])?
         };
         if !exact || last {
             self.liability = Decimal::whole(closing);
@@ -535,7 +544,7 @@ impl Book {
             exact: interest.sound()?,
             interest: booked,
             closing,
-            depreciation: sum([asset, -left])?,
+            depreciation: net([asset], [left])?,
             asset: left,
         })
     }
@@ -562,7 +571,7 @@ impl Book {
             gain: 0,
         };
         let Some(new) = &change.new else {
-            altered.gain = sum([liability, -asset, -change.paid])?;
+            altered.gain = net([liability], [asset, change.paid])?;
             return Ok(altered);
         };
         let one = Decimal::ONE;
@@ -584,20 +593,20 @@ impl Book {
             altered.liability_cut = 0;
             altered.asset_cut = 0;
         } else {
-            altered.liability_cut = sum([liability, -kept_shown])?;
-            altered.asset_cut = sum([asset, -use_shown])?;
+            altered.liability_cut = net([liability], [kept_shown])?;
+            altered.asset_cut = net([asset], [use_shown])?;
         }
         let base = (
-            sum([liability, -altered.liability_cut])?,
-            sum([asset, -altered.asset_cut])?,
+            net([liability], [altered.liability_cut])?,
+            net([asset], [altered.asset_cut])?,
         );
         let worth = present(what, &new.payments, new.rate, days, at)?;
         let now = worth.money(rounding)?;
-        altered.adjusted = sum([now, -base.0])?;
+        altered.adjusted = net([now], [base.0])?;
         altered.to_asset = altered.adjusted.max(-base.1);
-        let over = sum([altered.to_asset, -altered.adjusted])?;
-        let gain = sum([altered.liability_cut, -altered.asset_cut])?;
-        altered.gain = sum([gain, over, -change.paid])?;
+        let over = net([altered.to_asset], [altered.adjusted])?;
+        let gain = net([altered.liability_cut], [altered.asset_cut])?;
+        altered.gain = net([gain, over], [change.paid])?;
         self.shown = (now, sum([base.1, altered.to_asset])?);
         self.asset = if exact {
             let asset = use_kept + worth - kept;
@@ -613,6 +622,7 @@ impl Book {
         self.payments.clone_from(&new.payments);
         self.since = at;
         self.rate = new.rate;
+        self.growth = None;
         self.spread(new.cost)?;
         Ok(altered)
     }

@@ -8,7 +8,7 @@ use crate::decimal::{Decimal, Rounding};
 use crate::error::Error;
 use crate::flows::Flow;
 use crate::interest::{Piece, Rate, holds, in_order, part};
-use crate::{MAX, MAX_STEPS, sum, too_many};
+use crate::{MAX, MAX_STEPS, net, sum, too_many};
 
 /// When instalments are due.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -858,7 +858,7 @@ impl<'a> Run<'a> {
         }
         let now = !matches!(early.amount, Extra::Principal(_) | Extra::Lent(_));
         let opening = self.balance;
-        self.balance = sum([opening, -principal])?;
+        self.balance = net([opening], [principal])?;
         self.balloon = self.balloon.min(self.balance);
         let (exact, pieces) = if now {
             self.waiting = 0;
@@ -902,7 +902,7 @@ impl<'a> Run<'a> {
             // All of it was agreed: what is left over by rounding is in the last one.
             let rate = self.rate(date);
             let all = self.all_flat(lent, rate).money(self.loan.round_interest)?;
-            interest = sum([all, -sum(self.rows.iter().map(|row| row.interest))?])?;
+            interest = net([all], [sum(self.rows.iter().map(|row| row.interest))?])?;
         }
         let pause = self.paused(row).filter(|_| self.balance > 0);
         let level = self.level.map_or(0, |level| level.0);
@@ -955,7 +955,7 @@ impl<'a> Run<'a> {
         } else if payment == 0 && added == 0 {
             self.waiting = owed;
         }
-        self.balance = sum([opening, added, -principal])?;
+        self.balance = net([opening, added], [principal])?;
         self.rows.push(LoanRow {
             number,
             kind: if pause.is_some() {

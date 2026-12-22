@@ -156,7 +156,8 @@ fn layers(
             }
             Move::Out(quantity) => {
                 let mut open = *quantity;
-                if open > there.quantity {
+                there.quantity = there.quantity.minus(open);
+                if there.quantity.is_less() {
                     return Err(Error::NotEnough(at));
                 }
                 while open.is_more() {
@@ -170,7 +171,8 @@ fn layers(
                     };
                     let part = open.min(layer.quantity);
                     let exact = part * *unit;
-                    let all = part == layer.quantity;
+                    let left = layer.quantity.minus(part);
+                    let all = left.is_zero();
                     let cost = if all {
                         layer.cost
                     } else {
@@ -183,9 +185,9 @@ fn layers(
                         exact,
                         cost,
                     });
-                    layer.quantity = layer.quantity - part;
+                    layer.quantity = left;
                     layer.cost -= cost;
-                    open = open - part;
+                    open = open.minus(part);
                     if all && oldest {
                         layers.pop_front();
                     } else if all {
@@ -193,7 +195,6 @@ fn layers(
                     }
                 }
                 let cost = sum(taken.iter().map(|one| one.cost))?;
-                there.quantity = there.quantity - *quantity;
                 there.cost -= cost;
                 cost
             }
@@ -232,6 +233,7 @@ fn average(
     };
     // For a period: what is not taken out yet of all there is in it.
     let mut open = all;
+    let last_in = moves.iter().rposition(|step| matches!(step, Move::In(_)));
     let mut rows = Vec::with_capacity(moves.len());
     for (at, step) in moves.iter().enumerate() {
         let mut taken = Vec::new();
@@ -244,21 +246,20 @@ fn average(
                 layer.cost
             }
             Move::Out(quantity) => {
-                if *quantity > there.quantity {
+                let left = there.quantity.minus(*quantity);
+                if left.is_less() {
                     return Err(Error::NotEnough(at));
                 }
                 let exact = *quantity * now;
                 let pool = open.as_mut().unwrap_or(&mut there);
-                let cost = if *quantity == pool.quantity {
+                pool.quantity = pool.quantity.minus(*quantity);
+                let cost = if pool.quantity.is_zero() {
                     pool.cost
                 } else {
                     exact.money(rounding)?.min(pool.cost)
                 };
-                pool.quantity = pool.quantity - *quantity;
                 pool.cost -= cost;
-                if open.is_some() {
-                    there.quantity = there.quantity - *quantity;
-                }
+                there.quantity = left;
                 taken.push(Taken {
                     from: None,
                     quantity: *quantity,
@@ -271,7 +272,7 @@ fn average(
         };
         let value = match open {
             // Nothing more comes in: what is left is known to the last cent.
-            Some(open) if open.quantity == there.quantity => {
+            Some(open) if Some(at) >= last_in => {
                 there.cost = open.cost;
                 open.cost
             }

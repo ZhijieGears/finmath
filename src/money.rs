@@ -106,13 +106,16 @@ impl Annuity {
         let count = usize::try_from(count).unwrap_or(usize::MAX);
         too_many("count", count, MAX - 1)?;
         let mut all = vec![self.payment; count + 1];
+        // One place has no payment: the last if they come first, else the first.
+        let place = if self.first { count } else { 0 };
+        if let Some(none) = all.get_mut(place) {
+            *none = 0;
+        }
         let mut add = |at: usize, amount: i64| {
             let place = all.get_mut(at).ok_or(Error::TooLarge)?;
             *place = place.checked_add(amount).ok_or(Error::TooLarge)?;
             Ok(())
         };
-        // One place has no payment: the last if they come first, else the first.
-        add(if self.first { count } else { 0 }, -self.payment)?;
         add(0, self.present)?;
         add(count, self.future)?;
         irr(&all, digits)

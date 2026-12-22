@@ -250,11 +250,24 @@ pub fn irr(amounts: &[i64], digits: Digits) -> Result<Rates, Error> {
     Search::new(&periods(amounts)?, Decimal::ONE)?.rates(digits)
 }
 
-/// The yearly rates at which payments are worth nought, in any order of days: XIRR, or the yearly cost of a loan (APR), as [`Time`] says.
+/// The yearly rates at which payments are worth nought, given in any order: XIRR, or the yearly cost of a loan (APR), as [`Time`] says.
 pub fn xirr(flows: &[Flow], time: &Time, digits: Digits) -> Result<Rates, Error> {
     let units = time.units()?;
     let units = Decimal::whole(units.over) / Decimal::whole(units.under);
-    Search::new(&dated(flows, time)?, units)?.rates(digits)
+    too_many("flows", flows.len(), MAX)?;
+    if flows.is_empty() {
+        return Err(Error::BadInput("flows"));
+    }
+    // Nothing paid is no payment: time does not begin with it.
+    let paid: Vec<Flow> = flows
+        .iter()
+        .filter(|flow| flow.amount != 0)
+        .copied()
+        .collect();
+    if paid.is_empty() {
+        return Search::new(&[], units)?.rates(digits);
+    }
+    Search::new(&dated(&paid, time)?, units)?.rates(digits)
 }
 
 /// The rate for one period if what goes out is borrowed at one rate and what comes in is put away at another until the end: MIRR. There is always one, and one only.

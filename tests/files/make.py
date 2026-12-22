@@ -84,7 +84,14 @@ def numbers():
     c38 = Context(prec=38, rounding=ROUND_HALF_EVEN, Emin=-(10**9), Emax=10**9)
     out = []
 
+    def border():
+        """One more or less than a power of ten, with a little more, so that a digit comes or goes."""
+        n = Decimal(10) ** r.randrange(-3, 40) + r.choice([-1, 0, 1]) * Decimal(10) ** r.randrange(-3, 4)
+        return str(c38.plus(n * r.choice([1, 1, -1]) or Decimal(1)))
+
     def number():
+        if r.random() < 0.3:
+            return border()
         n = r.choice([1, 3, 8, 17, 19, 20, 30, 37, 38])
         sign = "-" if r.random() < 0.3 else ""
         return f"{sign}{r.randrange(10 ** (n - 1), 10 ** n)}e{r.randrange(-45, 12)}"

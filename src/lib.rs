@@ -92,3 +92,12 @@ pub(crate) fn sum(amounts: impl IntoIterator<Item = i64>) -> Result<i64, Error> 
         .try_fold(0_i64, i64::checked_add)
         .ok_or(Error::TooLarge)
 }
+
+/// Amounts added up and others taken off, or an error if what comes out does not fit.
+pub(crate) fn net<const A: usize, const B: usize>(
+    more: [i64; A],
+    less: [i64; B],
+) -> Result<i64, Error> {
+    let all = |amounts: &[i64]| amounts.iter().map(|one| i128::from(*one)).sum::<i128>();
+    i64::try_from(all(&more) - all(&less)).map_err(|_| Error::TooLarge)
+}
