@@ -1,0 +1,31 @@
+[package]
+name = "finmath"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+description = "Financial calculations with fixed methods, each with its steps: days and interest, loans, late payment, IRR and APR, depreciation, leases, cost of stock"
+repository = "https://github.com/ZhijieGears/finmath"
+publish = false
+
+[dependencies]
+jiff = { version = "1.1.1", default-features = false, features = ["std"] }
+
+[[test]]
+name = "all"
+path = "tests/all/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+expect_used = "warn"
+panic = "warn"
+unwrap_used = "warn"
+indexing_slicing = "warn"
+allow_attributes_without_reason = "warn"
+
+[profile.release]
+debug = "line-tables-only"
