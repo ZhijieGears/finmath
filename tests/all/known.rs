@@ -830,3 +830,55 @@ fn cost_of_stock() {
     assert_eq!(out(StockMethod::Moving { unit: cents }), (7017_50, 6682_50));
     assert_eq!(out(StockMethod::Period { unit: cents }).0, 8371_00);
 }
+
+// Microsoft's example for DB: 1,000,000 to 100,000 in 6 years, 7 months in the first; the rate is rounded to 3 digits.
+#[test]
+fn fixed_declining_balance() {
+    let rate = Annuity {
+        rate: d("0"),
+        count: d("6"),
+        payment: 0,
+        present: -1_000_000_00,
+        future: 100_000_00,
+        first: false,
+    };
+    let rate = -rate.rate(Way::HalfUp.digits(3)).unwrap().only().unwrap();
+    assert_eq!(rate, d("0.319"));
+    let method = Method::Declining {
+        months: 72,
+        factor: rate * d("6"),
+        pace: Pace::BusinessYear(1),
+        then: Then::Stays,
+    };
+    let mut what = asset(1_000_000_00, 0, method, First::Same);
+    what.start = day("2026-06-10");
+    let wanted = [
+        186_083_33, 259_639_42, 176_814_44, 120_410_64, 81_999_64, 55_841_76, 15_845_10,
+    ];
+    // A year is the difference of two rounded amounts here.
+    for (one, two) in yearly(&what).iter().zip(wanted) {
+        assert!((one - two).abs() <= 1, "{one} {two}");
+    }
+}
+
+// The "rule of 78": of the interest of a year 12/78 belong to the first month, 11/78 to the second.
+#[test]
+fn rule_of_78() {
+    let mut what = loan(6500_00, "2026-01-01", "2026-02-01", 12, "0.12");
+    what.interest = Interest::Flat {
+        year: 12,
+        spread: Spread::Digits,
+    };
+    let made = plan(&what).unwrap();
+    assert_eq!(made.interest, 780_00);
+    let interest: Vec<i64> = made.rows.iter().map(|row| row.interest).collect();
+    assert_eq!(
+        interest,
+        (1..=12)
+            .rev()
+            .map(|digit| digit * 10_00)
+            .collect::<Vec<_>>()
+    );
+    assert!(made.rows[..11].iter().all(|row| row.payment == 606_67));
+    assert_eq!(made.rows[11].payment, 606_63);
+}
