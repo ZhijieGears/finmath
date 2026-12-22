@@ -45,7 +45,11 @@ assert!(!(rate / Decimal::ZERO).good());                    // no number: shown 
 # Ok::<(), Error>(())
 ```
 
-`Decimal` reads `12`, `-0.045`, `1.5e-3` (up to 38 digits, exponents to 1000), has `+ - * /`, `Decimal::ZERO`, `Decimal::ONE`, `From` for `i32`, `i64` and `u32`, and can be compared. It is shown without an exponent; `{:.2}` shows at least two digits behind the point and never rounds. A number that is nearer than 10⁻³⁰ of itself to a middle or a whole one counts as being there: 1/3 × 3 is 1.
+A `Decimal` has 38 digits, of which 30 are sure after any reckoning: a number nearer than 10⁻³⁰ of itself to a middle or a whole one counts as being there, so 1/3 × 3 is 1.
+
+- It reads `12`, `-0.045`, `1.5e-3`: up to 38 digits, exponents to 1000, digits on both sides of a point. It has `+ - * /`, `Decimal::ZERO`, `Decimal::ONE`, `From` for `i32`, `i64` and `u32`, and can be compared.
+- It is shown without an exponent, up to 1000 noughts. `{:.2}` shows at least two digits behind the point and never rounds; width, alignment and `+` are as with other numbers.
+- No number (`good()` is false) is neither equal to anything nor more or less, itself included, as with floats. So `Decimal`, and what has one in it, is `PartialEq` but not `Eq`.
 
 | `Way` | 2.5 | -2.5 | 2.1 | -2.1 |
 | --- | --- | --- | --- | --- |
@@ -79,7 +83,7 @@ assert_eq!(calendar.roll(date(2026, 2, 28), Roll::ModifiedFollowing)?, date(2026
 # Ok::<(), Error>(())
 ```
 
-`count` returns `Span { days, over, under }`: the days as counted, and the part of a year, `over` / `under`.
+`count` returns a `Span`, three `i64`: `days` as counted, and `over` / `under`, the part of a year. Wherever a result says how long something was, it is a `Span`: `Piece::span`, `AmortisedRow::span`, `WorthStep::time` and `simple`, `By::part` (of a month there, with `days` 0).
 
 | `DayCount` | Known as |
 | --- | --- |
@@ -87,19 +91,19 @@ assert_eq!(calendar.roll(date(2026, 2, 28), Roll::ModifiedFollowing)?, date(2026
 | `Act365L { yearly }` | ACT/365L: / 366 if the last day is in a leap year; with `yearly`, if there is a 29 February in it |
 | `NoLeap` | NL/365: a 29 February does not count |
 | `ActActIsda` | ACT/ACT ISDA: days in leap years / 366, the others / 365 |
-| `ActActIcma { coupon, months, day }` | ACT/ACT ICMA: by periods of `months` through the day `coupon`, paid on `day` of the month (31: always the last) |
-| `ActActAfb` | ACT/ACT AFB, "Euro" |
+| `ActActIcma { coupon: Date, months: u32, day: i8 }` | ACT/ACT ICMA: by periods of `months` through the day `coupon`, which has to be on `day` of the month (31: always the last) |
+| `ActActAfb` | ACT/ACT AFB, "Euro": whole years back from the end, the rest / 366 if there is a 29 February in it |
 | `Thirty360` | 30/360 ISDA, Bond Basis |
 | `Thirty360Us` | 30/360 US, with the end of February; `YEARFRAC` with basis 0 |
 | `Thirty360E` | 30E/360, Eurobond |
 | `Thirty360EIsda { end }` | 30E/360 ISDA, German; `end` is the day everything ends |
 | `Thirty360EPlus` | 30E+/360 |
-| `Thirty365` | 30/365 |
+| `Thirty365` | 30E/365: the days of `Thirty360E`, a 31st at both ends counting as the 30th |
 | `Business(Calendar)` | Working days / the number the calendar was made with: BUS/252 |
 | `Whole` | 1/1: a year, however long |
 | `PerDay` | For rates that are for a day: 0.0005 is 0.05 % a day |
 
-`Step` is `Days(n)` or `Months { months, day }`. `dates(first, step, count)` reckons each from the first; `first` has to be on `day`, or on the last of a shorter month.
+`Step` is `Days(u32)` or `Months { months: u32, day: i8 }`. `dates(first, step, count)` reckons each from the first; `first` has to be on `day`, or on the last of a shorter month.
 `Calendar::new(days_of_rest, holidays, working_days_of_a_year)`; `works(day)` says whether it is a working day; `roll(day, Roll)` moves it: `Following`, `ModifiedFollowing`, `Preceding`, `ModifiedPreceding`.
 
 ## Interest
@@ -126,7 +130,13 @@ assert_eq!(yearly.to_string(), "0.126825");
 # Ok::<(), Error>(())
 ```
 
-`Accrued { interest, pieces, added }`. A `Piece { from, to, base, rate, span, interest }` is a stretch in which nothing changed, its interest not rounded; `added` is what was added to the balance and when.
+`Accrued { interest: i64, pieces: Vec<Piece>, added: Vec<Balance> }`; `added` is what was added to the balance and when.
+
+| `Piece` | A stretch in which nothing changed; with `ActActIsda` every New Year begins another |
+| --- | --- |
+| `from`, `to: Date` | The first day, and the day after the last |
+| `base: i64`, `rate: Decimal`, `span: Span` | Multiplied they are the interest |
+| `interest: Decimal` | Not rounded, unless `Each` says so |
 
 | `Each` | What is rounded |
 | --- | --- |
@@ -140,12 +150,12 @@ assert_eq!(yearly.to_string(), "0.126825");
 | `Nominal(12)` | 1 % each month |
 | `Periodic(12)` | 12 % each month |
 | `Continuous` | Added at every moment |
-| `Simple(years)`, `Discount(years)` | Over so many years, without interest on interest; taken off at the start, as with bills |
+| `Simple(years)`, `Discount(years)`: `Decimal` | Over so many years, without interest on interest; taken off at the start, as with bills |
 
 ## A loan
 
 ```rust
-use finmath::{Adjust, Due, Error, Event, Extra, Instalment, Interest, Kind, Loan, Rate, Step, Way, plan};
+use finmath::{Adjust, Broken, Due, Error, Event, Extra, Instalment, Interest, Kind, Loan, Rate, Step, Way, plan};
 use jiff::civil::date;
 
 let cent = Way::HalfUp.to(1);
@@ -156,7 +166,7 @@ let mut loan = Loan {
     due: Due::Every { first: date(2026, 2, 28), step: Step::Months { months: 1, day: 31 }, count: 12 },
     rates: vec![Rate { from: date(2026, 1, 1), rate: "0.06".parse()? }],
     change: None,                                           // needed once there is a second rate
-    interest: Interest::Periods { year: 12, broken: None }, // each month 1/12 of the rate
+    interest: Interest::Periods { year: 12, broken: Broken::Share }, // each month 1/12 of the rate
     kind: Kind::Equal(Instalment::Exact),
     balloon: 0,
     pauses: vec![],
@@ -181,36 +191,64 @@ assert_eq!(plan(&loan)?.rows.iter().filter(|row| row.payment > 0).count(), 9 + 1
 | --- | --- |
 | `price`, `down: i64` | What is bought or lent, and what is paid at once |
 | `start: Date` | When it is paid out; interest runs from here |
-| `due: Due` | `Every { first, step, count }`, or `On(dates)`: any days in order, for example moved by a calendar |
+| `due: Due` | `Every { first: Date, step: Step, count: usize }`, or `On(Vec<Date>)`: any days in order, for example moved by a calendar |
 | `rates: Vec<Rate>` | The first from `start` or before |
-| `change: Option<RateChange>` | `RateChange { when, then }`. `When::Day`: a new rate counts from its day; `When::Next`: from the next period on. `then: Adjust` |
-| `interest: Interest` | `Periods { year, broken }`: every period is one of `year` equal ones; `broken`: the `DayCount` for a period that is not whole (odd first one, change or repayment within), or `None` for by its share of days. `Days(DayCount)`: by the days of each. `Flat { year, spread }`: on all that was lent until the end; `Spread::Even`, or `Spread::Digits` for the rule of 78 |
-| `kind: Kind` | See below |
+| `change: Option<RateChange>` | `RateChange { when, then: Adjust }`. `When::Day`: a new rate counts from its day; `When::Next`: from the next period on |
+| `interest: Interest`, `kind: Kind` | See below |
 | `balloon: i64` | Principal left for the last instalment, on top of it |
-| `pauses: Vec<Pause>` | `Pause { first, last, interest }`: these instalments, counted from 1, repay nothing. `Paused::Paid`: interest is paid; `Added` to the principal; `Later`: waits without interest for the first instalment after; `Free`: there is none |
-| `events: Vec<Event>` | `Event { date, amount, then }`. `Extra::Principal(n)`; `Payment(n)`: interest so far first; `All`: all that is owed; `Lent(n)`: more is paid out |
+| `pauses: Vec<Pause>` | `Pause { first, last: usize, interest: Paused }`: these instalments, counted from 1, repay nothing. `Paused::Paid`: interest is paid; `Added` to the principal; `Later`: waits without interest for the first instalment after; `Free`: there is none |
+| `events: Vec<Event>` | `Event { date: Date, amount: Extra, then: Adjust }`. `Extra::Principal(n)`: so much principal, the interest up to that day is paid with the next instalment; `Payment(n)`: that interest first, then principal; `All`: all that is owed; `Lent(n)`: more is paid out |
 | `round_interest`, `round_instalment` | `Rounding` of the interest of a row, and of the instalment |
+
+| `Interest` | |
+| --- | --- |
+| `Periods { year: u32, broken: Broken }` | Every period is one of `year` equal ones. They have to be: 12 with steps of a month, 4 with three, 52 with 7 days; the days of `Due::On` about as far apart |
+| `Days(DayCount)` | By the days of each |
+| `Flat { year, broken, spread: Spread }` | On all that was lent, until the end, however much is repaid. `Spread::Even`, or `Digits` for the rule of 78. Only with one rate, no pause, no event but `Extra::All`, and `Equal(Exact)`, `EqualPrincipal` or `InterestOnly` |
+
+| `Broken` | The first period, if it is longer or shorter than the others | A part of a period: a new rate or a repayment within |
+| --- | --- | --- |
+| `Whole` | A whole one all the same, with 18 days or with 49 | Its share of the days |
+| `Share` | Its share of a whole one, back from the first instalment: 18/28 before the end of February. Not with `Due::On` | The same |
+| `Days(DayCount)` | By its days; with `Due::On` always | By its days |
 
 | `Kind` | Each time |
 | --- | --- |
 | `Equal(Instalment)` | The same amount. `Exact`: the one that repays all as the interest is really reckoned; `Standard { year }`: the usual formula, as if all periods were alike; `Given(n)`: this one |
 | `EqualPrincipal` | The same principal, and its interest |
 | `InterestOnly` | The interest; the principal at the end |
-| `AtEnd { compound }` | Nothing until the end; `compound`: interest is added to the principal at each date |
+| `AtEnd { compound: bool }` | Nothing until the end; `compound`: interest is added to the principal at each date |
 | `Own(Vec<Own>)` | As agreed: `Payment(n)`, `Principal(n)`, and `Rest` as the last |
 
-| `Adjust` | After a new rate, a repayment, more lent |
+| `Adjust` | After a new rate, a repayment, more lent; for `Equal` and `EqualPrincipal` |
 | --- | --- |
 | `Instalment` | Found anew, the end stays |
 | `Term` | Stays; fewer or more of them |
 | `Last` | Both stay; the last instalment takes the difference |
 
-`Plan { first, lent, rows, levels, interest, paid }`: what was lent on the first day and in all, the rows, each time an instalment was found (`Level { number, exact, amount }`), all interest, all payments. `flows(start)` makes payments for [`xirr`] of it; add fees yourself.
-`LoanRow { number, kind, date, opening, pieces, exact, interest, payment, principal, added, waiting, closing }`: `kind` is `RowKind::Instalment`, `Paused`, `Early` or `Lent` (then `payment` and `principal` are below 0); `pieces` and `exact` are what `interest` was made of; `added` went to the principal, `waiting` is interest still to be paid. Always `closing = opening + added - principal`.
+After a new rate the instalment of that period stays, and `then` counts from the next one on. After an event it counts for the instalment of that very period.
+
+| `Plan` | |
+| --- | --- |
+| `first`, `lent: i64` | Lent on the first day; in all |
+| `rows: Vec<LoanRow>` | |
+| `levels: Vec<Level>` | Each time an instalment was found: `Level { number: usize, exact: Decimal, amount: i64 }` |
+| `interest`, `paid: i64` | All of it |
+| `flows(start)` | For [`xirr`]: what was lent below 0, on the first day and later, what is paid above. Add fees yourself |
+
+| `LoanRow` | |
+| --- | --- |
+| `number: usize`, `date: Date`, `kind: RowKind` | Which instalment, from 1; `Instalment`, `Paused`, `Early`, `Lent` |
+| `opening`, `closing: i64` | Principal: `closing = opening + added - principal` |
+| `pieces: Vec<Piece>`, `exact: Decimal`, `interest: i64` | Of what the interest is made; before rounding; as booked |
+| `payment`, `principal: i64` | What is paid, and what of it repays; below 0 for `Lent` |
+| `added`, `waiting: i64` | Interest that went to the principal; that is still to be paid, and bears none |
+| `accrued: i64` | At an event that did not pay it: interest of this period so far, which the next instalment pays |
 
 - **Interest for odd days at the beginning** is shared by all instalments with `Exact` and left to the last one with `Standard`. If it is to be paid at once or on top of the first instalment, let the plan start one step before the first instalment, and get the days before that from [`accrue`].
 - **Due dates moved by holidays:** give moved days in `Due::On` with `Interest::Days` if interest runs to the day it is paid; else make the plan with the usual days and move `date` in its rows with `Calendar::roll`.
-- **Something new was agreed:** make a new plan of `closing` and `waiting` of the last row.
+- **Something new was agreed:** make a new plan from the last row that counts. What is owed then is `closing`, `waiting` and `accrued`: lend all three if the interest is to bear interest from now on, else lend `closing` and add the other two to its first payment.
+- **Refused** as `bad_entry: events n`: `Principal(n)` or `Payment(n)` that repays more than is owed (take `All`), `Payment(n)` that does not cover the interest so far and what was waiting, and anything after all is repaid.
 - A last instalment of very little, as `Term` may leave, is not put together with the one before.
 
 ## Paying late
@@ -230,31 +268,49 @@ let terms = LateTerms {
     order: Order::Oldest,
     rounding: Way::HalfUp.to(1),
 };
-let claim = Claim { due: date(2026, 3, 10), part: Part::Principal, amount: 1000_00, bears: true };
+// One instalment, two claims: `item` says that they belong together, so there is one fee.
+let due = date(2026, 3, 10);
+let claims = [
+    Claim { item: 1, due, part: Part::Interest, amount: 50_00, bears: false },
+    Claim { item: 1, due, part: Part::Principal, amount: 1000_00, bears: true },
+];
 let paid = Paid { date: date(2026, 4, 9), amount: 200_00 };
-let out = late(&[claim], &[paid], date(2026, 6, 8), &terms)?;
+let out = late(&claims, &[paid], date(2026, 6, 8), &terms)?;
 
 let used: Vec<_> = out.uses.iter().map(|one| (one.part, one.amount)).collect();
-assert_eq!(used, [(Part::Costs, 40_00), (Part::Late, 7_40), (Part::Principal, 152_60)]); // 30 days
-let open = &out.claims[0];
-assert_eq!((open.amount, open.late, open.charged), (847_40, 12_53, 19_93)); // 60 more
+assert_eq!(used, [(Part::Costs, 40_00), (Part::Late, 7_40), (Part::Interest, 50_00), (Part::Principal, 102_60)]); // 30 days
+let open = &out.claims[1];
+assert_eq!((open.amount, open.late, open.charged), (897_40, 13_27, 20_67)); // 60 more
 # Ok::<(), Error>(())
 ```
 
 The due day does not count, the day of the payment and `until` do. A payment is used for what is due on its day; the rest is in `left` and not kept for later claims.
 
+| `Claim` | |
+| --- | --- |
+| `item: usize` | A number of your own for the instalment or the invoice. Claims with the same one have one fee and one limit together; with different ones, one each |
+| `due: Date` | The last day on which it is paid in time |
+| `part: Part`, `amount: i64` | `Costs`, `Interest` or `Principal`; `Late` is only made here |
+| `bears: bool` | Whether it bears interest when it is late |
+
 | Field of `LateTerms` | |
 | --- | --- |
 | `rates: LateRates` | `ByDate(Vec<Rate>)`: by the calendar; `ByDays(Vec<(u32, Decimal)>)`: by how long it is late, the first from 0 |
 | `days: DayCount` | `PerDay` for a rate for each day |
-| `grace: Grace` | `FromDue(n)`: nothing within `n` days, later from the due date on; `FromEnd(n)`: those days stay free |
-| `compound: Vec<Date>` | Days on which open interest begins to bear interest |
-| `limit: Option<Limit>` | The most interest for a claim: `Share(0.05)` of it, or `Amount(n)`. The fee is not in it |
-| `fee: Option<Fee>` | Once for each late claim: `Amount(n)`, `Share(part)` of the claim, `More(n, part)` or `Less(n, part)` of both |
-| `parts: [Part; 4]`, `order: Order` | `Order::Oldest`: all parts of the oldest claim, then the next; `Order::Parts`: the first part of all claims, then the next |
+| `grace: Grace` | `FromDue(n)`: nothing within `n` days, later from the due date on, for what is not paid by then; `FromEnd(n)`: those days stay free |
+| `compound: Vec<Date>` | Days on which open interest begins to bear interest; a payment is used for interest that bears none first |
+| `limit: Option<Limit>` | The most interest for an item: `Share(0.05)` of it, or `Amount(n)`. The fee is not in it. If two claims want more than is left, each gets its share |
+| `fee: Option<Fee>` | Once for each item, with its first claim that is late: `Amount(n)`, `Share(part)`, `More(n, part)` or `Less(n, part)` of both |
+| `parts: [Part; 4]`, `order: Order` | `Order::Oldest`: all parts of the oldest item, then the next; `Order::Parts`: the first part of all claims, then the next |
 | `rounding: Rounding` | For the interest of a claim, all of it up to a day together |
 
-`Claim { due, part, amount, bears }`: `Part::Late` is only made here; `bears`: whether it bears interest. `Late { claims, uses, left }`: `Open { amount, fee, late, charged, exact, pieces }` for each claim (left of the claim, of the fee, of the interest; all interest, and before rounding), `Use { payment, claim, part, amount }` with places from 0, and what was left of each payment.
+A `Share` is one of all that was claimed for the item in the beginning, paid in the meantime or not.
+
+| `Late` | |
+| --- | --- |
+| `claims: Vec<Open>` | For each claim what is left: `amount` of itself, `fee`, `late` of the interest; `charged`: all that interest, paid or not (`i64`); `exact: Decimal`: before rounding and limit; `pieces: Vec<Piece>` |
+| `uses: Vec<Use>` | `Use { payment, claim: usize, part: Part, amount: i64 }`, the places from 0 |
+| `left: Vec<i64>` | Of each payment |
 
 ## What payments are worth, and at which rate
 
@@ -264,13 +320,14 @@ use jiff::civil::date;
 
 let four = Way::HalfUp.digits(4);
 let flows = [Flow { date: date(1994, 1, 1), amount: -1000_00 }, Flow { date: date(1995, 7, 1), amount: 1200_00 }];
-assert_eq!(xirr(&flows, &Time::Eu(Unit::Months(1)), four)?.only()?.to_string(), "0.1292"); // 18 months
-assert_eq!(xirr(&flows, &Time::Eu(Unit::Years), four)?.only()?.to_string(), "0.1296");     // a year and 181 days
+assert_eq!(xirr(&flows, &Time::Eu(Unit::Months { months: 1, day: 1 }), four)?.only()?.to_string(), "0.1292"); // 18 months
+assert_eq!(xirr(&flows, &Time::Eu(Unit::Years { day: 1 }), four)?.only()?.to_string(), "0.1296");     // a year and 181 days
 
 // Two rates make this nought. None is hidden, and `only` refuses to choose.
 let two = irr(&[-100, 230, -132], four)?;
 assert_eq!((two.rates[0].to_string(), two.rates[1].to_string()), ("0.1".into(), "0.2".into()));
 assert_eq!(two.only(), Err(Error::SeveralRates));
+assert_eq!(two.near("0.12".parse()?)?.to_string(), "0.1");                     // the nearest to an estimate
 
 // 200 a month for 48 months repay 8000: 0.77 % a month.
 let loan = Annuity { rate: Decimal::ZERO, count: 48.into(), payment: -200_00, present: 8000_00, future: 0, first: false };
@@ -281,15 +338,20 @@ assert_eq!(npv(&[-1000_00, 1100_00], "0.1".parse()?, Way::HalfUp.to(1))?.amount,
 
 - `npv(amounts, rate, Rounding)` and `irr(amounts, Digits)`: one payment each period, the **first one now** (`NPV` of spreadsheets has it one period away: put a 0 in front). `mirr(amounts, borrowed, put_away, Digits)`: two rates of your own.
 - `xnpv(flows, &Time, rate, Rounding)` and `xirr(flows, &Time, Digits)`: `Flow { date, amount }` in any order.
-- `Worth { exact, amount, steps }` with a `WorthStep { amount, time, simple, factor, worth }` for each payment.
-- `Rates { rates, unsure }`: every rate between -99.99 % and 1,000,000 %. This is proved, not tried: where it cannot be told whether the payments reach nought or only come near it, the stretch is in `unsure`. `only()` is the rate, `no_rate` or `several_rates`.
-- `Annuity { rate, count, payment, present, future, first }`: `future`, `present`, `payment`, `count` and `rate` are each found from the other fields, with the signs of spreadsheets. `rate` is for one period; `first`: payments at its beginning.
+- `Worth { exact: Decimal, amount: i64, steps: Vec<WorthStep> }`, a step for each payment: `amount: i64`; `time: Span`, the periods, years or whole unit-periods to it; `simple: Span`, the part of a unit-period with simple interest, only with `Time::Us`; `factor: Decimal`, what 1 is worth; `worth: Decimal`.
+- `Rates { rates: Vec<Decimal>, unsure: Vec<(Decimal, Decimal)> }`: every rate between -99.99 % and 1,000,000 %. This is proved, not tried: where it cannot be told whether the payments reach nought or only come near it, the stretch is in `unsure`.
+- `only()` is the rate, `no_rate` or `several_rates`. `near(estimate)` is the one nearest to an estimate, such as the rate of the contract, and `several_rates` only if two are as near.
+- `Annuity { rate, count: Decimal, payment, present, future: i64, first: bool }`: the methods `future`, `present`, `payment`, `count` and `rate` find each from the other fields, with the signs of spreadsheets. `rate` is for one period; `first`: payments at its beginning. `rate()` needs a whole `count`; `count()` may be broken, and below 0 if the signs do not fit, as `NPER`.
 
 | `Time` | Rate |
 | --- | --- |
 | `Days(DayCount)` | A year, effective. With `Act365` it is `XIRR` |
-| `Eu(Unit)` | Yearly cost of a credit by the formula of the directives 2008/48/EC and (EU) 2023/2225: whole weeks, months or years back from each payment, then days / 365 or 366. `Unit::Weeks(1)`, `Months(1)` or `Years` |
-| `Us(Unit)` | Annual percentage rate by the actuarial method of Regulation Z, appendix J: unit-periods (`Days`, `Weeks(n)`, `HalfMonths`, `Months(n)` to 11, `Years`), simple interest for the part that is left. Not for a loan of less than a year that is repaid at once, which has a rule of its own |
+| `Eu(Unit)` | Yearly cost of a credit by the formula of the directives 2008/48/EC and (EU) 2023/2225: whole weeks, months or years back from each payment; then days / 366 if there is a 29 February in the year that ends where these begin, else / 365. `Weeks(1)`, `Months { months: 1, day }` or `Years { day }` |
+| `Us(Unit)` | Annual percentage rate by the actuarial method of Regulation Z, appendix J: whole unit-periods back from each payment, simple interest for the part that is left. `Days`, `Weeks(n)`, `HalfMonths { day }`, `Months { months: u32, day: i8 }` to 11, `Years { day }` |
+
+**`day` is the day of the month payments were agreed for**, as in `Step`: 30 for the 30th, 31 for the last of each month. It matters on the last of a short month, whose date does not say it: 28 February is one month after 28, 30 or 31 January. A payment on any other day than that or the last of a month is counted by the day it is on. With payments on different days (a loan paid out on the 10th, instalments on the 30th) it is that of the instalments.
+
+Two things of appendix J are left to you. A loan of less than a year that is repaid at once has that time as its unit-period, (b)(5)(vi): take `irr` × 365 / days. And if payments come before all is lent, as in its student loan (c)(7)(ii), two rates may fit: 32.04 % and 922 % there. Neither the text nor the official commentary says which one counts; it finds the rate by iteration from an estimate, (b)(9), and prints 32.04 %, which `near` gives for any usual estimate.
 
 For a yearly rate from a monthly one, as other countries define it, use `irr` and then `convert` from `Quote::Periodic(12)`. Which costs belong to the payments is for you to say.
 
@@ -321,23 +383,31 @@ assert_eq!((sold.book, sold.gain), (30_000_00, 1_000_00));
 
 | `Method` | |
 | --- | --- |
-| `Straight { months }` | The same each month |
-| `Days { months }` | The same each day |
-| `Use { total, used }` | By what it did in each month: kilometres, hours, pieces |
-| `Declining { months, factor, pace, then }` | Each year `factor` × 12 / `months` of the book value; 2 is double declining. For a fixed rate a year take rate × years as `factor` |
-| `Digits { years, rising }` | Sum of the years' digits: 4/10, 3/10, 2/10, 1/10, or `rising` |
+| `Straight { months: u32 }` | The same each month |
+| `Days { months: u32 }` | The same each day |
+| `Use { total: Decimal, used: Vec<Decimal> }` | By what it did in each month: kilometres, hours, pieces |
+| `Declining { months: u32, factor: Decimal, pace: Pace, then: Then }` | Each year `factor` × 12 / `months` of the book value; 2 is double declining. For a fixed rate a year take rate × years as `factor` |
+| `Digits { years: u32, rising: bool }` | Sum of the years' digits: 4/10, 3/10, 2/10, 1/10, or `rising` |
 
-`Pace`: the book value is looked at anew each `YearOfUse`, at each `BusinessYear(first_month)`, or each `Month`. `Then`: `Straight` once that is more; straight for the last `Months(n)`; `Rest` in the last stretch; what is left `Stays`.
+`Pace`: the book value is looked at anew each `YearOfUse`, at each `BusinessYear(first_month)`, or each `Month`. `Then`: `Straight` from the first of these times on at which that is more; straight for the last `Months(n)`, from the very month they begin with; `Rest` in the last stretch; what is left `Stays`.
 
 | `First` | It begins |
 | --- | --- |
 | `Same`, `Next`, `UpTo(day)` | With the month of `start`; the month after; the same one if it is not later than `day` |
-| `Days`, `Half` | With the days left of the month; with half of it |
+| `Days`, `Half` | With the days left of the month, that of `start` included; with half of it |
 | `MiddleOfYear(m)`, `MiddleOfQuarter(m)` | As if put to use in the middle of the business year with first month `m`, or of its quarter |
 
-`changes: Vec<Change>`, `Change { month, what }`, count from the beginning of a month; what was depreciated stays as it is. `What::Life { months, residual }`: from now on; `Total { total, residual }`: the same for `Use`; `Value(n)`: the book value is now `n`, impaired or written up; `Added(n)`: more cost. `sale: Option<Sale>`, `Sale { date, price, last }`: of its month `Last::Whole`, `None`, `Days` or `Half` counts.
+`changes: Vec<Change>`, `Change { month: Date, what: What }`, count from the beginning of a month; what was depreciated stays as it is. `What::Life { months: u32, residual: i64 }`: from now on; `Total { total, residual }`: the same for `Use`; `Value(n)`: the book value is now `n`, impaired or written up; `Added(n)`: more cost. `sale: Option<Sale>`, `Sale { date: Date, price: i64, last: Last }`: of its month `Last::Whole`, `None`, `Days` (that of the sale included) or `Half` counts.
 
-`AssetPlan { rows, sold }`. `AssetRow { month, change, parts, exact, amount, total, book }`, each `By { part, base, month }` a part of the month × what a whole month loses. `Sold { book, gain }`. `AssetYear { from, change, amount, total, book }`.
+| `AssetPlan` | |
+| --- | --- |
+| `rows: Vec<AssetRow>` | Each month: `month: Date`, its first day; `change: i64` at its beginning; `parts: Vec<By>`; `exact: Decimal`, the sum of them; `amount`, `total`, `book: i64`: lost in it, so far, and left |
+| `By` | `part: Span` of the month × `month: Decimal`, what a whole one loses from `base: Decimal`, is `lost: Decimal`, but no more than is left above `residual` |
+| `sold: Option<Sold>` | `Sold { book, gain: i64 }` |
+
+`years(rows, first_month)` adds them up: `AssetYear { from: Date, change, amount, total, book: i64 }`.
+
+The methods of Japan that go down by 200 % have rates printed with three digits and are rounded to the yen once a year. `Declining` takes `factor` / `months` as it is and rounds each month: a table that has to agree with theirs to the yen is not made here.
 
 Prepaid costs and deferred income are spread the same way: `cost` is the amount, `residual` 0, the method `Straight`, or `Days` with `First::Days`.
 
@@ -385,18 +455,24 @@ assert_eq!((made.rate.round(Way::HalfUp.digits(3))?.to_string(), made.rows[0].in
 
 | Field of `Lease` | |
 | --- | --- |
-| `start: Date`, `step: Step` | The periods of the table |
+| `start: Date`, `step: Step` | The periods of the table; they go through `start`, so `day` is that of `start`, or 31 for the last of a month |
 | `payments: Vec<i64>` | One for each period, 0 where nothing is paid; what is guaranteed or paid to buy it goes into the last |
 | `advance: bool` | Paid at the beginning of its period: the first one is then paid at once and no part of the liability |
-| `rate: Decimal`, `compound: Compound` | `Nominal(12)`: rate / 12 a month; `Effective(12)`: the root; `Days(DayCount)`: by days |
+| `rate: Decimal`, `compound: Compound` | `Nominal(12)`: rate / 12 a month; `Effective(12)`: the 12th root of 1 + rate; `Days(DayCount)`: 1 + rate to the power of the part of a year. Their number has to go with `step`: 12 with a month, 1 with 12 months |
 | `prepaid`, `costs`, `restoring`, `incentives: i64` | Make the right of use more, the last one less. `restoring` at its present value; the debt for it is not in the table |
 | `cost: Cost` | `Straight(periods)`: the right of use goes down evenly (IFRS 16, CAS 21, finance leases of ASC 842); `Even`: interest and depreciation together are the same each period (operating leases of ASC 842) |
-| `changes: Vec<LeaseChange>` | `LeaseChange { period, new, paid }`, at the beginning of a period, 2 at least. `new: None` ends the lease. `New { cut, payments, rate, cost }`: from here on. `cut: Option<Cut>` if something is given back: `Cut { asset, liability }`, the part of the right of use that is kept, and `Kept::Share(part)` or `Kept::Payments(payments)` of the liability at the old rate |
+| `changes: Vec<LeaseChange>` | `LeaseChange { period: usize, new: Option<New>, paid: i64 }`, at the beginning of a period, 2 at least. `new: None` ends the lease. `New { cut, payments: Vec<i64>, rate: Decimal, cost: Cost }`: from here on. `cut: Option<Cut>` if something is given back: `Cut { asset: Decimal, liability: Kept }`, the part of the right of use that is kept, and `Kept::Share(part)` or `Kept::Payments(payments)` of the liability at the old rate |
 | `carry: Carry` | |
 
-`LeasePlan { first, liability, exact, asset, rows, altered }`: `exact` is the liability before rounding. `LeaseRow { from, to, opening, payment, exact, interest, closing, depreciation, asset }`. `Altered { period, liability, asset, liability_cut, asset_cut, adjusted, to_asset, gain }`: both before the change, what went out with what was given back, by how much the liability became more, how much of that went to the right of use (all, unless that would fall below 0), and the gain at once.
+| `LeasePlan` | |
+| --- | --- |
+| `first`, `liability`, `asset: i64`, `exact: Decimal` | Paid on the first day; owed after that, and the same before rounding; the right of use |
+| `rows: Vec<LeaseRow>` | `from`, `to: Date`; the liability: `opening`, `payment`, `exact: Decimal`, `interest`, `closing`; `depreciation`, and what is left of the `asset` |
+| `altered: Vec<Altered>` | For each change: `period: usize`; `liability` and `asset` before it; `liability_cut`, `asset_cut`: gone with what was given back; `adjusted`: by how much the liability became more; `to_asset`: how much of that went to the right of use, all unless that would fall below 0; `gain` at once |
 
-`Amortise { start, amount, flows, rate, compound, carry }`: `amount` is above 0 for a claim and for a debt, `flows` what comes back or is paid. `rate: None` finds the effective rate, which is also the implicit rate of a lease for the lessor. `Amortised { rate, rows }`, `AmortisedRow { date, opening, span, exact, interest, flow, closing }`.
+`Amortise`: `amount: i64` is above 0 for a claim and for a debt, `flows: Vec<Flow>` what comes back or is paid, in order. `rate: Option<Decimal>`; `None` finds the effective rate, which is also the implicit rate of a lease for the lessor. With `Nominal(n)` and `Effective(n)` the flows have to be about one of `n` periods of a year apart, up to 10 days more or less, and each counts as one; for other days take `Compound::Days`.
+
+`Amortised { rate: Decimal, rows: Vec<AmortisedRow>, left: i64 }`, a row `{ date: Date, opening: i64, span: Span, exact: Decimal, interest, flow, closing: i64 }`. `left` is what the last row ends with: 0 if the rate was found. With a rate you gave, it says how far that rate and the flows are from belonging together.
 
 ## Cost of stock
 
@@ -412,9 +488,13 @@ assert_eq!(made.rows[1].taken.len(), 2);
 ```
 
 `StockMethod`: `First` in, first out; `Last` in, first out; `Moving { unit }`: the average at that moment; `Period { unit }`: the average of what was there and all that came in, for the moves of one period. `unit: Option<Digits>` rounds the cost of one first.
-`Stock { rows, left }`: `StockRow { cost, taken, quantity, value }` for each `Move`, with `Taken { from, quantity, unit, exact, cost }`; `left: Vec<Layer>` is the `opening` of the next call. The cent left over by rounding goes out with the last piece.
+| `Stock` | |
+| --- | --- |
+| `rows: Vec<StockRow>` | For each `Move`: `cost: i64` of what came or went; `quantity: Decimal` and `value: i64` left after it (with `Period` that quantity at the average of the whole period); `taken: Vec<Taken>` |
+| `Taken` | `from: Option<usize>`: the place of the layer, first `opening`, then `moves`; `quantity`, `unit`, `exact: Decimal`; `cost: i64` |
+| `left: Vec<Layer>` | The `opening` of the next call |
 
-It is in this crate because it is the same kind of work: a fixed method, rounding that you name, a table that adds up. It needs nothing the others do not need.
+The cent left over by rounding goes out with the last piece. Stock never goes below 0: more than there is on the day it goes out is `not_enough`, with `Period` too, so put a missing receipt in first. What a customer returns is an `In` at the cost it went out with; what goes back to a supplier is an `Out` and has the cost of the method, the difference to what the supplier pays is yours to book. `Out(0)` costs nothing.
 
 ## If you come from a spreadsheet
 
@@ -441,69 +521,54 @@ Not here: `AMORDEGRC`, `DAYS360` (it treats the end of February in its own way),
 | Code | Variant | When | What to do |
 | --- | --- | --- | --- |
 | `bad_number` | `BadNumber` | A text that is no decimal number, or has more than 38 digits | Ask again |
-| `bad_input` | `BadInput(field)` | A value that cannot be, or does not go with the others | Fix the call |
-| `bad_entry` | `BadEntry(list, place)` | The same in a list: not in order, below 0, after the end | Fix the entry |
-| `too_many` | `TooMany(what)` | More than 100,000 (`MAX`) in a list or a table, or more than 50,000,000 (`MAX_STEPS`) steps | Cut it into parts |
+| `bad_input` | `BadInput(field)` | A value that cannot be, or does not go with the others, such as steps of a year with a rate for months | Fix the call |
+| `bad_entry` | `BadEntry(list, place)` | The same in a list: not in order, below 0, after the end, further apart than the periods of the rate | Fix the entry |
+| `too_many` | `TooMany(what)` | More than 100,000 (`MAX`) in a list or a table, or more than 10,000,000 (`MAX_STEPS`) steps | Cut it into parts |
 | `too_large` | `TooLarge` | An amount above 9.2 × 10¹⁸, a number that is none, a day after the year 9999 | Look for the mistake in what was put in |
 | `not_repaid` | `NotRepaid(instalment)`, from 1 | The instalment does not even cover the interest, or `Due::On` has no day left | A larger instalment, more days |
 | `no_rate` | `NoRate` | No rate makes the payments nought | Look at the signs |
-| `several_rates` | `SeveralRates` | More than one does, or it cannot be told | Show all in `Rates`, or use `mirr` |
+| `several_rates` | `SeveralRates` | More than one does, or it cannot be told | `near` an estimate, show all in `Rates`, or use `mirr` |
 | `not_enough` | `NotEnough(place)` | More goes out of stock than is there | Look for a missing receipt |
 
 Rates below 0 are taken where they have a meaning (interest, rates of return, leases), not for loans and late payment.
 
 ## Limits
 
-Measured on one core of a laptop (Intel i5-12450H), optimised build, all steps included; `examples/speed.rs`:
+A list or a table has 100,000 entries at most (`MAX`), and a call 10,000,000 steps (`MAX_STEPS`): what would take longer ends with `too_many`.
 
-| | Time |
+| On one core of a laptop | Time |
 | --- | --- |
-| A loan of 360 months, equal instalments; by days with ACT/ACT | 93 µs; 80 µs |
-| The same with ten early repayments, the instalment found anew each time | 0.46 ms |
-| 100,000 instalments, one each day | 33 ms |
-| `irr` of 361 payments; `xirr`; yearly cost of the EU | 0.44 ms; 0.57 ms; 0.40 ms |
-| `irr` of 40 payments with 26 changes of sign, all rates | 0.12 ms |
-| An asset over 120 months; a lease of 120 months | 22 µs; 26 µs |
-| `late` with 12 claims and 11 payments | 6 µs |
-| 100,000 moves of stock, first in first out; moving average | 29 ms; 21 ms |
+| A loan of 360 months; its yearly rate | 0.1 ms; 0.2 to 0.4 ms |
+| 100,000 instalments; 100,000 moves of stock | 34 ms; 30 ms |
+| `irr` or `xirr` of 1,000 payments whose sign changes each time | 0.3 s |
+| **The slowest found**: `late` with 3,160 claims, as many payments and 100 rates | 1.5 s |
+| 100,000 instalments found anew 98 times | 1.1 s |
 
-All of these together took 54 MB of memory at most. With lists at the limit of 100,000: `irr` with one change of sign 0.17 s, `xirr` 0.06 s; with 99,999 changes both end with `too_many` after 0.6 to 0.7 s. `late` manages 1,000 claims with 1,000 payments in 17 ms and refuses 10,000 with 10,000: do each customer by itself. The slowest call in 100,000 rounds of inputs made to be bad was an `xirr` of 1.2 s.
-
-It uses one core and starts no threads.
-
-**Why numbers of its own.** 360 instalments with other decimal numbers in the same loop: rust_decimal 1.43 38–41 µs, this crate 44–46 µs, fastnum 0.7 (128 bits) 53–56 µs, decimal-rs 75 µs, bigdecimal 158 µs, dashu 530 µs, all with the same result. rust_decimal is a little faster, but has 28 digits, stops the program when a number does not fit, and makes 0 of 10⁻²⁰ × 10⁻²⁰ without a word. fastnum is as exact, with 118 places of `unsafe` code.
+Do the late payments of each customer by themselves: the work is claims times payments. More measurements, and what was compared before it was made this way, are in [NOTES.md](https://github.com/ZhijieGears/finmath/blob/main/NOTES.md).
 
 ## What was checked, and with what
 
 | | Against |
 | --- | --- |
 | Numbers | Python's `decimal`: 600,000 sums, differences, products and quotients, all equal to the last of 38 digits; 1,000 roundings |
-| Days | QuantLib 1.44 (14 conventions, 120 pairs each); the others and ISDA 1998, SIX by their own words and examples |
+| Days | QuantLib 1.44 (14 conventions, 135 pairs each, the end of February among them); the others and ISDA 1998, SIX by their own words and examples |
 | Interest, late payment | 300 cases reckoned day by day with fractions; examples of gov.uk and the Spanish tax agency |
-| Loans | Reckoned with fractions by another program: 900 plans of chance with all kinds, pauses, rates and events; examples of the People's Bank of China |
+| Loans | Reckoned with fractions by another program: 900 plans of chance with all kinds, first periods, pauses, rates and events; examples of the People's Bank of China |
 | Rates of return | Roots of the polynomials with 60 digits (300), pyxirr 0.10, numpy-financial 1.1, Microsoft's examples |
-| Yearly cost | Annex III of Directive 98/7/EC, five examples of appendix J of Regulation Z. Their figures were written down from memory, not read from the official text: the rates come out to the last printed digit, but look them up before you rely on this |
+| Yearly cost, EU | Annex III of Directive 98/7/EC; the examples for time in the guidelines of the Commission, SWD(2012) 128, 4.1.1 |
+| Yearly cost, US | All 20 examples of appendix J of Regulation Z (12 CFR 1026, 2024), taken from the official text: 18 give the printed rate at once, (c)(5)(i) and (c)(7)(ii) as said above |
 | Depreciation | 600 assets reckoned with fractions; tables A-1 and A-2 of IRS publication 946, Microsoft's examples |
 | Leases, amortised cost | IFRS 16 examples 13, 14, 16 to 19; IFRS 9 B.26, B.27; HMRC CFM21650; 300 leases, the liability found from the end instead of row by row |
 | Stock | A textbook example; 200 lists by chance |
 | 19 functions of spreadsheets | LibreOffice, 1,320 calls: equal, but for 5 rates it does not find and 6 it gives though there is none |
-| Whatever is put in | 200,000 rounds through every function with impossible dates, amounts at both ends of what fits and numbers that are none: an answer or an error each time |
+| Whatever is put in | 200,000 rounds through every function with impossible dates, amounts at both ends of what fits and numbers that are none: an answer or an error each time, and every answer can be shown |
+| All of it, from this page alone | Somebody who did not write it, with programs of their own: tens of thousands of cases. What they found is mended, and a test each |
 
 The examples of IFRS round between the steps, so some of their numbers differ by one from what is here.
 
-**What was not:** used in a real business, or read by an accountant; ASC 842 and CAS 21 against official examples (operating leases only against the fractions); `Us` with `Days` and several advances against official examples; `Eu(Unit::Weeks(1))` against one; `Act364`, `Act366`, `PerDay` in a real contract; other machines than x86-64 Linux.
+**What was not:** used in a real business, or read by an accountant; ASC 842 and CAS 21 against official examples (operating leases only against the fractions); `Us` with `Days`, `Eu` with `Weeks(1)` against official examples; a change to straight depreciation within a year of use against a published table (none was found: checked by hand and against the fractions); `Act364`, `Act366`, `PerDay` in a real contract; other machines than x86-64 Linux.
 
 **What an expert has to say for your case:** which day count, rounding and order of payments the contract or law has; which costs belong into the yearly cost of a loan; whether interest on interest, the rule of 78 or a penalty is allowed, and its limits; which depreciation method, first month and life are allowed for the books and for taxes; the discount rate, the lease term and whether a change of a lease is a new lease; whether last in first out is allowed (IFRS does not).
-
-## Why not other libraries
-
-| Looked at | Why not |
-| --- | --- |
-| QuantLib (C++, Python) | The most complete, made for trading: floating point numbers, no plans with pauses, early repayment and rounding to the cent, no depreciation, no leases |
-| numpy-financial, pyxirr | The functions of spreadsheets, with floating point numbers; one rate of return even if there are several |
-| rust_finprim 0.5 | Passed 7 of 21 plans, having only whole months, quarters and years, and 12 of 23 time value cases, having only whole numbers of periods |
-| Apache Fineract, Frappe Lending, ERPNext | Whole systems with a database. Flat interest, loans paid out in parts, depreciation by days and moving due dates are here because they have them |
-| jiff | Used, for the days |
 
 ## Licence
 

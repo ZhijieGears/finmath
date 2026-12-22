@@ -182,6 +182,88 @@ fn main() -> Result<(), Error> {
         stock(&[], &moves, StockMethod::Moving { unit: None }, cent)
     })?;
 
+    // The slowest there are: at the limit of steps, or just below it.
+    let swings = |count| -> Vec<i64> {
+        let one = |n: i64| {
+            if n % 2 == 0 {
+                -1000 - n % 7
+            } else {
+                1003 + n % 5
+            }
+        };
+        (0..count).map(one).collect()
+    };
+    time("slowest: irr of 1,000 payments that change sign", || {
+        irr(&swings(1000), six)
+    })?;
+    let refused = |made: Result<Rates, Error>| match made {
+        Err(Error::TooMany(_)) => Ok(()),
+        _ => Err(Error::BadNumber),
+    };
+    time("slowest: the same with 100,000, refused", || {
+        refused(irr(&swings(100_000), six))
+    })?;
+    long.events = (0..98)
+        .map(|n| Event {
+            date: date(2026, 2, 1).saturating_add(jiff::Span::new().days(3 * n)),
+            amount: Extra::Principal(100),
+            then: Adjust::Instalment,
+        })
+        .collect();
+    time("slowest: 100,000 instalments, found anew 98 times", || {
+        plan(&long)
+    })?;
+    let many = |count: i64| -> (Vec<Claim>, Vec<Paid>) {
+        let day = |n: i64| date(2020, 1, 1).saturating_add(jiff::Span::new().days(n));
+        let claim = |n: i64| Claim {
+            item: n as usize / 2,
+            due: day(n),
+            part: Part::Principal,
+            amount: 1000_00 + n,
+            bears: true,
+        };
+        let payment = |n: i64| Paid {
+            date: day(n + 30),
+            amount: 990_00,
+        };
+        (
+            (0..count).map(claim).collect(),
+            (0..count).map(payment).collect(),
+        )
+    };
+    let strict = LateTerms {
+        days: DayCount::ActActIsda,
+        limit: Some(Limit::Amount(100_00)),
+        ..terms.clone()
+    };
+    for count in [1000, 3100] {
+        let (claims, paid) = many(count);
+        time(
+            &format!("slowest: late with {count} claims, {count} payments"),
+            || late(&claims, &paid, date(2040, 1, 1), &strict),
+        )?;
+    }
+    let mut changing = office.clone();
+    changing.step = Step::Days(1);
+    changing.compound = Compound::Effective(365);
+    changing.payments = vec![4_000_00; 90_000];
+    let new = New {
+        cut: None,
+        payments: vec![3_000_00; 90_000],
+        rate: Decimal::from(5) / Decimal::from(100),
+        cost: Cost::Straight(90_000),
+    };
+    changing.changes = (2..110)
+        .map(|period| LeaseChange {
+            period,
+            new: Some(new.clone()),
+            paid: 0,
+        })
+        .collect();
+    time("slowest: a lease of 90,000 days, changed 108 times", || {
+        lease(&changing)
+    })?;
+
     if let Ok(status) = std::fs::read_to_string("/proc/self/status") {
         let most = status.lines().find(|line| line.starts_with("VmHWM"));
         println!(

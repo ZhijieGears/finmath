@@ -518,6 +518,8 @@ struct Term {
 const LEVELS: i32 = 8;
 /// How much longer a term takes with all digits than with floating point numbers.
 const DECIMAL: usize = 10;
+/// So many terms with floating point numbers take as long as a step elsewhere.
+const FLOATS: usize = 5;
 
 /// What is known of a sum at a rate.
 #[derive(Clone, Copy)]
@@ -601,7 +603,7 @@ impl Search {
     /// Counts work: so many times through all terms.
     fn walked(&self, times: usize) -> Result<(), Error> {
         self.steps.set(self.steps.get() + times * self.terms.len());
-        too_many("steps", self.steps.get(), MAX_STEPS)
+        too_many("steps", self.steps.get() / FLOATS, MAX_STEPS)
     }
 
     fn rates(&self, digits: Digits) -> Result<Rates, Error> {

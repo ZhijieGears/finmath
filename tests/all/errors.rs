@@ -52,7 +52,8 @@ fn numbers() {
     for other in [none, d("0"), d("1"), d("-1")] {
         assert_eq!(none.partial_cmp(&other), None);
         assert!(none != other && other != none);
-        assert!(!(none > other || none < other || none >= other || none <= other));
+        let any = [none > other, none < other, none >= other, none <= other];
+        assert_eq!(any, [false; 4]);
     }
     is(none.money(CENT), "too_large");
     is(none.round(Way::Up.digits(2)), "too_large");

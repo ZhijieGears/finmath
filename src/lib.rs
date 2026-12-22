@@ -40,8 +40,8 @@ pub use stock::{Layer, Move, Stock, StockMethod, StockRow, Taken, stock};
 /// Entries in any list that is given, and rows in any table that is made, at most.
 pub const MAX: usize = 100_000;
 
-/// Steps in one call at most, where rows are gone through more than once.
-pub const MAX_STEPS: usize = 50_000_000;
+/// Steps in one call at most, where rows are gone through more than once: about a second of work.
+pub const MAX_STEPS: usize = 10_000_000;
 
 /// How exactly amounts go on from one row to the next.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

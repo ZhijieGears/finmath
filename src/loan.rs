@@ -458,18 +458,15 @@ impl<'a> Run<'a> {
         if let Kind::Equal(Instalment::Standard { year }) = loan.kind {
             goes(year, "kind")?;
         }
-        match loan.interest {
-            Interest::Flat { .. } => {
-                let kind = matches!(
-                    loan.kind,
-                    Kind::Equal(Instalment::Exact) | Kind::EqualPrincipal | Kind::InterestOnly
-                );
-                let events = loan.events.iter().all(|one| one.amount == Extra::All);
-                if !kind || !events || loan.rates.len() > 1 || !loan.pauses.is_empty() {
-                    return Err(Error::BadInput("interest"));
-                }
+        if let Interest::Flat { .. } = loan.interest {
+            let kind = matches!(
+                loan.kind,
+                Kind::Equal(Instalment::Exact) | Kind::EqualPrincipal | Kind::InterestOnly
+            );
+            let events = loan.events.iter().all(|one| one.amount == Extra::All);
+            if !kind || !events || loan.rates.len() > 1 || !loan.pauses.is_empty() {
+                return Err(Error::BadInput("interest"));
             }
-            _ => {}
         }
         let levels = matches!(loan.kind, Kind::Equal(_) | Kind::EqualPrincipal);
         if loan.balloon < 0 || loan.balloon >= lent || loan.balloon > 0 && !levels {
